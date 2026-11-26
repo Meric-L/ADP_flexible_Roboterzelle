@@ -92,16 +92,28 @@ def ecken_sigma(pos):
 
 
 def lage_sigma(pos):
-    """sigma_xy in mm: Layer 1 je Tag, Layer 2 je Pose (Pi-Messung)."""
+    """Kennwerte der Tagmitte je Gruppe und Tag (>= 5 Bilder): n, sx, sy, sxy, sz, mittleres z,
+    mittlerer Reprojektionsfehler, px_pro_mm. Layer 1: ein Eintrag je Tag, Layer 2: je Stellung."""
     erg = []
-    sel = [r for r in pos if r["art"] in ("tagmitte", "brettmitte")]
-    for (layer, gruppe, merkmal), g in gruppieren(sel, ["layer", "gruppe", "merkmal"]).items():
+    sel = [r for r in pos if r["art"] == "tagmitte"]
+    for (layer, gruppe, tag), g in gruppieren(sel, ["layer", "gruppe", "tag_id"]).items():
         if len(g) < 5:
             continue
-        sx = np.std([zahl(r["x_mm"]) for r in g], ddof=1)
-        sy = np.std([zahl(r["y_mm"]) for r in g], ddof=1)
-        erg.append((int(layer), gruppe, merkmal, len(g), sx, sy, np.sqrt((sx ** 2 + sy ** 2) / 2)))
+        x, y, z = (np.array([zahl(r[k]) for r in g]) for k in ("x_mm", "y_mm", "z_mm"))
+        sx, sy = x.std(ddof=1), y.std(ddof=1)
+        erg.append(dict(layer=int(layer), gruppe=gruppe, tag=tag, n=len(g), sx=sx, sy=sy,
+                        sxy=np.sqrt((sx ** 2 + sy ** 2) / 2), sz=z.std(ddof=1), z=z.mean(),
+                        reproj=np.mean([zahl(r["reproj_px"]) for r in g]),
+                        pxmm=np.mean([zahl(r["px_pro_mm"]) for r in g])))
     return erg
+
+
+def tabelle_drucken(ls):
+    print("\n== Position in mm (Tagmitte, Kamerarahmen) ==")
+    print("layer gruppe tag n sx sy sigma_xy sz mittleres_z reproj_px px_pro_mm")
+    for r in ls:
+        print(f"{r['layer']} {r['gruppe']} {r['tag']} {r['n']} {r['sx']:.4f} {r['sy']:.4f} {r['sxy']:.4f} "
+              f"{r['sz']:.4f} {r['z']:.0f} {r['reproj']:.3f} {r['pxmm']:.3f}")
 
 
 def positionsrauschen(pos):
@@ -112,12 +124,7 @@ def positionsrauschen(pos):
         s = np.array([e[3] for e in es if e[0] == layer])
         print(f"Layer {layer}: n={len(s)}  Median {np.median(s):.4f}  Mittel {s.mean():.4f}  "
               f"Q1 {np.quantile(s, .25):.4f}  Q3 {np.quantile(s, .75):.4f}  min {s.min():.4f}  max {s.max():.4f}")
-    print("\n== Position in mm ==")
-    print("Hinweis: Layer 2 = Brettmitte des Pi (Mittel ueber ca. 40 Ecken, Massstab 4,4 px/mm); "
-          "Layer 1 = Einzel-Tag-PnP in 1,6 bis 2,6 m Abstand.")
-    print("layer gruppe merkmal n sx sy sigma_xy")
-    for r in ls:
-        print(f"{r[0]} {r[1]} {r[2]} {r[3]} {r[4]:.4f} {r[5]:.4f} {r[6]:.4f}")
+    tabelle_drucken(ls)
 
     fig, (a, b) = figur(0.5, ncols=2)
     daten = [np.array([e[3] for e in es if e[0] == l]) for l in (1, 2)]
@@ -136,12 +143,12 @@ def positionsrauschen(pos):
     a.set_title("(a) Ecken im Bild", fontsize=10)
 
     for l in (1, 2):
-        d = [r for r in ls if r[0] == l]
-        x = np.full(len(d), float(l)) + (np.arange(len(d)) - (len(d) - 1) / 2) * (0.2 if l == 1 else 0.12)
-        b.scatter(x, [r[6] for r in d], s=40, color=LAYER_FARBE[l], edgecolor=LAYER_RAND[l], zorder=3)
+        d = [r for r in ls if r["layer"] == l]
+        x = np.full(len(d), float(l)) + (np.arange(len(d)) - (len(d) - 1) / 2) * (0.14 if l == 1 else 0.12)
+        b.scatter(x, [r["sxy"] for r in d], s=40, color=LAYER_FARBE[l], edgecolor=LAYER_RAND[l], zorder=3)
         if l == 1:
             for xi, r in zip(x, d):
-                b.annotate(r[2].replace("tag_", ""), (xi, r[6]), xytext=(0, 6),
+                b.annotate(r["tag"], (xi, r["sxy"]), xytext=(0, 6),
                            textcoords="offset points", ha="center", fontsize=8)
     b.set_xticks([1, 2], ["Layer 1", "Layer 2"])
     b.set_xlim(0.5, 2.5)
@@ -160,19 +167,21 @@ def ellipse_2sigma(dx, dy, n=100):
     return p[0], p[1]
 
 
-def streuungsfiguren(gruppen, layer, einheit, faktor, name, sigma_n):
+def streuungsfiguren(gruppen, layer, einheit, faktor, name, sigma_n, hoehe, gemeinsam=True):
     """Ein Panel je Gruppe: Abweichungen vom Gruppenmittel (x, y) mit 2σ-Ellipse.
-    gruppen: Liste (Titel, x_array, y_array) in Rohmass; faktor rechnet in die Anzeigeeinheit um."""
+    gruppen: Liste (Titel, x, y, z) in mm; faktor rechnet in die Anzeigeeinheit um."""
     daten = []
-    for titel, x, y in gruppen:
+    for titel, x, y, z in gruppen:
         dx, dy = (x - x.mean()) * faktor, (y - y.mean()) * faktor
         sx, sy = dx.std(ddof=1), dy.std(ddof=1)
-        daten.append((titel, dx, dy, sx, sy, np.sqrt((sx ** 2 + sy ** 2) / 2)))
-    lim = 1.5 * max(np.abs(np.concatenate([d[1], d[2], *ellipse_2sigma(d[1], d[2])])).max() for d in daten)
+        daten.append((titel, dx, dy, sx, sy, np.sqrt((sx ** 2 + sy ** 2) / 2), z.std(ddof=1) * faktor))
+    grenzen = [1.6 * np.abs(np.concatenate([d[1], d[2], *ellipse_2sigma(d[1], d[2])])).max() for d in daten]
+    if gemeinsam:
+        grenzen = [max(grenzen)] * len(daten)
     n = len(daten)
-    fig, axs = figur(0.3, ncols=n, sharex=True, sharey=True)
-    for i, (ax, (titel, dx, dy, sx, sy, sxy)) in enumerate(zip(axs, daten)):
-        ax.scatter(dx, dy, s=14, color=LAYER_FARBE[layer], edgecolor=LAYER_RAND[layer], linewidth=0.6, zorder=3)
+    fig, axs = figur(hoehe, ncols=n, sharex=gemeinsam, sharey=gemeinsam)
+    for i, (ax, (titel, dx, dy, sx, sy, sxy, sz), lim) in enumerate(zip(axs, daten, grenzen)):
+        ax.scatter(dx, dy, s=10, color=LAYER_FARBE[layer], edgecolor=LAYER_RAND[layer], linewidth=0.5, zorder=3)
         ax.plot(*ellipse_2sigma(dx, dy), color=LAYER_RAND[layer], ls="--", lw=1.0,
                 label="2σ-Ellipse" if i == n - 1 else None)
         ax.axhline(0, color=GRAU, lw=0.5)
@@ -180,37 +189,43 @@ def streuungsfiguren(gruppen, layer, einheit, faktor, name, sigma_n):
         ax.set_xlim(-lim, lim)
         ax.set_ylim(-lim, lim)
         ax.set_aspect("equal", adjustable="box")
-        ax.set_title(titel.replace(" (", "\n("), fontsize=9)
-        ax.text(0.5, 0.04, f"σ = {komma(sxy, sigma_n)} {einheit}", transform=ax.transAxes,
-                ha="center", va="bottom", fontsize=9)
-        ax.tick_params(labelsize=8)
-        ax.set_xlabel("")
-        print(f"  {titel}: sx {sx:.4f}  sy {sy:.4f}  sigma_xy {sxy:.4f} {einheit}")
-    axs[0].set_xlabel(f"Δx in {einheit}")
-    axs[0].set_ylabel(f"Δy in {einheit}")
-    fig.supxlabel("")
-    axs[-1].legend(loc="upper right", fontsize=8, handlelength=1.5, borderaxespad=0.2)
+        ax.set_title(titel, fontsize=9)
+        ax.set_xlabel(f"σ = {komma(sxy, sigma_n)} {einheit}\nσz = {komma(sz, sigma_n)} {einheit}",
+                      fontsize=8 if n <= 5 else 7, linespacing=1.2)
+        ax.tick_params(labelsize=7.5)
+        if not gemeinsam:
+            ax.locator_params(nbins=3)
+        print(f"  {titel}: sx {sx:.4f}  sy {sy:.4f}  sigma_xy {sxy:.4f}  sz {sz:.4f} {einheit}")
+    axs[0].set_ylabel(f"Δy in {einheit}", fontsize=9)
+    fig.supxlabel(f"Δx in {einheit}", fontsize=9)
+    fig.legend(*axs[-1].get_legend_handles_labels(), loc="outside lower right", fontsize=8, handlelength=1.5)
     speichern(fig, OUT, name)
 
 
 def positionsrauschen_einzeln(pos):
+    tmitte = [r for r in pos if r["art"] == "tagmitte"]
+
+    def reihe(sel):
+        return tuple(np.array([float(r[k]) for r in sel]) for k in ("x_mm", "y_mm", "z_mm"))
+
     print("\n== Streuung Layer 1 (Tagmitte, mm, Abweichung vom Tag-Mittel) ==")
     g = []
-    for tag in ("1", "3", "583", "585", "586"):
-        z = [r for r in pos if r["layer"] == "1" and r["art"] == "tagmitte" and r["merkmal"] == f"tag_{tag}"]
-        x, y, zz = (np.array([float(r[k]) for r in z]) for k in ("x_mm", "y_mm", "z_mm"))
-        print(f"  Tag {tag}: n={len(z)}  sz {zz.std(ddof=1):.4f} mm")
-        gr = 200 if tag in ("583", "585", "586") else 80
-        g.append((f"Tag {tag} ({gr} mm)", x, y))
-    streuungsfiguren(g, 1, "mm", 1.0, "positionsrauschen_layer1", 2)
-    print("\n== Streuung Layer 2 (Brettmitte Pi, µm) ==")
-    z2 = [r for r in pos if r["layer"] == "2" and r["art"] == "brettmitte" and r["quelle"] == "pi"]
-    g = []
-    for pose in sorted({r["gruppe"] for r in z2}):
-        z = [r for r in z2 if r["gruppe"] == pose]
-        g.append((f"Pose {pose.split('_')[-1]}", np.array([float(r["x_mm"]) for r in z]),
-                  np.array([float(r["y_mm"]) for r in z])))
-    streuungsfiguren(g, 2, "µm", 1000.0, "positionsrauschen_layer2", 1)
+    for tag in ("1", "3", "583", "584", "585", "586"):
+        z = [r for r in tmitte if r["layer"] == "1" and r["tag_id"] == tag]
+        gr = 200 if tag in ("583", "584", "585", "586") else 80
+        g.append((f"Tag {tag}\n({gr} mm)", *reihe(z)))
+    streuungsfiguren(g, 1, "mm", 1.0, "positionsrauschen_layer1", 2, 0.3, gemeinsam=False)
+
+    z2 = [r for r in tmitte if r["layer"] == "2"]
+    tags = sorted({r["tag_id"] for r in z2})
+    print(f"\n== Streuung Layer 2 (Tag {', '.join(tags)}, Abweichung vom Mittel je Stellung) ==")
+    g = [(f"Stellung {st.split('_')[-1]}", *reihe([r for r in z2 if r["gruppe"] == st]))
+         for st in sorted({r["gruppe"] for r in z2})]
+    alle = max(max(a.std(ddof=1) for a in (x, y, z)) for _, x, y, z in g)
+    mikro = alle < 0.1
+    print(f"  Einheit: {'µm' if mikro else 'mm'} (groesste Std {alle:.4f} mm)")
+    streuungsfiguren(g, 2, "µm" if mikro else "mm", 1000.0 if mikro else 1.0,
+                     "positionsrauschen_layer2", 1 if mikro else 2, 0.34)
 
 
 def main():

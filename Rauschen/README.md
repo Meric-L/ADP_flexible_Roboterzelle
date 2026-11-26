@@ -6,23 +6,32 @@ Regel: `extrahieren_rauschen.py` macht aus Rohdaten (PNG/JSON) CSVs, `plot_rausc
 ## Datenquellen
 
 - Layer 1 (Decke, `cam_ceiling`): `<daten>/03_messkette/LV1_Messrauschen/lauf_001/*.png`, 25 Bilder 4056x3040, statische Szene.
-- Layer 2 (Hand, `cam_flange`): `<daten>/01_roboter_wiederholgenauigkeit/rohdaten/2026-11-26_120133_kinematik/02_rauschen/r_*.png|json`,
-  50 Bilder 1920x1080, 5 Gelenkposen mit je 10 Bildern (Gruppen `pose_1`..`pose_5`, nach `client.target.joints`).
-- Deckenkalibrierung: `ADP_flexible_Roboterzelle/data/calibration/cam_ceiling.json` (Fisheye).
+  Ausgewertet werden die Tags 1, 3 (80 mm) und 583-586 (200 mm), alle in 25/25 Bildern; andere Ids (z. B. ein einzelnes Tag 2) werden ignoriert.
+- Layer 2 (Hand, `cam_flange`): `<daten>/01_roboter_wiederholgenauigkeit/rohdaten/2026-11-13_164736_rauschen ein Tag_ wichtig/02_rauschen/r_*.png|json`,
+  50 Standbilder 1920x1080, 5 Roboterstellungen mit je 10 Bildern (Gruppen `stellung_1`..`stellung_5`, nach `client.target.joints`).
+  Sichtbar ist ein AprilTag (Id 2, 80 mm, `pi.apriltag.tag_size_m`), 50/50 Detektionen. Die Pi-eigene `messung` (Brett erwartet) wird nicht benutzt.
+- Detektor, Pose und Kalibrierung stammen aus dem Paket `tagloc` des laufenden Systems (`--adp-src`, Standard `ADP_flexible_Roboterzelle/src`):
+  `build_detector`, `estimate_tag_pose` (Ecken entzerren, IPPE_SQUARE, LM-Verfeinerung), `load_calibration`.
+  - Decke: Voreinstellung `cam_ceiling` aus `vision_server/server.py`: `tag36h11`, aruco, Subpixel-Ecken (`subpix`),
+    `perspectiveRemovePixelPerCell = 8`. Kalibrierung `ADP_flexible_Roboterzelle/data/calibration/cam_ceiling.json` (Fisheye).
+  - Hand: Voreinstellung `cam_flange`: `tag36h11`, aruco, Subpixel-Ecken (`subpix`), keine weiteren Detektorparameter
+    (stimmt mit `pi.apriltag` im JSON ueberein). Kalibrierung: die vom Pi benutzte aus `pi.calibration.content`
+    (`cam_flange@2026-11-10T10:41:51Z-offline`, Pinhole, in allen 50 Bildern gleich).
 
 ## Ausfuehren
 
 ```
-python Rauschen/extrahieren_rauschen.py      # --daten, --kalibrierung-decke, --out
+python Rauschen/extrahieren_rauschen.py      # --daten, --kalibrierung-decke, --adp-src, --out
 python Rauschen/plot_rauschen.py             # schreibt Rauschen/abbildungen/*.pdf
 ```
 
 ## Abbildungen (nur PDF, `abbildungen/`)
 
 - `bildrauschen`: Median (und 95-%-Quantil) der Pixel-Std je Grauwertklasse, beide Layer.
-- `positionsrauschen_vergleich`: (a) Eckenlage in Pixel, (b) Position in mm, beide Layer.
-- `positionsrauschen_layer1`: Abweichungen der Tagmitte vom Mittel (x-y, Kamerarahmen), ein Panel je Tag, mit 2σ-Ellipse.
-- `positionsrauschen_layer2`: Abweichungen der Brettmitte (Pi) vom Mittel je Pose in µm, mit 2σ-Ellipse.
+- `positionsrauschen_vergleich`: (a) Eckenlage in Pixel, (b) Lage der Tagmitte in mm (Layer 1: sechs Tags, Layer 2: fuenf Stellungen des einen Tags).
+- `positionsrauschen_layer1`: Abweichungen der Tagmitte vom Tag-Mittel (x-y, Kamerarahmen), ein Panel je Tag (1, 3, 583-586), 2σ-Ellipse,
+  σ (aus σx, σy) und σz. Achsen je Panel eigenstaendig, da die Streuung um zwei Groessenordnungen variiert.
+- `positionsrauschen_layer2`: dasselbe je Stellung (Tag 2), gemeinsame Achsen, Einheit automatisch (µm, wenn alle σ < 0,1 mm).
 
 ## CSV-Spalten
 
@@ -31,23 +40,16 @@ python Rauschen/plot_rauschen.py             # schreibt Rauschen/abbildungen/*.p
 `n_pixel` (ungesaettigte Pixel), `sigma_rms` (Wurzel aus mittlerer Varianz), `sigma_median`, `sigma_p95` (Std je Pixel, ddof=1),
 `n_gesaettigt` (Pixel mit Wert 0 oder 255 in mindestens einem Bild, je Gruppe gleich).
 
-`csv/rauschen_position.csv` (je Bild und Merkmal):
-`layer, kamera, serie, gruppe, bild, merkmal, art` (`ecke`, `tagmitte`, `brettmitte`), `groesse_mm` (Tagkante),
-`u_px, v_px` (Bildlage), `x_mm, y_mm, z_mm` (Lage im Kamerarahmen bzw. Brettmitte des Pi), `px_pro_mm`, `rot_deg`,
-`quelle` (`eigen` = hier berechnet, `pi` = Messung des Pi aus dem JSON).
+`csv/rauschen_position.csv` (je Bild und Tag: vier Eckzeilen und eine Mittezeile):
+`layer, kamera, serie, gruppe, bild, tag_id, merkmal, art` (`ecke`, `tagmitte`), `groesse_mm` (Tagkante),
+`u_px, v_px` (Bildlage), `x_mm, y_mm, z_mm` (Tagmitte im Kamerarahmen, tvec*1000), `reproj_px` (Reprojektionsfehler, RMS der vier Ecken),
+`px_pro_mm` (mittlere Kantenlaenge in px / Tagkante), `quelle` (`tagloc`).
 
 ## Annahmen
 
 - Das Bildrauschen-Diagramm zeigt den Median der Pixel-Std je Grauwertklasse (gestrichelt: 95-%-Quantil), nicht den RMS:
   der RMS wird von wenigen Kantenpixeln dominiert (z. B. Layer 1, Klasse 160-176: RMS 7,1, Median 1,7), die Helligkeit je Bild ist stabil.
   Layer 2 wird als n_pixel-gewichteter Mittelwert der Posen-Mediane gepoolt.
-- Layer 2 im Positionsdiagramm ist die Brettmitte des Pi (Mittel ueber ca. 40 Ecken, 4,4 px/mm), Layer 1 ein Einzel-Tag-PnP in 1,6 bis 2,6 m Abstand.
-
-- ChArUco-Brett real gemessen: Feld 24,982 mm, Marker 18,487 mm (JSON nennt 25 / 18,5 mm); fuer das Pixelrauschen ohne Einfluss.
-- Decke: AprilTag-Ecken werden mit dem Fisheye-Modell entzerrt, dann `solvePnP` (IPPE_SQUARE). Nur Tags 1, 3, 583, 585, 586
-  (583-586: 200 mm, sonst 80 mm); je Bild zaehlt die sicherste Detektion je Tag.
-- Eckenreihenfolge: pupil_apriltags (links unten, rechts unten, rechts oben, links oben) passt zu Objektpunkten
-  (-s/2,-s/2 ...) in der Reihenfolge (-s/2,s/2),(s/2,s/2),(s/2,-s/2),(-s/2,-s/2) (Variante "B" im Skript, Reprojektionsfehler < 0,25 px).
+- Layer 1: ein Einzel-Tag-PnP je Tag in 1,6 bis 2,7 m Abstand; Layer 2: Einzel-Tag-PnP in ca. 0,31 m Abstand (4,4 px/mm).
+- Ecken und Pose kommen unveraendert aus `tagloc` (gleiche Eckenreihenfolge, Entzerrung und Loesung wie im System); eigene Eckenordnung oder pupil_apriltags gibt es nicht mehr.
 - Gesaettigte Pixel (0 oder 255 in irgendeinem Bild der Gruppe) sind ausgeschlossen.
-- Bilder mit `messung.ok = false` werden uebersprungen.
-- pupil_apriltags stuerzt beim Zerstoeren des Detektors ab; das Skript beendet sich deshalb mit `os._exit(0)`.

@@ -1,4 +1,5 @@
 """Extrahiert Bild- und Positionsrauschen aus den Rohdaten (PNG/JSON) in zwei CSV-Dateien.
+Detektor, Pose und Kalibrierung kommen aus dem Paket tagloc des laufenden Systems (--adp-src).
 
 Ausgabe: rauschen_pixel.csv (zeitliches Pixelrauschen) und rauschen_position.csv
 (Merkmale je Bild und Gruppe). Das Plotskript liest nur diese CSVs.
@@ -7,6 +8,7 @@ import argparse
 import csv
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 import cv2
@@ -16,30 +18,13 @@ HIER = Path(__file__).resolve().parent
 KAM_DECKE = "cam_ceiling"
 KAM_HAND = "cam_flange"
 SERIE_DECKE = "LV1_Messrauschen/lauf_001"
-SERIE_HAND = "2026-11-26_120133_kinematik"
+SERIE_HAND = "2026-11-13_164736_rauschen ein Tag_ wichtig"
 GRENZEN = np.arange(0, 257, 16)  # 16 Klassen der Breite 16
-
-# Gemessenes Brett (Nennmass im JSON: 25 / 18,5 mm). Fuer das Pixelrauschen ohne Belang.
-CHARUCO_QUADRAT_MM = 24.982
-CHARUCO_MARKER_MM = 18.487
-
+ERWARTETE_TAGS = {1, 3, 583, 584, 585, 586}  # alle anderen Ids (z. B. ein einzelnes Tag 2) ignorieren
 
 def tag_groesse_mm(tag_id):
     """Welt-Tags 583-586 sind 200 mm gross, alle anderen 80 mm."""
     return 200.0 if 583 <= tag_id <= 586 else 80.0
-
-
-# Eckenreihenfolge: pupil_apriltags liefert die Ecken im Bild gegen den Uhrzeigersinn
-# (links unten, rechts unten, rechts oben, links oben; y nach unten). IPPE_SQUARE erwartet
-# (-s/2,s/2),(s/2,s/2),(s/2,-s/2),(-s/2,-s/2) als Ecken im Uhrzeigersinn. Welche
-# Objektpunkt-Ordnung passt, wird je Tag per z>0 und Reprojektionsfehler gewaehlt.
-OBJ_FORMEN = {
-    "A": lambda s: np.array([[-s, -s, 0], [s, -s, 0], [s, s, 0], [-s, s, 0]], np.float64) / 2,
-    "B": lambda s: np.array([[-s, s, 0], [s, s, 0], [s, -s, 0], [-s, -s, 0]], np.float64) / 2,
-}
-ORDNUNG_STATS = {}
-ERWARTETE_TAGS = {1, 3, 583, 585, 586}
-_DETEKTOR = []  # Detektor am Leben halten: sein Destruktor stuerzt in pupil_apriltags ab
 
 
 def welford_gruppe(bilder):
@@ -89,26 +74,30 @@ def pixel_zeilen(layer, kamera, serie, gruppe, bilder):
     return zeilen
 
 
-def ordnung_waehlen(pts_u, K, s):
-    """Probiert beide Objektpunkt-Ordnungen, nimmt die mit z>0 und kleinstem Reprojektionsfehler."""
-    beste = None
-    for name, f in OBJ_FORMEN.items():
-        obj = f(s)
-        ok, rvec, tvec = cv2.solvePnP(obj, pts_u, K, None, flags=cv2.SOLVEPNP_IPPE_SQUARE)
-        if not ok:
-            continue
-        proj, _ = cv2.projectPoints(obj, rvec, tvec, K, None)
-        err = float(np.sqrt(np.mean(np.sum((proj.reshape(-1, 2) - pts_u) ** 2, axis=1))))
-        if tvec[2, 0] > 0 and (beste is None or err < beste[0]):
-            beste = (err, name, tvec.reshape(3))
-    return beste
+def system_importieren(adp_src):
+    """Importiert Detektor, Pose und Kalibrierung aus dem Paket tagloc des laufenden Systems."""
+    sys.path.insert(0, str(Path(adp_src).expanduser()))
+    global build_detector, estimate_tag_pose, load_calibration
+    from tagloc.calibration import load_calibration
+    from tagloc.detector import build_detector
+    from tagloc.pose import estimate_tag_pose
+
+
+def tag_zeilen(layer, kamera, serie, gruppe, bild, obs, pose, s_mm):
+    """4 Eckzeilen + 1 Tagmitte-Zeile je Tag und Bild."""
+    kopf = [layer, kamera, serie, gruppe, bild, obs.tag_id]
+    zeilen = []
+    for k, (u, v) in enumerate(obs.corners):
+        zeilen.append(kopf + [f"tag_{obs.tag_id}_ecke_{k}", "ecke", s_mm, u, v, "", "", "", "", "", "tagloc"])
+    cu, cv = obs.center()
+    t = pose.pose_cam_tag[:3, 3] * 1000.0
+    zeilen.append(kopf + [f"tag_{obs.tag_id}", "tagmitte", s_mm, cu, cv, t[0], t[1], t[2],
+                          pose.reprojection_error_px, obs.side_length_px() / s_mm, "tagloc"])
+    return zeilen
 
 
 def decke_zeilen(daten, kalib_pfad):
-    import pupil_apriltags
-    kal = json.loads(Path(kalib_pfad).read_text())
-    K = np.array(kal["cameraMatrix"], np.float64)
-    D = np.array(kal["distortionCoefficients"], np.float64).reshape(-1, 1)
+    kal = load_calibration(Path(kalib_pfad))
     ordner = Path(daten) / "03_messkette" / "LV1_Messrauschen" / "lauf_001"
     bilder = sorted(ordner.glob("*.png"))
     if not bilder:
@@ -116,90 +105,74 @@ def decke_zeilen(daten, kalib_pfad):
     print(f"Layer 1: {len(bilder)} Bilder in {ordner}")
     pix = pixel_zeilen(1, KAM_DECKE, SERIE_DECKE, "statisch", bilder)
 
-    det = pupil_apriltags.Detector(families="tag36h11", quad_decimate=1.0, refine_edges=True, nthreads=4)
-    _DETEKTOR.append(det)
-    pos = []
-    zaehler = {}
+    # Detektor wie die Voreinstellung cam_ceiling in vision_server/server.py
+    det = build_detector("tag36h11", "aruco", subpixel_corner_refinement=True,
+                         corner_refinement_method="subpix",
+                         detector_parameters={"perspectiveRemovePixelPerCell": 8})
+    pos, zaehler = [], {}
     for i, pfad in enumerate(bilder, 1):
         g = cv2.imread(str(pfad), cv2.IMREAD_GRAYSCALE)
-        if i == 1 and list(kal["imageSize"]) != [g.shape[1], g.shape[0]]:
-            sys.exit(f"Kalibrierung imageSize {kal['imageSize']} passt nicht zu Bild {g.shape[::-1]}")
-        besser = {}  # je erwartetem Tag nur die sicherste Detektion
-        for t in det.detect(g):
-            if int(t.tag_id) in ERWARTETE_TAGS and (
-                    t.tag_id not in besser or t.decision_margin > besser[t.tag_id].decision_margin):
-                besser[t.tag_id] = t
-        for t in besser.values():
-            tid = int(t.tag_id)
-            s = tag_groesse_mm(tid)
-            c = t.corners.astype(np.float64)
-            kopf = [1, KAM_DECKE, SERIE_DECKE, "statisch", i]
-            for k in range(4):
-                pos.append(kopf + [f"tag_{tid}_ecke_{k}", "ecke", s, c[k, 0], c[k, 1], "", "", "", "", "", "eigen"])
-            u = cv2.fisheye.undistortPoints(c.reshape(-1, 1, 2), K, D, P=K).reshape(-1, 2)
-            res = ordnung_waehlen(u, K, s)
-            if res is None:
-                print(f"  Bild {i}: Tag {tid} PnP fehlgeschlagen")
+        if i == 1 and tuple(kal.image_size) != (g.shape[1], g.shape[0]):
+            sys.exit(f"Kalibrierung imageSize {kal.image_size} passt nicht zu Bild {g.shape[::-1]}")
+        for obs in det.detect(g):
+            if obs.tag_id not in ERWARTETE_TAGS:
                 continue
-            err, name, tv = res
-            ORDNUNG_STATS.setdefault(tid, []).append((name, err, tv[2]))
-            kant = np.mean([np.linalg.norm(c[k] - c[(k + 1) % 4]) for k in range(4)])
-            pos.append(kopf + [f"tag_{tid}", "tagmitte", s, t.center[0], t.center[1],
-                               tv[0], tv[1], tv[2], kant / s, "", "eigen"])
-            zaehler[tid] = zaehler.get(tid, 0) + 1
+            s_mm = tag_groesse_mm(obs.tag_id)
+            pose = estimate_tag_pose(obs, s_mm / 1000.0, kal)
+            pos += tag_zeilen(1, KAM_DECKE, SERIE_DECKE, "statisch", i, obs, pose, s_mm)
+            zaehler[obs.tag_id] = zaehler.get(obs.tag_id, 0) + 1
     print("  Tags (Bilder je Tag):", dict(sorted(zaehler.items())))
-    for tid, lst in sorted(ORDNUNG_STATS.items()):
-        namen = sorted({a for a, _, _ in lst})
-        print(f"  Tag {tid}: Ordnung {namen}, Reproj. RMS {np.mean([b for _, b, _ in lst]):.3f} px, "
-              f"z = {np.mean([c for _, _, c in lst]):.0f} mm")
     return pix, pos
 
 
 def hand_zeilen(daten):
-    ordner = (Path(daten) / "01_roboter_wiederholgenauigkeit" / "rohdaten"
-              / "2026-11-26_120133_kinematik" / "02_rauschen")
+    ordner = Path(daten) / "01_roboter_wiederholgenauigkeit" / "rohdaten" / SERIE_HAND / "02_rauschen"
     jsons = sorted(ordner.glob("r_*.json"))
     if not jsons:
         sys.exit(f"keine Daten in {ordner}")
     print(f"Layer 2: {len(jsons)} Bilder in {ordner}")
-    gruppen = {}  # Gelenkpose -> Liste (Index, json, png)
+    gruppen = {}  # Gelenkstellung -> Liste (Index, png)
+    kal_dokumente = {}
     for jp in jsons:
         j = json.loads(jp.read_text())
         key = tuple(round(v, 3) for v in j["client"]["target"]["joints"])
-        gruppen.setdefault(key, []).append((int(j["index"]), j, jp.with_suffix(".png")))
+        gruppen.setdefault(key, []).append((int(j["index"]), jp.with_suffix(".png")))
+        kal = j["pi"]["calibration"]["content"]
+        kal_dokumente[kal["calibrationId"]] = kal
+        ap = j["pi"]["apriltag"]
+        assert ap["detector_backend"] == "aruco" and not ap["detector_parameters"] and ap["tag_size_m"] == 0.08
+    if len(kal_dokumente) != 1:
+        sys.exit(f"mehrere Kalibrierungen im Lauf: {list(kal_dokumente)}")
+    kal_id, kal_doc = next(iter(kal_dokumente.items()))
+    with tempfile.TemporaryDirectory() as tmp:
+        pfad = Path(tmp) / "cam_flange.json"
+        pfad.write_text(json.dumps(kal_doc))
+        kal = load_calibration(pfad)
+    print(f"  Kalibrierung des Pi: {kal_id} ({kal.model})")
     geordnet = sorted(gruppen.values(), key=lambda lst: min(x[0] for x in lst))
 
-    b = json.loads(jsons[0].read_text())["client"]["board"]
-    wb = cv2.aruco.CharucoBoard((b["cols"], b["rows"]), CHARUCO_QUADRAT_MM, CHARUCO_MARKER_MM,
-                                cv2.aruco.getPredefinedDictionary(getattr(cv2.aruco, b["dictionary"])))
-    wb.setLegacyPattern(bool(b.get("legacyPattern", False)))
-    det = cv2.aruco.CharucoDetector(wb)
-
+    # Detektor wie die Voreinstellung cam_flange in vision_server/server.py (keine detector_parameters)
+    det = build_detector("tag36h11", "aruco", subpixel_corner_refinement=True,
+                         corner_refinement_method="subpix")
+    s_mm = 80.0
     pix, pos = [], []
+    ids = {}
     for gi, liste in enumerate(geordnet, 1):
-        name = f"pose_{gi}"
-        liste.sort(key=lambda x: x[0])
-        gut = []
-        for idx, j, png in liste:
-            if j["messung"].get("ok"):
-                gut.append((idx, j, png))
-            else:
-                print(f"  Hinweis: {png.name} messung.ok = false, uebersprungen")
-        pix += pixel_zeilen(2, KAM_HAND, SERIE_HAND, name, [p for _, _, p in gut])
-        nmerk = 0
-        for idx, j, png in gut:
-            m = j["messung"]
+        name = f"stellung_{gi}"
+        liste.sort()
+        pix += pixel_zeilen(2, KAM_HAND, SERIE_HAND, name, [p for _, p in liste])
+        n = 0
+        for idx, png in liste:
             g = cv2.imread(str(png), cv2.IMREAD_GRAYSCALE)
-            kopf = [2, KAM_HAND, SERIE_HAND, name, idx]
-            ecken, ids, _, _ = det.detectBoard(g)
-            if ids is not None:
-                for c, cid in zip(ecken.reshape(-1, 2), ids.ravel()):
-                    pos.append(kopf + [f"charuco_{int(cid)}", "ecke", "", c[0], c[1], "", "", "", "", "", "eigen"])
-                    nmerk += 1
-            cx, cy = m["centerOnBoardMm"]
-            pos.append(kopf + ["brettmitte", "brettmitte", "", "", "", cx, cy, "",
-                               m["scalePxPerMm"], m["rotationDeg"], "pi"])
-        print(f"  {name}: {len(gut)} Bilder, {nmerk} Charuco-Ecken")
+            if idx == liste[0][0] and gi == 1 and tuple(kal.image_size) != (g.shape[1], g.shape[0]):
+                sys.exit(f"Kalibrierung imageSize {kal.image_size} passt nicht zu Bild {g.shape[::-1]}")
+            for obs in det.detect(g):
+                pose = estimate_tag_pose(obs, s_mm / 1000.0, kal)
+                pos += tag_zeilen(2, KAM_HAND, SERIE_HAND, name, idx, obs, pose, s_mm)
+                ids[obs.tag_id] = ids.get(obs.tag_id, 0) + 1
+                n += 1
+        print(f"  {name}: {len(liste)} Bilder, {n} Tag-Detektionen")
+    print("  Tag-IDs der Handserie (Detektionen):", ids)
     return pix, pos
 
 
@@ -216,9 +189,12 @@ def main():
     p.add_argument("--daten", default="~/ADP/messdaten")
     p.add_argument("--kalibrierung-decke",
                    default="/home/meric/ADP/ADP_flexible_Roboterzelle/data/calibration/cam_ceiling.json")
+    p.add_argument("--adp-src", default="/home/meric/ADP/ADP_flexible_Roboterzelle/src",
+                   help="src-Ordner des ADP-Systems (Paket tagloc)")
     p.add_argument("--out", default=str(HIER / "csv"))
     a = p.parse_args()
     daten = Path(a.daten).expanduser()
+    system_importieren(a.adp_src)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -228,12 +204,9 @@ def main():
               ["layer", "kamera", "serie", "gruppe", "n_bilder", "grau_von", "grau_bis", "n_pixel",
                "sigma_rms", "sigma_median", "sigma_p95", "n_gesaettigt"], p1 + p2)
     schreiben(out / "rauschen_position.csv",
-              ["layer", "kamera", "serie", "gruppe", "bild", "merkmal", "art", "groesse_mm", "u_px", "v_px",
-               "x_mm", "y_mm", "z_mm", "px_pro_mm", "rot_deg", "quelle"], q1 + q2)
+              ["layer", "kamera", "serie", "gruppe", "bild", "tag_id", "merkmal", "art", "groesse_mm", "u_px", "v_px",
+               "x_mm", "y_mm", "z_mm", "reproj_px", "px_pro_mm", "quelle"], q1 + q2)
 
 
 if __name__ == "__main__":
-    import os
     main()
-    sys.stdout.flush()
-    os._exit(0)
