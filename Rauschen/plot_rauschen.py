@@ -3,11 +3,12 @@ import csv
 import sys
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
 
 HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER.parent))
-from plotstil import (LAYER_FARBE, LAYER_NAME, LAYER_RAND, GRAU, figur, speichern)  # noqa: E402
+from plotstil import (LAYER_FARBE, LAYER_NAME, LAYER_RAND, GRAU, figur, speichern, TEXTBREITE_IN)  # noqa: E402
 
 CSV = HIER / "csv"
 OUT = HIER / "abbildungen"
@@ -167,6 +168,17 @@ def ellipse_2sigma(dx, dy, n=100):
     return p[0], p[1]
 
 
+def streupanel(ax, dx, dy, layer, lim, label=None):
+    """Streupanel: Abweichungen (dx, dy), gestrichelte 2σ-Ellipse, Achsen durch 0, symmetrische Grenzen, quadratisch."""
+    ax.scatter(dx, dy, s=10, color=LAYER_FARBE[layer], edgecolor=LAYER_RAND[layer], linewidth=0.5, zorder=3)
+    ax.plot(*ellipse_2sigma(dx, dy), color=LAYER_RAND[layer], ls="--", lw=1.0, label=label)
+    ax.axhline(0, color=GRAU, lw=0.5)
+    ax.axvline(0, color=GRAU, lw=0.5)
+    ax.set_xlim(-lim, lim)
+    ax.set_ylim(-lim, lim)
+    ax.set_aspect("equal", adjustable="box")
+
+
 def streuungsfiguren(gruppen, layer, einheit, faktor, name, sigma_n, hoehe, gemeinsam=True):
     """Ein Panel je Gruppe: Abweichungen vom Gruppenmittel (x, y) mit 2σ-Ellipse.
     gruppen: Liste (Titel, x, y, z) in mm; faktor rechnet in die Anzeigeeinheit um."""
@@ -181,14 +193,7 @@ def streuungsfiguren(gruppen, layer, einheit, faktor, name, sigma_n, hoehe, geme
     n = len(daten)
     fig, axs = figur(hoehe, ncols=n, sharex=gemeinsam, sharey=gemeinsam)
     for i, (ax, (titel, dx, dy, sx, sy, sxy, sz), lim) in enumerate(zip(axs, daten, grenzen)):
-        ax.scatter(dx, dy, s=10, color=LAYER_FARBE[layer], edgecolor=LAYER_RAND[layer], linewidth=0.5, zorder=3)
-        ax.plot(*ellipse_2sigma(dx, dy), color=LAYER_RAND[layer], ls="--", lw=1.0,
-                label="2σ-Ellipse" if i == n - 1 else None)
-        ax.axhline(0, color=GRAU, lw=0.5)
-        ax.axvline(0, color=GRAU, lw=0.5)
-        ax.set_xlim(-lim, lim)
-        ax.set_ylim(-lim, lim)
-        ax.set_aspect("equal", adjustable="box")
+        streupanel(ax, dx, dy, layer, lim, label="2σ-Ellipse" if i == n - 1 else None)
         ax.set_title(titel, fontsize=9)
         ax.set_xlabel(f"σ = {komma(sxy, sigma_n)} {einheit}\nσz = {komma(sz, sigma_n)} {einheit}",
                       fontsize=8 if n <= 5 else 7, linespacing=1.2)
@@ -223,44 +228,52 @@ def zerlegung(p):
     return dict(n=n, dist=dist, winkel=winkel_achse, quer=s_quer, ent=s_ent, ellipse=winkel_ell)
 
 
+def zwei_stellen(v):
+    """Zwei signifikante Stellen mit Dezimalkomma."""
+    nachkomma = max(0, 1 - int(np.floor(np.log10(abs(v)))))
+    return komma(float(f"{v:.2g}"), nachkomma)
+
+
 def blickrichtung_layer1(tmitte):
-    """Layer 1: Positionsrauschen entlang und quer zur Blickrichtung je Tag (Punktdiagramm, log-y)."""
+    """Layer 1: je Tag ein Streupanel (Δx, Δy im Kamerarahmen) mit 2σ-Ellipse und projizierter Blickrichtung;
+    darunter σ quer und entlang der Blickrichtung aus zerlegung()."""
     tags = ("1", "3", "583", "584", "585", "586")
-    erg = []
     print("\n== Positionsrauschen Layer 1: entlang/quer zur Blickrichtung (mm) ==")
     print("tag   n  |p| in mm  Winkel_Achse  s_quer  s_entlang  Verhaeltnis  Ellipse-vs-radial")
-    for tag in tags:
+    # Feste Geometrie in Zoll (quadratische Panels, Texte und Legende ausserhalb der Achsen)
+    b, h = TEXTBREITE_IN, 2.3
+    fig = plt.figure(figsize=(b, h))
+    rand_l, rand_r, luecke = 0.42, 0.14, 0.27
+    seite = (b - rand_l - rand_r - 5 * luecke) / 6
+    unten = 1.0
+    axs = [fig.add_axes([(rand_l + i * (seite + luecke)) / b, unten / h, seite / b, seite / h]) for i in range(6)]
+    for i, (ax, tag) in enumerate(zip(axs, tags)):
         z = [r for r in tmitte if r["layer"] == "1" and r["tag_id"] == tag]
         p = np.array([[float(r[k]) for k in ("x_mm", "y_mm", "z_mm")] for r in z])
         e = zerlegung(p)
-        erg.append(e)
         print(f"{tag:>4} {e['n']:3d} {e['dist']:9.0f} {e['winkel']:8.1f} deg {e['quer']:8.4f} {e['ent']:9.4f} "
               f"{e['ent'] / e['quer']:9.1f} {e['ellipse']:9.1f} deg")
-
-    fig, ax = figur(0.45)
-    x = np.arange(len(tags))
-    dx = 0.11
-    sq = np.array([e["quer"] for e in erg])
-    se = np.array([e["ent"] for e in erg])
-    ax.vlines(x, np.minimum(sq, se), np.maximum(sq, se), color=GRAU, lw=0.8, zorder=2)
-    ax.plot(x - dx, sq, "o", ms=7, color=LAYER_FARBE[1], mec=LAYER_RAND[1], zorder=3,
-            label="quer zur Blickrichtung")
-    ax.plot(x + dx, se, "s", ms=6.5, color=LAYER_RAND[1], mec=LAYER_RAND[1], zorder=3,
-            label="entlang der Blickrichtung")
-    for xi, v, h in [(xi - dx, v, "right") for xi, v in zip(x, sq)] + [(xi + dx, v, "left") for xi, v in zip(x, se)]:
-        ax.annotate(komma(float(f"{v:.2g}"), 2 if v < 1 else (1 if v < 10 else 0)), (xi, v),
-                    xytext=(-7 if h == "right" else 7, 0), textcoords="offset points",
-                    ha=h, va="center", fontsize=9)
-    ax.axvline(1.5, color="#BBBBBB", lw=0.8, zorder=1)
-    ax.set_xlim(-0.6, len(tags) - 0.4)
-    ax.set_ylim(0.04, 120)
-    ax.set_yscale("log")
-    ax.text(0.5, 1.0, "ModulTags", transform=ax.get_xaxis_transform(), ha="center", va="bottom", fontsize=9, color=GRAU)
-    ax.text(3.5, 1.0, "WorldTags", transform=ax.get_xaxis_transform(), ha="center", va="bottom", fontsize=9, color=GRAU)
-    ax.set_xticks(x, [f"Tag {t}\n{80 if t in ('1', '3') else 200} mm" for t in tags])
-    ax.grid(axis="x", visible=False)
-    ax.set_ylabel("Standardabweichung σ in mm")
-    ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.95), ncols=1)
+        d = p[:, :2] - p[:, :2].mean(axis=0)
+        lim = 1.3 * np.abs(np.concatenate([d[:, 0], d[:, 1], *ellipse_2sigma(d[:, 0], d[:, 1])])).max()
+        streupanel(ax, d[:, 0], d[:, 1], 1, lim, label="2σ-Ellipse" if i == 0 else None)
+        r = p.mean(axis=0)[:2]
+        r = r / np.linalg.norm(r)
+        ax.plot([-2 * lim * r[0], 2 * lim * r[0]], [-2 * lim * r[1], 2 * lim * r[1]], color=GRAU, lw=0.8,
+                zorder=2, label="Blickrichtung (projiziert)" if i == 0 else None)
+        ax.set_xlim(-lim, lim)
+        ax.set_ylim(-lim, lim)
+        ax.set_title(f"Tag {tag}\n({80 if tag in ('1', '3') else 200} mm)", fontsize=10, linespacing=1.2)
+        ax.locator_params(nbins=3)
+        ax.tick_params(labelsize=8)
+        ax.text(0.5, -0.60, f"quer: {zwei_stellen(e['quer'])} mm\nentlang: {zwei_stellen(e['ent'])} mm",
+                transform=ax.transAxes, ha="center", va="top", fontsize=8.5, linespacing=1.3)
+    axs[0].set_xlabel("Δx in mm", fontsize=9)
+    axs[0].set_ylabel("Δy in mm", fontsize=9)
+    for tx, i0, i1 in (("ModulTags", 0, 1), ("WorldTags", 2, 5)):
+        mitte = (axs[i0].get_position().x0 + axs[i1].get_position().x1) / 2
+        fig.text(mitte, (h - 0.08) / h, tx, ha="center", va="center", fontsize=9, color=GRAU)
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncols=2, fontsize=9,
+               bbox_to_anchor=(0.5, 0.0))
     speichern(fig, OUT, "positionsrauschen_layer1")
 
 
