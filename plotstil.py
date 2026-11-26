@@ -99,11 +99,10 @@ def komma_achsen(fig_oder_ax):
 
 
 def speichern(fig, ordner, name):
-    """Schreibt <name>.pdf (LaTeX) und <name>.png (Vorschau); setzt vorher das Dezimalkomma."""
+    """Schreibt <name>.pdf (LaTeX); setzt vorher das Dezimalkomma."""
     ordner = Path(ordner)
     ordner.mkdir(parents=True, exist_ok=True)
     komma_achsen(fig)
-    for ext in ("pdf", "png"):
-        pfad = ordner / f"{name}.{ext}"
-        fig.savefig(pfad)
-        print("gespeichert:", pfad)
+    pfad = ordner / f"{name}.pdf"
+    fig.savefig(pfad)
+    print("gespeichert:", pfad)

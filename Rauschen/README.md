@@ -14,8 +14,15 @@ Regel: `extrahieren_rauschen.py` macht aus Rohdaten (PNG/JSON) CSVs, `plot_rausc
 
 ```
 python Rauschen/extrahieren_rauschen.py      # --daten, --kalibrierung-decke, --out
-python Rauschen/plot_rauschen.py             # schreibt Rauschen/abbildungen/*.pdf|png
+python Rauschen/plot_rauschen.py             # schreibt Rauschen/abbildungen/*.pdf
 ```
+
+## Abbildungen (nur PDF, `abbildungen/`)
+
+- `bildrauschen`: Median (und 95-%-Quantil) der Pixel-Std je Grauwertklasse, beide Layer.
+- `positionsrauschen_vergleich`: (a) Eckenlage in Pixel, (b) Position in mm, beide Layer.
+- `positionsrauschen_layer1`: Abweichungen der Tagmitte vom Mittel (x-y, Kamerarahmen), ein Panel je Tag, mit 2σ-Ellipse.
+- `positionsrauschen_layer2`: Abweichungen der Brettmitte (Pi) vom Mittel je Pose in µm, mit 2σ-Ellipse.
 
 ## CSV-Spalten
 

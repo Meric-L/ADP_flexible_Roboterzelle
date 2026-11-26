@@ -149,7 +149,68 @@ def positionsrauschen(pos):
     b.set_ylabel("σ in mm")
     b.grid(axis="x", visible=False)
     b.set_title("(b) Position", fontsize=10)
-    speichern(fig, OUT, "positionsrauschen")
+    speichern(fig, OUT, "positionsrauschen_vergleich")
+
+
+def ellipse_2sigma(dx, dy, n=100):
+    """2σ-Ellipse aus der Stichprobenkovarianz (ddof=1): Halbachsen 2*sqrt(Eigenwerte)."""
+    ew, ev = np.linalg.eigh(np.cov(dx, dy, ddof=1))
+    t = np.linspace(0, 2 * np.pi, n)
+    p = ev @ (2 * np.sqrt(ew)[:, None] * np.array([np.cos(t), np.sin(t)]))
+    return p[0], p[1]
+
+
+def streuungsfiguren(gruppen, layer, einheit, faktor, name, sigma_n):
+    """Ein Panel je Gruppe: Abweichungen vom Gruppenmittel (x, y) mit 2σ-Ellipse.
+    gruppen: Liste (Titel, x_array, y_array) in Rohmass; faktor rechnet in die Anzeigeeinheit um."""
+    daten = []
+    for titel, x, y in gruppen:
+        dx, dy = (x - x.mean()) * faktor, (y - y.mean()) * faktor
+        sx, sy = dx.std(ddof=1), dy.std(ddof=1)
+        daten.append((titel, dx, dy, sx, sy, np.sqrt((sx ** 2 + sy ** 2) / 2)))
+    lim = 1.5 * max(np.abs(np.concatenate([d[1], d[2], *ellipse_2sigma(d[1], d[2])])).max() for d in daten)
+    n = len(daten)
+    fig, axs = figur(0.3, ncols=n, sharex=True, sharey=True)
+    for i, (ax, (titel, dx, dy, sx, sy, sxy)) in enumerate(zip(axs, daten)):
+        ax.scatter(dx, dy, s=14, color=LAYER_FARBE[layer], edgecolor=LAYER_RAND[layer], linewidth=0.6, zorder=3)
+        ax.plot(*ellipse_2sigma(dx, dy), color=LAYER_RAND[layer], ls="--", lw=1.0,
+                label="2σ-Ellipse" if i == n - 1 else None)
+        ax.axhline(0, color=GRAU, lw=0.5)
+        ax.axvline(0, color=GRAU, lw=0.5)
+        ax.set_xlim(-lim, lim)
+        ax.set_ylim(-lim, lim)
+        ax.set_aspect("equal", adjustable="box")
+        ax.set_title(titel.replace(" (", "\n("), fontsize=9)
+        ax.text(0.5, 0.04, f"σ = {komma(sxy, sigma_n)} {einheit}", transform=ax.transAxes,
+                ha="center", va="bottom", fontsize=9)
+        ax.tick_params(labelsize=8)
+        ax.set_xlabel("")
+        print(f"  {titel}: sx {sx:.4f}  sy {sy:.4f}  sigma_xy {sxy:.4f} {einheit}")
+    axs[0].set_xlabel(f"Δx in {einheit}")
+    axs[0].set_ylabel(f"Δy in {einheit}")
+    fig.supxlabel("")
+    axs[-1].legend(loc="upper right", fontsize=8, handlelength=1.5, borderaxespad=0.2)
+    speichern(fig, OUT, name)
+
+
+def positionsrauschen_einzeln(pos):
+    print("\n== Streuung Layer 1 (Tagmitte, mm, Abweichung vom Tag-Mittel) ==")
+    g = []
+    for tag in ("1", "3", "583", "585", "586"):
+        z = [r for r in pos if r["layer"] == "1" and r["art"] == "tagmitte" and r["merkmal"] == f"tag_{tag}"]
+        x, y, zz = (np.array([float(r[k]) for r in z]) for k in ("x_mm", "y_mm", "z_mm"))
+        print(f"  Tag {tag}: n={len(z)}  sz {zz.std(ddof=1):.4f} mm")
+        gr = 200 if tag in ("583", "585", "586") else 80
+        g.append((f"Tag {tag} ({gr} mm)", x, y))
+    streuungsfiguren(g, 1, "mm", 1.0, "positionsrauschen_layer1", 2)
+    print("\n== Streuung Layer 2 (Brettmitte Pi, µm) ==")
+    z2 = [r for r in pos if r["layer"] == "2" and r["art"] == "brettmitte" and r["quelle"] == "pi"]
+    g = []
+    for pose in sorted({r["gruppe"] for r in z2}):
+        z = [r for r in z2 if r["gruppe"] == pose]
+        g.append((f"Pose {pose.split('_')[-1]}", np.array([float(r["x_mm"]) for r in z]),
+                  np.array([float(r["y_mm"]) for r in z])))
+    streuungsfiguren(g, 2, "µm", 1000.0, "positionsrauschen_layer2", 1)
 
 
 def main():
@@ -157,6 +218,7 @@ def main():
     pos = lesen(CSV / "rauschen_position.csv")
     bildrauschen(pix)
     positionsrauschen(pos)
+    positionsrauschen_einzeln(pos)
 
 
 if __name__ == "__main__":
