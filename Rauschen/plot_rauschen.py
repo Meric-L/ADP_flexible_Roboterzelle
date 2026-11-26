@@ -202,19 +202,75 @@ def streuungsfiguren(gruppen, layer, einheit, faktor, name, sigma_n, hoehe, geme
     speichern(fig, OUT, name)
 
 
+def zerlegung(p):
+    """Zerlegt die Abweichungen p (n x 3, mm, Kamerarahmen) vom Mittel in entlang/quer zur Blickrichtung
+    (Strahl vom Kameraursprung durch das Mittel). sigma_quer je Querachse (2 Achsen, vergleichbar mit 1D-σ)."""
+    n = len(p)
+    m = p.mean(axis=0)
+    dist = np.linalg.norm(m)
+    r = m / dist
+    d = p - m
+    l = d @ r
+    q = d - np.outer(l, r)
+    s_ent = l.std(ddof=1)
+    s_quer = np.sqrt((q ** 2).sum() / (2 * (n - 1)))
+    winkel_achse = np.degrees(np.arccos(np.clip(r[2], -1, 1)))
+    # Kontrolle: Hauptachse der x-y-Kovarianz gegenueber der radialen Richtung (mx, my), Winkel 0..90 Grad
+    ew, ev = np.linalg.eigh(np.cov(d[:, 0], d[:, 1], ddof=1))
+    haupt = ev[:, 1]
+    rad = m[:2] / np.linalg.norm(m[:2])
+    winkel_ell = np.degrees(np.arccos(min(1.0, abs(haupt @ rad))))
+    return dict(n=n, dist=dist, winkel=winkel_achse, quer=s_quer, ent=s_ent, ellipse=winkel_ell)
+
+
+def blickrichtung_layer1(tmitte):
+    """Layer 1: Positionsrauschen entlang und quer zur Blickrichtung je Tag (Punktdiagramm, log-y)."""
+    tags = ("1", "3", "583", "584", "585", "586")
+    erg = []
+    print("\n== Positionsrauschen Layer 1: entlang/quer zur Blickrichtung (mm) ==")
+    print("tag   n  |p| in mm  Winkel_Achse  s_quer  s_entlang  Verhaeltnis  Ellipse-vs-radial")
+    for tag in tags:
+        z = [r for r in tmitte if r["layer"] == "1" and r["tag_id"] == tag]
+        p = np.array([[float(r[k]) for k in ("x_mm", "y_mm", "z_mm")] for r in z])
+        e = zerlegung(p)
+        erg.append(e)
+        print(f"{tag:>4} {e['n']:3d} {e['dist']:9.0f} {e['winkel']:8.1f} deg {e['quer']:8.4f} {e['ent']:9.4f} "
+              f"{e['ent'] / e['quer']:9.1f} {e['ellipse']:9.1f} deg")
+
+    fig, ax = figur(0.45)
+    x = np.arange(len(tags))
+    dx = 0.11
+    sq = np.array([e["quer"] for e in erg])
+    se = np.array([e["ent"] for e in erg])
+    ax.vlines(x, np.minimum(sq, se), np.maximum(sq, se), color=GRAU, lw=0.8, zorder=2)
+    ax.plot(x - dx, sq, "o", ms=7, color=LAYER_FARBE[1], mec=LAYER_RAND[1], zorder=3,
+            label="quer zur Blickrichtung")
+    ax.plot(x + dx, se, "s", ms=6.5, color=LAYER_RAND[1], mec=LAYER_RAND[1], zorder=3,
+            label="entlang der Blickrichtung")
+    for xi, v, h in [(xi - dx, v, "right") for xi, v in zip(x, sq)] + [(xi + dx, v, "left") for xi, v in zip(x, se)]:
+        ax.annotate(komma(float(f"{v:.2g}"), 2 if v < 1 else (1 if v < 10 else 0)), (xi, v),
+                    xytext=(-7 if h == "right" else 7, 0), textcoords="offset points",
+                    ha=h, va="center", fontsize=9)
+    ax.axvline(1.5, color="#BBBBBB", lw=0.8, zorder=1)
+    ax.set_xlim(-0.6, len(tags) - 0.4)
+    ax.set_ylim(0.04, 120)
+    ax.set_yscale("log")
+    ax.text(0.5, 1.0, "Modul-Tags", transform=ax.get_xaxis_transform(), ha="center", va="bottom", fontsize=9, color=GRAU)
+    ax.text(3.5, 1.0, "Welt-Tags", transform=ax.get_xaxis_transform(), ha="center", va="bottom", fontsize=9, color=GRAU)
+    ax.set_xticks(x, [f"Tag {t}\n{80 if t in ('1', '3') else 200} mm" for t in tags])
+    ax.grid(axis="x", visible=False)
+    ax.set_ylabel("Standardabweichung σ in mm")
+    ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.95), ncols=1)
+    speichern(fig, OUT, "positionsrauschen_layer1")
+
+
 def positionsrauschen_einzeln(pos):
     tmitte = [r for r in pos if r["art"] == "tagmitte"]
 
     def reihe(sel):
         return tuple(np.array([float(r[k]) for r in sel]) for k in ("x_mm", "y_mm", "z_mm"))
 
-    print("\n== Streuung Layer 1 (Tagmitte, mm, Abweichung vom Tag-Mittel) ==")
-    g = []
-    for tag in ("1", "3", "583", "584", "585", "586"):
-        z = [r for r in tmitte if r["layer"] == "1" and r["tag_id"] == tag]
-        gr = 200 if tag in ("583", "584", "585", "586") else 80
-        g.append((f"Tag {tag}\n({gr} mm)", *reihe(z)))
-    streuungsfiguren(g, 1, "mm", 1.0, "positionsrauschen_layer1", 2, 0.3, gemeinsam=False)
+    blickrichtung_layer1(tmitte)
 
     z2 = [r for r in tmitte if r["layer"] == "2"]
     tags = sorted({r["tag_id"] for r in z2})

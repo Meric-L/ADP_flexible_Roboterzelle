@@ -29,8 +29,11 @@ python Rauschen/plot_rauschen.py             # schreibt Rauschen/abbildungen/*.p
 
 - `bildrauschen`: Median (und 95-%-Quantil) der Pixel-Std je Grauwertklasse, beide Layer.
 - `positionsrauschen_vergleich`: (a) Eckenlage in Pixel, (b) Lage der Tagmitte in mm (Layer 1: sechs Tags, Layer 2: fuenf Stellungen des einen Tags).
-- `positionsrauschen_layer1`: Abweichungen der Tagmitte vom Tag-Mittel (x-y, Kamerarahmen), ein Panel je Tag (1, 3, 583-586), 2σ-Ellipse,
-  σ (aus σx, σy) und σz. Achsen je Panel eigenstaendig, da die Streuung um zwei Groessenordnungen variiert.
+- `positionsrauschen_layer1`: Positionsrauschen der Tagmitte je Tag (1, 3, 583-586), zerlegt in quer und entlang der Blickrichtung
+  (Strahl Kameraursprung-Tagmittel). σ_entlang = Std der Komponente entlang des Strahls, σ_quer = je Querachse
+  (sqrt(Σ|q|²/(2(n-1)))), also mit einem 1D-σ vergleichbar. Log-Achse. Grund: ein Einzel-Tag liefert seinen Abstand
+  deutlich ungenauer als die Querlage, der Abstandsfehler verschiebt den Punkt auf dem Kamerastrahl (radial gestreckte x-y-Wolken).
+  Die Konsolenausgabe enthaelt zusaetzlich Strahlwinkel zur optischen Achse und den Winkel zwischen Hauptachse der x-y-Kovarianz und der radialen Richtung.
 - `positionsrauschen_layer2`: dasselbe je Stellung (Tag 2), gemeinsame Achsen, Einheit automatisch (µm, wenn alle σ < 0,1 mm).
 
 ## CSV-Spalten
