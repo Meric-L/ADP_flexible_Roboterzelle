@@ -106,3 +106,30 @@ def speichern(fig, ordner, name):
     pfad = ordner / f"{name}.pdf"
     fig.savefig(pfad)
     print("gespeichert:", pfad)
+
+
+def ellipse_2sigma(dx, dy, n=100):
+    """2σ-Ellipse aus der Stichprobenkovarianz (ddof=1): Halbachsen 2*sqrt(Eigenwerte)."""
+    import numpy as np
+    ew, ev = np.linalg.eigh(np.cov(dx, dy, ddof=1))
+    t = np.linspace(0, 2 * np.pi, n)
+    p = ev @ (2 * np.sqrt(ew)[:, None] * np.array([np.cos(t), np.sin(t)]))
+    return p[0], p[1]
+
+
+# t-Quantil 0,975 fuer 1..30 Freiheitsgrade (Rueckfall, falls scipy fehlt)
+_T975 = [12.7062, 4.3027, 3.1824, 2.7764, 2.5706, 2.4469, 2.3646, 2.3060, 2.2622, 2.2281,
+         2.2010, 2.1788, 2.1604, 2.1448, 2.1314, 2.1199, 2.1098, 2.1009, 2.0930, 2.0860,
+         2.0796, 2.0739, 2.0687, 2.0639, 2.0595, 2.0555, 2.0518, 2.0484, 2.0452, 2.0423]
+
+
+def t95(n):
+    """t-Quantil 0,975 mit n-1 Freiheitsgraden (zweiseitiges 95-%-Intervall)."""
+    df = n - 1
+    try:
+        from scipy.stats import t
+        return float(t.ppf(0.975, df))
+    except ImportError:
+        if 1 <= df <= 30:
+            return _T975[df - 1]
+        return 1.96

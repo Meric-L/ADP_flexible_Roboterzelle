@@ -28,3 +28,20 @@ Auswertung (identisch zum laufenden System, Code aus `ADP_flexible_Roboterzelle/
 | OpenCV (Auswertung) | 4.14.0 | 4.14.0 |
 
 Befund zur Auswertung: Bei den 200-mm-Welt-Tags greift die subpix-Verfeinerung des Systems meist nicht (59–76 % ganzzahlige Ecken, Eckenrauschen 1–1,9 px statt 0,15 px bei den 80-mm-Tags). Die Abbildungen zeigen bewusst dieses Verhalten des Systems.
+
+## Reihe 10 (Stand 26.11.2026)
+
+Skriptkette: `Reihe10/extrahieren_reihe10.py` → `Reihe10/csv/reihe10_versuche.csv`, `Reihe10/csv/reihe10_quellen.csv` → `Reihe10/plot_reihe10.py` → `Reihe10/abbildungen/*.pdf` + `Reihe10/tabellen/reihe10_kennzahlen.csv`.
+
+| Abbildung | Layer | Rohdatenordner / Versuche | Herkunft | Inhalt |
+|---|---|---|---|---|
+| `reihe10_streuung_blatt.pdf` | 1 und 2 | `02_use_case_reihen/main_use-case/reihe_010/`, Posen 1–6 bei 0° (Versuche 11–74, ohne 61–64) | Versuche 11–60 vom 13.11.2026 aus `~/ADP/messdaten` (seit 26.11. je Pose in eigenen Ordnern); Versuche 65–74 vom 26.11.2026 aus Repo `ADP_flexible_Roboterzelle`, Branch `handauge-schachbrett-offline`, Commit `ce87f94` | Einzelfehler dx/dy je Pose im Blatt-KS, Mittelwerte und 2σ-Ellipsen, beide Layer |
+| `reihe10_fehler_x_y.pdf` | 1 und 2 | wie oben, plus Pose 1 bei 180° (Versuche 75–86) | wie oben | Systematischer Fehler in x und y je Pose und Gesamtwert, Mittel ± KI95 |
+| `reihe10_kennzahlen.pdf` | 1 und 2 | wie oben | wie oben | Richtigkeit \|μ\| und Präzision σ je Achse, Posen und Gesamtwert |
+| `reihe10_180grad.pdf` | 1 und 2 | Pose 1 bei 0° (Versuche 65–74) und 180° (Versuche 75–86) | wie oben | Pose 1 in beiden Tischlagen je Achse und Layer |
+| `reihe10_winkel.pdf` | 1 und 2 | wie `reihe10_fehler_x_y` | wie oben | Drehwinkel Δθ je Pose und Gesamtwert (Anhang) |
+| `reihe10_posen_karte.pdf` | 1 und 2 | wie `reihe10_fehler_x_y` | wie oben | Tischlagen und Roboterbasis in der Weltebene (Anhang, Kontext) |
+
+Auswertung: Der Ablagefehler `messung.*` wurde online mit `use_case_eval.measure` bestimmt (Zielblatt-Marker ArUco 4x4_50, `solvePnP`) und unverändert aus den JSONs übernommen. Keine Neuberechnung.
+Handkamera-Kalibrierung: `cam_flange@2026-11-10T10:41:51Z-offline`.
+Dateiliste mit Größe und SHA-256 je JSON: `Reihe10/csv/reihe10_quellen.csv`.
