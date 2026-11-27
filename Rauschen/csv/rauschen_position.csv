@@ -749,253 +749,153 @@ layer,kamera,serie,gruppe,bild,tag_id,merkmal,art,groesse_mm,u_px,v_px,x_mm,y_mm
 1,cam_ceiling,LV1_Messrauschen/lauf_001,statisch,25,586,tag_586_ecke_2,ecke,200.0,1553.0,1261.0,,,,,,tagloc
 1,cam_ceiling,LV1_Messrauschen/lauf_001,statisch,25,586,tag_586_ecke_3,ecke,200.0,1435.0,1275.0,,,,,,tagloc
 1,cam_ceiling,LV1_Messrauschen/lauf_001,statisch,25,586,tag_586,tagmitte,200.0,1492.5,1207.0,-892.6708222405096,-589.0838567820323,2568.2285559665015,0.5055686425846102,0.5996891600882824,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,1,2,tag_2_ecke_0,ecke,80.0,969.6286010742188,426.6687927246094,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,1,2,tag_2_ecke_1,ecke,80.0,1323.3865966796875,424.359619140625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,1,2,tag_2_ecke_2,ecke,80.0,1326.98974609375,778.7854614257812,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,1,2,tag_2_ecke_3,ecke,80.0,971.6280517578125,779.86376953125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,1,2,tag_2,tagmitte,80.0,1147.9082489013672,602.4194107055664,35.99753609822813,12.324875927063214,308.6166573179278,0.16190698767321363,4.427417673880143,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,2,2,tag_2_ecke_0,ecke,80.0,969.5892944335938,426.6134033203125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,2,2,tag_2_ecke_1,ecke,80.0,1323.4317626953125,424.3599853515625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,2,2,tag_2_ecke_2,ecke,80.0,1327.0855712890625,778.6923217773438,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,2,2,tag_2_ecke_3,ecke,80.0,971.6385498046875,779.7775268554688,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,2,2,tag_2,tagmitte,80.0,1147.936294555664,602.3608093261719,36.00086500673716,12.310053724629519,308.6203753391324,0.21648056890496375,4.427561141242778,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,3,2,tag_2_ecke_0,ecke,80.0,969.69921875,426.6329650878906,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,3,2,tag_2_ecke_1,ecke,80.0,1323.45556640625,424.3122863769531,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,3,2,tag_2_ecke_2,ecke,80.0,1327.154296875,778.9149169921875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,3,2,tag_2_ecke_3,ecke,80.0,971.608642578125,779.8609008789062,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,3,2,tag_2,tagmitte,80.0,1147.9794311523438,602.4302673339844,36.00141756970883,12.315470644733873,308.55821699995806,0.13997780935138296,4.42864340316394,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,4,2,tag_2_ecke_0,ecke,80.0,969.6536865234375,426.51934814453125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,4,2,tag_2_ecke_1,ecke,80.0,1323.4888916015625,424.412841796875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,4,2,tag_2_ecke_2,ecke,80.0,1327.1588134765625,778.8358764648438,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,4,2,tag_2_ecke_3,ecke,80.0,971.6660766601562,779.8273315429688,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,4,2,tag_2,tagmitte,80.0,1147.9918670654297,602.3988494873047,36.00991470566152,12.308753913108761,308.54864794710863,0.21787155010541306,4.428410449355331,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,5,2,tag_2_ecke_0,ecke,80.0,969.7138061523438,426.58270263671875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,5,2,tag_2_ecke_1,ecke,80.0,1323.5283203125,424.53607177734375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,5,2,tag_2_ecke_2,ecke,80.0,1327.009765625,778.6747436523438,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,5,2,tag_2_ecke_3,ecke,80.0,971.6431274414062,779.8861083984375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,5,2,tag_2,tagmitte,80.0,1147.9737548828125,602.4199066162109,36.02105849793118,12.327957873474597,308.60056974015305,0.24037379322693292,4.427042480828781,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,6,2,tag_2_ecke_0,ecke,80.0,969.729248046875,426.6537780761719,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,6,2,tag_2_ecke_1,ecke,80.0,1323.58349609375,424.6487121582031,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,6,2,tag_2_ecke_2,ecke,80.0,1327.04541015625,779.0092163085938,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,6,2,tag_2_ecke_3,ecke,80.0,971.6498413085938,779.8201293945312,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,6,2,tag_2,tagmitte,80.0,1148.0019989013672,602.532958984375,36.01612575830758,12.347680172328465,308.6266263237657,0.22922859953418687,4.427516907980843,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,7,2,tag_2_ecke_0,ecke,80.0,969.7470092773438,426.61834716796875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,7,2,tag_2_ecke_1,ecke,80.0,1323.46484375,424.49237060546875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,7,2,tag_2_ecke_2,ecke,80.0,1326.9500732421875,778.881103515625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,7,2,tag_2_ecke_3,ecke,80.0,971.5830688476562,779.763671875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,7,2,tag_2,tagmitte,80.0,1147.9362487792969,602.4388732910156,36.00643065643702,12.327310143306029,308.6525342425441,0.1719152242393832,4.427025911189877,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,8,2,tag_2_ecke_0,ecke,80.0,969.6793823242188,426.669677734375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,8,2,tag_2_ecke_1,ecke,80.0,1323.4163818359375,424.3498229980469,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,8,2,tag_2_ecke_2,ecke,80.0,1326.947998046875,778.82275390625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,8,2,tag_2_ecke_3,ecke,80.0,971.6714477539062,779.9102172851562,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,8,2,tag_2,tagmitte,80.0,1147.9288024902344,602.438117980957,36.00447748356225,12.332073949190908,308.6030662548623,0.13587501465926025,4.427373439836197,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,9,2,tag_2_ecke_0,ecke,80.0,969.641845703125,426.5592346191406,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,9,2,tag_2_ecke_1,ecke,80.0,1323.4820556640625,424.4323425292969,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,9,2,tag_2_ecke_2,ecke,80.0,1326.976806640625,778.848876953125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,9,2,tag_2_ecke_3,ecke,80.0,971.6900024414062,779.8639526367188,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,9,2,tag_2,tagmitte,80.0,1147.9476776123047,602.4261016845703,36.00675547979544,12.326689638514184,308.57184431954306,0.19852312872399341,4.427747735127869,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,2,tag_2_ecke_0,ecke,80.0,969.7239379882812,426.55841064453125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,2,tag_2_ecke_1,ecke,80.0,1323.42333984375,424.27044677734375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,2,tag_2_ecke_2,ecke,80.0,1326.9114990234375,778.854248046875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,2,tag_2_ecke_3,ecke,80.0,971.6685180664062,779.8165893554688,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,2,tag_2,tagmitte,80.0,1147.9318237304688,602.3749237060547,36.003905688209784,12.315292841319751,308.59255740686785,0.11709753229734576,4.427548671965331,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,11,2,tag_2_ecke_0,ecke,80.0,961.0696411132812,416.19940185546875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,11,2,tag_2_ecke_1,ecke,80.0,1314.600341796875,413.6601257324219,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,11,2,tag_2_ecke_2,ecke,80.0,1317.430908203125,767.3198852539062,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,11,2,tag_2_ecke_3,ecke,80.0,963.520263671875,768.53271484375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,11,2,tag_2,tagmitte,80.0,1139.155288696289,591.4280319213867,34.08954325742339,9.919533049227166,309.2113071952669,0.20005145512464578,4.4170795773466835,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,12,2,tag_2_ecke_0,ecke,80.0,961.07080078125,416.3197326660156,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,12,2,tag_2_ecke_1,ecke,80.0,1314.510009765625,413.56494140625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,12,2,tag_2_ecke_2,ecke,80.0,1317.4674072265625,767.3134765625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,12,2,tag_2_ecke_3,ecke,80.0,963.519775390625,768.40185546875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,12,2,tag_2,tagmitte,80.0,1139.1419982910156,591.4000015258789,34.08255239420173,9.911810032718451,309.31508912502596,0.1715385008278622,4.416408708575507,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,13,2,tag_2_ecke_0,ecke,80.0,961.080322265625,416.3601989746094,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,13,2,tag_2_ecke_1,ecke,80.0,1314.621337890625,413.7243347167969,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,13,2,tag_2_ecke_2,ecke,80.0,1317.4713134765625,767.2052612304688,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,13,2,tag_2_ecke_3,ecke,80.0,963.4683837890625,768.4223022460938,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,13,2,tag_2,tagmitte,80.0,1139.1603393554688,591.4280242919922,34.09091480272554,9.925306977337264,309.32973122867054,0.20907012437800365,4.415995253194383,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,14,2,tag_2_ecke_0,ecke,80.0,961.0570068359375,416.2764587402344,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,14,2,tag_2_ecke_1,ecke,80.0,1314.69287109375,413.48291015625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,14,2,tag_2_ecke_2,ecke,80.0,1317.3037109375,767.2506103515625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,14,2,tag_2_ecke_3,ecke,80.0,963.3195190429688,768.2481079101562,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,14,2,tag_2,tagmitte,80.0,1139.093276977539,591.3145217895508,34.0609604133736,9.908579552593922,309.30221164760667,0.1330510054325212,4.416839844869065,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,15,2,tag_2_ecke_0,ecke,80.0,961.1241455078125,416.1792907714844,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,15,2,tag_2_ecke_1,ecke,80.0,1314.67626953125,413.8173828125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,15,2,tag_2_ecke_2,ecke,80.0,1317.281005859375,767.2474365234375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,15,2,tag_2_ecke_3,ecke,80.0,963.5133056640625,768.4383544921875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,15,2,tag_2,tagmitte,80.0,1139.148681640625,591.4206161499023,34.09949498581488,9.929012677625312,309.2868821074175,0.2306816829743922,4.4157391739322325,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,16,2,tag_2_ecke_0,ecke,80.0,961.0449829101562,416.24737548828125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,16,2,tag_2_ecke_1,ecke,80.0,1314.47900390625,413.5646667480469,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,16,2,tag_2_ecke_2,ecke,80.0,1317.4337158203125,767.2745971679688,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,16,2,tag_2_ecke_3,ecke,80.0,963.4653930664062,768.4877319335938,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,16,2,tag_2,tagmitte,80.0,1139.1057739257812,591.3935928344727,34.07729814884041,9.907987074727117,309.25130819744373,0.16528118337996572,4.416829835618335,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,17,2,tag_2_ecke_0,ecke,80.0,961.0694580078125,416.2320861816406,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,17,2,tag_2_ecke_1,ecke,80.0,1314.5665283203125,413.6512145996094,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,17,2,tag_2_ecke_2,ecke,80.0,1317.5111083984375,767.0296630859375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,17,2,tag_2_ecke_3,ecke,80.0,963.4788818359375,768.4808959960938,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,17,2,tag_2,tagmitte,80.0,1139.156494140625,591.3484649658203,34.09674520612352,9.902652664419525,309.2701857926943,0.22049730543848908,4.416217059472787,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,18,2,tag_2_ecke_0,ecke,80.0,961.1109619140625,416.19476318359375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,18,2,tag_2_ecke_1,ecke,80.0,1314.4853515625,413.5307312011719,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,18,2,tag_2_ecke_2,ecke,80.0,1317.4356689453125,767.2860107421875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,18,2,tag_2_ecke_3,ecke,80.0,963.4566040039062,768.364501953125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,18,2,tag_2,tagmitte,80.0,1139.1221466064453,591.3440017700195,34.08045930392951,9.893763592138923,309.2859798087724,0.15854226564979462,4.4165945990714786,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,19,2,tag_2_ecke_0,ecke,80.0,961.026611328125,416.31951904296875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,19,2,tag_2_ecke_1,ecke,80.0,1314.5538330078125,413.6096496582031,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,19,2,tag_2_ecke_2,ecke,80.0,1317.45703125,767.2455444335938,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,19,2,tag_2_ecke_3,ecke,80.0,963.5370483398438,768.389892578125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,19,2,tag_2,tagmitte,80.0,1139.1436309814453,591.3911514282227,34.084432671626686,9.915474292924623,309.3223981239605,0.2010063336641091,4.416208049056891,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,20,2,tag_2_ecke_0,ecke,80.0,961.0346069335938,416.266357421875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,20,2,tag_2_ecke_1,ecke,80.0,1314.469482421875,413.6045837402344,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,20,2,tag_2_ecke_2,ecke,80.0,1317.3609619140625,767.3209838867188,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,20,2,tag_2_ecke_3,ecke,80.0,963.4503784179688,768.4056396484375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,20,2,tag_2,tagmitte,80.0,1139.078857421875,591.3993911743164,34.071530720763896,9.912156332029662,309.3016283203492,0.1780171048072747,4.416352908978782,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,21,2,tag_2_ecke_0,ecke,80.0,966.7044067382812,435.990966796875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,21,2,tag_2_ecke_1,ecke,80.0,1320.3980712890625,433.5971374511719,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,21,2,tag_2_ecke_2,ecke,80.0,1325.2322998046875,788.7755126953125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,21,2,tag_2_ecke_3,ecke,80.0,968.9780883789062,790.5427856445312,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,21,2,tag_2,tagmitte,80.0,1145.3282165527344,612.2266006469727,35.36952747208506,14.45289159528411,307.88689458717636,0.11187684893834343,4.436658567615343,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,22,2,tag_2_ecke_0,ecke,80.0,966.63916015625,435.96307373046875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,22,2,tag_2_ecke_1,ecke,80.0,1320.407470703125,433.5129699707031,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,22,2,tag_2_ecke_2,ecke,80.0,1325.2620849609375,788.934326171875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,22,2,tag_2_ecke_3,ecke,80.0,969.1248779296875,790.5081176757812,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,22,2,tag_2,tagmitte,80.0,1145.3583984375,612.229621887207,35.368647147378425,14.45230497710593,307.86543194440264,0.16376488314276977,4.437267954259194,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,23,2,tag_2_ecke_0,ecke,80.0,966.5650634765625,435.9897766113281,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,23,2,tag_2_ecke_1,ecke,80.0,1320.43603515625,433.53759765625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,23,2,tag_2_ecke_2,ecke,80.0,1325.2789306640625,788.853271484375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,23,2,tag_2_ecke_3,ecke,80.0,969.1470947265625,790.512451171875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,23,2,tag_2,tagmitte,80.0,1145.3567810058594,612.223274230957,35.36797504333757,14.456041183351571,307.8727133991467,0.18270889502579596,4.437174756411174,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,24,2,tag_2_ecke_0,ecke,80.0,966.6812133789062,435.95013427734375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,24,2,tag_2_ecke_1,ecke,80.0,1320.395751953125,433.4589538574219,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,24,2,tag_2_ecke_2,ecke,80.0,1325.2763671875,788.6295776367188,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,24,2,tag_2_ecke_3,ecke,80.0,968.9287719726562,790.4736938476562,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,24,2,tag_2,tagmitte,80.0,1145.3205261230469,612.1280899047852,35.36395752461588,14.431045100364319,307.88036921594033,0.10432180053428781,4.436907867963945,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,25,2,tag_2_ecke_0,ecke,80.0,966.5860595703125,436.077392578125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,25,2,tag_2_ecke_1,ecke,80.0,1320.5511474609375,433.6227722167969,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,25,2,tag_2_ecke_2,ecke,80.0,1325.151611328125,788.7401733398438,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,25,2,tag_2_ecke_3,ecke,80.0,969.0985717773438,790.526611328125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,25,2,tag_2,tagmitte,80.0,1145.3468475341797,612.2417373657227,35.371227929378634,14.477798946449434,307.91433843961073,0.167113612460082,4.436363882178152,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,26,2,tag_2_ecke_0,ecke,80.0,966.5169677734375,436.139404296875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,26,2,tag_2_ecke_1,ecke,80.0,1320.4595947265625,433.5992736816406,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,26,2,tag_2_ecke_2,ecke,80.0,1325.4078369140625,788.6524047851562,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,26,2,tag_2_ecke_3,ecke,80.0,968.9680786132812,790.5181884765625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,26,2,tag_2,tagmitte,80.0,1145.338119506836,612.2273178100586,35.35913750376993,14.45853216936812,307.91170937330077,0.19445604030475017,4.437097669687828,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,27,2,tag_2_ecke_0,ecke,80.0,966.6353149414062,436.05712890625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,27,2,tag_2_ecke_1,ecke,80.0,1320.59619140625,433.5362548828125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,27,2,tag_2_ecke_2,ecke,80.0,1325.3846435546875,788.70849609375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,27,2,tag_2_ecke_3,ecke,80.0,968.9049072265625,790.53076171875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,27,2,tag_2,tagmitte,80.0,1145.3802642822266,612.2081604003906,35.36328558963893,14.454622515715663,307.8404465321002,0.151641340510693,4.437936450815272,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,28,2,tag_2_ecke_0,ecke,80.0,966.6546630859375,435.8726501464844,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,28,2,tag_2_ecke_1,ecke,80.0,1320.4197998046875,433.5548400878906,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,28,2,tag_2_ecke_2,ecke,80.0,1325.2269287109375,788.7855834960938,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,28,2,tag_2_ecke_3,ecke,80.0,968.9873657226562,790.4566040039062,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,28,2,tag_2,tagmitte,80.0,1145.3221893310547,612.1674194335938,35.36426910663114,14.437630108753819,307.8597726870801,0.14277600630718243,4.437097207812853,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,29,2,tag_2_ecke_0,ecke,80.0,966.5906982421875,436.0155334472656,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,29,2,tag_2_ecke_1,ecke,80.0,1320.4371337890625,433.5854187011719,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,29,2,tag_2_ecke_2,ecke,80.0,1325.390625,788.7001953125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,29,2,tag_2_ecke_3,ecke,80.0,969.0079956054688,790.5697021484375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,29,2,tag_2,tagmitte,80.0,1145.3566131591797,612.2177124023438,35.367917765569494,14.449129000913775,307.8552256232148,0.16811355582709517,4.437356390626557,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,30,2,tag_2_ecke_0,ecke,80.0,966.58447265625,435.8924865722656,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,30,2,tag_2_ecke_1,ecke,80.0,1320.395263671875,433.56549072265625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,30,2,tag_2_ecke_2,ecke,80.0,1325.4503173828125,788.7715454101562,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,30,2,tag_2_ecke_3,ecke,80.0,969.0248413085938,790.5720825195312,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,30,2,tag_2,tagmitte,80.0,1145.3637237548828,612.2004013061523,35.36705796064844,14.433117056545813,307.79637494607914,0.17628818428922055,4.438057754151613,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,31,2,tag_2_ecke_0,ecke,80.0,976.573974609375,453.9031982421875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,31,2,tag_2_ecke_1,ecke,80.0,1330.929931640625,437.5522155761719,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,31,2,tag_2_ecke_2,ecke,80.0,1350.4742431640625,793.7413330078125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,31,2,tag_2_ecke_3,ecke,80.0,992.6278686523438,808.2772827148438,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,31,2,tag_2,tagmitte,80.0,1162.6515045166016,623.3685073852539,39.11795637208536,16.888742413304172,307.4481738587498,0.17707970907811665,4.451052917327738,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,32,2,tag_2_ecke_0,ecke,80.0,976.7086791992188,453.6457824707031,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,32,2,tag_2_ecke_1,ecke,80.0,1331.09033203125,437.5219421386719,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,32,2,tag_2_ecke_2,ecke,80.0,1350.4267578125,793.6442260742188,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,32,2,tag_2_ecke_3,ecke,80.0,992.6915283203125,808.3397216796875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,32,2,tag_2,tagmitte,80.0,1162.7293243408203,623.2879180908203,39.142026117138506,16.869789732816884,307.3299318244606,0.17657274682048182,4.451518508544575,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,33,2,tag_2_ecke_0,ecke,80.0,976.7366943359375,453.6778869628906,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,33,2,tag_2_ecke_1,ecke,80.0,1331.035888671875,437.5773620605469,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,33,2,tag_2_ecke_2,ecke,80.0,1350.4609375,793.6658935546875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,33,2,tag_2_ecke_3,ecke,80.0,992.7024536132812,808.26708984375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,33,2,tag_2,tagmitte,80.0,1162.7339935302734,623.2970581054688,39.14662415047457,16.868725870015144,307.39650213665624,0.18640028898114255,4.450898692299285,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,34,2,tag_2_ecke_0,ecke,80.0,976.6170654296875,453.7151794433594,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,34,2,tag_2_ecke_1,ecke,80.0,1331.190185546875,437.65478515625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,34,2,tag_2_ecke_2,ecke,80.0,1350.474609375,793.6166381835938,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,34,2,tag_2_ecke_3,ecke,80.0,992.6324462890625,808.2678833007812,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,34,2,tag_2,tagmitte,80.0,1162.7285766601562,623.3136215209961,39.13644309809485,16.881899119645748,307.36806804679117,0.25674111940697925,4.451489715408394,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,35,2,tag_2_ecke_0,ecke,80.0,976.703125,453.6688537597656,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,35,2,tag_2_ecke_1,ecke,80.0,1330.967041015625,437.4837951660156,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,35,2,tag_2_ecke_2,ecke,80.0,1350.4532470703125,793.71240234375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,35,2,tag_2_ecke_3,ecke,80.0,992.7230224609375,808.2127075195312,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,35,2,tag_2,tagmitte,80.0,1162.7116088867188,623.2694396972656,39.13853298714476,16.86058485943075,307.40700208378934,0.17374211525290342,4.451013096132045,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,36,2,tag_2_ecke_0,ecke,80.0,976.8180541992188,453.67059326171875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,36,2,tag_2_ecke_1,ecke,80.0,1330.91748046875,437.5525817871094,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,36,2,tag_2_ecke_2,ecke,80.0,1350.4652099609375,793.4532470703125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,36,2,tag_2_ecke_3,ecke,80.0,992.7077026367188,808.260009765625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,36,2,tag_2,tagmitte,80.0,1162.7271118164062,623.2341079711914,39.15940497922766,16.85258870102818,307.4526310468446,0.17295887833390247,4.449725619140919,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,37,2,tag_2_ecke_0,ecke,80.0,976.6962280273438,453.824462890625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,37,2,tag_2_ecke_1,ecke,80.0,1331.0430908203125,437.52239990234375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,37,2,tag_2_ecke_2,ecke,80.0,1350.3968505859375,793.72119140625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,37,2,tag_2_ecke_3,ecke,80.0,992.70654296875,808.298583984375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,37,2,tag_2,tagmitte,80.0,1162.710678100586,623.3416595458984,39.13750425012845,16.889264088181108,307.42132571043066,0.15173513230536248,4.450839312767514,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,38,2,tag_2_ecke_0,ecke,80.0,976.7438354492188,453.69805908203125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,38,2,tag_2_ecke_1,ecke,80.0,1331.0806884765625,437.5116271972656,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,38,2,tag_2_ecke_2,ecke,80.0,1350.1630859375,793.8627319335938,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,38,2,tag_2_ecke_3,ecke,80.0,992.7106323242188,808.32177734375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,38,2,tag_2,tagmitte,80.0,1162.674560546875,623.3485488891602,39.13364207955932,16.895234599944626,307.3680392794389,0.15006299781275706,4.450924332770176,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,39,2,tag_2_ecke_0,ecke,80.0,976.6928100585938,453.7172546386719,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,39,2,tag_2_ecke_1,ecke,80.0,1330.8983154296875,437.377197265625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,39,2,tag_2_ecke_2,ecke,80.0,1350.3424072265625,793.8075561523438,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,39,2,tag_2_ecke_3,ecke,80.0,992.5822143554688,808.114501953125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,39,2,tag_2,tagmitte,80.0,1162.6289367675781,623.2541275024414,39.113541590592284,16.859570680843262,307.44476842569907,0.12255216776067238,4.4510685739529565,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,40,2,tag_2_ecke_0,ecke,80.0,976.7000732421875,453.7519226074219,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,40,2,tag_2_ecke_1,ecke,80.0,1331.0,437.5084228515625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,40,2,tag_2_ecke_2,ecke,80.0,1350.3291015625,793.6588134765625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,40,2,tag_2_ecke_3,ecke,80.0,992.6539306640625,808.2908935546875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,40,2,tag_2,tagmitte,80.0,1162.6707763671875,623.3025131225586,39.13291922741757,16.879152101359814,307.4097230765308,0.14379547381102534,4.450683401141598,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,41,2,tag_2_ecke_0,ecke,80.0,972.215087890625,446.3317565917969,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,41,2,tag_2_ecke_1,ecke,80.0,1326.559814453125,440.04803466796875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,41,2,tag_2_ecke_2,ecke,80.0,1335.728515625,796.2086181640625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,41,2,tag_2_ecke_3,ecke,80.0,978.2607421875,801.086181640625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,41,2,tag_2,tagmitte,80.0,1153.1910400390625,620.9186477661133,37.03906328173055,16.356061256793005,307.4934016135128,0.14827367708297176,4.44683125561473,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,42,2,tag_2_ecke_0,ecke,80.0,972.0418701171875,446.4051208496094,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,42,2,tag_2_ecke_1,ecke,80.0,1326.4228515625,440.00592041015625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,42,2,tag_2_ecke_2,ecke,80.0,1335.5830078125,796.2652587890625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,42,2,tag_2_ecke_3,ecke,80.0,978.2067260742188,801.04150390625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,42,2,tag_2,tagmitte,80.0,1153.0636138916016,620.9294509887695,37.00760164999242,16.364268295958585,307.5348316642331,0.15920644687801713,4.446606234309846,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,43,2,tag_2_ecke_0,ecke,80.0,972.0411376953125,446.3504333496094,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,43,2,tag_2_ecke_1,ecke,80.0,1326.471435546875,440.1203918457031,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,43,2,tag_2_ecke_2,ecke,80.0,1335.553466796875,796.2063598632812,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,43,2,tag_2_ecke_3,ecke,80.0,978.1444091796875,801.0634765625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,43,2,tag_2,tagmitte,80.0,1153.0526123046875,620.9351654052734,37.00899389497264,16.366083550592453,307.5139119004711,0.1836957273343414,4.446545071802535,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,44,2,tag_2_ecke_0,ecke,80.0,972.0001220703125,446.3272399902344,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,44,2,tag_2_ecke_1,ecke,80.0,1326.4493408203125,439.9162292480469,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,44,2,tag_2_ecke_2,ecke,80.0,1335.6116943359375,796.0879516601562,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,44,2,tag_2_ecke_3,ecke,80.0,978.1987915039062,801.0397338867188,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,44,2,tag_2,tagmitte,80.0,1153.0649871826172,620.8427886962891,37.00749730548341,16.346575487936523,307.4935295660036,0.1605117028143976,4.4469081220404085,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,45,2,tag_2_ecke_0,ecke,80.0,972.1155395507812,446.2804260253906,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,45,2,tag_2_ecke_1,ecke,80.0,1326.5279541015625,439.89166259765625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,45,2,tag_2_ecke_2,ecke,80.0,1335.6685791015625,796.2077026367188,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,45,2,tag_2_ecke_3,ecke,80.0,978.3360595703125,801.1083374023438,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,45,2,tag_2,tagmitte,80.0,1153.1620330810547,620.8720321655273,37.0289607351102,16.349320122896277,307.44411476384494,0.15813902669725866,4.4473494149924715,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,46,2,tag_2_ecke_0,ecke,80.0,972.1137084960938,446.2945861816406,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,46,2,tag_2_ecke_1,ecke,80.0,1326.6575927734375,440.0848083496094,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,46,2,tag_2_ecke_2,ecke,80.0,1335.7379150390625,796.0889282226562,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,46,2,tag_2_ecke_3,ecke,80.0,978.2689208984375,801.06201171875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,46,2,tag_2,tagmitte,80.0,1153.1945343017578,620.8825836181641,37.03767592900542,16.355496584322186,307.47392598327446,0.21496691559676176,4.447008025571497,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,47,2,tag_2_ecke_0,ecke,80.0,972.222900390625,446.266357421875,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,47,2,tag_2_ecke_1,ecke,80.0,1326.5557861328125,439.9945068359375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,47,2,tag_2_ecke_2,ecke,80.0,1335.908203125,796.0997924804688,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,47,2,tag_2_ecke_3,ecke,80.0,978.2973022460938,801.1217651367188,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,47,2,tag_2,tagmitte,80.0,1153.2460479736328,620.87060546875,37.04934345521428,16.335170121783698,307.44422783391127,0.1652370367799629,4.44740631421966,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,48,2,tag_2_ecke_0,ecke,80.0,972.121826171875,446.3149108886719,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,48,2,tag_2_ecke_1,ecke,80.0,1326.5206298828125,440.1092224121094,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,48,2,tag_2_ecke_2,ecke,80.0,1335.9862060546875,796.0294189453125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,48,2,tag_2_ecke_3,ecke,80.0,978.2592163085938,801.0814819335938,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,48,2,tag_2,tagmitte,80.0,1153.2219696044922,620.8837585449219,37.043583742752894,16.335953273543893,307.48591963280717,0.24226828813717532,4.447129656695987,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,49,2,tag_2_ecke_0,ecke,80.0,972.0601196289062,446.3096618652344,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,49,2,tag_2_ecke_1,ecke,80.0,1326.5706787109375,440.0570983886719,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,49,2,tag_2_ecke_2,ecke,80.0,1335.861328125,796.1315307617188,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,49,2,tag_2_ecke_3,ecke,80.0,978.2408447265625,800.92626953125,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,49,2,tag_2,tagmitte,80.0,1153.1832427978516,620.8561401367188,37.02784711323494,16.33952191361243,307.52212132528774,0.23354697727546653,4.447138754129613,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,50,2,tag_2_ecke_0,ecke,80.0,972.103759765625,446.2956237792969,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,50,2,tag_2_ecke_1,ecke,80.0,1326.51025390625,439.9313049316406,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,50,2,tag_2_ecke_2,ecke,80.0,1335.73291015625,796.15771484375,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,50,2,tag_2_ecke_3,ecke,80.0,978.2549438476562,801.0338134765625,,,,,,tagloc
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,50,2,tag_2,tagmitte,80.0,1153.1504669189453,620.8546142578125,37.02445503816844,16.341681832648465,307.47905623158186,0.15915578078084208,4.447225460753195,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,1,2,tag_2_ecke_0,ecke,80.0,945.2951049804688,433.0865478515625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,1,2,tag_2_ecke_1,ecke,80.0,1258.4920654296875,442.5743103027344,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,1,2,tag_2_ecke_2,ecke,80.0,1250.2591552734375,756.9613037109375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,1,2,tag_2_ecke_3,ecke,80.0,935.390625,745.4869995117188,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,1,2,tag_2,tagmitte,80.0,1097.3592376708984,594.5272903442383,27.69858539599964,11.868247351955532,347.81506445947855,0.2284632188111854,3.9233448764217096,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,2,2,tag_2_ecke_0,ecke,80.0,945.2884521484375,433.1333923339844,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,2,2,tag_2_ecke_1,ecke,80.0,1258.40625,442.5462646484375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,2,2,tag_2_ecke_2,ecke,80.0,1250.25341796875,757.0759887695312,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,2,2,tag_2_ecke_3,ecke,80.0,935.3737182617188,745.4270629882812,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,2,2,tag_2,tagmitte,80.0,1097.3304595947266,594.5456771850586,27.68343565870133,11.866437543725402,347.8552095203,0.23488040280495404,3.9232523087332547,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,3,2,tag_2_ecke_0,ecke,80.0,945.23046875,433.0278625488281,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,3,2,tag_2_ecke_1,ecke,80.0,1258.3902587890625,442.560546875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,3,2,tag_2_ecke_2,ecke,80.0,1250.2064208984375,757.0947875976562,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,3,2,tag_2_ecke_3,ecke,80.0,935.3717041015625,745.4251708984375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,3,2,tag_2,tagmitte,80.0,1097.2997131347656,594.5270919799805,27.678324277955806,11.861791973977684,347.8070708079624,0.2705560264179719,3.9235915101471077,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,4,2,tag_2_ecke_0,ecke,80.0,945.253173828125,433.0301818847656,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,4,2,tag_2_ecke_1,ecke,80.0,1258.4410400390625,442.6067199707031,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,4,2,tag_2_ecke_2,ecke,80.0,1250.2606201171875,757.0648803710938,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,4,2,tag_2_ecke_3,ecke,80.0,935.3652954101562,745.4622802734375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,4,2,tag_2,tagmitte,80.0,1097.3300323486328,594.541015625,27.688172312775464,11.863779977121176,347.7837845620381,0.2650003203137002,3.9237385128074593,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,5,2,tag_2_ecke_0,ecke,80.0,945.2581787109375,433.0074768066406,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,5,2,tag_2_ecke_1,ecke,80.0,1258.4268798828125,442.53448486328125,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,5,2,tag_2_ecke_2,ecke,80.0,1250.2994384765625,757.1220703125,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,5,2,tag_2_ecke_3,ecke,80.0,935.3157348632812,745.3932495117188,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,5,2,tag_2,tagmitte,80.0,1097.3250579833984,594.5143203735352,27.67705143264079,11.849292063556495,347.7648584937106,0.26146709409548674,3.9242252676393163,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,6,2,tag_2_ecke_0,ecke,80.0,945.258056640625,432.93524169921875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,6,2,tag_2_ecke_1,ecke,80.0,1258.45166015625,442.51995849609375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,6,2,tag_2_ecke_2,ecke,80.0,1250.37109375,757.1229248046875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,6,2,tag_2_ecke_3,ecke,80.0,935.3623657226562,745.4569702148438,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,6,2,tag_2,tagmitte,80.0,1097.3607940673828,594.5087738037109,27.688258179942626,11.843587996380531,347.68912322895335,0.27637577094298144,3.924843697525108,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,7,2,tag_2_ecke_0,ecke,80.0,945.356689453125,432.9464416503906,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,7,2,tag_2_ecke_1,ecke,80.0,1258.4755859375,442.597412109375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,7,2,tag_2_ecke_2,ecke,80.0,1250.3411865234375,757.036865234375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,7,2,tag_2_ecke_3,ecke,80.0,935.4133911132812,745.498779296875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,7,2,tag_2,tagmitte,80.0,1097.396713256836,594.5198745727539,27.711981032762147,11.85102270071661,347.73911475054155,0.2552109372299387,3.9239431026477254,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,8,2,tag_2_ecke_0,ecke,80.0,945.2056884765625,433.05523681640625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,8,2,tag_2_ecke_1,ecke,80.0,1258.3955078125,442.57843017578125,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,8,2,tag_2_ecke_2,ecke,80.0,1250.3232421875,757.1112060546875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,8,2,tag_2_ecke_3,ecke,80.0,935.459228515625,745.4254760742188,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,8,2,tag_2,tagmitte,80.0,1097.3459167480469,594.5425872802734,27.687463696058394,11.86235951361226,347.80938960331827,0.30811511161665117,3.923668622645322,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,9,2,tag_2_ecke_0,ecke,80.0,945.24755859375,433.1352844238281,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,9,2,tag_2_ecke_1,ecke,80.0,1258.5107421875,442.4388427734375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,9,2,tag_2_ecke_2,ecke,80.0,1250.1617431640625,757.1773071289062,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,9,2,tag_2_ecke_3,ecke,80.0,935.4052124023438,745.4885864257812,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,9,2,tag_2,tagmitte,80.0,1097.331314086914,594.5600051879883,27.672110448899122,11.884720102236555,347.783981394717,0.22816111803882907,3.9241634639653755,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,10,2,tag_2_ecke_0,ecke,80.0,945.33251953125,433.02880859375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,10,2,tag_2_ecke_1,ecke,80.0,1258.481201171875,442.5814514160156,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,10,2,tag_2_ecke_2,ecke,80.0,1250.3048095703125,757.0543212890625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,10,2,tag_2_ecke_3,ecke,80.0,935.3756103515625,745.5109252929688,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,10,2,tag_2,tagmitte,80.0,1097.37353515625,594.5438766479492,27.700781653095593,11.862009078278367,347.75873573715853,0.23348602404650737,3.923921530110616,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,11,2,tag_2_ecke_0,ecke,80.0,945.3508911132812,432.9488525390625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,11,2,tag_2_ecke_1,ecke,80.0,1258.457275390625,442.53948974609375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,11,2,tag_2_ecke_2,ecke,80.0,1250.339599609375,757.08935546875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,11,2,tag_2_ecke_3,ecke,80.0,935.395751953125,745.4403076171875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,11,2,tag_2,tagmitte,80.0,1097.3858795166016,594.5045013427734,27.70176688274425,11.84489027712291,347.7466141479162,0.2562989812730817,3.9241157056606015,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,12,2,tag_2_ecke_0,ecke,80.0,945.304443359375,433.00714111328125,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,12,2,tag_2_ecke_1,ecke,80.0,1258.457763671875,442.4985046386719,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,12,2,tag_2_ecke_2,ecke,80.0,1250.4610595703125,756.9380493164062,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,12,2,tag_2_ecke_3,ecke,80.0,935.390625,745.42626953125,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,12,2,tag_2,tagmitte,80.0,1097.4034729003906,594.4674911499023,27.704053816735772,11.833465169802801,347.7622721763032,0.24965513412107784,3.9240480902037107,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,13,2,tag_2_ecke_0,ecke,80.0,945.3252563476562,433.0814514160156,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,13,2,tag_2_ecke_1,ecke,80.0,1258.4798583984375,442.54925537109375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,13,2,tag_2_ecke_2,ecke,80.0,1250.2747802734375,757.0385131835938,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,13,2,tag_2_ecke_3,ecke,80.0,935.3427734375,745.3712768554688,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,13,2,tag_2,tagmitte,80.0,1097.3556671142578,594.510124206543,27.688715430659702,11.856981560422211,347.8412429480374,0.2307133326969748,3.9234104681768356,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,14,2,tag_2_ecke_0,ecke,80.0,945.2794189453125,432.9821472167969,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,14,2,tag_2_ecke_1,ecke,80.0,1258.447509765625,442.5562438964844,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,14,2,tag_2_ecke_2,ecke,80.0,1250.4100341796875,757.0747680664062,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,14,2,tag_2_ecke_3,ecke,80.0,935.4119262695312,745.4506225585938,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,14,2,tag_2,tagmitte,80.0,1097.387222290039,594.5159454345703,27.69901342456974,11.84614109867925,347.73838171938974,0.2807672130308824,3.9242886390003306,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,15,2,tag_2_ecke_0,ecke,80.0,945.18701171875,433.14117431640625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,15,2,tag_2_ecke_1,ecke,80.0,1258.4569091796875,442.5605773925781,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,15,2,tag_2_ecke_2,ecke,80.0,1250.4510498046875,756.94970703125,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,15,2,tag_2_ecke_3,ecke,80.0,935.325439453125,745.4556884765625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,15,2,tag_2,tagmitte,80.0,1097.3551025390625,594.5267868041992,27.68456059263977,11.853962950916648,347.7805955620311,0.2669799753599354,3.9240870373829884,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,16,2,tag_2_ecke_0,ecke,80.0,945.29638671875,433.02691650390625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,16,2,tag_2_ecke_1,ecke,80.0,1258.503662109375,442.5152893066406,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,16,2,tag_2_ecke_2,ecke,80.0,1250.302734375,757.0615234375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,16,2,tag_2_ecke_3,ecke,80.0,935.401123046875,745.435302734375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,16,2,tag_2,tagmitte,80.0,1097.3759765625,594.5097579956055,27.69365077580055,11.857644230543162,347.77325275134757,0.24731889792820705,3.9240165822358377,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,17,2,tag_2_ecke_0,ecke,80.0,945.30615234375,432.9543762207031,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,17,2,tag_2_ecke_1,ecke,80.0,1258.457275390625,442.5901794433594,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,17,2,tag_2_ecke_2,ecke,80.0,1250.3372802734375,756.97998046875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,17,2,tag_2_ecke_3,ecke,80.0,935.316162109375,745.4742431640625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,17,2,tag_2,tagmitte,80.0,1097.3542175292969,594.4996948242188,27.69846029589753,11.844063242373362,347.73327928276564,0.24588372202874614,3.924077004379607,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,18,2,tag_2_ecke_0,ecke,80.0,945.268310546875,433.20574951171875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,18,2,tag_2_ecke_1,ecke,80.0,1258.4259033203125,442.51861572265625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,18,2,tag_2_ecke_2,ecke,80.0,1250.296875,756.8327026367188,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,18,2,tag_2_ecke_3,ecke,80.0,935.3173217773438,745.487060546875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,18,2,tag_2,tagmitte,80.0,1097.3271026611328,594.5110321044922,27.68881441070376,11.862330309422866,347.86754544396354,0.19509493612965512,3.9229339608621805,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,19,2,tag_2_ecke_0,ecke,80.0,945.2406005859375,433.1040954589844,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,19,2,tag_2_ecke_1,ecke,80.0,1258.4698486328125,442.6361999511719,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,19,2,tag_2_ecke_2,ecke,80.0,1250.3897705078125,757.0546875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,19,2,tag_2_ecke_3,ecke,80.0,935.3184204101562,745.422607421875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,19,2,tag_2,tagmitte,80.0,1097.3546600341797,594.5543975830078,27.686163607982607,11.859993235623756,347.792851652013,0.2746468347043545,3.923933214932481,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,20,2,tag_2_ecke_0,ecke,80.0,945.2050170898438,433.0972900390625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,20,2,tag_2_ecke_1,ecke,80.0,1258.534423828125,442.58349609375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,20,2,tag_2_ecke_2,ecke,80.0,1250.38916015625,756.9325561523438,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,20,2,tag_2_ecke_3,ecke,80.0,935.345947265625,745.444580078125,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,20,2,tag_2,tagmitte,80.0,1097.368637084961,594.5144805908203,27.690833935139793,11.85980001823973,347.77660654944884,0.2706367546550681,3.924009343643182,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,21,2,tag_2_ecke_0,ecke,80.0,945.2898559570312,432.9966125488281,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,21,2,tag_2_ecke_1,ecke,80.0,1258.504150390625,442.5355224609375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,21,2,tag_2_ecke_2,ecke,80.0,1250.3656005859375,757.0531005859375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,21,2,tag_2_ecke_3,ecke,80.0,935.4075317382812,745.4338989257812,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,21,2,tag_2,tagmitte,80.0,1097.3917846679688,594.5047836303711,27.698276756248383,11.85107320042768,347.75097469300937,0.26466125117496464,3.9242132094023083,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,22,2,tag_2_ecke_0,ecke,80.0,945.3297119140625,433.0377502441406,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,22,2,tag_2_ecke_1,ecke,80.0,1258.4620361328125,442.61102294921875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,22,2,tag_2_ecke_2,ecke,80.0,1250.209228515625,757.1671752929688,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,22,2,tag_2_ecke_3,ecke,80.0,935.2816772460938,745.4448852539062,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,22,2,tag_2,tagmitte,80.0,1097.3206634521484,594.5652084350586,27.68112544885096,11.866757653937583,347.77937440056263,0.23232980226060082,3.9239292123355085,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,23,2,tag_2_ecke_0,ecke,80.0,945.3142700195312,432.98175048828125,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,23,2,tag_2_ecke_1,ecke,80.0,1258.438232421875,442.5618896484375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,23,2,tag_2_ecke_2,ecke,80.0,1250.3095703125,757.0096435546875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,23,2,tag_2_ecke_3,ecke,80.0,935.3663330078125,745.482666015625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,23,2,tag_2,tagmitte,80.0,1097.3571014404297,594.5089874267578,27.699126810807616,11.849808463782175,347.75703896209035,0.24168716108441182,3.9238644013943373,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,24,2,tag_2_ecke_0,ecke,80.0,945.4051513671875,433.0539245605469,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,24,2,tag_2_ecke_1,ecke,80.0,1258.4581298828125,442.5144958496094,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,24,2,tag_2_ecke_2,ecke,80.0,1250.31640625,757.1171264648438,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,24,2,tag_2_ecke_3,ecke,80.0,935.3634033203125,745.5007934570312,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,24,2,tag_2,tagmitte,80.0,1097.3857727050781,594.5465850830078,27.699387658988222,11.857452165556708,347.7678283333311,0.20423973549377453,3.9239975183675084,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,25,2,tag_2_ecke_0,ecke,80.0,945.3164672851562,433.0982971191406,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,25,2,tag_2_ecke_1,ecke,80.0,1258.3177490234375,442.4798278808594,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,25,2,tag_2_ecke_2,ecke,80.0,1250.2811279296875,757.0836181640625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,25,2,tag_2_ecke_3,ecke,80.0,935.337890625,745.4468383789062,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,25,2,tag_2,tagmitte,80.0,1097.3133087158203,594.5271453857422,27.68009484176957,11.85063852161925,347.82887368512553,0.21690067705221108,3.9234822107262395,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,26,2,tag_2_ecke_0,ecke,80.0,945.3916015625,432.9337463378906,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,26,2,tag_2_ecke_1,ecke,80.0,1258.5245361328125,442.5434265136719,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,26,2,tag_2_ecke_2,ecke,80.0,1250.2275390625,756.9281005859375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,26,2,tag_2_ecke_3,ecke,80.0,935.3490600585938,745.4077758789062,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,26,2,tag_2,tagmitte,80.0,1097.3731842041016,594.4532623291016,27.706802498942302,11.844719584911974,347.7898416384758,0.21389140296007353,3.923434413673411,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,27,2,tag_2_ecke_0,ecke,80.0,945.3607788085938,432.9215393066406,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,27,2,tag_2_ecke_1,ecke,80.0,1258.5169677734375,442.5794982910156,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,27,2,tag_2_ecke_2,ecke,80.0,1250.35693359375,757.0418701171875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,27,2,tag_2_ecke_3,ecke,80.0,935.2984008789062,745.3934936523438,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,27,2,tag_2,tagmitte,80.0,1097.3832702636719,594.4841003417969,27.699333267295103,11.837329499026062,347.7302956332224,0.2466922279756842,3.9243157207278068,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,28,2,tag_2_ecke_0,ecke,80.0,945.2549438476562,433.03118896484375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,28,2,tag_2_ecke_1,ecke,80.0,1258.480224609375,442.51080322265625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,28,2,tag_2_ecke_2,ecke,80.0,1250.224853515625,757.075927734375,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,28,2,tag_2_ecke_3,ecke,80.0,935.3349609375,745.4473266601562,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,28,2,tag_2,tagmitte,80.0,1097.323745727539,594.5163116455078,27.67909556061223,11.861942622882141,347.76341509774227,0.2359526620373299,3.9241257940316614,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,29,2,tag_2_ecke_0,ecke,80.0,945.3109741210938,433.10699462890625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,29,2,tag_2_ecke_1,ecke,80.0,1258.4586181640625,442.5001220703125,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,29,2,tag_2_ecke_2,ecke,80.0,1250.12841796875,757.1456909179688,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,29,2,tag_2_ecke_3,ecke,80.0,935.3219604492188,745.496337890625,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,29,2,tag_2,tagmitte,80.0,1097.3049926757812,594.5622863769531,27.674825772859833,11.87804549170021,347.79711287212257,0.2003141344184085,3.923797631982648,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,2,tag_2_ecke_0,ecke,80.0,945.3048095703125,433.057373046875,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,2,tag_2_ecke_1,ecke,80.0,1258.4176025390625,442.5012512207031,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,2,tag_2_ecke_2,ecke,80.0,1250.34326171875,757.0430297851562,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,2,tag_2_ecke_3,ecke,80.0,935.3588256835938,745.4349975585938,,,,,,tagloc
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,2,tag_2,tagmitte,80.0,1097.3561248779297,594.509162902832,27.689420461457043,11.848336598189917,347.7912921281282,0.23222781451940822,3.923858613701351,tagloc

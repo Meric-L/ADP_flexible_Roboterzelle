@@ -18,7 +18,7 @@ HIER = Path(__file__).resolve().parent
 KAM_DECKE = "cam_ceiling"
 KAM_HAND = "cam_flange"
 SERIE_DECKE = "LV1_Messrauschen/lauf_001"
-SERIE_HAND = "2026-11-13_164736_rauschen ein Tag_ wichtig"
+SERIE_HAND = "LV2_Messrauschen/lauf_003"
 GRENZEN = np.arange(0, 257, 16)  # 16 Klassen der Breite 16
 ERWARTETE_TAGS = {1, 3, 583, 584, 585, 586}  # alle anderen Ids (z. B. ein einzelnes Tag 2) ignorieren
 
@@ -126,17 +126,16 @@ def decke_zeilen(daten, kalib_pfad):
 
 
 def hand_zeilen(daten):
-    ordner = Path(daten) / "01_roboter_wiederholgenauigkeit" / "rohdaten" / SERIE_HAND / "02_rauschen"
+    ordner = Path(daten) / "03_messkette" / "LV2_Messrauschen" / "lauf_003"
     jsons = sorted(ordner.glob("r_*.json"))
     if not jsons:
         sys.exit(f"keine Daten in {ordner}")
     print(f"Layer 2: {len(jsons)} Bilder in {ordner}")
-    gruppen = {}  # Gelenkstellung -> Liste (Index, png)
+    liste = []  # (Index, png), eine Roboterstellung
     kal_dokumente = {}
     for jp in jsons:
         j = json.loads(jp.read_text())
-        key = tuple(round(v, 3) for v in j["client"]["target"]["joints"])
-        gruppen.setdefault(key, []).append((int(j["index"]), jp.with_suffix(".png")))
+        liste.append((int(j["index"]), jp.with_suffix(".png")))
         kal = j["pi"]["calibration"]["content"]
         kal_dokumente[kal["calibrationId"]] = kal
         ap = j["pi"]["apriltag"]
@@ -149,30 +148,24 @@ def hand_zeilen(daten):
         pfad.write_text(json.dumps(kal_doc))
         kal = load_calibration(pfad)
     print(f"  Kalibrierung des Pi: {kal_id} ({kal.model})")
-    geordnet = sorted(gruppen.values(), key=lambda lst: min(x[0] for x in lst))
+    liste.sort()
 
     # Detektor wie die Voreinstellung cam_flange in vision_server/server.py (keine detector_parameters)
     det = build_detector("tag36h11", "aruco", subpixel_corner_refinement=True,
                          corner_refinement_method="subpix")
     s_mm = 80.0
-    pix, pos = [], []
-    ids = {}
-    for gi, liste in enumerate(geordnet, 1):
-        name = f"stellung_{gi}"
-        liste.sort()
-        pix += pixel_zeilen(2, KAM_HAND, SERIE_HAND, name, [p for _, p in liste])
-        n = 0
-        for idx, png in liste:
-            g = cv2.imread(str(png), cv2.IMREAD_GRAYSCALE)
-            if idx == liste[0][0] and gi == 1 and tuple(kal.image_size) != (g.shape[1], g.shape[0]):
-                sys.exit(f"Kalibrierung imageSize {kal.image_size} passt nicht zu Bild {g.shape[::-1]}")
-            for obs in det.detect(g):
-                pose = estimate_tag_pose(obs, s_mm / 1000.0, kal)
-                pos += tag_zeilen(2, KAM_HAND, SERIE_HAND, name, idx, obs, pose, s_mm)
-                ids[obs.tag_id] = ids.get(obs.tag_id, 0) + 1
-                n += 1
-        print(f"  {name}: {len(liste)} Bilder, {n} Tag-Detektionen")
-    print("  Tag-IDs der Handserie (Detektionen):", ids)
+    name = "statisch"
+    pix = pixel_zeilen(2, KAM_HAND, SERIE_HAND, name, [p for _, p in liste])
+    pos, ids = [], {}
+    for k, (idx, png) in enumerate(liste):
+        g = cv2.imread(str(png), cv2.IMREAD_GRAYSCALE)
+        if k == 0 and tuple(kal.image_size) != (g.shape[1], g.shape[0]):
+            sys.exit(f"Kalibrierung imageSize {kal.image_size} passt nicht zu Bild {g.shape[::-1]}")
+        for obs in det.detect(g):
+            pose = estimate_tag_pose(obs, s_mm / 1000.0, kal)
+            pos += tag_zeilen(2, KAM_HAND, SERIE_HAND, name, idx, obs, pose, s_mm)
+            ids[obs.tag_id] = ids.get(obs.tag_id, 0) + 1
+    print(f"  {name}: {len(liste)} Bilder; Tag-IDs (Detektionen):", ids)
     return pix, pos
 
 

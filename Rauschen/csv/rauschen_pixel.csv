@@ -16,85 +16,20 @@ layer,kamera,serie,gruppe,n_bilder,grau_von,grau_bis,n_pixel,sigma_rms,sigma_med
 1,cam_ceiling,LV1_Messrauschen/lauf_001,statisch,25,224,240,214157,3.999360,1.190238,4.841832,134741
 1,cam_ceiling,LV1_Messrauschen/lauf_001,statisch,25,240,256,304396,2.052149,0.611010,1.979057,134741
 1,cam_ceiling,LV1_Messrauschen/lauf_001,statisch,25,0,256,12195499,3.481524,1.926136,4.077581,134741
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,0,16,1051,1.387170,0.966092,2.672906,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,16,32,116151,0.805418,0.527046,1.475730,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,32,48,23314,1.351106,0.816497,2.780887,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,48,64,35148,1.257427,0.823273,2.503331,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,64,80,98412,1.494757,0.994429,2.973961,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,80,96,150897,1.599867,0.966092,3.359894,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,96,112,150334,1.636749,1.032796,3.306559,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,112,128,108933,1.674108,1.032796,3.326660,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,128,144,234686,1.203833,0.632456,2.750757,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,144,160,571319,0.936810,0.632456,1.852926,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,160,176,576618,0.714615,0.516398,1.154701,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,176,192,6258,1.069379,0.843274,2.134495,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,192,208,319,2.437509,2.160247,4.328195,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,208,224,111,2.433911,2.097618,3.997794,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,224,240,39,2.630741,2.643651,4.056224,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,240,256,10,3.202777,2.280268,5.001558,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_1,10,0,256,2073600,1.127421,0.632456,2.460804,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,0,16,982,1.536049,1.316561,2.632276,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,16,32,115346,0.823429,0.567646,1.494434,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,32,48,23103,1.331212,0.823273,2.643651,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,48,64,34096,1.280611,0.849837,2.485514,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,64,80,98540,1.498109,0.971825,3.018462,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,80,96,142796,1.674515,1.054093,3.399346,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,96,112,141969,1.687049,1.074968,3.359894,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,112,128,183474,1.412555,0.843274,2.960856,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,128,144,253563,1.194524,0.666667,2.710064,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,144,160,473410,0.961679,0.632456,1.988858,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,160,176,604197,0.716320,0.516398,1.159502,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,176,192,1707,1.947343,1.712698,3.271254,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,192,208,272,2.274512,2.006928,3.822769,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,208,224,104,2.261769,1.962129,3.523875,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,224,240,32,2.916071,2.552227,4.248795,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,240,256,9,3.649793,3.683296,5.094697,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_2,10,0,256,2073600,1.138453,0.666667,2.494438,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,0,16,2942,1.378808,0.948683,2.547330,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,16,32,124136,0.820542,0.527046,1.549193,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,32,48,31680,1.211846,0.788811,2.359378,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,48,64,75436,1.251645,0.875595,2.451757,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,64,80,125354,1.666945,1.074968,3.339993,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,80,96,158182,1.661445,1.032796,3.374743,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,96,112,214402,1.426065,0.843274,3.020302,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,112,128,177229,1.383940,0.788811,3.011091,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,128,144,417610,1.016370,0.632456,2.221111,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,144,160,669697,0.798532,0.567646,1.264911,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,160,176,76216,0.740736,0.516398,1.100505,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,176,192,470,2.433911,1.988858,4.237292,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,192,208,183,2.466891,2.131770,4.031124,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,208,224,54,2.890277,2.362905,4.906009,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,224,240,9,1.872807,1.712698,2.742640,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_3,10,0,256,2073600,1.145083,0.674949,2.458545,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,0,16,1616,1.416332,1.032796,2.618838,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,16,32,128501,0.854492,0.567646,1.581139,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,32,48,28741,1.310719,0.788811,2.601282,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,48,64,66007,1.215011,0.823273,2.378141,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,64,80,145143,1.600517,0.966092,3.267687,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,80,96,142141,1.671379,1.032796,3.478505,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,96,112,129960,1.666301,0.966092,3.457681,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,112,128,158649,1.466911,0.843274,3.119829,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,128,144,509846,1.003226,0.674949,2.065591,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,144,160,658924,0.782544,0.527046,1.247219,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,160,176,103660,0.721217,0.516398,1.080123,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,176,192,239,2.682172,2.299758,4.507173,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,192,208,123,2.126361,1.577621,4.065136,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,208,224,46,2.361630,1.863074,4.112865,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,224,240,4,1.730446,1.623195,2.295030,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_4,10,0,256,2073600,1.138572,0.674949,2.469818,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,0,16,968,1.414980,1.090314,2.520550,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,16,32,122772,0.773195,0.516398,1.433721,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,32,48,25226,1.351868,0.823273,2.658320,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,48,64,47811,1.196338,0.816497,2.309401,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,64,80,128400,1.531025,0.948683,3.107339,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,80,96,133109,1.657013,0.994429,3.405877,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,96,112,137078,1.610013,0.966092,3.240370,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,112,128,164373,1.413043,0.816497,2.973961,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,128,144,324132,1.084043,0.666667,2.415229,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,144,160,705002,0.817798,0.527046,1.398412,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,160,176,274710,0.690732,0.483046,1.080123,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,176,192,9770,0.941627,0.632456,1.825742,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,192,208,172,2.302397,2.066935,3.721964,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,208,224,61,2.566386,2.299758,4.408325,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,224,240,16,3.813991,3.196949,6.760818,0
-2,cam_flange,2026-11-13_164736_rauschen ein Tag_ wichtig,stellung_5,10,0,256,2073600,1.105350,0.632456,2.415229,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,0,16,293,1.491347,1.356551,2.236118,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,16,32,63759,0.752293,0.504007,1.452703,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,32,48,12869,1.467035,1.072648,2.867174,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,48,64,13221,1.453973,0.827682,3.070250,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,64,80,32718,1.953747,1.430778,3.393257,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,80,96,131708,1.735152,1.104328,3.405371,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,96,112,150416,1.689577,1.132589,3.270383,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,112,128,138270,1.683496,1.118805,3.125902,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,128,144,240071,1.239240,0.681445,2.751175,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,144,160,505957,1.011536,0.668675,2.268221,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,160,176,762206,0.756178,0.507416,1.188547,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,176,192,21603,0.784780,0.484234,1.774986,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,192,208,285,1.803903,1.339068,3.083580,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,208,224,76,2.686855,2.473422,3.761382,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,224,240,22,3.765466,3.642592,5.170577,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,240,256,126,1.659181,0.498273,3.772349,0
+2,cam_flange,LV2_Messrauschen/lauf_003,statisch,30,0,256,2073600,1.156355,0.668675,2.572177,0

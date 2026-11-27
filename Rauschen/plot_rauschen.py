@@ -150,7 +150,7 @@ def positionsrauschen(pos):
         if l == 1:
             for xi, r in zip(x, d):
                 b.annotate(r["tag"], (xi, r["sxy"]), xytext=(0, 6),
-                           textcoords="offset points", ha="center", fontsize=8)
+                           textcoords="offset points", ha="center", fontsize=10)
     b.set_xticks([1, 2], ["Layer 1", "Layer 2"])
     b.set_xlim(0.5, 2.5)
     b.set_yscale("log")
@@ -177,34 +177,6 @@ def streupanel(ax, dx, dy, layer, lim, label=None):
     ax.set_xlim(-lim, lim)
     ax.set_ylim(-lim, lim)
     ax.set_aspect("equal", adjustable="box")
-
-
-def streuungsfiguren(gruppen, layer, einheit, faktor, name, sigma_n, hoehe, gemeinsam=True):
-    """Ein Panel je Gruppe: Abweichungen vom Gruppenmittel (x, y) mit 2σ-Ellipse.
-    gruppen: Liste (Titel, x, y, z) in mm; faktor rechnet in die Anzeigeeinheit um."""
-    daten = []
-    for titel, x, y, z in gruppen:
-        dx, dy = (x - x.mean()) * faktor, (y - y.mean()) * faktor
-        sx, sy = dx.std(ddof=1), dy.std(ddof=1)
-        daten.append((titel, dx, dy, sx, sy, np.sqrt((sx ** 2 + sy ** 2) / 2), z.std(ddof=1) * faktor))
-    grenzen = [1.6 * np.abs(np.concatenate([d[1], d[2], *ellipse_2sigma(d[1], d[2])])).max() for d in daten]
-    if gemeinsam:
-        grenzen = [max(grenzen)] * len(daten)
-    n = len(daten)
-    fig, axs = figur(hoehe, ncols=n, sharex=gemeinsam, sharey=gemeinsam)
-    for i, (ax, (titel, dx, dy, sx, sy, sxy, sz), lim) in enumerate(zip(axs, daten, grenzen)):
-        streupanel(ax, dx, dy, layer, lim, label="2σ-Ellipse" if i == n - 1 else None)
-        ax.set_title(titel, fontsize=9)
-        ax.set_xlabel(f"σ = {komma(sxy, sigma_n)} {einheit}\nσz = {komma(sz, sigma_n)} {einheit}",
-                      fontsize=8 if n <= 5 else 7, linespacing=1.2)
-        ax.tick_params(labelsize=7.5)
-        if not gemeinsam:
-            ax.locator_params(nbins=3)
-        print(f"  {titel}: sx {sx:.4f}  sy {sy:.4f}  sigma_xy {sxy:.4f}  sz {sz:.4f} {einheit}")
-    axs[0].set_ylabel(f"Δy in {einheit}", fontsize=9)
-    fig.supxlabel(f"Δx in {einheit}", fontsize=9)
-    fig.legend(*axs[-1].get_legend_handles_labels(), loc="outside lower right", fontsize=8, handlelength=1.5)
-    speichern(fig, OUT, name)
 
 
 def zerlegung(p):
@@ -239,7 +211,7 @@ def blickrichtung_layer1(tmitte):
     darunter σ quer und entlang der Blickrichtung aus zerlegung()."""
     tags = ("1", "3", "583", "584", "585", "586")
     print("\n== Positionsrauschen Layer 1: entlang/quer zur Blickrichtung (mm) ==")
-    print("tag   n  |p| in mm  Winkel_Achse  s_quer  s_entlang  Verhaeltnis  Ellipse-vs-radial")
+    kopf_tabelle()
     # Feste Geometrie in Zoll: 4 Spalten x 2 Zeilen, Schrift in Endgroesse (11 pt Titel/Achsen, 10 pt Rest)
     b = TEXTBREITE_IN
     rand_l, rand_r, luecke = 0.55, 0.05, 0.40
@@ -259,8 +231,7 @@ def blickrichtung_layer1(tmitte):
             z = [r for r in tmitte if r["layer"] == "1" and r["tag_id"] == tag]
             p = np.array([[float(r[k]) for k in ("x_mm", "y_mm", "z_mm")] for r in z])
             e = zerlegung(p)
-            print(f"{tag:>4} {e['n']:3d} {e['dist']:9.0f} {e['winkel']:8.1f} deg {e['quer']:8.4f} {e['ent']:9.4f} "
-                  f"{e['ent'] / e['quer']:9.1f} {e['ellipse']:9.1f} deg")
+            tabellenzeile(tag, e, p, z)
             d = p[:, :2] - p[:, :2].mean(axis=0)
             lim = 1.3 * np.abs(np.concatenate([d[:, 0], d[:, 1], *ellipse_2sigma(d[:, 0], d[:, 1])])).max()
             erste = not axs
@@ -287,24 +258,76 @@ def blickrichtung_layer1(tmitte):
     speichern(fig, OUT, "positionsrauschen_layer1")
 
 
+def tabellenzeile(name, e, p, pos_zeilen):
+    """Kennzahlen-Zeile (Layer 1 und 2 gleich) aus den Tagmitte-Zeilen eines Tags."""
+    sx, sy, sz = (p[:, i].std(ddof=1) for i in range(3))
+    wk = np.degrees(np.arctan2(np.hypot(*p.mean(axis=0)[:2]), p.mean(axis=0)[2]))
+    rep = np.mean([float(r["reproj_px"]) for r in pos_zeilen])
+    pxmm = np.mean([float(r["px_pro_mm"]) for r in pos_zeilen])
+    print(f"{name:>6} {e['n']:3d} {e['dist']:8.1f} {wk:6.2f} {sx:8.4f} {sy:8.4f} {sz:8.4f} {e['quer']:8.4f} "
+          f"{e['ent']:9.4f} {e['ent'] / e['quer']:7.1f} {e['ellipse']:6.1f} {rep:7.3f} {pxmm:6.3f}")
+    return wk
+
+
+def kopf_tabelle():
+    print("tag      n  |p| mm  Strahl  sx_mm    sy_mm    sz_mm    quer_mm  entl_mm   Verh.  Ell-rad  reproj  px/mm")
+
+
+def positionsrauschen_layer2(tmitte):
+    """Layer 2: ein Streupanel (Tag der stationaeren Serie) im Stil eines Layer-1-Panels, Legende rechts."""
+    z = [r for r in tmitte if r["layer"] == "2"]
+    tags = sorted({r["tag_id"] for r in z})
+    assert len(tags) == 1, tags
+    tag = tags[0]
+    p = np.array([[float(r[k]) for k in ("x_mm", "y_mm", "z_mm")] for r in z])
+    e = zerlegung(p)
+    print("\n== Positionsrauschen Layer 2: entlang/quer zur Blickrichtung (mm) ==")
+    kopf_tabelle()
+    wk = tabellenzeile(f"{tag}", e, p, z)
+    m = p.mean(axis=0)
+    if wk < 3:
+        print(f"HINWEIS: Strahlwinkel {wk:.2f} Grad < 3 Grad, |(px,py)| = {np.hypot(*m[:2]):.2f} mm von |p| = "
+              f"{e['dist']:.1f} mm: die projizierte Blickrichtung ist kurz/schlecht bestimmt.")
+    d = p[:, :2] - m[:2]
+    sig_max = max(p[:, i].std(ddof=1) for i in range(3))
+    mikro = sig_max < 0.1
+    einheit, f = ("µm", 1000.0) if mikro else ("mm", 1.0)
+    print(f"  Einheit: {einheit} (groesste Std {sig_max:.4f} mm)")
+    d = d * f
+    lim = 1.3 * np.abs(np.concatenate([d[:, 0], d[:, 1], *ellipse_2sigma(d[:, 0], d[:, 1])])).max()
+
+    # gleiche Panelgroesse wie in positionsrauschen_layer1; halbe Textbreite, Panel links, Legende rechts
+    b = TEXTBREITE_IN
+    rand_l, rand_r, luecke = 0.55, 0.05, 0.40
+    seite = (b - rand_l - rand_r - 3 * luecke) / 4
+    titel, fuss = 0.25, 0.95
+    h = titel + seite + fuss
+    fig = plt.figure(figsize=(b, h))
+    ax = fig.add_axes([rand_l / b, fuss / h, seite / b, seite / h])
+    streupanel(ax, d[:, 0], d[:, 1], 2, lim, label="2σ-Ellipse")
+    r = m[:2] / np.linalg.norm(m[:2])
+    ax.plot([-2 * lim * r[0], 2 * lim * r[0]], [-2 * lim * r[1], 2 * lim * r[1]], color=GRAU, lw=0.8,
+            zorder=2, label="Blickrichtung (projiziert)")
+    ax.set_xlim(-lim, lim)
+    ax.set_ylim(-lim, lim)
+    ax.set_title(f"Tag {tag} (80 mm)")
+    ax.locator_params(nbins=3)
+    ax.set_xlabel(f"Δx in {einheit}")
+    ax.set_ylabel(f"Δy in {einheit}")
+    q, en = (zwei_stellen(v * f) for v in (e["quer"], e["ent"]))
+    ax.text(0.5, -0.55, f"quer: {q} {einheit}\nentlang: {en} {einheit}",
+            transform=ax.transAxes, ha="center", va="top", fontsize=10, linespacing=1.3)
+    x_leg = (rand_l + seite + 0.6) / b
+    fig.legend(*ax.get_legend_handles_labels(), loc="center left", bbox_to_anchor=(x_leg, (fuss + seite / 2) / h),
+               fontsize=10, handlelength=2.0, labelspacing=0.6)
+    print(f"Figurgroesse: {b * 72.27:.1f} x {h * 72.27:.1f} pt")
+    speichern(fig, OUT, "positionsrauschen_layer2")
+
+
 def positionsrauschen_einzeln(pos):
     tmitte = [r for r in pos if r["art"] == "tagmitte"]
-
-    def reihe(sel):
-        return tuple(np.array([float(r[k]) for r in sel]) for k in ("x_mm", "y_mm", "z_mm"))
-
     blickrichtung_layer1(tmitte)
-
-    z2 = [r for r in tmitte if r["layer"] == "2"]
-    tags = sorted({r["tag_id"] for r in z2})
-    print(f"\n== Streuung Layer 2 (Tag {', '.join(tags)}, Abweichung vom Mittel je Stellung) ==")
-    g = [(f"Stellung {st.split('_')[-1]}", *reihe([r for r in z2 if r["gruppe"] == st]))
-         for st in sorted({r["gruppe"] for r in z2})]
-    alle = max(max(a.std(ddof=1) for a in (x, y, z)) for _, x, y, z in g)
-    mikro = alle < 0.1
-    print(f"  Einheit: {'µm' if mikro else 'mm'} (groesste Std {alle:.4f} mm)")
-    streuungsfiguren(g, 2, "µm" if mikro else "mm", 1000.0 if mikro else 1.0,
-                     "positionsrauschen_layer2", 1 if mikro else 2, 0.34)
+    positionsrauschen_layer2(tmitte)
 
 
 def main():
