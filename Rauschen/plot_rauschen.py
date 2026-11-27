@@ -240,40 +240,50 @@ def blickrichtung_layer1(tmitte):
     tags = ("1", "3", "583", "584", "585", "586")
     print("\n== Positionsrauschen Layer 1: entlang/quer zur Blickrichtung (mm) ==")
     print("tag   n  |p| in mm  Winkel_Achse  s_quer  s_entlang  Verhaeltnis  Ellipse-vs-radial")
-    # Feste Geometrie in Zoll (quadratische Panels, Texte und Legende ausserhalb der Achsen)
-    b, h = TEXTBREITE_IN, 2.3
+    # Feste Geometrie in Zoll: 4 Spalten x 2 Zeilen, Schrift in Endgroesse (11 pt Titel/Achsen, 10 pt Rest)
+    b = TEXTBREITE_IN
+    rand_l, rand_r, luecke = 0.55, 0.05, 0.40
+    seite = (b - rand_l - rand_r - 3 * luecke) / 4
+    kopf, titel, fuss, zwischen = 0.20, 0.42, 0.95, 0.06  # Zeilenueberschrift, Titel, Ticks+Achsenbeschr.+Werte
+    zeile_h = kopf + titel + seite + fuss
+    h = 2 * zeile_h + zwischen
     fig = plt.figure(figsize=(b, h))
-    rand_l, rand_r, luecke = 0.42, 0.14, 0.27
-    seite = (b - rand_l - rand_r - 5 * luecke) / 6
-    unten = 1.0
-    axs = [fig.add_axes([(rand_l + i * (seite + luecke)) / b, unten / h, seite / b, seite / h]) for i in range(6)]
-    for i, (ax, tag) in enumerate(zip(axs, tags)):
-        z = [r for r in tmitte if r["layer"] == "1" and r["tag_id"] == tag]
-        p = np.array([[float(r[k]) for k in ("x_mm", "y_mm", "z_mm")] for r in z])
-        e = zerlegung(p)
-        print(f"{tag:>4} {e['n']:3d} {e['dist']:9.0f} {e['winkel']:8.1f} deg {e['quer']:8.4f} {e['ent']:9.4f} "
-              f"{e['ent'] / e['quer']:9.1f} {e['ellipse']:9.1f} deg")
-        d = p[:, :2] - p[:, :2].mean(axis=0)
-        lim = 1.3 * np.abs(np.concatenate([d[:, 0], d[:, 1], *ellipse_2sigma(d[:, 0], d[:, 1])])).max()
-        streupanel(ax, d[:, 0], d[:, 1], 1, lim, label="2σ-Ellipse" if i == 0 else None)
-        r = p.mean(axis=0)[:2]
-        r = r / np.linalg.norm(r)
-        ax.plot([-2 * lim * r[0], 2 * lim * r[0]], [-2 * lim * r[1], 2 * lim * r[1]], color=GRAU, lw=0.8,
-                zorder=2, label="Blickrichtung (projiziert)" if i == 0 else None)
-        ax.set_xlim(-lim, lim)
-        ax.set_ylim(-lim, lim)
-        ax.set_title(f"Tag {tag}\n({80 if tag in ('1', '3') else 200} mm)", fontsize=10, linespacing=1.2)
-        ax.locator_params(nbins=3)
-        ax.tick_params(labelsize=8)
-        ax.text(0.5, -0.60, f"quer: {zwei_stellen(e['quer'])} mm\nentlang: {zwei_stellen(e['ent'])} mm",
-                transform=ax.transAxes, ha="center", va="top", fontsize=8.5, linespacing=1.3)
-    axs[0].set_xlabel("Δx in mm", fontsize=9)
-    axs[0].set_ylabel("Δy in mm", fontsize=9)
-    for tx, i0, i1 in (("ModulTags", 0, 1), ("WorldTags", 2, 5)):
-        mitte = (axs[i0].get_position().x0 + axs[i1].get_position().x1) / 2
-        fig.text(mitte, (h - 0.08) / h, tx, ha="center", va="center", fontsize=9, color=GRAU)
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncols=2, fontsize=9,
-               bbox_to_anchor=(0.5, 0.0))
+    zeilen = (("ModulTags", ("1", "3")), ("WorldTags", ("583", "584", "585", "586")))
+    axs = []
+    for zi, (name, tags) in enumerate(zeilen):
+        unten = h - (zi + 1) * zeile_h - zi * zwischen + fuss
+        fig.text(0.02 / b, (unten + seite + titel + kopf / 2) / h, name, ha="left", va="center", fontsize=10,
+                 color=GRAU)
+        for ci, tag in enumerate(tags):
+            ax = fig.add_axes([(rand_l + ci * (seite + luecke)) / b, unten / h, seite / b, seite / h])
+            z = [r for r in tmitte if r["layer"] == "1" and r["tag_id"] == tag]
+            p = np.array([[float(r[k]) for k in ("x_mm", "y_mm", "z_mm")] for r in z])
+            e = zerlegung(p)
+            print(f"{tag:>4} {e['n']:3d} {e['dist']:9.0f} {e['winkel']:8.1f} deg {e['quer']:8.4f} {e['ent']:9.4f} "
+                  f"{e['ent'] / e['quer']:9.1f} {e['ellipse']:9.1f} deg")
+            d = p[:, :2] - p[:, :2].mean(axis=0)
+            lim = 1.3 * np.abs(np.concatenate([d[:, 0], d[:, 1], *ellipse_2sigma(d[:, 0], d[:, 1])])).max()
+            erste = not axs
+            streupanel(ax, d[:, 0], d[:, 1], 1, lim, label="2σ-Ellipse" if erste else None)
+            r = p.mean(axis=0)[:2]
+            r = r / np.linalg.norm(r)
+            ax.plot([-2 * lim * r[0], 2 * lim * r[0]], [-2 * lim * r[1], 2 * lim * r[1]], color=GRAU, lw=0.8,
+                    zorder=2, label="Blickrichtung (projiziert)" if erste else None)
+            ax.set_xlim(-lim, lim)
+            ax.set_ylim(-lim, lim)
+            ax.set_title(f"Tag {tag}\n({80 if tag in ('1', '3') else 200} mm)", linespacing=1.15)
+            ax.locator_params(nbins=3)
+            ax.set_xlabel("Δx in mm")
+            if ci == 0:
+                ax.set_ylabel("Δy in mm")
+            ax.text(0.5, -0.55, f"quer: {zwei_stellen(e['quer'])} mm\nentlang: {zwei_stellen(e['ent'])} mm",
+                    transform=ax.transAxes, ha="center", va="top", fontsize=10, linespacing=1.3)
+            axs.append(ax)
+    x_leg = (rand_l + 2 * (seite + luecke) + 0.15) / b
+    y_leg = (h - kopf - titel - seite / 2) / h
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="center left", bbox_to_anchor=(x_leg, y_leg),
+               fontsize=10, handlelength=2.0, labelspacing=0.6)
+    print(f"Figurgroesse: {b * 72.27:.1f} x {h * 72.27:.1f} pt")
     speichern(fig, OUT, "positionsrauschen_layer1")
 
 
