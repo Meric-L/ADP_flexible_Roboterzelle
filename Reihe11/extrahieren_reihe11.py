@@ -6,6 +6,9 @@ Verschiedene Messungen: Je (Pose, Layer) zaehlt ein Versuch nur als neue Messung
 noch nicht in einem zeitlich frueheren Versuch derselben Pose und desselben Layers vorkam.
 Schluessel Layer 2 = Tischpose (x, y, Quaternion) bitgleich; Layer 1 = Tischpose und Basispose bitgleich.
 Versuch 41 (Metadaten von Pose 4) wird ausgeklammert.
+Tischlage relativ zur Roboterbasis: T_Basis_Tisch = inv(baseInWorld) * table.pose (rel_*-Spalten, Hauptgroesse der Auswertung).
+Pose 3 (pose1_v001-010), Layer 2: Tisch nach Versuch 8 (11:20:48) angestossen; Versuche 9 und 10 (Dateien 010 und 009, spaeter
+gespeichert) sind Lage "3b", Versuche 6-8 und Layer 1 (Versuche 1-5) Lage "3a". Rohwerte bleiben unveraendert.
 """
 import argparse
 import csv
@@ -27,9 +30,11 @@ ORDNER = {  # Ordner -> (laufende Nummer in zeitlicher Reihenfolge, Beschriftung
     "pose5_v041-050": ("7", "7"),
 }
 AUSGEKLAMMERT = {41}
+ANGESTOSSEN_ORDNER, ANGESTOSSEN_NACH = "pose1_v001-010", "2026-11-27T11:20:48"  # danach (Layer 2) Lage 3b
 LAYER = {"coarse": 1, "precise": 2}
 SPALTEN = ["pose", "pose_label", "ordner", "datei", "versuch", "gespeichert", "layer", "frame_timestamp",
            "tisch_x_m", "tisch_y_m", "tisch_yaw_deg", "basis_x_m", "basis_y_m", "basis_yaw_deg",
+           "rel_x_m", "rel_y_m", "rel_yaw_deg",
            "hebel_mm", "messung_nr", "neue_messung"]
 
 
@@ -60,21 +65,29 @@ def main():
             px = b["position"][0] + math.cos(psi) * pb[0] - math.sin(psi) * pb[1]
             py = b["position"][1] + math.sin(psi) * pb[0] + math.cos(psi) * pb[1]
             hebel = 1000 * math.hypot(px - t["position"][0], py - t["position"][1])
+            dx, dy = t["position"][0] - b["position"][0], t["position"][1] - b["position"][1]
+            rel_yaw = (yaw(t["orientation"]) - yaw(b["orientation"]) + 180) % 360 - 180
+            lage = label
+            if ordner == ANGESTOSSEN_ORDNER and layer == 2:
+                lage = "3b" if d["gespeichert"] > ANGESTOSSEN_NACH else "3a"
+            elif ordner == ANGESTOSSEN_ORDNER:
+                lage = "3a"
             schluessel = (tuple(t["position"][:2]), tuple(t["orientation"]))
             if layer == 1:
                 schluessel += (tuple(b["position"][:2]), tuple(b["orientation"]))
             eintraege.append((d["gespeichert"], schluessel, dict(
-                pose=pose, pose_label=label.replace("\n", " "), ordner=ordner, datei=pfad.name, versuch=d["versuch"],
+                pose=pose, pose_label=lage, ordner=ordner, datei=pfad.name, versuch=d["versuch"],
                 gespeichert=d["gespeichert"], layer=layer, frame_timestamp=d["pi"]["frame_timestamp"],
                 tisch_x_m=t["position"][0], tisch_y_m=t["position"][1], tisch_yaw_deg=yaw(t["orientation"]),
                 basis_x_m=b["position"][0], basis_y_m=b["position"][1], basis_yaw_deg=yaw(b["orientation"]),
-                hebel_mm=hebel)))
+                rel_x_m=math.cos(psi) * dx + math.sin(psi) * dy, rel_y_m=-math.sin(psi) * dx + math.cos(psi) * dy,
+                rel_yaw_deg=rel_yaw, hebel_mm=hebel)))
             quellen.append(dict(datei=str(pfad.relative_to(wurzel)), bytes=len(roh),
                                 sha256=hashlib.sha256(roh).hexdigest()))
         eintraege.sort(key=lambda e: e[0])
-        bekannt = {1: {}, 2: {}}
+        bekannt = {}
         for _, schl, z in eintraege:
-            k = bekannt[z["layer"]]
+            k = bekannt.setdefault((z["layer"], z["pose_label"]), {})
             z["neue_messung"] = int(schl not in k)
             z["messung_nr"] = k.setdefault(schl, len(k) + 1)
             zeilen.append(z)
@@ -90,7 +103,7 @@ def main():
     print(len(zeilen), "Versuche")
     for ordner, (pose, _) in ORDNER.items():
         for layer in (1, 2):
-            zz = [z for z in zeilen if z["pose"] == pose and z["layer"] == layer]
+            zz = [z for z in zeilen if z["pose"] == pose and z["layer"] == layer]  # 3a/3b gemeinsam
             print(f"  Pose {pose} L{layer}: {len(zz)} Versuche, {sum(z['neue_messung'] for z in zz)} verschiedene Messungen")
 
 

@@ -12,8 +12,16 @@ Kette: `extrahieren_reihe11.py` -> `csv/reihe11_lage.csv`, `csv/reihe11_quellen.
 alten Zaehlung entsprechen: R10-1 = 1, R10-1 180 Grad = 2, Pose 1 = 3, Pose 2 = 4, Pose 3 = 5, Pose 4 = 6, Pose 5 = 7.
 
 ## Annahmen und Regeln
+- **Hauptgroesse = Tischlage relativ zur Roboterbasis:** `T_Basis_Tisch = inv(baseInWorld) * table.pose` (x, y in mm, Yaw in Grad, beides aus derselben
+  Versuchs-JSON; CSV-Spalten `rel_x_m`, `rel_y_m`, `rel_yaw_deg`). Fuer die Ablage zaehlt nur diese Relativlage: In Layer 2 steckt in der Welt-Tischpose die
+  Verankerung der Basis, die sich zwischen Layer-2-Laeufen aendert, bei der Ablage aber herausfaellt; in Layer 1 stammen Tisch und Basis aus demselben Scan und
+  heben sich teilweise auf (Korrelation 0,67). Plot und Tabelle zeigen die Streuung dieser Basis-KS-Lage. Die Weltrahmen-Streuung (`wsx*`, `wsy*`, `wsw*`)
+  steht nur in `modullage_kennzahlen.csv`; die Korrelationstabelle (Tisch/Basis) bleibt im Weltrahmen.
+- **Pose 3 geteilt (3a/3b):** Tisch nach Versuch 8 beim Ausmessen angestossen (ca. 10 mm, 2,5 Grad; Angabe des Anwenders vom 28.11.2026), Versuche 9-10
+  (Dateien `versuch_010`, `versuch_009`, gespeichert nach 11:20:48) als eigene Tischlage 3b, Versuche 6-8 als 3a. Ablagefehler aller fuenf Versuche unveraendert
+  7,2-7,4 mm. Layer 1 (Versuche 1-5) liegt vor dem Anstossen und gehoert zu 3a; 3b hat keine Layer-1-Werte. Rohwerte unveraendert; getrennte Balken 3a/3b.
 - Felder: Tischlage `client.table.pose` (x, y [m], Yaw aus Quaternion), Basis `client.baseInWorld`, Layer aus `client.table.precision`
-  (`coarse` = Layer 1, `precise` = Layer 2). Weltkoordinaten.
+  (`coarse` = Layer 1, `precise` = Layer 2). Weltkoordinaten (Auswertung in Basis-KS, siehe oben).
 - Versuch 41 ausgeklammert (siehe README der Rohdaten). Laserdateien nicht verwendet. Pose 5 Layer 1 hat daher nur 4 Versuche.
 - **Verschiedene Messungen:** Je Pose und Layer gilt ein Versuch nur dann als neue Messung, wenn sein Schluessel nicht schon in einem zeitlich
   frueheren Versuch derselben Pose und Layers vorkam. Schluessel Layer 2 = Tischpose (x, y, Quaternion), Layer 1 = Tischpose und Basispose,
@@ -32,7 +40,7 @@ alten Zaehlung entsprechen: R10-1 = 1, R10-1 180 Grad = 2, Pose 1 = 3, Pose 2 = 
 - **Hebel:** Platzierpunkt (Tischmitte, `place.source = centre`) aus `plan.placeInBase` ueber die Basispose in Weltkoordinaten, Abstand zum
   gemessenen Tisch-Ursprung, 378,7 mm (in allen Versuchen gleich). Yaw-Wirkung auf den Platzierpunkt = sigma_Yaw (rad) * Hebel, Spalte `sw_mm*`
   in `modullage_kennzahlen.csv`. Annahme: Tisch-Ursprung = Ursprung der Tischpose; Platzierpunkt liegt in der Tischebene.
-- Abbildung: (a) radiale Streuung sqrt(sigma_x^2 + sigma_y^2) der Tischposition, (b) sigma des Tisch-Yaw; lineare Achse.
+- Abbildung: (a) radiale Streuung sqrt(sigma_x^2 + sigma_y^2) der Tischposition im Basis-KS, (b) sigma des Tisch-Yaw im Basis-KS; Posen 1, 2, 3a, 3b, 4-7; lineare Achse.
 
 ## Ausfuehren
 ```

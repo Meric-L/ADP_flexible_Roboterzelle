@@ -1,4 +1,7 @@
-"""Modullage (Teil 1 der Use-Case-Auswertung): Streuung der gemessenen Tischlage je Pose und Layer.
+"""Modullage (Teil 1 der Use-Case-Auswertung): Streuung der Tischlage in Roboterbasis-Koordinaten je Pose und Layer.
+
+Hauptgroesse: T_Basis_Tisch = inv(baseInWorld) * table.pose (rel_*-Spalten); die Weltrahmen-Streuung (w*) steht nur im CSV.
+Pose 3 ist in 3a (Versuche 1-8) und 3b (Versuche 9-10, Tisch angestossen) getrennt.
 
 Liest nur csv/reihe11_lage.csv. Es gehen nur verschiedene Messungen (neue_messung = 1) in die Streuung ein.
 Schreibt abbildungen/modullage.pdf, tabellen/modullage.tex und tabellen/modullage_kennzahlen.csv.
@@ -19,7 +22,7 @@ from plotstil import LAYER_FARBE, LAYER_NAME, LAYER_RAND, figur, speichern  # no
 import matplotlib.pyplot as plt  # noqa: E402
 
 CSV = HIER / "csv"
-POSEN = [(str(i), str(i)) for i in range(1, 8)]
+POSEN = [(l, l) for l in ("1", "2", "3a", "3b", "4", "5", "6", "7")]
 
 
 def lesen(pfad):
@@ -54,19 +57,23 @@ def main():
     erg, pool = [], {"tx": [], "ty": [], "tw": [], "bx": [], "by": [], "bw": []}
     for pose, label in POSEN:
         e = dict(pose=pose, label=label,
-                 ordner=next(r["ordner"] for r in rows if r["pose"] == pose))
+                 ordner=next(r["ordner"] for r in rows if r["pose_label"] == pose))
         for layer in (1, 2):
-            z = [r for r in rows if r["pose"] == pose and int(r["layer"]) == layer and r["neue_messung"] == "1"]
-            alle = [r for r in rows if r["pose"] == pose and int(r["layer"]) == layer]
+            z = [r for r in rows if r["pose_label"] == pose and int(r["layer"]) == layer and r["neue_messung"] == "1"]
+            alle = [r for r in rows if r["pose_label"] == pose and int(r["layer"]) == layer]
             col = lambda k: [float(r[k]) for r in z]
-            tx, ty = abw(col("tisch_x_m")) * 1000, abw(col("tisch_y_m")) * 1000
-            tw = abw_winkel(col("tisch_yaw_deg"))
+            wx, wy = abw(col("tisch_x_m")) * 1000, abw(col("tisch_y_m")) * 1000
+            ww = abw_winkel(col("tisch_yaw_deg"))
+            e[f"wsx{layer}"], e[f"wsy{layer}"], e[f"wsw{layer}"] = sd(wx), sd(wy), sd(ww)
+            tx, ty = abw(col("rel_x_m")) * 1000, abw(col("rel_y_m")) * 1000
+            tw = abw_winkel(col("rel_yaw_deg"))
             e[f"n_ver{layer}"], e[f"n{layer}"] = len(alle), len(z)
             e[f"sx{layer}"], e[f"sy{layer}"], e[f"sw{layer}"] = sd(tx), sd(ty), sd(tw)
             e[f"sr{layer}"] = math.hypot(e[f"sx{layer}"], e[f"sy{layer}"])
             e[f"hebel{layer}"] = float(np.mean(col("hebel_mm")))
             e[f"sw_mm{layer}"] = math.radians(e[f"sw{layer}"]) * e[f"hebel{layer}"]
-            if layer == 1:
+            if layer == 1 and z:
+                tx, ty, tw = wx, wy, ww  # Korrelation Tisch/Basis im Weltrahmen (gleiche Aufnahme)
                 bx, by = abw(col("basis_x_m")) * 1000, abw(col("basis_y_m")) * 1000
                 bw = abw_winkel(col("basis_yaw_deg"))
                 e["bsx"], e["bsy"], e["bsw"] = sd(bx), sd(by), sd(bw)
@@ -84,7 +91,7 @@ def main():
     tab = HIER / "tabellen"
     tab.mkdir(exist_ok=True)
     felder = ["pose", "n_ver1", "n1", "sx1", "sy1", "sr1", "sw1", "sw_mm1", "bsx", "bsy", "bsw", "rx", "ry", "rw",
-              "n_ver2", "n2", "sx2", "sy2", "sr2", "sw2", "sw_mm2", "hebel1", "hebel2"]
+              "n_ver2", "n2", "sx2", "sy2", "sr2", "sw2", "sw_mm2", "wsx1", "wsy1", "wsw1", "wsx2", "wsy2", "wsw2", "hebel1", "hebel2"]
     with open(tab / "modullage_kennzahlen.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, felder, extrasaction="ignore")
         w.writeheader()
@@ -104,7 +111,7 @@ def main():
           r" & \multicolumn{3}{c}{Basis Layer 1: $\sigma$} & \multicolumn{3}{c}{Korrelation Tisch/Basis $\rho$} \\",
           r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}",
           r"Pose & $x$ [mm] & $y$ [mm] & $\psi$ [$^\circ$] & $x$ & $y$ & $\psi$ \\", r"\midrule"]
-    for e in erg + [g]:
+    for e in [e for e in erg if e["n1"]] + [g]:
         if e is g:
             L.append(r"\midrule")
         L.append(f"{e['pose']} & {komma(e['bsx'])} & {komma(e['bsy'])} & "
