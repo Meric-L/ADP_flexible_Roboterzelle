@@ -190,13 +190,26 @@ def abb_raum(raum):
             f = {"1": 0.25, "2": 0.75, "6": 0.78, "7": 0.22}.get(r["name"], 0.5)  # ueberlappende Posen versetzt beschriften
             m = p[0] + f * (p[1] - p[0]) + 0.5 * (p[3] - p[0])
             ax.text(m[0], m[1], r["name"], ha="center", va="center", fontsize=9, zorder=4)
+    rob = next((float(r["x_mm"]), float(r["y_mm"])) for r in raum if r["typ"] == "roboter")
+    for r in raum:  # Ablagemittelpunkt (Kreuz) und Modul-Tag 3 (Quadrat) je Lage, Linien zur Roboterbasis
+        if r["typ"] not in ("ablageziel", "modultag"):
+            continue
+        x, y = float(r["x_mm"]), float(r["y_mm"])
+        if r["typ"] == "ablageziel":
+            ax.plot([x, rob[0]], [y, rob[1]], color=KOMP_RAND["Backend"], lw=0.7, zorder=4)
+            ax.plot(x, y, "+", ms=6, mew=1.0, color="black", zorder=6)
+        else:
+            ax.plot([x, rob[0]], [y, rob[1]], color=KOMP_FARBE["Frontend"], lw=0.7, ls=(0, (5, 2.5)), zorder=4)
+            ax.plot(x, y, "s", ms=3.5, color=KOMP_FARBE["Frontend"], markeredgecolor=KOMP_RAND["Frontend"], mew=0.4, zorder=6)
     ax.set_xlabel("x in mm (Welt)")
     ax.set_ylabel("y in mm (Welt)")
     ax.set_xlim(-250, 1850)
     ax.set_ylim(-250, 2250)
     h = [Patch(facecolor=LAYER_PASTELL[2], edgecolor=LAYER_RAND[2], label="Tisch (Layer 2)"),
-         Patch(facecolor=KOMP_FARBE["Backend"], edgecolor=KOMP_RAND["Backend"], label="Welt-Tag")]
-    ax.legend(handles=h, frameon=True, loc="upper center", ncols=2, fontsize=8)
+         Patch(facecolor=KOMP_FARBE["Backend"], edgecolor=KOMP_RAND["Backend"], label="Welt-Tag"),
+         Line2D([], [], color=KOMP_RAND["Backend"], lw=0.7, marker="+", mec="black", label="Ablagepunkt → Roboterbasis"),
+         Line2D([], [], color=KOMP_FARBE["Frontend"], lw=0.7, ls=(0, (5, 2.5)), marker="s", ms=3.5, label="Tag → Roboterbasis")]
+    ax.legend(handles=h, frameon=True, loc="upper center", ncols=2, fontsize=7)
     speichern(fig, HIER / "abbildungen", "raumskizze")
 
 

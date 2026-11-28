@@ -39,7 +39,8 @@ SPALTEN = ["pose", "pose_label", "ordner", "datei", "versuch", "gespeichert", "l
            "rel_x_m", "rel_y_m", "rel_yaw_deg",
            "hebel_mm", "messung_nr", "neue_messung"]
 SPALTEN_ABLAGE = ["pose", "pose_label", "ordner", "datei", "versuch", "gespeichert", "layer",
-                  "dx_mm", "dy_mm", "dtheta_deg", "r_mm", "rel_yaw_deg"]
+                  "dx_mm", "dy_mm", "dtheta_deg", "r_mm", "rel_yaw_deg", "tisch_yaw_deg",
+                  "basis_x_mm", "basis_y_mm", "ziel_x_mm", "ziel_y_mm", "tag_x_mm", "tag_y_mm"]
 TAGMAP = HIER.parent / "Rauschen/systemcode_3165885/config/tagmap.json"
 KAMERAPOSE = HIER.parent / "Rauschen/csv/kamerapose_layer1.csv"
 WELTTAGS = (583, 584, 585, 586)
@@ -75,6 +76,11 @@ def raum(zeilen, quellen, wurzel):
                         yaw_deg=math.degrees(math.atan2(sum(math.sin(math.radians(z["tisch_yaw_deg"])) for z in zz),
                                                         sum(math.cos(math.radians(z["tisch_yaw_deg"])) for z in zz))),
                         breite_mm=1000 * gr[0], tiefe_mm=1000 * gr[1]))
+    for lage in ("1", "2", "3a", "4", "5", "6", "7"):  # Ablagemittelpunkt und Modul-Tag 3 je Lage (Mittel Layer 2, Welt)
+        zz = [z for z in l2 if z["pose_label"] == lage]
+        for typ, k in (("ablageziel", "ziel"), ("modultag", "tag")):
+            out.append(dict(typ=typ, name=lage, n=len(zz), x_mm=sum(z[k + "_x_mm"] for z in zz) / len(zz),
+                            y_mm=sum(z[k + "_y_mm"] for z in zz) / len(zz)))
     with open(HIER / "csv/reihe11_raum.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, ["typ", "name", "n", "x_mm", "y_mm", "yaw_deg", "breite_mm", "tiefe_mm"])
         w.writeheader()
@@ -107,6 +113,7 @@ def main():
             pb, psi = c["plan"]["placeInBase"], math.radians(yaw(b["orientation"]))
             px = b["position"][0] + math.cos(psi) * pb[0] - math.sin(psi) * pb[1]
             py = b["position"][1] + math.sin(psi) * pb[0] + math.cos(psi) * pb[1]
+            tag3 = next(x for x in c["tagPositions"] if x["tagId"] == 3)["position"]  # Modul-Tag des Tisches, gemessen (Welt)
             hebel = 1000 * math.hypot(px - t["position"][0], py - t["position"][1])
             dx, dy = t["position"][0] - b["position"][0], t["position"][1] - b["position"][1]
             rel_yaw = (yaw(t["orientation"]) - yaw(b["orientation"]) + 180) % 360 - 180
@@ -125,6 +132,8 @@ def main():
                 basis_x_m=b["position"][0], basis_y_m=b["position"][1], basis_yaw_deg=yaw(b["orientation"]),
                 rel_x_m=math.cos(psi) * dx + math.sin(psi) * dy, rel_y_m=-math.sin(psi) * dx + math.cos(psi) * dy,
                 rel_yaw_deg=rel_yaw, hebel_mm=hebel,
+                basis_x_mm=1000 * b["position"][0], basis_y_mm=1000 * b["position"][1], ziel_x_mm=1000 * px, ziel_y_mm=1000 * py,
+                tag_x_mm=1000 * tag3[0], tag_y_mm=1000 * tag3[1],
                 dx_mm=d["messung"]["dx_mm"], dy_mm=d["messung"]["dy_mm"], dtheta_deg=d["messung"]["dtheta_deg"],
                 r_mm=d["messung"]["r_mm"], tisch_gr_mm=c["place"]["measurement"]["size"])))
             quellen.append(dict(datei=str(pfad.relative_to(wurzel)), bytes=len(roh),

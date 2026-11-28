@@ -32,12 +32,55 @@ MARKER8 = ["o", "s", "^", "v", "D", "P", "X", "*"]
 
 def lesen():
     with open(HIER / "csv/reihe11_ablage.csv", newline="", encoding="utf-8") as f:
-        return [dict(r, layer=int(r["layer"]), dx=float(r["dx_mm"]), dy=float(r["dy_mm"]), yaw=float(r["rel_yaw_deg"]))
+        return [dict(r, layer=int(r["layer"]), dx=float(r["dx_mm"]), dy=float(r["dy_mm"]), yaw=float(r["rel_yaw_deg"]), dth=float(r["dtheta_deg"]),
+                         **{k: float(r[k]) for k in ("tisch_yaw_deg", "basis_x_mm", "basis_y_mm", "ziel_x_mm", "ziel_y_mm",
+                                                      "tag_x_mm", "tag_y_mm")})
                 for r in csv.DictReader(f)]
 
 
 def sel(rows, pose, layer):
     return [r for r in rows if r["pose_label"] == pose and r["layer"] == layer]
+
+
+def blatt(vx, vy, yaw_deg):
+    """Weltvektor in das Blatt-KS (= Tisch-KS) drehen."""
+    a = np.radians(yaw_deg)
+    return np.cos(a) * vx + np.sin(a) * vy, -np.sin(a) * vx + np.cos(a) * vy
+
+
+def richtungen(rows, pose, layer):
+    """Mittlere Einheitsrichtungen im Blatt-KS: Ablagepunkt -> Roboterbasis und Modul-Tag 3 -> Roboterbasis."""
+    r = sel(rows, pose, layer)
+    out = []
+    for kx, ky in (("ziel_x_mm", "ziel_y_mm"), ("tag_x_mm", "tag_y_mm")):
+        v = np.array([blatt(x["basis_x_mm"] - x[kx], x["basis_y_mm"] - x[ky], x["tisch_yaw_deg"]) for x in r])
+        v = (v / np.hypot(v[:, 0], v[:, 1])[:, None]).mean(0)
+        out.append(v / np.hypot(*v))
+    return out
+
+
+def strahlen(ax, rows, pose, zweite, lim):
+    u_ziel, u_tag = richtungen(rows, pose, 2)  # Richtungen aus den Layer-2-Versuchen (Layer 1 weicht nur um wenige Grad ab)
+    stil = dict(alpha=0.55, lw=0.9) if zweite else dict(lw=1.0)
+    for u, farbe, ls in ((u_ziel, KOMP_RAND["Backend"], (0, (1, 1.5)) if zweite else "-"),
+                         (u_tag, KOMP_FARBE["Frontend"], (0, (1, 3)) if zweite else (0, (5, 2.5)))):
+        ax.plot([0, 3 * lim * u[0]], [0, 3 * lim * u[1]], color=farbe, ls=ls, zorder=2, **stil)
+
+
+def systematik_kennzahlen(rows):
+    """Mittlerer Fehlervektor je Pose und Layer gegen die Richtung Ablagepunkt -> Roboterbasis (Blatt-KS)."""
+    print("Fehler gegen Basisrichtung (Winkel zur Richtung Ablagepunkt->Basis; radial + = von der Basis weg; tangential + = links der Richtung)")
+    for layer in (1, 2):
+        for p in POSEN:
+            r = sel(rows, p, layer)
+            if not r:
+                continue
+            e = np.array([np.mean([x["dx"] for x in r]), np.mean([x["dy"] for x in r])])
+            u = richtungen(rows, p, layer)[0]
+            ang = np.degrees(np.arctan2(u[0] * e[1] - u[1] * e[0], u @ e))
+            print(f"  L{layer} Pose {p:>2} mittl. Drehung {np.mean([x['dth'] for x in r]):6.2f} Grad")
+            print(f"  L{layer} Pose {p:>2} n={len(r)}: |e|={np.hypot(*e):5.2f} mm, Winkel {ang:7.1f} Grad, "
+                  f"radial {-(u @ e):6.2f} mm, tangential {u[0] * e[1] - u[1] * e[0]:6.2f} mm")
 
 
 def kreise(ax, kleinste=3.0, nur_ziel=False):
@@ -54,9 +97,14 @@ def abb_posen(rows, lim, layer_liste, name, ncols=3):
     axs = axs.ravel()
     for ax, (titel, posen) in zip(axs, PANELS):
         kreise(ax)
-        for p, m in zip(posen, MARKER):
+        for i, (p, m) in enumerate(zip(posen, MARKER)):
+            strahlen(ax, rows, p, i == 1, lim)
             for layer in layer_liste:
                 r = sel(rows, p, layer)
+                for x in r:  # Strich 3 mm, Drehung dtheta x 10 (positiv = gegen den Uhrzeigersinn)
+                    a = np.radians(10 * x["dth"])
+                    ax.plot([x["dx"] - 1.5 * np.cos(a), x["dx"] + 1.5 * np.cos(a)],
+                            [x["dy"] - 1.5 * np.sin(a), x["dy"] + 1.5 * np.sin(a)], color=LAYER_RAND[layer], lw=0.9, zorder=4)
                 ax.scatter([x["dx"] for x in r], [x["dy"] for x in r], marker=m, s=22, color=LAYER_FARBE[layer],
                            edgecolor=LAYER_RAND[layer], linewidth=0.5, alpha=0.85, zorder=3)
         ax.set_xlim(-lim, lim)
@@ -78,8 +126,12 @@ def abb_posen(rows, lim, layer_liste, name, ncols=3):
           Line2D([], [], marker="^", ls="", color="white", markeredgecolor="black", label="Dreieck: zweite Pose im Feld"),
           Line2D([], [], color=GRAU, lw=0.5, label="3 mm (A3)"),
           Line2D([], [], color=GRAU, lw=0.5, ls="--", label="10 mm (Greiferlimit)"),
-          Line2D([], [], marker="+", ls="", color="black", label="Soll")]
-    leg.legend(handles=h, frameon=True, loc="center", fontsize=8)
+          Line2D([], [], marker="+", ls="", color="black", label="Soll"),
+          Line2D([], [], color=KOMP_RAND["Backend"], lw=1.0, label="Richtung Ablagepunkt → Roboterbasis"),
+          Line2D([], [], color=KOMP_FARBE["Frontend"], lw=1.0, ls=(0, (5, 2.5)), label="Richtung Tag → Roboterbasis"),
+          Line2D([], [], color="black", lw=0.9, label="Strich: Drehung Δθ, 10-fach überhöht"),
+          Line2D([], [], color=GRAU, lw=0.9, ls=(0, (1, 2)), label="zweite Pose: gepunktet, heller")]
+    leg.legend(handles=h, frameon=True, loc="center", fontsize=7.5)
     speichern(fig, HIER / "abbildungen", name)
 
 
@@ -137,6 +189,7 @@ def main():
     abb_posen(rows, 28, (1, 2), "ablage_posen")
     abb_posen(rows, 12, (2,), "ablage_posen_layer2")
     abb_systematik(rows)
+    systematik_kennzahlen(rows)
 
 
 if __name__ == "__main__":
