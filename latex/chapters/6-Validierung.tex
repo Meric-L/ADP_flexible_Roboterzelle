@@ -589,6 +589,11 @@ Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt da
 %   als die Wiederholgenauigkeit: die Vorpose zählt. 12 Bilder, auf denen der Roboter nicht an der Zielpose stand, wurden
 %   entfernt (Regel Flansch höchstens 5 mm von der Zielpose).
 % - Wiederholgenauigkeit und Rückkehr liefen am 09.11. noch mit 640 x 480 und ohne Kalibrierung; für die Streuung unkritisch.
+% - Beide Tests fahren P über die eingelernten Gelenkwinkel an (client.target.joints). Sie zeigen, wie genau der Roboter
+%   dieselben Gelenkwinkel wieder erreicht (gleiche Richtung bzw. aus verschiedenen Richtungen), NICHT den Fehler des
+%   Kinematikmodells. Für diesen bleibt nur der Literaturwert (Kinematiktest siehe TODO unten).
+% - Rückkehr (Abbildung fig:wiederholgenauigkeit b): Kamerapunkte liegen in zwei Gruppen (etwa +1,5 und -2 mm in y),
+%   vermutlich je nach Richtung der Rückkehr: Spiel/Elastizität in den Gelenken. Flansch deutlich enger.
 % - Kinematiktest: bisherige Versuche (11.11., 13.11. mit einzelnem Tag; 26.11. mit ChArUco, Greifer hielt ein
 %   festgeschraubtes Item-Profil und verrutschte dabei) nicht sauber genug ausgeführt, werden nicht verwendet.
 %   TODO Meric: ggf. wiederholen. Aufbau: Roboter frei (nichts greifen), ChArUco-Brett fest, dieselbe Flanschpose mit
@@ -600,7 +605,7 @@ Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt da
 \begin{figure}[htbp]
     \centering
     \includegraphics{Bilder/Kapt6/wiederholgenauigkeit.pdf}
-    \caption{Wiederholgenauigkeit des Roboters beim Anfahren derselben Pose aus derselben Vorpose: Abweichung jedes Zyklus vom Mittelwert, gemessen mit der Handkamera (Brettebene, 2D) und aus der vom Roboter gemeldeten Flanschpose ($x$/$y$ der Basis). Gestrichelt der Kreis mit Radius $\mathrm{RP} = \bar{l} + 3 S_l$ nach ISO~9283, mit $\bar{l}$ als mittlerem Abstand der Zyklen vom Mittelpunkt und $S_l$ als dessen Standardabweichung ($n = 34$ Zyklen; Kamera \qty{250}{\micro\metre} in 2D, Flansch \qty{160}{\micro\metre} in 3D).}
+    \caption{Wiederholgenauigkeit des Roboters beim Anfahren derselben Gelenkstellung: Abweichung jedes Zyklus vom Mittelwert, gemessen mit der Handkamera (Brettebene, 2D) und aus der vom Roboter gemeldeten Flanschpose ($x$/$y$ der Basis). (a) immer aus derselben Vorpose ($n = 34$ Zyklen, in \si{\micro\metre}), (b) von Hand weggeführt und aus verschiedenen Punkten zurück ($n = 29$, in \si{\milli\metre}). Gestrichelt der Kreis mit Radius $\mathrm{RP} = \bar{l} + 3 S_l$ nach ISO~9283, mit $\bar{l}$ als mittlerem Abstand der Zyklen vom Mittelpunkt und $S_l$ als dessen Standardabweichung. RP Kamera/Flansch: (a) \qty{250}{\micro\metre}/\qty{160}{\micro\metre}, (b) \qty{3,3}{\milli\metre}/\qty{1,4}{\milli\metre} (Kamera 2D, Flansch 3D).}
     \label{fig:wiederholgenauigkeit}
 \end{figure}
 
