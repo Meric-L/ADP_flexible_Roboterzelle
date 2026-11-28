@@ -66,3 +66,14 @@ Skriptkette: `Reihe10/extrahieren_reihe10.py` → `Reihe10/csv/reihe10_versuche.
 Auswertung: Der Ablagefehler `messung.*` wurde online mit `use_case_eval.measure` bestimmt (Zielblatt-Marker ArUco 4x4_50, `solvePnP`) und unverändert aus den JSONs übernommen. Keine Neuberechnung.
 Handkamera-Kalibrierung: `cam_flange@2026-11-10T10:41:51Z-offline`.
 Dateiliste mit Größe und SHA-256 je JSON: `Reihe10/csv/reihe10_quellen.csv`.
+
+## Kalibrierung Handkamera (Stand 28.11.2026)
+
+Skripte: `Kalibrierung/extrahieren_kalibrierung.py` → `Kalibrierung/csv/intrinsik_bilder.csv`, `extrinsik_hoehen.csv`, `drehtest_versuche.csv`, `kalibrierung_ergebnis.csv` (+ `kalibrierung_quellen.csv` mit sha256) → `Kalibrierung/plot_kalibrierung.py` (Abbildungen) und `Kalibrierung/tabelle_kalibrierung.py` (`Kalibrierung/tabellen/kalibrierung_kennwerte.tex`).
+Code: Repo `ADP_flexible_Roboterzelle`, Branch `handauge-schachbrett-offline`, Commit `3165885` (`tagloc`, `use_case_eval`; Kopie unter `Kalibrierung/systemcode_3165885/`). Kalibrierung in allen JSONs `cam_flange@2026-11-10T10:41:51Z-offline` (geprüft), Ergebnisdateien `04_handauge_kalibrierung/ergebnis_calibration|ergebnis_handeye/cam_flange.json`.
+
+| Abbildung | Layer | Rohdatenordner | Versuche/Bilder | Detektor/Einstellungen |
+|---|---|---|---|---|
+| `distanzstuecke.pdf` | 2 | `01_roboter_wiederholgenauigkeit/rohdaten/2026-11-10_143616/02_rauschen` | `r_001`–`r_040` (Tiefe, Lauf 0 verworfen), `r_041`–`r_087` (seitlich x/y, Randbild `r_077`) | ChArUco 11x7 (`DICT_5X5_100`), `tagloc.boards.detect_board`, Pose IPPE+LM wie `estimate_board_pose`, Brett 274,8 mm / 11 (x), 174,7 mm / 7 (y), Marker/Feld 0,0185/0,025; Distanzstücke 19,9 / 39,8 / 59,7 mm (Messschieber); Werks-Intrinsik-Vergleich entfällt (Matrix unvollständig) |
+| `extrinsik.pdf` | 2 | wie oben | `r_001`–`r_040` | z der Brettmitte in Basis = `client.actual.flangeInBase` · `pi.hand_eye.content.poseFlangeCam` · Brettpose |
+| `drehtest.pdf` | 2 | `02_use_case_reihen/rwg_branch/reihe_900`, `reihe_902`, `reihe_904` | je `versuch_001`–`versuch_012` (JSON; PNG nicht gelesen) | Rohecken `messung.zwischenwerte.marker.0–3.eckenRohPx`, `tagloc.lens`-Entzerrung, `solvePnP` IPPE+LM mit `use_case_eval.target`, `T_Basis_Flansch` = `client.reachedFlangeInBase`, Kreisanpassung (Kåsa) in der Ebene senkrecht zur optischen Achse |

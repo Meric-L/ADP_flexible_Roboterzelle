@@ -1,0 +1,59 @@
+"""LaTeX-Tabelle der Kennwerte beider Kalibrierungen der Handkamera (booktabs, Dezimalkomma als Text).
+Liest nur die CSVs aus csv/ (erzeugt von extrahieren_kalibrierung.py), schreibt tabellen/kalibrierung_kennwerte.tex und gibt sie aus."""
+import sys
+from pathlib import Path
+
+HIER = Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER))
+from plot_kalibrierung import (lesen, rechnen_drehtest, rechnen_hoehen, rechnen_seitlich,  # noqa: E402
+                               rechnen_tiefe)
+
+OUT = HIER / "tabellen"
+MINUS = "$-$"
+
+
+def k(x, n=2, vz=False):
+    s = f"{x:+.{n}f}" if vz else f"{x:.{n}f}"
+    return s.replace(".", ",").replace("-", MINUS)
+
+
+def main():
+    erg = {(r["gruppe"], r["groesse"]): float(r["wert"]) for r in lesen("kalibrierung_ergebnis.csv")}
+    bilder, hoehen, dreh = lesen("intrinsik_bilder.csv"), lesen("extrinsik_hoehen.csv"), lesen("drehtest_versuche.csv")
+    _, ms_t, _ = rechnen_tiefe(bilder)
+    _, ms_x, rest_x = rechnen_seitlich(bilder, "x")
+    _, ms_y, rest_y = rechnen_seitlich(bilder, "y")
+    h = rechnen_hoehen(hoehen)
+    d = rechnen_drehtest(dreh)
+    n_i, n_h = int(erg[("intrinsik", "anzahl_aufnahmen")]), int(erg[("hand_auge", "anzahl_aufnahmen")])
+
+    zeilen = [
+        ["Intrinsik Handkamera", k(erg[("intrinsik", "rms_reprojektion_px")]), str(n_i),
+         "Tiefenmaßstab (Distanzstücke)", k(ms_t, 2, True) + " \\%"],
+        ["", "", "", "Seitenmaßstab $x$", k(ms_x, 2, True) + " \\%"],
+        ["", "", "", "Seitenmaßstab $y$", k(ms_y, 2, True) + " \\%"],
+        ["", "", "", "Restabweichung seitlich $x$ / $y$ (RMS)", f"{k(rest_x, 3)} / {k(rest_y, 3)} mm"],
+        None,
+        ["Extrinsik Handkamera (Hand-Auge)", k(erg[("hand_auge", "reprojektion_verfeinert_px")]), str(n_h),
+         "Position / Rotation der Kalibrierung (RMS)",
+         f"{k(erg[('hand_auge', 'rms_position_mm')])} mm / {k(erg[('hand_auge', 'rms_rotation_deg')])}°"],
+        ["", "", "", "Höhe der Distanzstücke in Roboterbasis (gemessen $-$ Soll)",
+         " / ".join(k(m - s, 2, True) for _, s, m, _ in h) + " mm"],
+    ]
+    for r in sorted(d, key=lambda r: d[r]["hoehe"]):
+        e = d[r]
+        zeilen.append(["", "", "", f"Drehtest, Abstand {k(e['hoehe'], 0)} mm: Radius Blattmitte / Kippen",
+                       f"{k(e['r'], 1)} mm / {k(e['kipp'], 1)}°"])
+    s = ["\\begin{tabular}{lrrll}", "\\toprule",
+         "Kalibrierung & Reprojektionsfehler in px & Aufnahmen & Prüfgröße & Ergebnis \\\\", "\\midrule"]
+    for z in zeilen:
+        s.append("\\midrule" if z is None else " & ".join(z) + " \\\\")
+    s += ["\\bottomrule", "\\end{tabular}"]
+    text = "\n".join(s) + "\n"
+    OUT.mkdir(exist_ok=True)
+    (OUT / "kalibrierung_kennwerte.tex").write_text(text, encoding="utf-8")
+    print(text)
+
+
+if __name__ == "__main__":
+    main()
