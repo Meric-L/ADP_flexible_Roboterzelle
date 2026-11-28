@@ -109,3 +109,14 @@ Ausgewertet wird die Tischlage relativ zur Roboterbasis (`inv(client.baseInWorld
 Versuch 75 (`r10_pose1_180grad_v075-086`, Layer 1) ausgeschlossen: Layer-1-Versuch ohne eigenen Scan der Basis (`baseInWorld` bitgleich mit dem vorangehenden Layer-2-Lauf, Tisch relativ zur Basis ca. 45 mm daneben), Regel im Extraktionsskript.
 
 Dateiliste mit Größe und SHA-256 je JSON: `Reihe11/csv/reihe11_quellen.csv`.
+
+### Reihe 11 (Ablagefehler, Raumskizze)
+
+Skriptkette: `Reihe11/extrahieren_reihe11.py` → `Reihe11/csv/reihe11_ablage.csv`, `reihe11_raum.csv`, `reihe11_quellen.csv` → `Reihe11/plot_ablage.py` → `Reihe11/abbildungen/ablage.pdf`, `drehung.pdf`, `raumskizze.pdf` + `Reihe11/tabellen/ablage.tex`.
+
+| Abbildung/Tabelle | Layer | Rohdatenordner, Versuche | Herkunft | Kalibrierung | Detektor/Einstellungen |
+|---|---|---|---|---|---|
+| `ablage.pdf`, `drehung.pdf`, `ablage.tex` | 1 und 2 | `02_use_case_reihen/main_use-case/reihe_011/`, alle 7 Posenordner, gleiche Versuche wie Modullage (ohne 41 und 75), alle Einzelversuche | Repo `ADP_flexible_Roboterzelle`, Branch `handauge-schachbrett-offline`; Commit `3165885` (Reihe 11), `ce87f94` (`r10_…`) | Handkamera `cam_flange@2026-11-10T10:41:51Z-offline` | Ablagefehler `messung.dx_mm/dy_mm/dtheta_deg/r_mm` (Blatt-KS) aus der Versuchs-JSON, Statistik ISO 5725 |
+| `raumskizze.pdf` | 1 und 2 | wie oben (Tisch- und Basislage Layer 2, Tischmaße `place.measurement.size`); Welt-Tags `Rauschen/systemcode_3165885/config/tagmap.json`; Deckenkamera `Rauschen/csv/kamerapose_layer1.csv` (Lösung joint) | wie oben; Rauschen-Serie siehe dort | wie oben | Systemmessung, kein eigener Detektor |
+
+Posen 1 und 2 = 180°-Test (gleiche Tischposition, Tisch um 180° gedreht). Pose 3b in der Raumskizze nicht gezeichnet.

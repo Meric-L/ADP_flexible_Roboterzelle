@@ -42,8 +42,26 @@ alten Zaehlung entsprechen: R10-1 = 1, R10-1 180 Grad = 2, Pose 1 = 3, Pose 2 = 
   in `modullage_kennzahlen.csv`. Annahme: Tisch-Ursprung = Ursprung der Tischpose; Platzierpunkt liegt in der Tischebene.
 - Abbildung: (a) radiale Streuung sqrt(sigma_x^2 + sigma_y^2) der Tischposition im Basis-KS, (b) sigma des Tisch-Yaw im Basis-KS; Posen 1, 2, 3a, 3b, 4-7; lineare Achse.
 
+## Teil 2: Ablagefehler im Blatt-KS (`ablage.pdf`, `drehung.pdf`, `tabellen/ablage.tex`) und Raumskizze (`raumskizze.pdf`)
+Kette: `extrahieren_reihe11.py` -> `csv/reihe11_ablage.csv` (dx/dy/dtheta/r aus `messung.*`), `csv/reihe11_raum.csv`, `csv/reihe11_quellen.csv` -> `plot_ablage.py`.
+- Ablagefehler dx/dy liegen im Blatt-KS (Zielblatt auf dem Tisch), nicht gedreht; x und y immer getrennt. Es gehen alle verwendeten Versuche ein (nicht nur
+  "neue Messungen" wie bei der Modullage, denn jede Ablage ist eine eigene Realisierung). Gleiche Ausschluesse wie Modullage (Versuch 41, Versuch 75 ueber die Regel).
+  Pose 3 = 3a/3b wie bei der Modullage; Layer-1-Versuche von Pose 3 gehoeren zu 3a, 3b hat nur Layer 2.
+- **Posen 1 und 2 (26.11.) = 180-Grad-Test:** gleiche Tischposition, Tisch um 180 Grad gedreht; in der Tabelle mit `*` markiert.
+- Kennzahlen (ISO 5725, je Achse): Richtigkeit = Mittel mit 95-%-KI (t-Verteilung, Halbbreite t*s/sqrt(n)); Praezision = Stichproben-Std (ddof=1);
+  Genauigkeit = RMS zum Soll 0. Zeile "gesamt": Mittel/RMS ueber alle Einzelversuche des Layers (KI mit n-1 Freiheitsgraden, Posen-Cluster nicht beruecksichtigt);
+  Praezision = gepoolte Std innerhalb der Posen. Bei n = 2 bis 3 ist das KI sehr breit/unsicher.
+- Referenz +-3 mm = Anforderung A3 (gestrichelt, grau). Das KI ist je Pose und Layer eigene Stichprobe, keine Aussage ueber Pose-zu-Pose-Variation.
+- Raumskizze: Welt-Tags aus `Rauschen/systemcode_3165885/config/tagmap.json` (Soll-Lagen, 200 mm), Deckenkamera = Mittel der Loesung "joint" ueber alle
+  Laeufe/Ecken in `Rauschen/csv/kamerapose_layer1.csv` (x, y), Roboter = Mittel `baseInWorld` aller Layer-2-Versuche (x, y). Tischumriss: Tischplatte 700 x 350 mm aus
+  `client.place.measurement.size` (Katalogmodul `module-MOD-8`), Tisch-Ursprung = Ecke (der Platzierpunkt liegt bei ca. (340, 167) mm im Tisch-KS, d. h. nahe der Mitte
+  der Platte, Differenz ca. 10 mm); gelegt nach Mittel der Layer-2-Tischpose (x, y, zirkulaeres Mittel Yaw). Pose 3b ist nicht gezeichnet (Tisch ca. 10 mm / 2,5 Grad
+  gegen 3a verschoben, nur Layer 2); gezeichnet ist 3a. Posen 1/2 und 6/7 ueberlappen sich real, daher versetzt beschriftet. Die Quellen-CSV enthaelt zusaetzlich
+  die beiden Repo-Dateien (Praefix `[Repo]`).
+
 ## Ausfuehren
 ```
 python3 Reihe11/extrahieren_reihe11.py
 python3 Reihe11/plot_reihe11.py
+python3 Reihe11/plot_ablage.py
 ```

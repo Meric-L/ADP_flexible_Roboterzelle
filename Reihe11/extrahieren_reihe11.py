@@ -38,10 +38,50 @@ SPALTEN = ["pose", "pose_label", "ordner", "datei", "versuch", "gespeichert", "l
            "tisch_x_m", "tisch_y_m", "tisch_yaw_deg", "basis_x_m", "basis_y_m", "basis_yaw_deg",
            "rel_x_m", "rel_y_m", "rel_yaw_deg",
            "hebel_mm", "messung_nr", "neue_messung"]
+SPALTEN_ABLAGE = ["pose", "pose_label", "ordner", "datei", "versuch", "gespeichert", "layer",
+                  "dx_mm", "dy_mm", "dtheta_deg", "r_mm"]
+TAGMAP = HIER.parent / "Rauschen/systemcode_3165885/config/tagmap.json"
+KAMERAPOSE = HIER.parent / "Rauschen/csv/kamerapose_layer1.csv"
+WELTTAGS = (583, 584, 585, 586)
 
 
 def yaw(q):
     return math.degrees(2 * math.atan2(q[2], q[3]))
+
+
+def raum(zeilen, quellen, wurzel):
+    """csv/reihe11_raum.csv: Weltraster fuer die Raumskizze (Welt-Tags, Deckenkamera, Roboter, Tische), Millimeter."""
+    out = []
+    tm = TAGMAP.read_bytes()
+    for t in json.loads(tm)["tags"]:
+        if t["tagId"] in WELTTAGS:
+            p = t["poseInWorld"]["position"]
+            out.append(dict(typ="tag", name=str(t["tagId"]), x_mm=1000 * p[0], y_mm=1000 * p[1], breite_mm=1000 * t["sizeM"]))
+    kam = [r for r in csv.DictReader(open(KAMERAPOSE, newline="", encoding="utf-8")) if r["loeser"] == "joint"]
+    out.append(dict(typ="kamera", name="Deckenkamera", n=len(kam),
+                    x_mm=sum(float(r["x_mm"]) for r in kam) / len(kam), y_mm=sum(float(r["y_mm"]) for r in kam) / len(kam)))
+    l2 = [z for z in zeilen if z["layer"] == 2]
+    out.append(dict(typ="roboter", name="Roboter", n=len(l2),
+                    x_mm=1000 * sum(z["basis_x_m"] for z in l2) / len(l2), y_mm=1000 * sum(z["basis_y_m"] for z in l2) / len(l2),
+                    yaw_deg=math.degrees(math.atan2(sum(math.sin(math.radians(z["basis_yaw_deg"])) for z in l2),
+                                                    sum(math.cos(math.radians(z["basis_yaw_deg"])) for z in l2)))))
+    for lage in ("1", "2", "3a", "4", "5", "6", "7"):  # 3b nicht gezeichnet (README)
+        zz = [z for z in l2 if z["pose_label"] == lage]
+        if not zz:
+            continue
+        gr = zz[0]["tisch_gr_mm"]
+        out.append(dict(typ="tisch", name=lage, n=len(zz), x_mm=1000 * sum(z["tisch_x_m"] for z in zz) / len(zz),
+                        y_mm=1000 * sum(z["tisch_y_m"] for z in zz) / len(zz),
+                        yaw_deg=math.degrees(math.atan2(sum(math.sin(math.radians(z["tisch_yaw_deg"])) for z in zz),
+                                                        sum(math.cos(math.radians(z["tisch_yaw_deg"])) for z in zz))),
+                        breite_mm=1000 * gr[0], tiefe_mm=1000 * gr[1]))
+    with open(HIER / "csv/reihe11_raum.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, ["typ", "name", "n", "x_mm", "y_mm", "yaw_deg", "breite_mm", "tiefe_mm"])
+        w.writeheader()
+        w.writerows(out)
+    for p in (TAGMAP, KAMERAPOSE):  # Repo-Dateien (Pfad relativ zur Repo-Wurzel)
+        b = p.read_bytes()
+        quellen.append(dict(datei="[Repo] " + str(p.relative_to(HIER.parent)), bytes=len(b), sha256=hashlib.sha256(b).hexdigest()))
 
 
 def main():
@@ -84,7 +124,9 @@ def main():
                 tisch_x_m=t["position"][0], tisch_y_m=t["position"][1], tisch_yaw_deg=yaw(t["orientation"]),
                 basis_x_m=b["position"][0], basis_y_m=b["position"][1], basis_yaw_deg=yaw(b["orientation"]),
                 rel_x_m=math.cos(psi) * dx + math.sin(psi) * dy, rel_y_m=-math.sin(psi) * dx + math.cos(psi) * dy,
-                rel_yaw_deg=rel_yaw, hebel_mm=hebel)))
+                rel_yaw_deg=rel_yaw, hebel_mm=hebel,
+                dx_mm=d["messung"]["dx_mm"], dy_mm=d["messung"]["dy_mm"], dtheta_deg=d["messung"]["dtheta_deg"],
+                r_mm=d["messung"]["r_mm"], tisch_gr_mm=c["place"]["measurement"]["size"])))
             quellen.append(dict(datei=str(pfad.relative_to(wurzel)), bytes=len(roh),
                                 sha256=hashlib.sha256(roh).hexdigest()))
     # Regel "Basis ohne eigenen Scan" (zeitlich ueber alle Ordner)
@@ -109,9 +151,15 @@ def main():
             zeilen.append(z)
     (HIER / "csv").mkdir(exist_ok=True)
     with open(HIER / "csv/reihe11_lage.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, SPALTEN)
+        w = csv.DictWriter(f, SPALTEN, extrasaction="ignore")
         w.writeheader()
         w.writerows(zeilen)
+    # Ablagefehler im Blatt-KS (messung.dx_mm/dy_mm/dtheta_deg/r_mm), alle verwendeten Versuche (nicht nur neue Messungen)
+    with open(HIER / "csv/reihe11_ablage.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, SPALTEN_ABLAGE, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(zeilen)
+    raum(zeilen, quellen, wurzel)
     with open(HIER / "csv/reihe11_quellen.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, ["datei", "bytes", "sha256"])
         w.writeheader()
