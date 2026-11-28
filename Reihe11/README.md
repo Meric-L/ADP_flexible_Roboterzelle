@@ -6,6 +6,11 @@ gemessene Lage von Tisch und Roboterbasis, nicht der Ablagefehler.
 Kette: `extrahieren_reihe11.py` -> `csv/reihe11_lage.csv`, `csv/reihe11_quellen.csv` -> `plot_reihe11.py` -> `abbildungen/modullage.pdf`,
 `tabellen/modullage.tex`, `tabellen/modullage_kennzahlen.csv`.
 
+## Posen-Nummern (zeitlich, in Plot und Tabelle gleich)
+1 = `r10_pose1_neu_v065-074` (26.11.), 2 = `r10_pose1_180grad_v075-086` (26.11.), 3 = `pose1_v001-010`, 4 = `pose2_v011-020`,
+5 = `pose3_v021-030`, 6 = `pose4_v031-040`, 7 = `pose5_v041-050` (27.11.). Die Angaben unten zu "Pose 1/2/4/5 ..." in der
+alten Zaehlung entsprechen: R10-1 = 1, R10-1 180 Grad = 2, Pose 1 = 3, Pose 2 = 4, Pose 3 = 5, Pose 4 = 6, Pose 5 = 7.
+
 ## Annahmen und Regeln
 - Felder: Tischlage `client.table.pose` (x, y [m], Yaw aus Quaternion), Basis `client.baseInWorld`, Layer aus `client.table.precision`
   (`coarse` = Layer 1, `precise` = Layer 2). Weltkoordinaten.
@@ -14,7 +19,7 @@ Kette: `extrahieren_reihe11.py` -> `csv/reihe11_lage.csv`, `csv/reihe11_quellen.
   frueheren Versuch derselben Pose und Layers vorkam. Schluessel Layer 2 = Tischpose (x, y, Quaternion), Layer 1 = Tischpose und Basispose,
   jeweils bitgleich. Bitgleiche Lagen sind eine wiederverwendete Messung (der Zeitstempel des Fotos `frame_timestamp` ist trotzdem verschieden,
   er gehoert zum Handkamera-Foto, nicht zur Tischmessung). Die Streuung wird nur ueber verschiedene Messungen gebildet (Spalte `neue_messung`).
-  Ergebnis: Layer 2 Pose 2: Versuche 17/18 identisch (4 verschiedene); Layer 1 Pose 4: 32/33 (4), Pose 5: 43/44 (3). Alle anderen Versuche sind
+  Ergebnis: Layer 2 Pose 4 (pose2): Versuche 17/18 identisch (4 verschiedene); Layer 1 Pose 6 (pose4): 32/33 (4), Pose 7 (pose5): 43/44 (3). Alle anderen Versuche sind
   verschieden (teils nur im 5. Nachkommastellen-Bereich, z. B. Pose 4 Layer 2: 37/38/39, die als verschieden zaehlen).
 - Pose 1: Datei `versuch_009.json` traegt die Versuchsnummer 11; sortiert wird nach `gespeichert`. Die Versuche 9 und 10 liegen in Tisch/Basis
   abseits von 6-8 und erzeugen die grosse Layer-2-Streuung dieser Pose.

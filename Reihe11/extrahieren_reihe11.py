@@ -17,14 +17,14 @@ from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
 REIHE = "02_use_case_reihen/main_use-case/reihe_011"
-ORDNER = {  # Ordner -> (Pose-Kennung, Beschriftung)
-    "r10_pose1_neu_v065-074": ("R10-1", "10/1"),
-    "r10_pose1_180grad_v075-086": ("R10-1-180", "10/1\n180°"),
-    "pose1_v001-010": ("1", "1"),
-    "pose2_v011-020": ("2", "2"),
-    "pose3_v021-030": ("3", "3"),
-    "pose4_v031-040": ("4", "4"),
-    "pose5_v041-050": ("5", "5"),
+ORDNER = {  # Ordner -> (laufende Nummer in zeitlicher Reihenfolge, Beschriftung)
+    "r10_pose1_neu_v065-074": ("1", "1"),
+    "r10_pose1_180grad_v075-086": ("2", "2"),
+    "pose1_v001-010": ("3", "3"),
+    "pose2_v011-020": ("4", "4"),
+    "pose3_v021-030": ("5", "5"),
+    "pose4_v031-040": ("6", "6"),
+    "pose5_v041-050": ("7", "7"),
 }
 AUSGEKLAMMERT = {41}
 LAYER = {"coarse": 1, "precise": 2}

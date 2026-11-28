@@ -19,7 +19,7 @@ from plotstil import LAYER_FARBE, LAYER_NAME, LAYER_RAND, figur, speichern  # no
 import matplotlib.pyplot as plt  # noqa: E402
 
 CSV = HIER / "csv"
-POSEN = [("R10-1", "10/1"), ("R10-1-180", "10/1\n180°"), ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("5", "5")]
+POSEN = [(str(i), str(i)) for i in range(1, 8)]
 
 
 def lesen(pfad):
@@ -53,7 +53,8 @@ def main():
     rows = lesen(CSV / "reihe11_lage.csv")
     erg, pool = [], {"tx": [], "ty": [], "tw": [], "bx": [], "by": [], "bw": []}
     for pose, label in POSEN:
-        e = dict(pose=pose, label=label)
+        e = dict(pose=pose, label=label,
+                 ordner=next(r["ordner"] for r in rows if r["pose"] == pose))
         for layer in (1, 2):
             z = [r for r in rows if r["pose"] == pose and int(r["layer"]) == layer and r["neue_messung"] == "1"]
             alle = [r for r in rows if r["pose"] == pose and int(r["layer"]) == layer]
@@ -89,13 +90,13 @@ def main():
         w.writeheader()
         w.writerows(erg + [g])
 
-    L = [r"\begin{tabular}{lrrrrrrrrr}", r"\toprule",
-         r" & \multicolumn{4}{c}{Layer 1} & \multicolumn{4}{c}{Layer 2} & Hebel \\",
-         r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}",
-         r"Pose & $n$ & $\sigma_x$ & $\sigma_y$ & $\sigma_\psi$ & $n$ & $\sigma_x$ & $\sigma_y$ & $\sigma_\psi$ & $l$ \\",
-         r" & & [mm] & [mm] & [$^\circ$] & & [mm] & [mm] & [$^\circ$] & [mm] \\", r"\midrule"]
+    L = [r"\begin{tabular}{llrrrrrrrrr}", r"\toprule",
+         r" & & \multicolumn{4}{c}{Layer 1} & \multicolumn{4}{c}{Layer 2} & Hebel \\",
+         r"\cmidrule(lr){3-6}\cmidrule(lr){7-10}",
+         r"Pose & Ordner & $n$ & $\sigma_x$ & $\sigma_y$ & $\sigma_\psi$ & $n$ & $\sigma_x$ & $\sigma_y$ & $\sigma_\psi$ & $l$ \\",
+         r" & & & [mm] & [mm] & [$^\circ$] & & [mm] & [mm] & [$^\circ$] & [mm] \\", r"\midrule"]
     for e in erg:
-        L.append(f"{e['pose'].replace('R10-1-180', 'R10-1 (180°)')} & {e['n1']} & {komma(e['sx1'])} & {komma(e['sy1'])} & "
+        L.append(f"{e['pose']} & \\texttt{{{e['ordner'].replace('_', chr(92)+'_')}}} & {e['n1']} & {komma(e['sx1'])} & {komma(e['sy1'])} & "
                  f"{komma(e['sw1'], 2)} & {e['n2']} & {komma(e['sx2'])} & {komma(e['sy2'])} & {komma(e['sw2'], 2)} & "
                  f"{komma(e['hebel1'], 0)} \\\\")
     L += [r"\bottomrule", r"\end{tabular}", "", r"\medskip", "",
@@ -106,7 +107,7 @@ def main():
     for e in erg + [g]:
         if e is g:
             L.append(r"\midrule")
-        L.append(f"{e['pose'].replace('R10-1-180', 'R10-1 (180°)')} & {komma(e['bsx'])} & {komma(e['bsy'])} & "
+        L.append(f"{e['pose']} & {komma(e['bsx'])} & {komma(e['bsy'])} & "
                  f"{komma(e['bsw'], 2)} & {komma(e['rx'], 2)} & {komma(e['ry'], 2)} & {komma(e['rw'], 2)} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     (tab / "modullage.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
@@ -114,7 +115,7 @@ def main():
     fig, axs = figur(hoehe_anteil=0.42, ncols=2)
     x = np.arange(len(POSEN))
     bw = 0.38
-    for ax, key, yl in ((axs[0], "r", r"$\sigma$ Tischposition [mm]"), (axs[1], "w", r"$\sigma$ Tisch-Yaw [$^\circ$]")):
+    for ax, key, yl in ((axs[0], "r", r"$\sigma$ Tischposition in mm"), (axs[1], "w", r"$\sigma$ Gierwinkel in $^\circ$")):
         for layer, off in ((1, -bw / 2), (2, bw / 2)):
             if key == "r":
                 v = [e[f"sr{layer}"] for e in erg]
