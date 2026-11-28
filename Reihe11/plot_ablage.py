@@ -6,6 +6,8 @@ Kennzahlen nach ISO 5725, x und y getrennt: Richtigkeit = Mittel mit 95-%-KI (t-
 Praezision = Stichproben-Std (ddof=1), Genauigkeit = RMS zum Soll (Soll = 0).
 Zeile "gesamt" je Layer: Mittel und RMS ueber alle Einzelversuche, KI mit n-1 Freiheitsgraden,
 Praezision = gepoolte Std innerhalb der Posen (Freiheitsgrad-gewichtet).
+A3 (3 mm) ist ein 95-%-Radius: Tabelle zeigt je Zeile "im 3-mm-Kreis" (k/n mit r <= 3 mm) und je Layer R95 (empirisch/Modell) aus
+csv/reihe11_r95.csv (erzeugt von auswerten_r95.py). Die +-3-mm-Linien in ablage.pdf gelten je Achse, das Kriterium ist radial.
 """
 import csv
 import sys
@@ -109,17 +111,17 @@ def komma(x, n=1):
 
 def tabelle(rows):
     zeilen = []
-    kopf = (r"\begin{tabular}{llrrrrrrrrr}" "\n" r"\toprule" "\n"
+    kopf = (r"\begin{tabular}{llrrrrrrrrrr}" "\n" r"\toprule" "\n"
             r"Pose & Layer & $n$ & $\mu_x\pm\mathrm{KI}$ & $\mu_y\pm\mathrm{KI}$ & $\sigma_x$ & $\sigma_y$ & "
-            r"RMS$_x$ & RMS$_y$ & $\bar r$ & $\overline{\Delta\theta}$ \\" "\n"
-            r" & & & [mm] & [mm] & [mm] & [mm] & [mm] & [mm] & [mm] & [$^\circ$] \\" "\n" r"\midrule")
+            r"RMS$_x$ & RMS$_y$ & $\bar r$ & $\overline{\Delta\theta}$ & $r\le 3$\,mm \\" "\n"
+            r" & & & [mm] & [mm] & [mm] & [mm] & [mm] & [mm] & [mm] & [$^\circ$] & $k/n$ \\" "\n" r"\midrule")
     zeilen.append(kopf)
 
     def zeile(name, layer, x, y, r, th, sx=None, sy=None):
         kx, ky = kz(x, sx), kz(y, sy)
         return (f"{name} & {layer} & {kx['n']} & {komma(kx['mu'])} $\\pm$ {komma(kx['ki'])} & "
                 f"{komma(ky['mu'])} $\\pm$ {komma(ky['ki'])} & {komma(kx['sigma'])} & {komma(ky['sigma'])} & "
-                f"{komma(kx['rms'])} & {komma(ky['rms'])} & {komma(r.mean())} & {komma(th.mean(), 2)} \\\\")
+                f"{komma(kx['rms'])} & {komma(ky['rms'])} & {komma(r.mean())} & {komma(th.mean(), 2)} & {int((r <= ZIEL_MM).sum())}/{len(r)} \\\\")
 
     for i, p in enumerate(POSEN):
         ls = [l for l in (1, 2) if len(werte(rows, p, l, "dx_mm"))]
@@ -135,6 +137,13 @@ def tabelle(rows):
         sx = pooled_sd([werte(rows, p, l, "dx_mm") for p in ps])
         sy = pooled_sd([werte(rows, p, l, "dy_mm") for p in ps])
         zeilen.append(zeile("gesamt", l, a["dx_mm"], a["dy_mm"], a["r_mm"], a["dtheta_deg"], sx, sy))
+    zeilen.append(r"\midrule")
+    zeilen.append(r"\multicolumn{12}{l}{A3 als 95-\%-Radius $R_{95}$ ($\le 3$\,mm), je Layer über alle Versuche:} \\")
+    for r95 in lesen(CSV / "reihe11_r95.csv"):
+        ok = lambda f: "erfüllt" if int(r95[f]) else "nicht erfüllt"
+        zeilen.append(f"\\multicolumn{{12}}{{l}}{{Layer {r95['layer']}: $R_{{95}}$ empirisch {komma(float(r95['r95_empirisch_mm']))}\\,mm "
+                      f"({ok('a3_empirisch')}), Modell {komma(float(r95['r95_modell_mm']))}\\,mm ({ok('a3_modell')}); "
+                      f"{komma(100 * float(r95['anteil_im_kreis']), 0)}\\,\\% der Ablagen im 3-mm-Kreis}} \\\\")
     zeilen.append(r"\bottomrule" "\n" r"\end{tabular}")
     (HIER / "tabellen").mkdir(exist_ok=True)
     (HIER / "tabellen/ablage.tex").write_text("\n".join(zeilen) + "\n", encoding="utf-8")
@@ -147,7 +156,11 @@ def tabelle(rows):
             print(f"L{l} {sp}: n={k['n']} mu={k['mu']:.2f}+-{k['ki']:.2f} sigma={k['sigma']:.2f} rms={k['rms']:.2f}")
         for p in ps:
             kx, ky = kz(werte(rows, p, l, "dx_mm")), kz(werte(rows, p, l, "dy_mm"))
-            print(f"  L{l} pose {p}: rms x {kx['rms']:.1f} y {ky['rms']:.1f}  |mu| x {abs(kx['mu']):.1f} y {abs(ky['mu']):.1f}")
+            r = werte(rows, p, l, "r_mm")
+            print(f"  L{l} pose {p}: im 3-mm-Kreis {int((r <= ZIEL_MM).sum())}/{len(r)}  mittl. r {r.mean():.1f}")
+    for r95 in lesen(CSV / "reihe11_r95.csv"):
+        print(f"L{r95['layer']} A3 (95-%-Radius): R95 emp {r95['r95_empirisch_mm']} mm, Modell {r95['r95_modell_mm']} mm, "
+              f"im Kreis {r95['n_im_kreis']}/{r95['n']}")
 
 
 def abb_raum(raum):

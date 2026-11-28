@@ -43,7 +43,7 @@ alten Zaehlung entsprechen: R10-1 = 1, R10-1 180 Grad = 2, Pose 1 = 3, Pose 2 = 
 - Abbildung: (a) radiale Streuung sqrt(sigma_x^2 + sigma_y^2) der Tischposition im Basis-KS, (b) sigma des Tisch-Yaw im Basis-KS; Posen 1, 2, 3a, 3b, 4-7; lineare Achse.
 
 ## Teil 2: Ablagefehler im Blatt-KS (`ablage.pdf`, `drehung.pdf`, `tabellen/ablage.tex`) und Raumskizze (`raumskizze.pdf`)
-Kette: `extrahieren_reihe11.py` -> `csv/reihe11_ablage.csv` (dx/dy/dtheta/r aus `messung.*`), `csv/reihe11_raum.csv`, `csv/reihe11_quellen.csv` -> `plot_ablage.py`.
+Kette: `extrahieren_reihe11.py` -> `csv/reihe11_ablage.csv` (dx/dy/dtheta/r aus `messung.*`), `csv/reihe11_raum.csv`, `csv/reihe11_quellen.csv`; `auswerten_r95.py` liest `csv/reihe11_ablage.csv` -> `csv/reihe11_r95.csv`; `plot_ablage.py` liest beide CSVs.
 - Ablagefehler dx/dy liegen im Blatt-KS (Zielblatt auf dem Tisch), nicht gedreht; x und y immer getrennt. Es gehen alle verwendeten Versuche ein (nicht nur
   "neue Messungen" wie bei der Modullage, denn jede Ablage ist eine eigene Realisierung). Gleiche Ausschluesse wie Modullage (Versuch 41, Versuch 75 ueber die Regel).
   Pose 3 = 3a/3b wie bei der Modullage; Layer-1-Versuche von Pose 3 gehoeren zu 3a, 3b hat nur Layer 2.
@@ -51,7 +51,13 @@ Kette: `extrahieren_reihe11.py` -> `csv/reihe11_ablage.csv` (dx/dy/dtheta/r aus 
 - Kennzahlen (ISO 5725, je Achse): Richtigkeit = Mittel mit 95-%-KI (t-Verteilung, Halbbreite t*s/sqrt(n)); Praezision = Stichproben-Std (ddof=1);
   Genauigkeit = RMS zum Soll 0. Zeile "gesamt": Mittel/RMS ueber alle Einzelversuche des Layers (KI mit n-1 Freiheitsgraden, Posen-Cluster nicht beruecksichtigt);
   Praezision = gepoolte Std innerhalb der Posen. Bei n = 2 bis 3 ist das KI sehr breit/unsicher.
-- Referenz +-3 mm = Anforderung A3 (gestrichelt, grau). Das KI ist je Pose und Layer eigene Stichprobe, keine Aussage ueber Pose-zu-Pose-Variation.
+- **A3 = 95-%-Radius (Nutzerentscheidung):** 95 % der Ablagen muessen in einem Kreis von 3 mm Radius um das Soll liegen, radialer Fehler r = sqrt(dx^2 + dy^2) im Blatt-KS.
+  Ersetzt das fruehere Kriterium "RMS <= 3 mm in x und y". Tabelle: je Pose und Layer Spalte "r <= 3 mm" (k von n Ablagen im Kreis) und mittlerer Radius; **kein 95-%-Radius je Pose**
+  (bei n = 4-5 nicht belastbar). Je Layer ueber alle Posen (gepoolte Einzelversuche, gleiche Ausschluesse) in `auswerten_r95.py`: (a) empirisch = 95. Perzentil von r (numpy `percentile`,
+  lineare Interpolation, Typ 7); (b) Modell = Monte Carlo, N = 10^6, Mischung ueber Posen (Gewicht = Versuchszahl), je Pose bivariate Normalverteilung mit Posenmittel (dx, dy) und
+  Stichprobenkovarianz (ddof=1; bei n < 3, d. h. Pose 3b Layer 2, gepoolte Kovarianz innerhalb der Posen), fester Seed (20261128 + Layer). Dazu Anteil der Ablagen mit r <= 3 mm.
+  Ergebnis in `csv/reihe11_r95.csv`: Layer 1 R95 23,2 mm (empirisch) / 23,2 mm (Modell), 2 von 33 im Kreis; Layer 2 R95 9,7 / 11,6 mm, 12 von 35 im Kreis; A3 in beiden Layern nicht erfuellt.
+- Referenz +-3 mm in `ablage.pdf` (gestrichelt, grau) gilt je Achse und dient nur der Orientierung; das Kriterium ist radial (siehe oben). Das KI ist je Pose und Layer eigene Stichprobe, keine Aussage ueber Pose-zu-Pose-Variation.
 - Raumskizze: Welt-Tags aus `Rauschen/systemcode_3165885/config/tagmap.json` (Soll-Lagen, 200 mm), Deckenkamera = Mittel der Loesung "joint" ueber alle
   Laeufe/Ecken in `Rauschen/csv/kamerapose_layer1.csv` (x, y), Roboter = Mittel `baseInWorld` aller Layer-2-Versuche (x, y). Tischumriss: Tischplatte 700 x 350 mm aus
   `client.place.measurement.size` (Katalogmodul `module-MOD-8`), Tisch-Ursprung = Ecke (der Platzierpunkt liegt bei ca. (340, 167) mm im Tisch-KS, d. h. nahe der Mitte
@@ -62,6 +68,7 @@ Kette: `extrahieren_reihe11.py` -> `csv/reihe11_ablage.csv` (dx/dy/dtheta/r aus 
 ## Ausfuehren
 ```
 python3 Reihe11/extrahieren_reihe11.py
+python3 Reihe11/auswerten_r95.py
 python3 Reihe11/plot_reihe11.py
 python3 Reihe11/plot_ablage.py
 ```
