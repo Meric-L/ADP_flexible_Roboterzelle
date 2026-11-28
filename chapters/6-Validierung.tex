@@ -647,7 +647,7 @@ Im Anwendungsfall legt der Roboter einen Würfel auf eine Zielscheibe auf dem Mo
 \begin{figure}[htbp]
     \centering
     \includegraphics{Bilder/Kapt6/raumskizze.pdf}
-    \caption{Lage der Tische in den sieben Posen des Anwendungsfalls in der Draufsicht, mit WorldTags, Deckenkamera und Roboterbasis. Tischumriss nach der von Layer~2 gemessenen Tischlage; Pose~1 und~2 bilden den 180°-Test an derselben Stelle.}
+    \caption{Lage der Tische in den sieben Posen des Anwendungsfalls in der Draufsicht, mit WorldTags, Deckenkamera und Roboterbasis. Tischumriss nach der von Layer~2 gemessenen Tischlage. Pose~2 ist Pose~1, um 180° gedreht und leicht verschoben (180°-Test); die beiden Umrisse liegen deshalb fast übereinander.}
     \label{fig:raumskizze}
 \end{figure}
 
@@ -704,14 +704,17 @@ Gemessen wird die Abweichung des Würfels vom Ziel in beiden Richtungen der Eben
 %   Richtigkeit x/y: Layer 1 -4,5 ± 4,7 / -0,6 ± 2,2 mm; Layer 2 -1,1 ± 1,7 / +0,5 ± 0,9 mm.
 %   Präzision x/y (innerhalb der Posen): Layer 1 1,3 / 1,6 mm; Layer 2 1,2 / 0,8 mm.
 %   Genauigkeit (RMS) x/y: Layer 1 13,7 / 6,3 mm; Layer 2 5,1 / 2,7 mm.
-% - Layer 1 verfehlt ±3 mm in allen Posen (bis über 20 mm in x). Layer 2 liegt in y meist innerhalb, in x reißen
-%   Pose 3a, 3b und 4 aus (6 bis 11 mm). Präzision bei beiden Layern ähnlich: der Fehler ist systematisch je Pose.
+% - Kriterium A3: 95 % der Ablagen im 3-mm-Kreis (95-%-Radius R95). Je Pose nur 4 bis 5 Versuche, daher je Pose nur
+%   "k von n im 3-mm-Kreis", R95 je Layer über alle Posen (empirisch und Monte Carlo aus Versatz und Streuung je Pose).
+%   Layer 1: R95 23,2 mm (empirisch und Modell), 2 von 33 Ablagen im 3-mm-Kreis (6 %).
+%   Layer 2: R95 9,7 mm empirisch, 11,6 mm Modell, 12 von 35 im 3-mm-Kreis (34 %).
+%   A3 wird von keinem Layer erfüllt. Layer 2 erfüllt es in zwei Posen vollständig (5 von 5 in Pose 2 und 6).
+% - Layer 1 bis über 20 mm in x. Layer 2 in y meist innerhalb, in x reißen Pose 3a, 3b und 4 aus (6 bis 11 mm).
+%   Präzision bei beiden Layern ähnlich: der Fehler ist systematisch je Pose.
 % - Vergleich mit der Modullage: Layer 2 misst den Tisch auf unter 1 mm wiederholbar; der Ablagefehler von 5 bis 11 mm
 %   in einzelnen Posen entsteht also nach der Lokalisierung (Kalibrierung, Roboter, Katalog), siehe Fehlerfortpflanzung.
 % - Verdrehung des Würfels: in fast allen Posen und bei beiden Layern -0,5 bis -2°, also ein fester Versatz
 %   (Würfel in Form/Greifer oder Ausrichtung der Zielscheibe?) TODO prüfen.
-% - TODO Kriterium A3 einheitlich: Plan sagt 95 % der Ablagen im 3-mm-Kreis (Radius), die Tabelle zählt RMS je Achse.
-%   Vor dem Schreiben auf eine Form festlegen.
 
 \begin{figure}[htbp]
     \centering
