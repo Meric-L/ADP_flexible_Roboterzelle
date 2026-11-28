@@ -1,8 +1,7 @@
 """Abbildungen zur Güte der Handkamera-Kalibrierung (Layer 2). Liest nur die CSVs aus csv/
 (erzeugt von extrahieren_kalibrierung.py).
 
-  distanzstuecke.pdf   Intrinsik: Schrittfehler (gemessen - Soll) beim Distanzstück-Test, Tiefe und seitlich x/y
-  extrinsik.pdf        Extrinsik: Höhe der Distanzstücke in Roboterbasis, gemessen - Soll
+  distanzstuecke.pdf   Distanzstück-Test, gemessen - Soll: (a) Tiefe, (b) seitlich x/y (Intrinsik), (c) Höhe in Roboterbasis (Extrinsik)
   drehtest.pdf         Extrinsik: Drehtest um die optische Achse, Blattmitte in Roboterbasis je Arbeitsabstand
 
 Die Rechenfunktionen (rechnen_*) werden auch von tabelle_kalibrierung.py benutzt.
@@ -19,7 +18,6 @@ from plotstil import GRAU, LAYER_FARBE, LAYER_RAND, LAYER_PASTELL, figur, speich
 
 CSV = HIER / "csv"
 OUT = HIER / "abbildungen"
-H_REF = "19,9"
 
 
 def lesen(name):
@@ -34,54 +32,25 @@ def komma(x, n=2, vorzeichen=False):
 
 # ---------- Rechnung ----------
 
-def rechnen_tiefe(bilder):
-    """Tiefe: Schritte relativ zur Lage 19,9 mm. Gibt Liste (Name, Soll, gemessen) und Maßstabsfehler in %."""
-    z = [r for r in bilder if r["reihe"] == "tiefe" and r["verworfen"] == "0"]
-    mitte = {}
-    for l in ("19,9", "39,8", "59,7"):
-        v = [float(r["abstand_mm"]) for r in z if r["lage"] == l]
-        mitte[l] = (float(next(r["soll_mm"] for r in z if r["lage"] == l)), np.mean(v), np.std(v, ddof=1), len(v))
-    ref = mitte[H_REF]
-    schritte = []
-    for l in ("39,8", "59,7"):
-        soll = mitte[l][0] - ref[0]
-        schritte.append((f"{H_REF}→{l}", soll, ref[1] - mitte[l][1]))
-    s = np.array([[x[1], x[2]] for x in schritte])
-    massstab = (s[:, 0] @ s[:, 1] / (s[:, 0] @ s[:, 0]) - 1) * 100  # Gerade durch den Ursprung (Lage 19,9 = Bezug)
-    return schritte, massstab, mitte
+def _zeilen(d, panel, serie=None):
+    return [r for r in d if r["panel"] == panel and (serie is None or r["serie"] == serie)]
 
 
-def rechnen_seitlich(bilder, reihe):
-    """Seitlich: Lagenmittel der Brettposition, Schritte zwischen aufeinanderfolgenden Lagen.
-    Maßstabsfehler = Steigung der Geraden (Lagenmittel gegen Soll, freier Achsenabschnitt) - 1, Rest = RMS der Abweichungen."""
-    z = [r for r in bilder if r["reihe"] == reihe]
-    lagen = []
-    for r in z:
-        k = (r["lage"], float(r["soll_mm"]))
-        if not lagen or lagen[-1]["k"] != k:
-            lagen.append(dict(k=k, pos=[], rand=False))
-        lagen[-1]["pos"].append(float(r["position_mm"]))
-        lagen[-1]["rand"] |= r["randbild"] == "1"
-    soll = np.array([l["k"][1] for l in lagen])
-    pos = np.array([np.mean(l["pos"]) for l in lagen])
-    a, b = np.polyfit(soll, pos, 1)
-    rest = pos - (a * soll + b)
-    vz = np.sign(a)
-    schritte = []
-    for u, v, pu, pv in zip(lagen, lagen[1:], pos, pos[1:]):
-        if reihe == "y" and v["k"][0] == "Mutter" and u["k"][0] == "59,7":
-            continue  # Rückfahrt zur Mutter nur zur Wiederholbarkeit der Mutter-Lage
-        schritte.append((f"{u['k'][0]}→{v['k'][0]}", abs(v["k"][1] - u["k"][1]), vz * (pv - pu) * np.sign(v["k"][1] - u["k"][1]),
-                         v["rand"]))
-    return schritte, (abs(a) - 1) * 100, float(np.sqrt(np.mean(rest ** 2)))
+def rechnen_tiefe(d):
+    """Tiefe: Maßstabsfehler in % = Gerade durch den Ursprung (Bezug 19,9 mm) durch die relativen Schritte."""
+    z = [r for r in _zeilen(d, "tiefe") if r["bezug"] == "0"]
+    s = np.array([[float(r["soll_mm"]), float(r["gemessen_mm"])] for r in z])
+    return (s[:, 0] @ s[:, 1] / (s[:, 0] @ s[:, 0]) - 1) * 100
 
 
-def rechnen_hoehen(hoehen):
-    out = []
-    for l in ("19,9", "39,8", "59,7"):
-        z = [float(r["z_basis_mm"]) for r in hoehen if r["lage"] == l and r["verworfen"] == "0"]
-        out.append((l, float(next(r["soll_mm"] for r in hoehen if r["lage"] == l)), np.mean(z), np.std(z, ddof=1)))
-    return out
+def rechnen_seitlich(d, serie):
+    """Seitlich: Maßstabsfehler in % = Steigung der Geraden (relative Lage gegen Soll, freier Achsenabschnitt) - 1;
+    Rest = RMS der Abweichungen zur Geraden (mm). Alle Lagen der Serie, auch die wiederholte Anschlag-Lage."""
+    z = _zeilen(d, "seitlich", serie)
+    soll = np.array([float(r["soll_mm"]) for r in z])
+    gem = np.array([float(r["gemessen_mm"]) for r in z])
+    a, b = np.polyfit(soll, gem, 1)
+    return (a - 1) * 100, float(np.sqrt(np.mean((gem - (a * soll + b)) ** 2)))
 
 
 def kreis(p):
@@ -116,57 +85,27 @@ def rechnen_drehtest(dreh):
 
 # ---------- Abbildungen ----------
 
-def abb_distanzstuecke(bilder):
-    tiefe, ms_t, _ = rechnen_tiefe(bilder)
-    fig, (a, b) = figur(0.5, ncols=2, width_ratios=[2, 5])
-    # (a) Tiefe
-    x = np.arange(len(tiefe))
-    a.axhline(0, color=GRAU, lw=0.8)
-    a.scatter(x, [t[2] - t[1] for t in tiefe], s=36, color=LAYER_FARBE[2], edgecolor=LAYER_RAND[2], linewidth=0.7, zorder=3)
-    a.set_xticks(x, [komma(t[1], 1) for t in tiefe])
-    a.set_xlabel("Soll-Schritt in mm")
-    a.set_xlim(-0.6, len(tiefe) - 0.4)
-    a.set_ylabel("gemessen − Soll in mm")
-    a.set_title("(a) Tiefe", loc="left", fontsize=10)
-    # (b) seitlich
-    b.axhline(0, color=GRAU, lw=0.8)
-    pos, lab = 0, []
-    for reihe, marker in (("x", "o"), ("y", "s")):
-        schritte, ms, rest = rechnen_seitlich(bilder, reihe)
-        xs = np.arange(len(schritte)) + pos
-        for xi, s in zip(xs, schritte):
-            rand = s[3]
-            b.scatter(xi, s[2] - s[1], s=36, marker=marker, color="white" if rand else LAYER_FARBE[2],
-                      edgecolor=LAYER_RAND[2], linewidth=1.2 if rand else 0.7, zorder=3,
-                      label=None)
-            lab.append(komma(s[1], 2 if round(s[1], 2) % 1 else 1))
-            if rand:
-                b.annotate("Randbild", (xi, s[2] - s[1]), xytext=(-4, 0), textcoords="offset points", ha="right", va="center", fontsize=9)
-        b.text(xs.mean(), 1.0, f"{reihe}-Richtung", transform=b.get_xaxis_transform(), ha="center", va="bottom", fontsize=10)
-        pos += len(schritte) + 0.8
-    b.set_xticks(np.concatenate([np.arange(3), np.arange(3) + 3.8]), lab)
-    b.set_xlabel("Soll-Schritt in mm")
-    b.set_xlim(-0.6, 6.4)
-    b.set_title("(b) seitlich", loc="left", fontsize=10, pad=14)
-    lim = 1.35 * max(abs(np.array(a.get_ylim())).max(), abs(np.array(b.get_ylim())).max())
-    a.set_ylim(-lim, lim)
-    b.set_ylim(-lim, lim)
+def abb_distanzstuecke(d):
+    fig, axs = figur(0.36, ncols=3, sharey=True)
+    titel = ("(a) Tiefe, relativ", "(b) Seitlich, relativ", "(c) Höhe (Roboter), absolut")
+    for ax, t in zip(axs, titel):
+        ax.axhline(0, color=GRAU, lw=0.8)
+        ax.set_title(t, fontsize=9)
+        ax.set_xlabel("Lage des Distanzstücks in mm", fontsize=8)
+    stil = dict(s=30, color=LAYER_FARBE[2], edgecolor=LAYER_RAND[2], linewidth=0.7, zorder=3)
+    for ax, panel, serien in ((axs[0], "tiefe", (("tiefe", "o", None),)),
+                              (axs[1], "seitlich", (("x", "o", "x"), ("y", "s", "y"))),
+                              (axs[2], "hoehe", (("z", "o", None),))):
+        for serie, marker, label in serien:
+            z = _zeilen(d, panel, serie)
+            ax.scatter([float(r["lage_soll_mm"]) for r in z], [float(r["abweichung_mm"]) for r in z], marker=marker, label=label, **stil)
+        xs = sorted({float(r["lage_soll_mm"]) for r in _zeilen(d, panel)})
+        ax.set_xticks(xs)
+        ax.tick_params(labelsize=9)
+        ax.set_xlim(min(xs) - 8, max(xs) + 8)
+    axs[1].legend(loc="upper left", fontsize=9, handletextpad=0.2, borderpad=0.3)
+    axs[0].set_ylabel("gemessen − Soll in mm")
     speichern(fig, OUT, "distanzstuecke")
-    return fig
-
-
-def abb_extrinsik(hoehen):
-    h = rechnen_hoehen(hoehen)
-    fig, ax = figur(0.5, breite_anteil=0.6)
-    x = np.arange(len(h))
-    ax.axhline(0, color=GRAU, lw=0.8)
-    ax.scatter(x, [t[2] - t[1] for t in h], s=36, color=LAYER_FARBE[2], edgecolor=LAYER_RAND[2], linewidth=0.7, zorder=3)
-    ax.set_xticks(x, [f"{komma(t[1], 1)}" for t in h])
-    ax.set_xlim(-0.6, len(h) - 0.4)
-    ax.set_xlabel("Distanzstück in mm (Soll)")
-    ax.set_ylabel("z − Soll in mm")
-    ax.set_ylim(-1, 1)
-    speichern(fig, OUT, "extrinsik")
     return fig
 
 
@@ -195,17 +134,14 @@ def abb_drehtest(dreh):
 
 
 def main():
-    bilder, hoehen, dreh = lesen("intrinsik_bilder.csv"), lesen("extrinsik_hoehen.csv"), lesen("drehtest_versuche.csv")
-    abb_distanzstuecke(bilder)
-    abb_extrinsik(hoehen)
+    d, dreh = lesen("distanzstuecke.csv"), lesen("drehtest_versuche.csv")
+    abb_distanzstuecke(d)
     abb_drehtest(dreh)
     # Kennzahlen auf der Konsole
-    tiefe, ms, mitte = rechnen_tiefe(bilder)
-    print("Tiefe: Schritte", [(s[0], round(s[1], 3), round(s[2], 3)) for s in tiefe], "Maßstab %", round(ms, 3))
+    print("Maßstab Tiefe %", round(rechnen_tiefe(d), 3))
     for r in ("x", "y"):
-        s, m, rest = rechnen_seitlich(bilder, r)
-        print(f"seitlich {r}:", [(a, round(b_, 3), round(c, 3), e) for a, b_, c, e in s], "Maßstab %", round(m, 3), "Rest RMS", round(rest, 4))
-    print("Höhen:", [(a, b_, round(c, 3), round(e, 3)) for a, b_, c, e in rechnen_hoehen(hoehen)])
+        m, rest = rechnen_seitlich(d, r)
+        print(f"seitlich {r}: Maßstab %", round(m, 3), "Rest RMS", round(rest, 4))
     for r, e in rechnen_drehtest(dreh).items():
         print("Drehtest", r, {k: (round(v, 3) if isinstance(v, float) else None) for k, v in e.items() if isinstance(v, float)})
 

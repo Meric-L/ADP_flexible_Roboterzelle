@@ -10,13 +10,17 @@ Ergebnisdateien: `04_handauge_kalibrierung/ergebnis_calibration/cam_flange.json`
 
 ```
 python Kalibrierung/extrahieren_kalibrierung.py   # --daten, --adp-src; schreibt csv/*.csv
-python Kalibrierung/plot_kalibrierung.py          # abbildungen/distanzstuecke.pdf, extrinsik.pdf, drehtest.pdf
+python Kalibrierung/plot_kalibrierung.py          # abbildungen/distanzstuecke.pdf, drehtest.pdf
 python Kalibrierung/tabelle_kalibrierung.py       # tabellen/kalibrierung_kennwerte.tex
 ```
 
 Code: Paket `tagloc` und `use_case_eval` des Messstands (`systemcode_3165885/`, Branch `handauge-schachbrett-offline`, Commit `3165885`), nicht `pupil_apriltags`.
 
-## Intrinsik: Distanzstück-Test (`distanzstuecke.pdf`)
+## Distanzstück-Test (`distanzstuecke.pdf`)
+
+Eine Abbildung, drei Panels mit gemeinsamer y-Achse „gemessen − Soll in mm“, x-Achse jeweils die Soll-Lage des Distanzstücks: (a) Tiefe relativ und (b) seitlich relativ prüfen die Intrinsik, (c) Höhe in Roboterkoordinaten absolut prüft die Extrinsik (Hand-Auge plus Roboter). Daten: `csv/distanzstuecke.csv` (je Panel/Serie/Lage Soll, gemessen, Abweichung, Bildnummern; Bezugslage `bezug = 1`). Frühere Einzelabbildung `extrinsik.pdf` entfällt (ist Panel c); `intrinsik_bilder.csv`/`extrinsik_hoehen.csv` sind in `distanzstuecke.csv` aufgegangen (nur noch Lagenmittel, keine Einzelbilder).
+
+### Intrinsik (Panels a, b)
 
 Rohdaten `01_roboter_wiederholgenauigkeit/rohdaten/2026-11-10_143616/02_rauschen/r_001..r_087`, 1920x1080, Kamera steht ~0,34 m über dem Tisch.
 Methode wie `auswertung_bisher/distanztest_20261110.md` (dort die frühere Auswertung; hier mit dem Systemcode und der CSV-Kette reproduziert).
@@ -24,12 +28,12 @@ Methode wie `auswertung_bisher/distanztest_20261110.md` (dort die frühere Auswe
 - ChArUco 11x7, `tagloc.boards.detect_board` (Ecken), Pose wie `estimate_board_pose` (IPPE, LM-Verfeinerung, Entzerrung mit der aktiven Kalibrierung).
   Maßstab des Bretts gemessen: x 274,8 mm / 11 Felder, y 174,7 mm / 7 Felder (y über eigenen Faktor auf die Objektpunkte), Markerverhältnis 0,0185/0,025 wie in der Kalibrierkonfiguration.
 - Distanzstücke 19,9 / 39,8 / 59,7 mm (Profile mit Messschieber gemessen, **keine kalibrierten Endmaße**): die Sollwerte tragen selbst eine Unsicherheit von einigen hundertstel Millimetern.
-- **Tiefe** `r_001..r_040`: 4 Läufe à 10 Bilder (ohne / 19,9 / 39,8 / 59,7 mm). Abstand = |n·t| (Kamera zur Brettebene). Schritte relativ zur Lage 19,9 mm; Maßstabsfehler = Gerade durch den Ursprung (Bezug 19,9 mm).
+- **Tiefe** `r_001..r_040`: 4 Läufe à 10 Bilder (ohne / 19,9 / 39,8 / 59,7 mm). Abstand = |n·t| (Kamera zur Brettebene). Panel (a): Abstand relativ zur Lage 19,9 mm (Bezug, Abweichung 0 per Definition), dann 39,8 und 59,7 mm; Maßstabsfehler = Gerade durch den Ursprung (Bezug 19,9 mm).
   **Lauf 0 (ohne Distanzstück) verworfen**, `verworfen = 1` in der CSV: Abstand 16,98 mm statt 19,9 mm unter dem Lauf 19,9 (konstanter Versatz 2,9 mm, also kein Maßstabsfehler), Brett 1,4° geneigt (sonst ≤ 0,14°), Abstandsstreuung 125 µm statt ~10 µm; das Brett lag nicht ruhig/plan auf.
 - **Seitlich** `r_041..r_087`: Zuordnung der Lagen aus den Abständen (Tabelle `LAGEN` in `extrahieren_kalibrierung.py`): x-Reihe 59,7 → 39,8 → 19,9 → Mutter (`r_041`, `042–051`, `052–054`, `055–064`), y-Reihe Mutter → 19,9 → 39,8 → 59,7 → Mutter (`065–068`, `069–074`, `075–076`, `077`, `078–087`).
   Sollwert der Mutter-Lage −2,25 mm (Messschieber). Ausgewertet wird die Lage der Brettmitte entlang der mittleren Brettachse der Reihe (Kamera steht, das Brett rutschte beim Wechsel bis 19 mm quer, daher nicht Kamera-x/y).
-  Schritte = Differenz der Lagenmittel; Maßstabsfehler = Steigung der Geraden (Lagenmittel gegen Soll, freier Achsenabschnitt) − 1; Rest = RMS der Lagenmittel zur Geraden. Die Rückfahrt der y-Reihe zur Mutter geht in die Gerade, nicht in die Schrittdarstellung ein.
-  **Randbild: `r_077`** (einzelne Lage 59,7 mm der y-Reihe, 50 statt 60 Ecken, nach 19 mm Querrutschen); in der Abbildung als offenes Quadrat.
+  Panel (b): kumulative Lage relativ zur ersten Anschlag-Lage (Mutter, −2,25 mm, Abweichung 0 per Definition) minus Soll (Soll − (−2,25) mm), x und y als zwei Serien. Die wiederholte Anschlag-Lage der y-Reihe (`r_078–087`) steht zusätzlich bei −2,25 mm (Wiederholbarkeit, +0,012 mm). Maßstabsfehler = Steigung der Geraden (Lagenmittel gegen Soll, freier Achsenabschnitt) − 1; Rest = RMS der Lagenmittel zur Geraden. Die Rückfahrt der y-Reihe zur Mutter geht in die Gerade ein.
+  `r_077` (einzelne Lage 59,7 mm der y-Reihe, 50 statt 60 Ecken, Brett teilweise außerhalb des Bildes) gilt nach Entscheidung als normaler gültiger Wert (+0,459 mm), keine Sonderkennzeichnung.
 - Das Ergebnis stimmt mit der früheren Auswertung überein (Tiefe 19,954 / 39,792 mm, md: 19,955 / 39,796; x-Schritte 20,028 / 19,833 / 22,151 mm; y-Schritte 22,216 / 19,985 / 20,208 mm; Maßstab x +0,056 %, y +0,65 %; Rest 0,043 / 0,065 mm).
   Der Tiefenmaßstab ist +0,04 % (md: +0,05 %), weil hier das Brett mit getrenntem y-Maßstab gerechnet ist (md: ein Maßstab).
 
@@ -37,9 +41,14 @@ Methode wie `auswertung_bisher/distanztest_20261110.md` (dort die frühere Auswe
 
 ## Extrinsik
 
-### Höhe der Distanzstücke in Roboterbasis (`extrinsik.pdf`)
+### Höhe der Distanzstücke in Roboterbasis (Panel c von `distanzstuecke.pdf`)
 `r_001..r_040`: z der Brettmitte in Roboterbasis = Roboterpose (`client.actual.flangeInBase`) · Hand-Auge (`pi.hand_eye.content.poseFlangeCam`) · Brettpose. Messwerte 19,345 / 39,426 / 59,095 mm gegen Soll 19,9 / 39,8 / 59,7 (entspricht dem Nachtrag der md: 19,35 / 39,43 / 59,10).
-Enthält Hand-Auge, Roboter, Intrinsik und die Distanzstück-Maße; die Streuung je Lage ist ≤ 6 µm, die Abweichung (−0,37 bis −0,60 mm) ist also systematisch. Lauf 0 steht in der CSV (z = 1,0 mm, verworfen).
+Enthält Hand-Auge, Roboter, Intrinsik und die Distanzstück-Maße; die Streuung je Lage ist ≤ 6 µm, die Abweichung (−0,37 bis −0,60 mm) ist also systematisch. Lauf 0 (ohne Distanzstück) ist verworfen und nicht in der CSV.
+
+### Vergleich mit der CAD-Soll-Position der Kamera (Tabelle `kalibrierung_kennwerte.tex`)
+Position des RGB-Optikzentrums im Flanschrahmen aus der aktiven Hand-Auge-Kalibrierung (`poseFlangeCam.position`, berechnet in `extrahieren_kalibrierung.py`): (−47,32; −34,24; 60,26) mm, gegen CAD-Soll (−50,0; −35,0; 58,65) mm: Δ = (+2,68; +0,76; +1,61) mm. Vorzeichenkonvention von Hand-Auge und CAD-Angabe stimmt überein (kein Vorzeichen gedreht). Die CAD-Konstanten stehen mit Kommentar im Extraktionsskript (`CAD_MM`) und in `kalibrierung_ergebnis.csv` (Gruppe `cad_soll_mm`).
+CAD-Quellen: Franka „RealSenseD435 Camera Mount“ (STEP) und Anleitung R02241 v1.1 (Kameramitte 50 mm radial von der Flanschachse, Rückseite 40 mm unter der Oberseite der Halterung); Intel D415 Datenblatt Rev. 023 (RGB 35 mm von der Gehäusemitte, Tiefenursprung 1,1 mm hinter dem Glas); D415-Werksextrinsik (RGB 0,2 mm hinter dem Tiefenursprung). Tiefe: 40 + 20 − 1,3 = 58,65 mm.
+**Offener Punkt:** Lage der Flanschebene relativ zur Oberseite der Halterung ist nicht bemaßt (die 20 mm sind angenommen); die Differenz in z enthält diese Unsicherheit.
 
 ### Drehtest um die optische Achse (`drehtest.pdf`)
 Reihen `02_use_case_reihen/rwg_branch/reihe_900`, `902`, `904`, je 12 Versuche, Schema `wsc.optical-axis-test/1`.

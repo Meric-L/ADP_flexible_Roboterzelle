@@ -5,8 +5,7 @@ from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER))
-from plot_kalibrierung import (lesen, rechnen_drehtest, rechnen_hoehen, rechnen_seitlich,  # noqa: E402
-                               rechnen_tiefe)
+from plot_kalibrierung import lesen, rechnen_drehtest, rechnen_seitlich, rechnen_tiefe  # noqa: E402
 
 OUT = HIER / "tabellen"
 MINUS = "$-$"
@@ -19,11 +18,13 @@ def k(x, n=2, vz=False):
 
 def main():
     erg = {(r["gruppe"], r["groesse"]): float(r["wert"]) for r in lesen("kalibrierung_ergebnis.csv")}
-    bilder, hoehen, dreh = lesen("intrinsik_bilder.csv"), lesen("extrinsik_hoehen.csv"), lesen("drehtest_versuche.csv")
-    _, ms_t, _ = rechnen_tiefe(bilder)
-    _, ms_x, rest_x = rechnen_seitlich(bilder, "x")
-    _, ms_y, rest_y = rechnen_seitlich(bilder, "y")
-    h = rechnen_hoehen(hoehen)
+    dst, dreh = lesen("distanzstuecke.csv"), lesen("drehtest_versuche.csv")
+    ms_t = rechnen_tiefe(dst)
+    ms_x, rest_x = rechnen_seitlich(dst, "x")
+    ms_y, rest_y = rechnen_seitlich(dst, "y")
+    h = [float(r["abweichung_mm"]) for r in dst if r["panel"] == "hoehe"]
+    kam = [erg[("kamera_im_flansch_mm", a)] for a in "xyz"]
+    cad = [erg[("cad_soll_mm", a)] for a in "xyz"]
     d = rechnen_drehtest(dreh)
     n_i, n_h = int(erg[("intrinsik", "anzahl_aufnahmen")]), int(erg[("hand_auge", "anzahl_aufnahmen")])
 
@@ -38,7 +39,9 @@ def main():
          "Position / Rotation der Kalibrierung (RMS)",
          f"{k(erg[('hand_auge', 'rms_position_mm')])} mm / {k(erg[('hand_auge', 'rms_rotation_deg')])}°"],
         ["", "", "", "Höhe der Distanzstücke in Roboterbasis (gemessen $-$ Soll)",
-         " / ".join(k(m - s, 2, True) for _, s, m, _ in h) + " mm"],
+         " / ".join(k(x, 2, True) for x in h) + " mm"],
+        ["", "", "", "Kamera zum Flansch gegen CAD, $\\Delta x$ / $\\Delta y$ / $\\Delta z$ (Hand-Auge $-$ CAD)",
+         " / ".join(k(m - c, 2, True) for m, c in zip(kam, cad)) + " mm"],
     ]
     for r in sorted(d, key=lambda r: d[r]["hoehe"]):
         e = d[r]

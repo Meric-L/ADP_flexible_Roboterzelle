@@ -9,3 +9,9 @@ hand_auge,max_position_mm,2.8930000000000002
 hand_auge,max_rotation_deg,0.455374
 hand_auge,reprojektion_verfeinert_px,3.628034
 hand_auge,anzahl_aufnahmen,59
+kamera_im_flansch_mm,x,-47.324027463541725
+kamera_im_flansch_mm,y,-34.237463263315746
+kamera_im_flansch_mm,z,60.256888898552745
+cad_soll_mm,x,-50.0
+cad_soll_mm,y,-35.0
+cad_soll_mm,z,58.65

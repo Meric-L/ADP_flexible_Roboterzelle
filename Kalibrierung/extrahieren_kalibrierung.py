@@ -5,12 +5,13 @@ Tag-/Brett-Erkennung und Lageschätzung kommen aus dem Paket tagloc des Messstan
 (Snapshot von Branch handauge-schachbrett-offline, Commit 3165885, siehe systemcode_3165885/README.md).
 
 Intrinsik (Brett bewegt sich, Kamera steht), Bilder 2026-11-10_143616/02_rauschen:
-  intrinsik_bilder.csv     je Bild: Abstand Kamera-Brettebene (r_001-040), Lage der Brettmitte entlang der Brettachse (r_041-087)
+Distanzstück-Test (Intrinsik = Tiefe und seitlich, Extrinsik = Höhe in Roboterbasis):
+  distanzstuecke.csv       genau die Werte von distanzstuecke.pdf: je Panel/Serie/Lage Soll, gemessen, Abweichung, Bildnummern
 Extrinsik (Hand-Auge):
-  extrinsik_hoehen.csv     je Bild r_001-040: z der Brettmitte in Roboterbasis (Roboterpose · Hand-Auge · Brettpose)
   drehtest_versuche.csv    je Versuch der Reihen 900/902/904: Blattmitte und Blattnormale in Roboterbasis (Abweichung vom Mittel)
 Ergebnisdateien der Kalibrierung:
-  kalibrierung_ergebnis.csv  Kennwerte aus ergebnis_calibration/ und ergebnis_handeye/ (cam_flange.json)
+  kalibrierung_ergebnis.csv  Kennwerte aus ergebnis_calibration/ und ergebnis_handeye/ (cam_flange.json), Kamera relativ zum Flansch
+                             (aus poseFlangeCam berechnet) und CAD-Sollwerte der Kamerahalterung
   kalibrierung_quellen.csv   Datei (relativ zu messdaten/), Bytes, sha256 aller gelesenen Rohdateien
 
 Die Plot- und Tabellenskripte lesen nur diese CSVs.
@@ -58,8 +59,14 @@ LAGEN = [
     ("y", "59,7", H3, 77, 77),
     ("y", "Mutter", ANSCHLAG, 78, 87),
 ]
-RAND_BILD = 77  # Einzelbild am Bildrand (50 statt 60 Ecken)
 VERWORFEN_TIEFE = "ohne"  # Lauf 0, siehe README
+
+# CAD-Sollposition der Kamera (RGB-Optikzentrum) im Flanschrahmen in mm.
+# Quellen: Franka "RealSenseD435 Camera Mount" (STEP) / Handbuch R02241 v1.1: Kameramitte 50 mm radial von der Flanschachse,
+# Rückseite 40 mm unter der Oberseite der Halterung; Intel D415 Datenblatt Rev. 023: RGB 35 mm von der Gehäusemitte,
+# Tiefenursprung 1,1 mm hinter dem Glas; D415-Werksextrinsik: RGB 0,2 mm hinter dem Tiefenursprung (also 1,3 mm hinter dem Glas)
+# -> Tiefe 40 + 20 - 1,3 = 58,65 mm. Offen: Lage der Flanschebene relativ zur Oberseite der Halterung ist nicht bemaßt.
+CAD_MM = (-50.0, -35.0, 58.65)
 
 
 def sha256(pfad):
@@ -119,6 +126,8 @@ def main():
         ["hand_auge", "max_rotation_deg", he_j["maxRotationDeg"]],
         ["hand_auge", "reprojektion_verfeinert_px", he_j["refinedReprojectionRmsPx"]],
         ["hand_auge", "anzahl_aufnahmen", he_j["sampleCount"]],
+        *[["kamera_im_flansch_mm", ax, he_j["poseFlangeCam"]["position"][k] * 1000] for k, ax in enumerate("xyz")],
+        *[["cad_soll_mm", ax, CAD_MM[k]] for k, ax in enumerate("xyz")],
     ])
     K = np.asarray(cal.camera_matrix, float)
 
@@ -169,24 +178,52 @@ def main():
     for r, spalte in (("x", 0), ("y", 1)):
         v = np.mean([b["T"][:3, spalte] for b in bilder.values() if b["reihe"] == r], axis=0)
         achsen[r] = v / np.linalg.norm(v)
-    zeilen = []
-    for i, b in sorted(bilder.items()):
-        T = b["T"]
-        abstand = abs(T[:3, 2] @ T[:3, 3]) * 1000
-        neigung = np.degrees(np.arccos(abs(T[2, 2])))
-        pos = ""
-        if b["reihe"] in achsen:
-            pos = f6((T @ np.append(mitte, 1.0))[:3] @ achsen[b["reihe"]] * 1000)
-        zeilen.append([f"r_{i:03d}", b["reihe"], b["lage"], b["soll"], b["n"], f6(abstand), pos, f"{neigung:.3f}",
-                       f"{b['rms']:.3f}", int(i == RAND_BILD), int(b["reihe"] == "tiefe" and b["lage"] == VERWORFEN_TIEFE)])
-    schreiben("intrinsik_bilder.csv",
-              ["bild", "reihe", "lage", "soll_mm", "n_ecken", "abstand_mm", "position_mm", "neigung_deg", "reproj_px",
-               "randbild", "verworfen"], zeilen)
+    # --- Distanzstück-Test: genau die geplotteten Werte (Lage 'ohne' = Lauf 0 verworfen, nicht enthalten)
+    def bildnr(ids):
+        return f"r_{min(ids):03d}-r_{max(ids):03d}"
 
-    # --- Extrinsik: absolute Höhe der Brettmitte in Roboterbasis (r_001-040)
-    schreiben("extrinsik_hoehen.csv", ["bild", "lage", "soll_mm", "z_basis_mm", "verworfen"],
-              [[f"r_{i:03d}", b["lage"], b["soll"], f6(b["z_basis"]), int(b["lage"] == VERWORFEN_TIEFE)]
-               for i, b in sorted(bilder.items()) if b["reihe"] == "tiefe"])
+    zeilen = []
+    # (a) Tiefe: Abstand Kamera-Brettebene relativ zur Lage 19,9 (Abnahme des Abstands = Zunahme der Lage)
+    tl = {}
+    for i, b in sorted(bilder.items()):
+        if b["reihe"] == "tiefe" and b["lage"] != VERWORFEN_TIEFE:
+            tl.setdefault(b["lage"], dict(soll=b["soll"], ids=[], v=[]))
+            tl[b["lage"]]["ids"].append(i)
+            tl[b["lage"]]["v"].append(abs(b["T"][:3, 2] @ b["T"][:3, 3]) * 1000)
+    ref = np.mean(tl["19,9"]["v"])
+    for l, e in tl.items():
+        soll = e["soll"] - H1
+        gem = ref - np.mean(e["v"])
+        zeilen.append(["tiefe", "tiefe", e["soll"], f6(soll), f6(gem), f6(gem - soll), len(e["ids"]), bildnr(e["ids"]), int(l == "19,9")])
+    # (b) seitlich: Lage der Brettmitte entlang der mittleren Brettachse, Lagenmittel, relativ zur ersten Anschlag-Lage
+    for r, spalte in (("x", 0), ("y", 1)):
+        v = np.mean([b["T"][:3, spalte] for b in bilder.values() if b["reihe"] == r], axis=0)
+        achse = v / np.linalg.norm(v)
+        gruppen = []
+        for i, b in sorted(bilder.items()):
+            if b["reihe"] != r:
+                continue
+            k = (b["lage"], b["soll"])
+            if not gruppen or gruppen[-1]["k"] != k:
+                gruppen.append(dict(k=k, ids=[], p=[]))
+            gruppen[-1]["ids"].append(i)
+            gruppen[-1]["p"].append((b["T"] @ np.append(mitte, 1.0))[:3] @ achse * 1000)
+        soll = np.array([g["k"][1] for g in gruppen])
+        pos = np.array([np.mean(g["p"]) for g in gruppen])
+        vz = np.sign(np.polyfit(soll, pos, 1)[0])
+        i_ref = next(n for n, g in enumerate(gruppen) if g["k"][0] == "Mutter")
+        for n, (g, sl, p) in enumerate(zip(gruppen, soll, pos)):
+            sr = sl - ANSCHLAG
+            gem = vz * (p - pos[i_ref])
+            zeilen.append(["seitlich", r, sl, f6(sr), f6(gem), f6(gem - sr), len(g["ids"]), bildnr(g["ids"]), int(n == i_ref)])
+    # (c) Höhe der Distanzstücke in Roboterbasis (absolut): z der Brettmitte
+    for l in ("19,9", "39,8", "59,7"):
+        zs = [b["z_basis"] for b in bilder.values() if b["reihe"] == "tiefe" and b["lage"] == l]
+        ids = [i for i, b in bilder.items() if b["reihe"] == "tiefe" and b["lage"] == l]
+        sl = bilder[ids[0]]["soll"]
+        zeilen.append(["hoehe", "z", sl, f6(sl), f6(np.mean(zs)), f6(np.mean(zs) - sl), len(ids), bildnr(ids), 0])
+    schreiben("distanzstuecke.csv",
+              ["panel", "serie", "lage_soll_mm", "soll_mm", "gemessen_mm", "abweichung_mm", "n_bilder", "bilder", "bezug"], zeilen)
 
     # --- Extrinsik: Drehtest (Blattpose aus den Roh-Ecken der Blattmarker 0-3, wie use_case_eval.measure)
     zeilen = []
