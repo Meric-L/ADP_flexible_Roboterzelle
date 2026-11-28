@@ -105,9 +105,9 @@ def decke_zeilen(daten, kalib_pfad):
     print(f"Layer 1: {len(bilder)} Bilder in {ordner}")
     pix = pixel_zeilen(1, KAM_DECKE, SERIE_DECKE, "statisch", bilder)
 
-    # Detektor wie die Voreinstellung cam_ceiling in vision_server/server.py
-    det = build_detector("tag36h11", "aruco", subpixel_corner_refinement=True,
-                         corner_refinement_method="subpix",
+    # Detektor wie die Voreinstellung cam_ceiling in vision_server/server.py des Messstands (3165885):
+    # KEINE Subpixel-Ecken, nur Abtastraster 8
+    det = build_detector("tag36h11", "aruco", subpixel_corner_refinement=False,
                          detector_parameters={"perspectiveRemovePixelPerCell": 8})
     pos, zaehler = [], {}
     for i, pfad in enumerate(bilder, 1):
@@ -181,9 +181,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--daten", default="~/ADP/messdaten")
     p.add_argument("--kalibrierung-decke",
-                   default="/home/meric/ADP/ADP_flexible_Roboterzelle/data/calibration/cam_ceiling.json")
-    p.add_argument("--adp-src", default="/home/meric/ADP/ADP_flexible_Roboterzelle/src",
-                   help="src-Ordner des ADP-Systems (Paket tagloc)")
+                   default="/home/meric/.claude/jobs/5ed7c9be/tmp/adp-handauge-3165885/data/calibration/cam_ceiling.json")
+    p.add_argument("--adp-src", default="/home/meric/.claude/jobs/5ed7c9be/tmp/adp-handauge-3165885/src",
+                   help="src-Ordner des Messstand-Systems (Paket tagloc, Branch handauge-schachbrett-offline, 3165885)")
     p.add_argument("--out", default=str(HIER / "csv"))
     a = p.parse_args()
     daten = Path(a.daten).expanduser()

@@ -18,16 +18,29 @@ Skripte: `Rauschen/extrahieren_rauschen.py` → `Rauschen/csv/rauschen_pixel.csv
 | `positionsrauschen_vergleich.pdf` | 1 und 2 | beide oben | wie oben | Zusammenfassung beider Layer. |
 | `bildrauschen.pdf` | 1 und 2 | beide oben | wie oben | Zeitliches Grauwertrauschen je Pixel (nur Anhang). |
 
-Auswertung (identisch zum laufenden System, Code aus `ADP_flexible_Roboterzelle/src/tagloc`, Stand `main` 9b0b3bf):
+Auswertung (identisch zum Messstand, Code aus `ADP_flexible_Roboterzelle/src/tagloc`, Branch `handauge-schachbrett-offline`, Commit `3165885`, Snapshot per `git archive`; Stand der Neuberechnung 28.11.2026):
 
 | | Layer 1 (Decke) | Layer 2 (Hand) |
 |---|---|---|
-| Detektor | `build_detector("tag36h11", "aruco")`, Preset `cam_ceiling` aus `vision_server/server.py`: `perspectiveRemovePixelPerCell = 8`, Ecken-Verfeinerung `subpix` | Preset `cam_flange`: Ecken-Verfeinerung `subpix`, sonst OpenCV-Standard |
+| Detektor | `build_detector("tag36h11", "aruco")`, Preset `cam_ceiling` aus `vision_server/server.py` (3165885): `perspectiveRemovePixelPerCell = 8`, **keine** Subpixel-Ecken | Preset `cam_flange`: Ecken-Verfeinerung `subpix`, sonst OpenCV-Standard |
 | Lage | `tagloc.pose.estimate_tag_pose` (Entzerrung, IPPE) | wie Layer 1 |
-| Kalibrierung | `data/calibration/cam_ceiling.json`, `cam_ceiling@2026-10-28T16:54:58`, Fisheye | aus den JSONs (`pi.calibration`), `cam_flange@2026-11-10T10:41:51Z-offline`, Lochkamera |
+| Kalibrierung | `data/calibration/cam_ceiling.json` (Snapshot 3165885), `cam_ceiling@2026-10-28T16:54:58`, Fisheye | aus den JSONs (`pi.calibration`), `cam_flange@2026-11-10T10:41:51Z-offline`, Lochkamera |
 | OpenCV (Auswertung) | 4.14.0 | 4.14.0 |
 
-Befund zur Auswertung: Bei den 200-mm-Welt-Tags greift die subpix-Verfeinerung des Systems meist nicht (59–76 % ganzzahlige Ecken, Eckenrauschen 1–1,9 px statt 0,15 px bei den 80-mm-Tags). Die Abbildungen zeigen bewusst dieses Verhalten des Systems.
+Hinweis: Die frueheren Staende dieser CSVs (Layer 1 mit subpix, Stand `main` 9b0b3bf) entsprachen nicht dem Messstand, in dem `cam_ceiling` keine Subpixel-Ecken hat; `positionsrauschen_layer1` und `rauschen_position.csv` (Layer 1) wurden deshalb neu berechnet. Layer 2 ist unveraendert.
+
+### Positionsrauschen: Kamerapose, Modulposition, Tagpose (Stand 28.11.2026)
+
+Skripte: `Rauschen/extrahieren_positionsrauschen.py` → `Rauschen/csv/kamerapose_layer1.csv`, `modulposition_layer1.csv`, `tagpose_layer2.csv` → `Rauschen/plot_positionsrauschen.py`.
+Code: Branch `handauge-schachbrett-offline`, Commit `3165885` (Snapshot), `tagloc.localize.localize_camera` (Joint-PnP, `samples_per_job = 3` im Betrieb, hier je Einzelbild), `locate_modules`, `tagloc.geometry.point_on_ray_at_height`. Tagkarte `config/tagmap.json` (Welt-Tags 583–586, 200 mm, z = 0) desselben Stands.
+
+| Abbildung | Layer | Rohdatenordner | Inhalt |
+|---|---|---|---|
+| `kamerapose_layer1.pdf` | 1 | `03_messkette/LV1_Messrauschen/lauf_001` (25 Bilder, Detektor `cam_ceiling` ohne subpix, Kalibrierung `cam_ceiling@2026-10-28T16:54:58`) | Kamerapose je Bild: gemeinsam (alle vier Welt-Tags) gegen je einzelner Welt-Tag |
+| `modulposition_layer1.pdf` | 1 | wie oben, Tags 1 und 3 | Modulposition `voll3d` gegen `strahl_hoehe` (Frontend `cellModules.ts`, `pointOnRayAtHeight`, Repo `webskillcomposition`, Branch `handauge-schachbrett-offline`); h aus Modulkatalog Revision 38 (27.11.2026): Tag 1 989 mm, Tag 3 781 mm |
+| `tagpose_layer2.pdf` | 2 | `03_messkette/LV2_Messrauschen/lauf_003` (Tag 2, 30 Bilder mit JSON) und `lauf_004`–`lauf_008` (je 30 PNG ohne JSON; Welt-Tag 583, 583, 584, 585, 586; Repo `ADP_flexible_Roboterzelle`, Branch `handauge-schachbrett-offline`, Commit `3165885`, `data/rauschen`) | Tagpose im Kamerarahmen quer/entlang der Blickrichtung, Kippen/Gieren |
+
+Annahmen: Kalibrierung für `lauf_004`–`lauf_008` = die aus den JSONs von `lauf_003` (`cam_flange@2026-11-10T10:41:51Z-offline`, in allen 30 JSONs identisch, per assert geprüft), da gleicher Tag und keine JSONs; Detektor `cam_flange` mit subpix. Katalog-Höhe h gehört zum Katalogstand vom 27.11.2026, nicht zur Messung vom 26.11.
 
 ## Reihe 10 (Stand 26.11.2026)
 

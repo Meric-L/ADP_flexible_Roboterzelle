@@ -11,10 +11,11 @@ Regel: `extrahieren_rauschen.py` macht aus Rohdaten (PNG/JSON) CSVs, `plot_rausc
   30 Standbilder 1920x1080, Roboter in einer Stellung, 27.11.2026 09:24:08-09:24:58 (Gruppe `statisch`).
   Sichtbar ist ein AprilTag (Id 2, 80 mm, `pi.apriltag.tag_size_m`), 30/30 Detektionen. Die Pi-eigene `messung` (Brett erwartet, schlaegt fehl) wird nicht benutzt.
   Herkunft: Repo `ADP_flexible_Roboterzelle`, Branch `roboter-wiederholgenauigkeit`, Commit `e9e3736`.
-- Detektor, Pose und Kalibrierung stammen aus dem Paket `tagloc` des laufenden Systems (`--adp-src`, Standard `ADP_flexible_Roboterzelle/src`):
+- Detektor, Pose und Kalibrierung stammen aus dem Paket `tagloc` des Messstands (`--adp-src`, Standard: Snapshot `adp-handauge-3165885/src`, `git archive` von Branch `handauge-schachbrett-offline`, Commit `3165885`, Repo `ADP_flexible_Roboterzelle`):
   `build_detector`, `estimate_tag_pose` (Ecken entzerren, IPPE_SQUARE, LM-Verfeinerung), `load_calibration`.
-  - Decke: Voreinstellung `cam_ceiling` aus `vision_server/server.py`: `tag36h11`, aruco, Subpixel-Ecken (`subpix`),
-    `perspectiveRemovePixelPerCell = 8`. Kalibrierung `ADP_flexible_Roboterzelle/data/calibration/cam_ceiling.json` (Fisheye).
+  - Decke: Voreinstellung `cam_ceiling` aus `vision_server/server.py` des Messstands (Branch `handauge-schachbrett-offline`, Commit `3165885`):
+    `tag36h11`, aruco, **keine** Subpixel-Ecken, `perspectiveRemovePixelPerCell = 8`.
+    Kalibrierung `data/calibration/cam_ceiling.json` desselben Standes (`cam_ceiling@2026-10-28T16:54:58`, Fisheye).
   - Hand: Voreinstellung `cam_flange`: `tag36h11`, aruco, Subpixel-Ecken (`subpix`), keine weiteren Detektorparameter
     (stimmt mit `pi.apriltag` im JSON ueberein). Kalibrierung: die vom Pi benutzte aus `pi.calibration.content`
     (`cam_flange@2026-11-10T10:41:51Z-offline`, Pinhole, in allen 30 Bildern gleich).
@@ -24,7 +25,11 @@ Regel: `extrahieren_rauschen.py` macht aus Rohdaten (PNG/JSON) CSVs, `plot_rausc
 ```
 python Rauschen/extrahieren_rauschen.py      # --daten, --kalibrierung-decke, --adp-src, --out
 python Rauschen/plot_rauschen.py             # schreibt Rauschen/abbildungen/*.pdf
+python Rauschen/extrahieren_positionsrauschen.py   # --daten, --adp-src, --tagmap, --kalibrierung-decke, --out
+python Rauschen/plot_positionsrauschen.py          # schreibt kamerapose_layer1, modulposition_layer1, tagpose_layer2 (+ Konsolentabelle)
 ```
+
+Hinweis: Layer 1 mittelt im Betrieb 3 Bilder je Job (`samples_per_job = 3`); alle Kennzahlen hier gelten je Einzelbild.
 
 ## Abbildungen (nur PDF, `abbildungen/`)
 
@@ -38,7 +43,27 @@ python Rauschen/plot_rauschen.py             # schreibt Rauschen/abbildungen/*.p
 - `positionsrauschen_layer2`: dasselbe fuer die stationaere Handkamera-Serie (Tag 2): ein Panel in Groesse eines Layer-1-Panels (30 Abweichungen vom Mittel, 2σ-Ellipse, projizierte Blickrichtung), σ quer/entlang darunter, Legende rechts, Textbreite.
   Einheit automatisch (µm, wenn alle σ < 0,1 mm). Der Strahl liegt nur ca. 5 Grad neben der optischen Achse, die projizierte Blickrichtung ist daher kurz und nur grob bestimmt.
 
+- `kamerapose_layer1` (Positionsrauschen-Auswertung): Kamerapose der Decke je Bild, gemeinsame Loesung (`localize_camera`, Joint-PnP ueber alle Ecken der vier Welt-Tags, wie im Job) gegen die Loesung je einzelnem Welt-Tag
+  (`T_world_cam = T_world_tag * T_cam_tag^-1`). (a) Abweichungen der Kameraposition vom Mittel, Draufsicht; (b) σ Position (x/y gemittelt, z) und (c) σ Drehung (Kippen = um die Weltachsen x/y, Gieren = um z), logarithmisch, weil die Einzel-Tag-Werte 1-2 Groessenordnungen groesser sind.
+- `modulposition_layer1`: Modul-Tags 1 und 3, je Bild, Draufsicht der Abweichungen vom Mittel mit 2σ-Ellipse, 2x2: links `voll3d` (Welt-Kamerapose ∘ Tagpose, wie `tagloc.localize.locate_modules`),
+  rechts `strahl_hoehe` (wie das Frontend: `pointOnRayAtHeight` in `cellModules.ts`, Strahl Kameraposition → Tagposition auf die Ebene z = h, Mindeststeigung 0,2, sonst Rueckfall auf die Tagposition).
+  Achsen je Tag gleich. Unter jedem Panel σx, σy und σGier (Gieren des Tags um die Welt-z-Achse, aus der vollen Rotation).
+  h = Katalogwert wie im Frontend (`floorZ - bounds.min.z + tag.position.z`), Modulkatalog Revision 38: Tag 1 989 mm, Tag 3 781 mm. Das Mittel von z aus `voll3d` liegt 39 mm (Tag 1) bzw. 43 mm (Tag 3) darunter; das verschiebt nur den Mittelwert.
+- `tagpose_layer2`: Layer 2, je Serie ein Panel (Tag 2 in `lauf_003`, Welt-Tags in `lauf_004`-`lauf_008`), Abweichungen der Tagmitte im Kamerarahmen quer zur Blickrichtung (Δu, Δv; u = Bild-x senkrecht zum Strahl), 2σ-Ellipse; darunter σ quer (je Querachse), σ entlang, σ Kippen (um die Tagachsen in der Tagebene) und σ Gieren (um die Tagnormale). Einheit je Panel (µm oder mm) in den Achsenbeschriftungen.
+  Zuordnung: `lauf_003` Tag 2, `lauf_004` und `lauf_005` Tag 583, `lauf_006` Tag 584, `lauf_007` Tag 585, `lauf_008` Tag 586 (jeweils 30/30 Detektionen).
+- `positionsrauschen_layer1` wurde mit dem Detektor des Messstands (ohne Subpixel-Ecken) neu erzeugt; `positionsrauschen_layer2` bleibt unveraendert (CSV identisch).
+
 ## CSV-Spalten
+
+`csv/kamerapose_layer1.csv` (je Bild und Verfahren): `serie, bild, verfahren` (`gemeinsam`, `einzeln_583`-`einzeln_586`), `tag_id` (nur Einzel), `loeser` (`joint`, `single`), `n_welttags`, `reproj_px`
+(Joint: RMS ueber alle Ecken), `x_mm, y_mm, z_mm` (Kameraposition im Welt-KS), `q_w..q_z` (Rotation Welt-Kamera als Quaternion).
+
+`csv/modulposition_layer1.csv` (je Bild, Tag, Verfahren): `serie, bild, tag_id, verfahren` (`voll3d`, `strahl_hoehe`), `x_mm, y_mm, z_mm` (Welt-KS), `yaw_deg` (Gieren des Tags in der Welt),
+`reproj_px` (Einzel-Tag-PnP), `n_welttags`, `hoehe_h_mm` (Ebene fuer `strahl_hoehe`).
+
+`csv/tagpose_layer2.csv` (je Bild und Tag): `serie, bild, tag_id, groesse_mm, reproj_px, px_pro_mm`, `x_mm, y_mm, z_mm` (Tagmitte im Kamerarahmen), `q_w..q_z` (Rotation Kamera-Tag).
+
+
 
 `csv/rauschen_pixel.csv` (zeitliches Pixelrauschen je Gruppe und Grauwertklasse):
 `layer, kamera, serie, gruppe, n_bilder, grau_von, grau_bis` (Klasse des mittleren Grauwerts; 0-256 = alle),
@@ -55,6 +80,8 @@ python Rauschen/plot_rauschen.py             # schreibt Rauschen/abbildungen/*.p
 - Das Bildrauschen-Diagramm zeigt den Median der Pixel-Std je Grauwertklasse (gestrichelt: 95-%-Quantil), nicht den RMS:
   der RMS wird von wenigen Kantenpixeln dominiert (z. B. Layer 1, Klasse 160-176: RMS 7,1, Median 1,7), die Helligkeit je Bild ist stabil.
   Layer 2 wird als n_pixel-gewichteter Mittelwert der Posen-Mediane gepoolt.
+- `lauf_004`-`lauf_008` haben kein JSON; angenommen wird dieselbe Kalibrierung wie in `lauf_003` (gleicher Tag 27.11., Kalibrierung vom 10.11. in Kraft). Die Welt-Tag-Serien werden mit Detektor `cam_flange` (subpix) und Tag-Groesse 200 mm aus der Tagkarte ausgewertet, ohne Reprojektionsgrenze.
+- Hoehe h des Verfahrens `strahl_hoehe`: aus dem Modulkatalog (Revision 38, 27.11.2026, nach der Messung vom 26.11.); ob Tag 1 und 3 am 26.11. an den dort verzeichneten Stellen (Tag 1: ROBOT_FRANKA, Tag 3: MOD-8) standen, ist nicht belegt.
 - Layer 1: ein Einzel-Tag-PnP je Tag in 1,6 bis 2,7 m Abstand; Layer 2: Einzel-Tag-PnP in ca. 0,35 m Abstand (3,9 px/mm).
 - Ecken und Pose kommen unveraendert aus `tagloc` (gleiche Eckenreihenfolge, Entzerrung und Loesung wie im System); eigene Eckenordnung oder pupil_apriltags gibt es nicht mehr.
 - Gesaettigte Pixel (0 oder 255 in irgendeinem Bild der Gruppe) sind ausgeschlossen.
