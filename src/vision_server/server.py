@@ -95,10 +95,14 @@ PI_APRILTAG_PRESETS: dict[str, dict] = {
         # See doc/project_docs/analyses/camera-and-detector-analysis.md; try others via
         # VISION_APRILTAG_DETECTOR_PARAMS.
         "detector_parameters": {"perspectiveRemovePixelPerCell": 8},
-        # Subpixel corners: integer corners jitter 5-10 mm in depth for a tag ~85 px wide.
-        # "subpix" costs ~3% time; "apriltag" re-searches the whole 12 MP image (~46% CPU)
-        # and loses tags (camera-and-detector-analysis.md).
-        "subpixel_corner_refinement": True,
+        # Subpixel corners off (28.11.2026): all thesis measurements (use case series 10/11,
+        # noise series) ran on branch handauge-schachbrett-offline without them, so the
+        # ceiling camera stays at integer corners to match. Integer corners jitter 5-10 mm in
+        # depth for a tag ~85 px wide; the frontend removes that by intersecting the viewing
+        # ray with the known tag height. "subpix" would cost ~3% time; "apriltag" re-searches
+        # the whole 12 MP image (~46% CPU) and loses tags (camera-and-detector-analysis.md).
+        # Switch on per Pi with VISION_SUBPIXEL_CORNER_REFINEMENT=1.
+        "subpixel_corner_refinement": False,
         "corner_refinement_method": "subpix",
         # Detect only in the cell area (x, y, width, height at 4056x3040): skips walls and
         # desks at the fisheye edge. Override: VISION_DETECTION_ROI.

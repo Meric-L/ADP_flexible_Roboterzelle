@@ -18,10 +18,14 @@ def settings(value=None, frame="cam_flange"):
 
 
 class SubpixelSettingsTest(unittest.TestCase):
-    def test_both_cameras_refine_with_subpix(self):
-        expected = {"subpixel_corner_refinement": True, "corner_refinement_method": "subpix"}
-        self.assertEqual(settings(), expected)
-        self.assertEqual(settings(frame="cam_ceiling"), expected)
+    def test_hand_camera_refines_with_subpix_ceiling_does_not(self):
+        self.assertEqual(
+            settings(), {"subpixel_corner_refinement": True, "corner_refinement_method": "subpix"}
+        )
+        self.assertEqual(
+            settings(frame="cam_ceiling"),
+            {"subpixel_corner_refinement": False, "corner_refinement_method": "subpix"},
+        )
 
     def test_preset_without_entry_stays_off(self):
         with mock.patch.dict(os.environ, {k: v for k, v in os.environ.items() if k != ENV}, clear=True):

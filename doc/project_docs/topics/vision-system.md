@@ -54,7 +54,7 @@ override them; set them per Pi with a drop-in (`sudo systemctl edit opcua-server
 | `VISION_CAMERA_CONTROLS` | libcamera controls as JSON object, see [Camera controls](#camera-controls-picamera2) |
 | `VISION_DETECTION_ROI` | detection region `x,y,width,height` or `off`, see [Detection region](#detection-region-of-the-ceiling-camera) |
 | `VISION_APRILTAG_DETECTOR_PARAMS` | detector parameters as JSON object, merged per key into the preset (`null` removes one) |
-| `VISION_SUBPIXEL_CORNER_REFINEMENT` | `0`/`none` off, `1` on, `apriltag`/`subpix` on with that method (preset: on, `subpix`) |
+| `VISION_SUBPIXEL_CORNER_REFINEMENT` | `0`/`none` off, `1` on, `apriltag`/`subpix` on with that method (preset: `cam_flange` on, `cam_ceiling` off since 28.11.2026; method `subpix`) |
 | `VISION_APRILTAG_QUAD_DECIMATE` | detector decimation (default `0.0`) |
 | `VISION_CALIBRATION_MODEL` | overrides the preset's lens model (pinhole/fisheye), e.g. for a comparison run |
 | `VISION_ALLOW_PLACEHOLDER_CALIBRATION=1` | detection runs without a real calibration (poses not to scale); for testing only, never default |

@@ -167,7 +167,7 @@ preset is the only difference.
 | `max_reproj_error_px` | 3.0 | 1.5 | 3.0 |
 | `calibration_model` | `fisheye` | `pinhole` | `pinhole` |
 | Calibration board | chessboard 7×10, 23 mm | chessboard 7×10, 23 mm | chessboard 9×6, 30 mm |
-| `subpixel_corner_refinement` / method | `True` / `subpix` | `True` / `subpix` | `False` / `subpix` |
+| `subpixel_corner_refinement` / method | `False` / `subpix` (since 28.11.2026) | `True` / `subpix` | `False` / `subpix` |
 | `detector_parameters` | `{"perspectiveRemovePixelPerCell": 8}` | — | `{}` |
 | `detection_roi` | `(917, 568, 2114, 2079)` | — | `None` |
 | `hand_eye_path` | `None` | `data/handeye/cam_flange.json` | `None` |

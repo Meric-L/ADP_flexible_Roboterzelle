@@ -214,3 +214,18 @@ CPU only concerns `CORNER_REFINE_APRILTAG`.
 - **Open:** confirmation on the Pi with a series of brightness tests. A large part of the
   rotation scatter comes from the IPPE ambiguity
   (about 2/3 of the images `ambiguous`). Subpixel alone presumably does not eliminate it.
+
+## 9. Addendum 28.11.2026: subpixel corners on the ceiling switched off again
+
+The decision of section 8 was never confirmed on the Pi. All measurements for the thesis
+(use case series 10 and 11, noise series of both layers) ran on branch
+`handauge-schachbrett-offline`, where `cam_ceiling` has no subpixel corners. To keep code
+and thesis consistent, the preset `cam_ceiling` on `main` is back to integer corners
+(`subpixel_corner_refinement = False`, method `subpix` kept for the override).
+
+- The depth jitter of section 8 hardly reaches the module position: the frontend
+  (`cellModules.ts`, `pointOnRayAtHeight`) intersects the viewing ray with the known tag
+  height and does not use the depth from the tag size.
+- What remains open: the effect of integer corners on the camera pose from the world tags
+  and on the yaw of the modules. This is evaluated in the thesis (chapter Verifikation).
+- `VISION_SUBPIXEL_CORNER_REFINEMENT=1` switches `subpix` on again per Pi.

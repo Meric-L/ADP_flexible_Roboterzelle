@@ -1846,7 +1846,7 @@ Applies from Pi commit `c494f71` (branch `apriltag`) and frontend `6e19c66`, `f5
   ```
 
 - **Tag path:** Both IPPE solutions are refined with `solvePnPRefineLM`; the solution with the smaller reprojection error wins. The ambiguity ratio remains computed from the raw IPPE errors.
-- **Subpixel corners:** The presets `cam_flange` and `cam_ceiling` (since 10.11.2026, work plan [`ceiling-camera-subpixel-corners.md`](../work-plans/ceiling-camera-subpixel-corners.md)) use them with method `subpix`. `VISION_SUBPIXEL_CORNER_REFINEMENT` overrides this: `0`, `none`, `false` switch it off; `1`, `true` switch it on; `apriltag` or `subpix` switch it on with this method. Any other value aborts the start with `ValueError`.
+- **Subpixel corners:** The preset `cam_flange` uses them with method `subpix`. The preset `cam_ceiling` has them off again since 28.11.2026 (method `subpix` stays set for the override), to match the state of all thesis measurements; see work plan [`ceiling-camera-subpixel-corners.md`](../work-plans/ceiling-camera-subpixel-corners.md). `VISION_SUBPIXEL_CORNER_REFINEMENT` overrides this: `0`, `none`, `false` switch it off; `1`, `true` switch it on; `apriltag` or `subpix` switch it on with this method. Any other value aborts the start with `ValueError`.
 
 ### 15.5 Raw image capture and offline calibration (09.11.2026)
 

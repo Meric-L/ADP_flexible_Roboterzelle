@@ -1,6 +1,6 @@
 # Ceiling camera: subpixel corners (subpix) against pose jitter
 
-**Status:** in progress — 10.11.2026 (code switched, not yet confirmed on the Pi)
+**Status:** dropped — 28.11.2026 (switched off again, see addendum; was: in progress since 10.11.2026, never confirmed on the Pi)
 **Owner:** NobbisCode, `Agent: Subpixel corners on the ceiling Pi`
 **Topic:** vision
 **Branch:** `messkette-protokoll`
@@ -109,3 +109,12 @@ ceiling. The brightness test writes the switch to `detectors.aruco.subpixelCorne
 - Status set to `done`, actual interfaces entered.
 - Line in the index updated.
 - Measurement result in `camera-and-detector-analysis.md`.
+
+## Addendum 28.11.2026: switched off again
+
+All thesis measurements (use case series 10/11, noise series) ran on branch
+`handauge-schachbrett-offline`, where `cam_ceiling` has no subpixel corners. To keep code and
+thesis consistent, the preset `cam_ceiling` on `main` is back to `subpixel_corner_refinement =
+False` (method `subpix` kept, `VISION_SUBPIXEL_CORNER_REFINEMENT=1` switches it on per Pi).
+Tests adjusted (`test_server_config.py`, `test_subpixel_settings.py`). Background and open
+points: `camera-and-detector-analysis.md`, section 9.

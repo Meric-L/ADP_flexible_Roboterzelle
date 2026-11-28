@@ -51,7 +51,7 @@ running, or against an interface that does not exist in that form.
 | [`use-case-photo.md`](use-case-photo.md) | vision | in progress | Meric, `Agent: use case photo` | 29.10.2026 |
 | [`use-case-measurement.md`](use-case-measurement.md) | vision | in progress | Meric, `Agent: use case measurement` | 29.10.2026 |
 | [`model-error-check.md`](model-error-check.md) | apriltag | planned | Meric | 10.11.2026 |
-| [`ceiling-camera-subpixel-corners.md`](ceiling-camera-subpixel-corners.md) | vision | in progress | NobbisCode, `Agent: subpixel corners on the ceiling Pi` | 10.11.2026 |
+| [`ceiling-camera-subpixel-corners.md`](ceiling-camera-subpixel-corners.md) | vision | dropped | NobbisCode, `Agent: subpixel corners on the ceiling Pi` | 28.11.2026 |
 | [`calibration-raw-captures.md`](calibration-raw-captures.md) | vision | done | Meric, `Agent: raw calibration images` | 10.11.2026 |
 | [`ceiling-camera-calibration-board-choice.md`](ceiling-camera-calibration-board-choice.md) | vision | done (no hardware run) | Meric, `Agent: layer 1 calibration with selectable board` | 17.11.2026 |
 | [`ceiling-camera-crop.md`](ceiling-camera-crop.md) | vision | done (no hardware run) | NobbisCode, `Agent: ceiling camera detection region` | 17.11.2026 |
