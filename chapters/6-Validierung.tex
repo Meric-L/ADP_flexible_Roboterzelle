@@ -396,7 +396,7 @@ Wie lange haben wir für die Umnsetzuing gebraucht + Zeitplan
 
 Anforderung A3 fordert eine Positioniergenauigkeit von \qty{\pm 3}{\milli\metre}. Wir werten sie so aus, dass \qty{95}{\percent} der Ablagen innerhalb eines Kreises mit \qty{3}{\milli\metre} Radius um den Sollpunkt liegen müssen. Geprüft wird das im Anwendungsfall, der Ablage eines Würfels auf einer Zielscheibe. Dieser Versuch zeigt, ob das Ziel erreicht wird. Er zeigt aber nicht, woher eine Abweichung kommt. Deshalb untersuchen wir zusätzlich die gesamte Messkette Glied für Glied.
 
-Die Genauigkeit setzt sich aus zwei Teilen zusammen. Die Präzision beschreibt, wie stark wiederholte Messungen streuen. Die Richtigkeit beschreibt, wie weit ihr Mittelwert vom Sollwert entfernt ist. Beim Roboter entspricht das der Wiederholgenauigkeit und der Positioniergenauigkeit nach ISO~9283. % TODO Quelle ISO 9283 (nicht frei zugänglich) oder Sekundärquelle klären
+Die Genauigkeit setzt sich aus zwei Teilen zusammen. Die Präzision beschreibt, wie stark wiederholte Messungen streuen. Die Richtigkeit beschreibt, wie weit ihr Mittelwert vom Sollwert entfernt ist. Die Begriffe werden nach ISO~5725-1 verwendet. Beim Roboter entspricht das der Wiederholgenauigkeit und der Positioniergenauigkeit nach ISO~9283. Die eigenen Versuche lehnen sich an diese Normen an, folgen aber nicht ihrem genormten Ablauf. % TODO Quellen ISO 5725-1 und ISO 9283 (nicht frei zugänglich) oder Sekundärquellen klären
 Die Unsicherheiten bestimmen wir nach dem Leitfaden GUM~\cite{JCGM100}. Eine Unsicherheit vom Typ~A stammt aus eigenen Messreihen und wird als Standardabweichung angegeben. Eine Unsicherheit vom Typ~B stammt aus anderen Quellen, etwa aus einem Datenblatt. Ist dort nur eine Grenze $\pm a$ angegeben, setzen wir eine Rechteckverteilung mit $u = a/\sqrt{3}$ an.
 
 Die Untersuchung folgt vier Schritten:
@@ -576,7 +576,8 @@ Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt da
 %   Unterschied zwischen Mess- und Ablagestellung, nicht der volle Absolutfehler.
 % Methodik eigene Messungen (Gefühl für die Größenordnung):
 % - Handkamera sieht ein fest liegendes ChArUco-Brett, der Roboter fährt. Lage aus der Homographie des Bretts, ohne
-%   Kalibrierung (nur Streuung zählt). Parallel die vom Roboter gemeldete Flanschpose. Kennwert RP nach ISO 9283.
+%   Kalibrierung (nur Streuung zählt). Parallel die vom Roboter gemeldete Flanschpose. Kennwert RP in Anlehnung an ISO 9283
+%   (Abweichungen vom genormten Ablauf: eine Pose statt fünf, Messung mit der Handkamera statt externem Messsystem am TCP).
 % - Rauschen (ein Satz, kein Plot): Roboter still, 27 Bilder: Kamera 9 µm, Flansch 7 µm. Auflösungsgrenze der Messung.
 % - Wiederholgenauigkeit: dieselbe Pose 34-mal aus derselben Vorpose (4 Läufe zusammengefasst): RP Kamera 250 µm (2D),
 %   Flansch 160 µm (3D). Abbildung fig:wiederholgenauigkeit.
@@ -611,7 +612,7 @@ Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt da
 
 \begin{table}[htbp]
     \centering
-    \caption{Eigene Messungen zur Genauigkeit des Roboters, Kennwerte nach ISO~9283 ($\bar{l}$ mittlerer Abstand, $S_l$ Standardabweichung, $\mathrm{RP} = \bar{l} + 3 S_l$)}
+    \caption{Eigene Messungen zur Genauigkeit des Roboters, Kennwerte in Anlehnung an ISO~9283 ($\bar{l}$ mittlerer Abstand, $S_l$ Standardabweichung, $\mathrm{RP} = \bar{l} + 3 S_l$)}
     \label{tab:roboter_kennwerte}
     % Erzeugt im Auswerte-Repo: Roboter/tabelle_roboter.py -> Roboter/tabellen/roboter_kennwerte.tex
     \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/roboter_kennwerte.tex}}
@@ -622,8 +623,15 @@ Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt da
 
 Zwischen der gemessenen Lage des Tags und der Ablage liegen weitere Größen: die Lage des Tags am Modul und der Ablagepunkt aus dem Katalog, die Lage des Würfels im Greifer und das Absetzen. Hinzu kommt die Unsicherheit des Kontrollfotos selbst. Diese Größen werden aus Nachmessungen und aus dem Anwendungsfall abgeschätzt.
 
-% TODO Werte: Katalog/Tag am Tisch <= 1 mm (Typ B), Zielscheibe ca. 1 mm, Würfel im Greifer (mit Greifer drehender Anteil),
-%   Greifen/Absetzen zufällig aus Streuung je Pose, Prüfmessung (synthetisch <= 0,01 mm, real nicht geprüft).
+% SKIZZE Werte (Typ B, Angaben Meric 28.11.2026):
+% - Lage der Tags am Modul (Katalog): <= 1 mm. Mit einem Geodreieck ausgemessen; größte Unsicherheit sind die abgerundeten
+%   Ecken der Module. Rechteckverteilung: u = 1/sqrt(3) = 0,58 mm.
+% - CAD-Daten der Module: ±1 mm; die Oberfläche des Tischs wurde nachgemessen und im Modell angepasst. u = 0,58 mm.
+% - Greifen: Der Würfel liegt in einer eigenen, am Tisch festgeschraubten Form und wird so reproduzierbar gegriffen. Der
+%   Parallelgreifer fasst ihn möglichst mittig; mit dem Messschieber über 10 Greifvorgänge gemittelt: +0,1 ± 0,1 mm.
+% - Zielscheibe mittig: etwa 1 mm. Würfel im Greifer (mit dem Greifer drehender Anteil): etwa 0,9 mm aus Reihe 10, mit
+%   Reihe 11 prüfen. Absetzen zufällig aus der Streuung je Pose.
+% - Prüfmessung (Kontrollfoto): synthetisch <= 0,01 mm, am realen Aufbau nicht geprüft (TODO optional: Prüfung mit Distanzstücken).
 
 \subsection{Anwendungsfall}
 \label{subsec:Anwendungsfall}
@@ -634,6 +642,14 @@ Im Anwendungsfall legt der Roboter einen Würfel auf eine Zielscheibe auf dem Mo
 
 % Daten: Reihe 11 (~/ADP/messdaten/02_use_case_reihen/main_use-case/reihe_011, sieben Posen inkl. Pose 1 neu und 180°-Test),
 %   Versuch 41 ausklammern. Reihe 11 ersetzt Reihe 10. Auswerte-Repo Reihe11/.
+% SKIZZE: Abbildung fig:raumskizze zeigt, wo die Tische standen (7 Posen, Pose 1 und 2 = 180°-Test an derselben Stelle).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/raumskizze.pdf}
+    \caption{Lage der Tische in den sieben Posen des Anwendungsfalls in der Draufsicht, mit WorldTags, Deckenkamera und Roboterbasis. Tischumriss nach der von Layer~2 gemessenen Tischlage; Pose~1 und~2 bilden den 180°-Test an derselben Stelle.}
+    \label{fig:raumskizze}
+\end{figure}
 
 \paragraph{Gemessene Modullage.}
 Bei Layer~1 macht jeder Versuch einen neuen Scan der Deckenkamera. Die Versuche je Tischlage sind damit Wiederholungen derselben Messung. Daraus ergibt sich die Streuung von Lage und Gierwinkel des Moduls sowie der Roboterbasis und deren Zusammenhang. Bei Layer~2 wird die Streuung des zusammengeführten Ergebnisses aus mehreren Ansichten betrachtet.
@@ -650,6 +666,13 @@ Bei Layer~1 macht jeder Versuch einen neuen Scan der Deckenkamera. Die Versuche 
 % - Pose 3: Der Tisch wurde nach Versuch 8 beim Ausmessen angestoßen (etwa 10 mm, 2,5°). Versuche 9 und 10 sind deshalb als
 %   eigene Tischlage 3b gewertet. Der Ablagefehler bleibt in allen fünf Versuchen bei 7,2 bis 7,4 mm: Layer 2 hat die neue Lage
 %   richtig gemessen. Im Text als Halbsatz oder Fußnote nennen.
+% - Warum Pose 3a bei Layer 1 am stärksten streut: Die Kamerapose ist stabil (Welt-Tags in allen Versuchen < 1,5 mm),
+%   auch die Position des Tisch-Tags (2 bis 4 mm). Der Gierwinkel des einen 80-mm-Tags springt aber zwischen zwei Zuständen
+%   (-39,7° und -40,8°). Der Tag sitzt etwa 640 mm vom Bezugspunkt des Tischs entfernt: 1° ergibt dort etwa 11 mm.
+%   Vermutete Ursache: pixelgenaue Ecken (Subpixel aus), Tag aus 2 m nur etwa 70 px groß, ein Pixel entspricht bis 0,8°;
+%   ob eine Ecke springt, hängt von der Lage zum Pixelraster ab und streut daher von Pose zu Pose (Abstand ist überall gleich,
+%   1,86 bis 1,96 m). Nicht nachrechenbar, da die Bilder der Deckenkamera je Versuch nicht gespeichert wurden.
+%   Passt zum Subpixel-Vergleich (Gierwinkel der Modul-Tags 5- bis 7-mal ruhiger).
 % - Ausgeklammert wie Versuch 41: Versuch 75 (Layer 1 ohne eigenen Scan der Basis, Basis noch aus dem Layer-2-Lauf davor;
 %   Tisch relativ zur Basis dadurch etwa 45 mm daneben, Ablage 31 mm). Zeigt, warum Tisch und Basis aus demselben Scan stammen müssen.
 
@@ -674,8 +697,43 @@ Bei Layer~1 macht jeder Versuch einen neuen Scan der Deckenkamera. Die Versuche 
 \paragraph{Ablagefehler.}
 Gemessen wird die Abweichung des Würfels vom Ziel in beiden Richtungen der Ebene sowie seine Verdrehung, mit einem Kontrollfoto der Handkamera. Die Ergebnisse werden in die drei Ebenen aus Wiederholbarkeit, lageabhängigem Fehler und konstantem Versatz zerlegt.
 
-% TODO Ablagefehler x und y getrennt im Blatt-KS; Richtigkeit (Mittel mit 95-%-Konfidenzintervall), Präzision (Standardabweichung),
-%   Genauigkeit (RMS zum Soll) nach ISO 5725; 180°-Test; Rotationsgenauigkeit (Verdrehung des Würfels).
+% SKIZZE Ergebnis (Auswerte-Repo Reihe11/plot_ablage.py; Abbildungen fig:ablage, fig:drehung, Tabelle tab:ablage):
+% - Ablagefehler x und y getrennt im Blatt-KS; Richtigkeit (Mittel mit 95-%-Konfidenzintervall), Präzision
+%   (Standardabweichung), Genauigkeit (RMS zum Soll); Begriffe nach ISO 5725-1.
+% - Über alle Posen (Layer 1 n = 33, Layer 2 n = 35):
+%   Richtigkeit x/y: Layer 1 -4,5 ± 4,7 / -0,6 ± 2,2 mm; Layer 2 -1,1 ± 1,7 / +0,5 ± 0,9 mm.
+%   Präzision x/y (innerhalb der Posen): Layer 1 1,3 / 1,6 mm; Layer 2 1,2 / 0,8 mm.
+%   Genauigkeit (RMS) x/y: Layer 1 13,7 / 6,3 mm; Layer 2 5,1 / 2,7 mm.
+% - Layer 1 verfehlt ±3 mm in allen Posen (bis über 20 mm in x). Layer 2 liegt in y meist innerhalb, in x reißen
+%   Pose 3a, 3b und 4 aus (6 bis 11 mm). Präzision bei beiden Layern ähnlich: der Fehler ist systematisch je Pose.
+% - Vergleich mit der Modullage: Layer 2 misst den Tisch auf unter 1 mm wiederholbar; der Ablagefehler von 5 bis 11 mm
+%   in einzelnen Posen entsteht also nach der Lokalisierung (Kalibrierung, Roboter, Katalog), siehe Fehlerfortpflanzung.
+% - Verdrehung des Würfels: in fast allen Posen und bei beiden Layern -0,5 bis -2°, also ein fester Versatz
+%   (Würfel in Form/Greifer oder Ausrichtung der Zielscheibe?) TODO prüfen.
+% - TODO Kriterium A3 einheitlich: Plan sagt 95 % der Ablagen im 3-mm-Kreis (Radius), die Tabelle zählt RMS je Achse.
+%   Vor dem Schreiben auf eine Form festlegen.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/ablage.pdf}
+    \caption{Ablagefehler im Anwendungsfall je Pose im Koordinatensystem des Zielblatts, (a) in $x$, (b) in $y$: Einzelversuche (kleine Punkte) und Mittelwert mit 95-\%-Konfidenzintervall, Layer~1 gegen Layer~2. Gestrichelt die geforderten \qty{\pm 3}{\milli\metre}.}
+    \label{fig:ablage}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/drehung.pdf}
+    \caption{Verdrehung des abgelegten Würfels je Pose, Mittelwert mit 95-\%-Konfidenzintervall.}
+    \label{fig:drehung}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Ablagefehler je Pose und Layer: Richtigkeit (Mittelwert mit halber Breite des 95-\%-Konfidenzintervalls), Präzision (Standardabweichung) und Genauigkeit (RMS zum Soll) in Anlehnung an ISO~5725-1}
+    \label{tab:ablage}
+    % Erzeugt im Auswerte-Repo: Reihe11/plot_ablage.py -> Reihe11/tabellen/ablage.tex
+    \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/ablage.tex}}
+\end{table}
 
 \subsection{Fehlerfortpflanzung und Abgleich}
 \label{subsec:Fehlerfortpflanzung}
