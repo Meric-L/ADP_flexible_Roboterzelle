@@ -29,7 +29,7 @@ def main():
     kam = (np.array([c for c, _ in s["zyklen"]]) - s["kam"]["mean"]) * UM
     fl = (np.array([f[:2] for _, f in s["zyklen"]]) - s["fl"]["mean"][:2]) * UM
     sa = [(kam, "Kamera", LAYER_FARBE[2], LAYER_RAND[2], "o", s["kam"]["rp"] * UM, "2D"),
-          (fl, "Flansch", KOMP_FARBE["Roboter"], KOMP_RAND["Roboter"], "s", s["fl"]["rp"] * UM, "3D")]
+          (fl, "Flansch", KOMP_FARBE["Frontend"], KOMP_RAND["Frontend"], "s", s["fl"]["rp"] * UM, "3D")]
 
     fig, ax = figur(hoehe_anteil=0.62)
     for pkt, name, fc, ec, mk, r, dim in sa:

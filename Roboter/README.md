@@ -42,6 +42,14 @@ Rohdaten `01_roboter_wiederholgenauigkeit/rohdaten/` (relativ zu `~/ADP/messdate
 - z/Kippen werden von der Kamera nicht getrennt bestimmt (z nur als Maßstab, Kippung als seitlicher Versatz).
 - Datenblatt: Franka FR3 Wiederholgenauigkeit ±0,1 mm (Datenblatt R02212), nur als Literaturzeile in der Tabelle.
 
+## Lesehilfe zur Abbildung und Einordnung
+
+- Die gestrichelten Kreise sind die RP-Kreise nach ISO 9283: Radius = mittlerer Abstand der Zyklen zu ihrem Schwerpunkt + 3 × Standardabweichung dieser Abstände
+  (l̄ + 3·S_l, **kein** 2σ-Kreis). Der Flansch-Kreis ist die 3D-RP, die Punkte zeigen nur x/y.
+- Die Abbildung zeigt nur die unidirektionale Posenwiederholgenauigkeit (gleiche Pose, gleiche Vorpose V).
+- Grund für die 4 Läufe und die entfernten Bilder: Die Verbindung zum Roboter brach wiederholt ab und musste neu aufgebaut werden. Die Läufe werden
+  bewusst gepoolt. Die fehlerhaften Bilder (Roboter nicht an P) bleiben entfernt.
+
 ## Warum nur 14 Ecken im früheren Bericht (Hand-Session)
 
 Die Standardauswertung `repeatability_eval` nimmt ohne Rauschserie als Basis nur Ecken, die in ≥ 90 % **aller** Bilder erkannt wurden
