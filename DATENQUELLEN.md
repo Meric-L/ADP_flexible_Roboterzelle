@@ -87,6 +87,9 @@ Skriptkette: `Roboter/extrahieren_roboter.py` → `Roboter/csv/roboter_bilder.cs
 
 ## Roboter-Kinematik (Stand 28.11.2026)
 
+**Nicht in der Ausarbeitung verwendet (28.11.2026):** Versuch nicht sauber ausgeführt. Der Greifer hielt ein festgeschraubtes Item-Profil und ist dabei verrutscht (gemeldete Flanschlage 6–10 mm verschieden); die Einspannung kann elastische Verformungen erzeugen, die die Gelenkwinkel nicht zeigen. Skripte bleiben für eine Wiederholung (Roboter frei, gleiche Flanschpose mit verschiedenen Ellbogenstellungen).
+
+
 Skriptkette: `Roboter/extrahieren_kinematik.py` → `Roboter/csv/kinematik_bilder.csv`, `kinematik_stellungen.csv`, `kinematik_quellen.csv` (sha256) → `Roboter/plot_kinematik.py` (Abbildung) und `Roboter/tabelle_kinematik.py` (`Roboter/tabellen/kinematik.tex`).
 
 | Abbildung/Tabelle | Layer | Rohdatenordner | Versuche/Bilder | Herkunft | Kalibrierung | Detektor/Einstellungen |

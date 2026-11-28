@@ -66,6 +66,9 @@ Dieses Verfahren verwendet stattdessen die Live-Ecken (`nCorners` = 60) und die 
 
 ## Kinematik-Test (Brett fest, 5 Gelenkstellungen)
 
+**Nicht in der Ausarbeitung verwendet (28.11.2026):** Versuch nicht sauber ausgeführt. Der Greifer hielt ein festgeschraubtes Item-Profil und ist dabei verrutscht (gemeldete Flanschlage 6–10 mm verschieden); die Einspannung kann elastische Verformungen erzeugen, die die Gelenkwinkel nicht zeigen. Skripte bleiben für eine Wiederholung (Roboter frei, gleiche Flanschpose mit verschiedenen Ellbogenstellungen).
+
+
 Die Handkamera sieht dasselbe feste ChArUco-Brett aus 5 sehr verschiedenen Gelenkstellungen (je 10 Bilder, 1920×1080, 50 Bilder).
 Das Brett bewegt sich nicht, seine Lage in der Roboterbasis müsste also für alle Stellungen gleich sein. Abweichungen zeigen den
 stellungsabhängigen Fehler von Roboterkinematik und Hand-Auge-Kalibrierung zusammen (die Intrinsik geht über die Brettpose ein).
