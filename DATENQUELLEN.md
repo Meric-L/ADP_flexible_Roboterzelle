@@ -84,3 +84,11 @@ Skriptkette: `Roboter/extrahieren_roboter.py` → `Roboter/csv/roboter_bilder.cs
 | Abbildung/Tabelle | Layer | Rohdatenordner | Versuche/Bilder | Herkunft | Kalibrierung | Detektor/Einstellungen |
 |---|---|---|---|---|---|---|
 | `wiederholgenauigkeit.pdf`, `roboter_kennwerte.tex` | 2 (Handkamera) | `01_roboter_wiederholgenauigkeit/rohdaten/2026-11-09_160215/02_rauschen` (Lauf 1), `.../03_zyklen_auto`; `.../2026-11-09_163746/04_zyklen_hand` (Tabelle) | `r_001`–`r_027`; Auto 99 Bilder (97 gültig, 34 Zyklen); Hand 84 Bilder (83 gültig, 29 Zyklen) | Messung 09.11.2026; Methode aus Repo `ADP_flexible_Roboterzelle`, Branch `roboter-wiederholgenauigkeit`, Commit `e9e3736` (`bericht.py`, `repeatability_eval/metrics.py`) | keine (Homographie Bild → Brettebene, nur Streuung); Flansch aus `client.actual.flangeInBase` | Live-Messung im Bild-JSON (`messung.centerOnBoardMm`), ChArUco 11x7 `DICT_5X5_100`, 60 Ecken, 640x480; ISO 9283 RP = l̄ + 3·S_l, Burst-Mittel je Zyklus |
+
+## Roboter-Kinematik (Stand 28.11.2026)
+
+Skriptkette: `Roboter/extrahieren_kinematik.py` → `Roboter/csv/kinematik_bilder.csv`, `kinematik_stellungen.csv`, `kinematik_quellen.csv` (sha256) → `Roboter/plot_kinematik.py` (Abbildung) und `Roboter/tabelle_kinematik.py` (`Roboter/tabellen/kinematik.tex`).
+
+| Abbildung/Tabelle | Layer | Rohdatenordner | Versuche/Bilder | Herkunft | Kalibrierung | Detektor/Einstellungen |
+|---|---|---|---|---|---|---|
+| `kinematik.pdf`, `kinematik.tex` | 2 (Handkamera) | `01_roboter_wiederholgenauigkeit/rohdaten/2026-11-26_120133_kinematik/02_rauschen` | `r_021`–`r_070` (5 Gelenkstellungen à 10 Bilder, festes Brett) | Messung 26.11.2026; Code Repo `ADP_flexible_Roboterzelle`, Branch `handauge-schachbrett-offline`, Commit `3165885` (Kopie `Kalibrierung/systemcode_3165885/`) | `cam_flange@2026-11-10T10:41:51Z-offline` (Intrinsik `pi.calibration.content`, Hand-Auge `pi.hand_eye.content`, in jeder JSON geprüft) | ChArUco 11x7 `DICT_5X5_100`, `tagloc.boards.detect_board`, Entzerrung + IPPE+LM, Brett 274,8 mm / 11 (x), 174,7 mm / 7 (y), Marker/Feld 0,0185/0,025; `T_Basis_Brett = client.actual.flangeInBase · poseFlangeCam · T_Kamera_Brett`; 1920x1080 |

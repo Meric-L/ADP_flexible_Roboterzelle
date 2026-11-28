@@ -63,3 +63,29 @@ Dieses Verfahren verwendet stattdessen die Live-Ecken (`nCorners` = 60) und die 
 
 „Abweichung der Zyklusmittel ($n=34$, Burst aus je drei Bildern) vom Mittelwert, Draufsicht: Kamera in der Brettebene, Flansch in der Roboterbasis
 (jeweils eigenes Mittel als Ursprung). Gestrichelt: Wiederholgenauigkeit RP nach ISO 9283.“
+
+## Kinematik-Test (Brett fest, 5 Gelenkstellungen)
+
+Die Handkamera sieht dasselbe feste ChArUco-Brett aus 5 sehr verschiedenen Gelenkstellungen (je 10 Bilder, 1920×1080, 50 Bilder).
+Das Brett bewegt sich nicht, seine Lage in der Roboterbasis müsste also für alle Stellungen gleich sein. Abweichungen zeigen den
+stellungsabhängigen Fehler von Roboterkinematik und Hand-Auge-Kalibrierung zusammen (die Intrinsik geht über die Brettpose ein).
+
+```
+python3 Roboter/extrahieren_kinematik.py        # --daten, --adp-src
+~/ADP/ADP_flexible_Roboterzelle/.venv/bin/python Roboter/plot_kinematik.py
+~/ADP/ADP_flexible_Roboterzelle/.venv/bin/python Roboter/tabelle_kinematik.py
+```
+
+Rohdaten `01_roboter_wiederholgenauigkeit/rohdaten/2026-11-26_120133_kinematik/02_rauschen` (`r_021`–`r_070`; Stellung k = `r_(21+10(k-1))`…`r_(30+10(k-1))`).
+CSV: `csv/kinematik_bilder.csv` (je Bild), `csv/kinematik_stellungen.csv` (Grundlage von `abbildungen/kinematik.pdf` und `tabellen/kinematik.tex`), `csv/kinematik_quellen.csv` (sha256).
+
+Annahmen:
+- Systemcode: eingefrorene Kopie `Kalibrierung/systemcode_3165885/src` (`tagloc`); Brett wie in `Kalibrierung/extrahieren_kalibrierung.py`
+  (gemessener Maßstab 274,8 mm / 11 in x, 174,7 mm / 7 in y, Marker/Feld 0,0185/0,025, `DICT_5X5_100`; `detect_board`, Entzerrung, IPPE + LM).
+  `T_Basis_Brett = flangeInBase · poseFlangeCam · T_Kamera_Brett`; Intrinsik und Hand-Auge aus der JSON des Bildes,
+  Kalibrier-ID `cam_flange@2026-11-10T10:41:51Z-offline` in jedem Bild geprüft.
+- Brettlage = Brettmitte (Mitte des 11×7-Rasters) in der Roboterbasis; Rotation = SVD-Mittel der 10 Brettrotationen. Stellung 1 (zeitlich erste) ist die Referenz.
+- Stellungen werden nach Gelenkwinkeln getrennt (Änderung > 0,05 rad zum vorigen Bild); es ergeben sich genau 5 mal 10 Bilder.
+- Streuung = RMS des 3D-Abstands der 10 Brettmitten zu ihrem Mittel (µm). Rotationsdifferenz = Winkel der Relativdrehung der Mittelrotationen zur Stellung 1.
+- Der Maßstabsfehler des Bretts (Messschieber/Lineal) wirkt hauptsächlich über die Tiefe und ist in allen Stellungen ähnlich; die Abweichungen zwischen Stellungen sind davon wenig betroffen.
+- Reine Ablesung der Brettlage aus Bildern: Abweichungen enthalten auch Detektions- und Intrinsikfehler (andere Bildregion/Entfernung je Stellung).
