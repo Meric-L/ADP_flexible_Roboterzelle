@@ -285,8 +285,18 @@ Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbild
 % - Kamera etwa 0,35 m über dem Tisch, je Lage 10 Bilder, 1920 x 1080, aktive Kalibrierung.
 % - Tiefe: Schritte 19,954 mm (Soll 19,9) und 39,792 mm (Soll 39,8), Maßstabsfehler +0,04 %. Bei 0,35 m Abstand
 %   entspricht das etwa 0,15 mm.
-% - Seitlich: x +0,06 %, Rest 0,043 mm; y +0,65 %, Rest 0,065 mm. Der größte Fehler in y (+0,31 mm) ist ein Einzelbild
-%   am Bildrand, nachdem das Brett quer verrutscht war.
+% - Seitlich: x +0,06 %, Rest 0,043 mm; y +0,65 %, Rest 0,065 mm.
+% - Randeffekt in y (Diagnose 28.11.): Die x-Reihe läuft quer durch die Bildmitte, alle 60 Ecken erkannt, Abweichung
+%   ±0,07 bis 0,13 mm ohne Trend. Die y-Reihe läuft zum unteren Bildrand: bei 19,9 mm noch 60 Ecken und +0,07 mm,
+%   bei 39,8 und 59,7 mm nur 50 Ecken (eine Reihe außerhalb des Bilds), Ecken bis 988 px bei 1080 px Bildhöhe,
+%   +0,15 und +0,46 mm. Zurück am Anschlag 0,01 mm. Ausgeschlossen: fx/fy (0,04 %), Feldgröße des Bretts in y
+%   (ändert die Lage um 0,01 mm), Verrutschen/Verkippen (Neigung konstant 1,6 bis 1,8°), Rauschen (etwa 10 µm).
+%   Ursache: teilweise sichtbares Brett und/oder schwach abgesichertes Verzeichnungsmodell am Bildrand; mit den
+%   vorhandenen Bildern nicht zu trennen. Aussage: Bildmitte etwa 0,1 mm, am Rand bis etwa 0,5 mm. Im Betrieb wird
+%   der Tag zentriert, der Randeffekt trifft die Ablage kaum.
+%   TODO Meric: y-Reihe wiederholen, Brett vollständig im Bild und Verschiebung quer durch die Bildmitte (wie x),
+%   je Lage etwa 10 Bilder. Wird y dann so gut wie x, war es der Aufbau; sonst Abdeckung des unteren Bildrands in den
+%   Kalibrierbildern prüfen. Danach Auswertung im Auswerte-Repo (Kalibrierung/) neu laufen lassen.
 % - Lage ohne Distanzstück verworfen: Brett lag nicht plan (1,4° geneigt, Streuung 125 µm statt 10 µm).
 % - Der Vergleich mit der Werks-Intrinsik entfällt, die vollständigen Werkswerte für 1080p liegen nicht vor.
 % - Fazit: Intrinsik der Handkamera sehr gut, Beitrag zur Ablage vernachlässigbar.
