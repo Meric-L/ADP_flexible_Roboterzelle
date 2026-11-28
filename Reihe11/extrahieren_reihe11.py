@@ -6,6 +6,8 @@ Verschiedene Messungen: Je (Pose, Layer) zaehlt ein Versuch nur als neue Messung
 noch nicht in einem zeitlich frueheren Versuch derselben Pose und desselben Layers vorkam.
 Schluessel Layer 2 = Tischpose (x, y, Quaternion) bitgleich; Layer 1 = Tischpose und Basispose bitgleich.
 Versuch 41 (Metadaten von Pose 4) wird ausgeklammert.
+Regel "Basis ohne eigenen Scan": Ein Layer-1-Versuch, dessen baseInWorld (x, y, Quaternion) bitgleich mit dem des zeitlich
+vorangehenden Layer-2-Versuchs ist (ordnerübergreifend), hat die Basis nicht neu gescannt und wird ausgeschlossen (trifft Versuch 75).
 Tischlage relativ zur Roboterbasis: T_Basis_Tisch = inv(baseInWorld) * table.pose (rel_*-Spalten, Hauptgroesse der Auswertung).
 Pose 3 (pose1_v001-010), Layer 2: Tisch nach Versuch 8 (11:20:48) angestossen; Versuche 9 und 10 (Dateien 010 und 009, spaeter
 gespeichert) sind Lage "3b", Versuche 6-8 und Layer 1 (Versuche 1-5) Lage "3a". Rohwerte bleiben unveraendert.
@@ -48,8 +50,9 @@ def main():
     wurzel = Path(ap.parse_args().daten).expanduser()
     basis = wurzel / REIHE
     zeilen, quellen = [], []
+    alle = {}  # ordner -> Eintraege
     for ordner, (pose, label) in ORDNER.items():
-        eintraege = []
+        eintraege = alle[ordner] = []
         for pfad in sorted((basis / ordner).glob("versuch_*.json")):
             roh = pfad.read_bytes()
             d = json.loads(roh)
@@ -75,7 +78,7 @@ def main():
             schluessel = (tuple(t["position"][:2]), tuple(t["orientation"]))
             if layer == 1:
                 schluessel += (tuple(b["position"][:2]), tuple(b["orientation"]))
-            eintraege.append((d["gespeichert"], schluessel, dict(
+            eintraege.append((d["gespeichert"], schluessel, (tuple(b["position"][:2]), tuple(b["orientation"])), dict(
                 pose=pose, pose_label=lage, ordner=ordner, datei=pfad.name, versuch=d["versuch"],
                 gespeichert=d["gespeichert"], layer=layer, frame_timestamp=d["pi"]["frame_timestamp"],
                 tisch_x_m=t["position"][0], tisch_y_m=t["position"][1], tisch_yaw_deg=yaw(t["orientation"]),
@@ -84,9 +87,22 @@ def main():
                 rel_yaw_deg=rel_yaw, hebel_mm=hebel)))
             quellen.append(dict(datei=str(pfad.relative_to(wurzel)), bytes=len(roh),
                                 sha256=hashlib.sha256(roh).hexdigest()))
-        eintraege.sort(key=lambda e: e[0])
+    # Regel "Basis ohne eigenen Scan" (zeitlich ueber alle Ordner)
+    zeitlich = sorted((e + (o,) for o, es in alle.items() for e in es), key=lambda e: e[0])
+    ausgeschlossen, letzte_l2_basis = set(), None
+    for g, _, bkey, z, o in zeitlich:
+        if z["layer"] == 2:
+            letzte_l2_basis = bkey
+        elif bkey == letzte_l2_basis:
+            ausgeschlossen.add((o, z["datei"]))
+    print("Ausgeschlossen (Basis bitgleich mit vorherigem Layer-2-Versuch):",
+          [(o, d_, next(z["versuch"] for _, _, _, z, oo in zeitlich if oo == o and z["datei"] == d_)) for o, d_ in sorted(ausgeschlossen)])
+    for ordner, (pose, label) in ORDNER.items():
+        eintraege = sorted(alle[ordner], key=lambda e: e[0])
         bekannt = {}
-        for _, schl, z in eintraege:
+        for _, schl, _, z in eintraege:
+            if (ordner, z["datei"]) in ausgeschlossen:
+                continue
             k = bekannt.setdefault((z["layer"], z["pose_label"]), {})
             z["neue_messung"] = int(schl not in k)
             z["messung_nr"] = k.setdefault(schl, len(k) + 1)

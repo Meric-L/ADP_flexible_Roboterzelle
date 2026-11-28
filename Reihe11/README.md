@@ -22,7 +22,7 @@ alten Zaehlung entsprechen: R10-1 = 1, R10-1 180 Grad = 2, Pose 1 = 3, Pose 2 = 
   7,2-7,4 mm. Layer 1 (Versuche 1-5) liegt vor dem Anstossen und gehoert zu 3a; 3b hat keine Layer-1-Werte. Rohwerte unveraendert; getrennte Balken 3a/3b.
 - Felder: Tischlage `client.table.pose` (x, y [m], Yaw aus Quaternion), Basis `client.baseInWorld`, Layer aus `client.table.precision`
   (`coarse` = Layer 1, `precise` = Layer 2). Weltkoordinaten (Auswertung in Basis-KS, siehe oben).
-- Versuch 41 ausgeklammert (siehe README der Rohdaten). Laserdateien nicht verwendet. Pose 5 Layer 1 hat daher nur 4 Versuche.
+- Versuch 41 ausgeklammert (siehe README der Rohdaten). Laserdateien nicht verwendet. Pose 7 Layer 1 hat daher nur 4 Versuche.
 - **Verschiedene Messungen:** Je Pose und Layer gilt ein Versuch nur dann als neue Messung, wenn sein Schluessel nicht schon in einem zeitlich
   frueheren Versuch derselben Pose und Layers vorkam. Schluessel Layer 2 = Tischpose (x, y, Quaternion), Layer 1 = Tischpose und Basispose,
   jeweils bitgleich. Bitgleiche Lagen sind eine wiederverwendete Messung (der Zeitstempel des Fotos `frame_timestamp` ist trotzdem verschieden,
@@ -31,12 +31,12 @@ alten Zaehlung entsprechen: R10-1 = 1, R10-1 180 Grad = 2, Pose 1 = 3, Pose 2 = 
   verschieden (teils nur im 5. Nachkommastellen-Bereich, z. B. Pose 4 Layer 2: 37/38/39, die als verschieden zaehlen).
 - Pose 1: Datei `versuch_009.json` traegt die Versuchsnummer 11; sortiert wird nach `gespeichert`. Die Versuche 9 und 10 liegen in Tisch/Basis
   abseits von 6-8 und erzeugen die grosse Layer-2-Streuung dieser Pose.
-- Pose R10-1 180 Grad, Layer 1, Versuch 75: Basispose bitgleich mit der des vorangehenden Layer-2-Laufs (Pose R10-1, 71-73), also vermutlich
-  nicht aus einem neuen Scan. Der Versuch zaehlt trotzdem, weil seine Tischlage verschieden ist. Das beeinflusst die Basis-Streuung dieser
-  Pose (sigma 4-7 mm) und die Korrelation dort stark.
+- **Ausschluss "Basis ohne eigenen Scan":** Layer-1-Versuch, dessen `baseInWorld` bitgleich mit dem des zeitlich vorangehenden Layer-2-Versuchs ist
+  (ordnerübergreifend), wird ausgeschlossen (Nutzerentscheidung 28.11.2026). Trifft nur Versuch 75 (Pose 2, Layer 1; Basis 744,4/808,5 mm, 89,07 Grad wie
+  im Lauf davor): Tisch relativ zur Basis ca. 45 mm daneben, Ablagefehler 31,1 mm statt 17-19 mm. Pose 2 Layer 1 hat daher 4 Versuche. Rohdaten unveraendert.
 - sigma = Stichproben-Standardabweichung (ddof=1). Yaw-Abweichungen werden um das zirkulaere Mittel gewickelt (Pose 2 liegt bei 179 Grad).
 - Korrelation Tisch/Basis: Pearson je Komponente (x, y, Yaw) ueber die Abweichungen vom Posenmittel, nur Layer 1 (gleiches Deckenkamerabild).
-  Je Pose nur 3 bis 5 Werte, daher nur Tendenz. Zeile "gesamt" poolt die mittelwertfreien Abweichungen aller Posen (n = 32).
+  Je Pose nur 3 bis 5 Werte, daher nur Tendenz. Zeile "gesamt" poolt die mittelwertfreien Abweichungen aller Posen (n = 31).
 - **Hebel:** Platzierpunkt (Tischmitte, `place.source = centre`) aus `plan.placeInBase` ueber die Basispose in Weltkoordinaten, Abstand zum
   gemessenen Tisch-Ursprung, 378,7 mm (in allen Versuchen gleich). Yaw-Wirkung auf den Platzierpunkt = sigma_Yaw (rad) * Hebel, Spalte `sw_mm*`
   in `modullage_kennzahlen.csv`. Annahme: Tisch-Ursprung = Ursprung der Tischpose; Platzierpunkt liegt in der Tischebene.

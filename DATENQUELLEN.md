@@ -102,8 +102,10 @@ Skriptkette: `Reihe11/extrahieren_reihe11.py` → `Reihe11/csv/reihe11_lage.csv`
 
 | Abbildung/Tabelle | Layer | Rohdatenordner, Versuche | Herkunft | Kalibrierung | Detektor/Einstellungen |
 |---|---|---|---|---|---|
-| `modullage.pdf`, `modullage.tex` | 1 und 2 | `02_use_case_reihen/main_use-case/reihe_011/`, alle 7 Posenordner (Versuche 1–40, 42–50, 65–86 `r10_…`; ohne 41; je Layer nur verschiedene Messungen) | Repo `ADP_flexible_Roboterzelle`, Branch `handauge-schachbrett-offline`; Reihe 11 Commit `3165885`, `r10_…` Commit `ce87f94` | Handkamera `cam_flange@2026-11-10T10:41:51Z-offline` (je Versuch in der JSON); Deckenkamera wie im System | System-Messung aus der Versuchs-JSON (`client.table`, `client.baseInWorld`), kein eigener Detektor |
+| `modullage.pdf`, `modullage.tex` | 1 und 2 | `02_use_case_reihen/main_use-case/reihe_011/`, alle 7 Posenordner (Versuche 1–40, 42–50, 65–86 `r10_…`; ohne 41 und 75; je Layer nur verschiedene Messungen) | Repo `ADP_flexible_Roboterzelle`, Branch `handauge-schachbrett-offline`; Reihe 11 Commit `3165885`, `r10_…` Commit `ce87f94` | Handkamera `cam_flange@2026-11-10T10:41:51Z-offline` (je Versuch in der JSON); Deckenkamera wie im System | System-Messung aus der Versuchs-JSON (`client.table`, `client.baseInWorld`), kein eigener Detektor |
 
 Ausgewertet wird die Tischlage relativ zur Roboterbasis (`inv(client.baseInWorld) · client.table.pose`); Weltrahmen-Streuung nur in `modullage_kennzahlen.csv`. Tisch nach Versuch 8 beim Ausmessen angestoßen (ca. 10 mm, 2,5°), Versuche 9–10 als eigene Tischlage gewertet; Ablagefehler aller fünf Versuche unverändert 7,2–7,4 mm (Pose 3 = `pose1_v001-010`, getrennt als 3a/3b; Layer-1-Versuche 1–5 gehören zu 3a).
+
+Versuch 75 (`r10_pose1_180grad_v075-086`, Layer 1) ausgeschlossen: Layer-1-Versuch ohne eigenen Scan der Basis (`baseInWorld` bitgleich mit dem vorangehenden Layer-2-Lauf, Tisch relativ zur Basis ca. 45 mm daneben), Regel im Extraktionsskript.
 
 Dateiliste mit Größe und SHA-256 je JSON: `Reihe11/csv/reihe11_quellen.csv`.
