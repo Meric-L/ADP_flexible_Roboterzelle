@@ -294,7 +294,7 @@ Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbild
 \begin{figure}[htbp]
     \centering
     \includegraphics{Bilder/Kapt6/distanzstuecke.pdf}
-    \caption{Prüfung der Handkamera mit Distanzstücken, gemessene minus vorgegebene Lage des Bretts. (a) Tiefe und (b) seitlich in $x$ und $y$, jeweils relativ zur ersten Lage: Prüfung der Intrinsik. (c) Höhe in Roboterkoordinaten, absolut: Prüfung der Extrinsik (Hand-Auge-Kalibrierung und Roboter). Die Lage bei \qty{59,7}{\milli\metre} in $y$ beruht auf einem Bild, in dem das Brett nicht vollständig zu sehen ist.}
+    \caption{Prüfung der Handkamera mit Distanzstücken, gemessene minus vorgegebene Lage des Bretts. (a) Tiefe und (b) seitlich in $x$ und $y$, jeweils relativ zur ersten Lage: Prüfung der Intrinsik. (c) Höhe des Bretts über der Roboterbasis, berechnet über Gelenkwinkel, Hand-Auge-Kalibrierung und Kamera: grobe Prüfung der Extrinsik in der Höhe, unter der Annahme, dass Tischebene und Basisebene zusammenfallen. Die Lage bei \qty{59,7}{\milli\metre} in $y$ beruht auf einem Bild, in dem das Brett nicht vollständig zu sehen ist.}
     \label{fig:distanzstuecke}
 \end{figure}
 
@@ -318,7 +318,9 @@ Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbild
 % SKIZZE Umsetzung/Ergebnis:
 % - Ergebnisdatei der Kalibrierung (59 Aufnahmen): Restfehler 1,41 mm und 0,26° (RMS), Reprojektionsfehler 3,6 px.
 %   Deutlich größer als bei der Intrinsik (0,27 px): Hier gehen Roboterpose und Kinematik mit ein.
-% - Höhe der Distanzstücke in Roboterkoordinaten: 0,4 bis 0,6 mm zu tief (Abbildung fig:distanzstuecke, Feld c).
+% - Höhe der Distanzstücke über der Roboterbasis: 0,4 bis 0,6 mm zu tief (Abbildung fig:distanzstuecke, Feld c).
+%   Enthält Hand-Auge (z) und Kinematik; setzt Tischebene = Basisebene voraus. Versatz bei allen Höhen gleich:
+%   fester Versatz, kein Maßstabsfehler. Nur grobe z-Prüfung; sauber wäre ein Höhentest mit der aktiven Kalibrierung.
 % - CAD-Vergleich (Tabelle tab:kalibrierung_kennwerte): Kalibrierung (−47,3; −34,2; 60,3) mm gegen Soll (−50,0; −35,0; 58,65) mm,
 %   Abweichung (+2,7; +0,8; +1,6) mm.
 % - Drehtest in 223, 348 und 534 mm Abstand (Abbildung fig:drehtest): Kreis der Blattmitte mit Radius 0,6 bis 1,5 mm,
