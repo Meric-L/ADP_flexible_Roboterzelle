@@ -312,6 +312,10 @@ Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbild
 % - Der frühere Höhentest (03.11.) lief mit einer älteren Kalibrierung und wird nur als Entwicklungsschritt genannt:
 %   er deckte einen z-Fehler von 9,8 mm der damaligen Kalibrierung auf. TODO Entscheiden: mit aktiver Kalibrierung neu messen?
 % - Reprojektions-/Restfehler der Hand-Auge-Kalibrierung selbst aus der Ergebnisdatei.
+% - Plausibilität gegen CAD-Soll-Lage (subsec:hw-handkamera): Soll (50 / 35 / 58,7) mm, Kalibrierung (47,3 / 34,2 / 60,3) mm,
+%   Differenz -2,7 / -0,8 / +1,6 mm, also unter dem Maximalfehler 2,9 mm. Soll-Tiefe: Franka-STEP (Kamerarückseite 40 mm unter
+%   Halteroberkante) + Gehäuse 20 mm - 1,3 mm (Datenblatt Tab. 4-17: Tiefenursprung 1,1 mm hinter Glas; Werks-Extrinsik
+%   Depth->Color vom Pi 28.11.: RGB-Zentrum (-14,99 / 0,05 / -0,20) mm). Flansch <-> Halteroberkante nicht bemaßt.
 % SKIZZE Umsetzung/Ergebnis:
 % - Ergebnisdatei der Kalibrierung (59 Aufnahmen): Restfehler 1,41 mm und 0,26° (RMS), Reprojektionsfehler 3,6 px.
 %   Deutlich größer als bei der Intrinsik (0,27 px): Hier gehen Roboterpose und Kinematik mit ein.
