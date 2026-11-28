@@ -589,9 +589,16 @@ Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt da
 %   als die Wiederholgenauigkeit: die Vorpose zählt. 12 Bilder, auf denen der Roboter nicht an der Zielpose stand, wurden
 %   entfernt (Regel Flansch höchstens 5 mm von der Zielpose).
 % - Wiederholgenauigkeit und Rückkehr liefen am 09.11. noch mit 640 x 480 und ohne Kalibrierung; für die Streuung unkritisch.
-% - Kinematiktest: [TODO, Abstimmung offen: 26.11. ChArUco als Hauptergebnis, 11.11. und 13.11. nur ein Tag als Vergleich]
-%   Bisher (11.11., Tag 0): Lage des Tags weicht über 5 Gelenkstellungen um 1,1 bis 4,3 mm ab, davon bis 3 mm in z,
-%   Streuung je Stellung 27 bis 56 µm. Enthält Kinematik UND Hand-Auge: im Budget nicht doppelt zählen (Drehtest).
+% - Kinematiktest (26.11., ChArUco, aktive Kalibrierung): Dasselbe fest liegende Brett wird aus 5 sehr verschiedenen
+%   Gelenkstellungen gemessen (je 10 Bilder, Gelenke ändern sich um 70 bis 104°). Das Brett bewegt sich nicht, seine Lage
+%   in Roboterkoordinaten müsste also gleich bleiben. Ergebnis gegen Stellung 1: 2,0 / 3,5 / 2,8 / 5,0 mm, fast nur in
+%   x und y; z unter 0,8 mm; Drehung bis 0,5°. Streuung je Stellung 6 bis 9 µm: kein Rauschen, sondern ein stellungs-
+%   abhängiger systematischer Fehler (Abbildung fig:kinematik, Tabelle tab:kinematik).
+% - Einordnung: Enthält Kinematik UND Hand-Auge-Kalibrierung, nicht trennbar. Größenordnung passt zur lageabhängigen
+%   Abweichung im Anwendungsfall (3,7 mm RMS) und liegt unter dem Literaturwert für den Absolutfehler (8,5 mm), weil
+%   Hand-Auge-Kalibrierung und Messung im selben Arbeitsraum liegen. Im Budget nicht doppelt zählen (Drehtest in 5.4).
+% - Frühere Kinematiktests mit einem einzelnen Tag (11.11., 13.11.) werden nicht verwendet: 4 Ecken, Tiefe schwach
+%   bestimmt (dort bis 3 mm in z, mit ChArUco unter 0,8 mm).
 % - Randbedingung: In Ruhestellung (Motoren aus) sackt der Roboter um etwa 10 mm ab, ohne dass die Gelenkwinkel es zeigen.
 
 \begin{figure}[htbp]
@@ -607,6 +614,21 @@ Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt da
     \label{tab:roboter_kennwerte}
     % Erzeugt im Auswerte-Repo: Roboter/tabelle_roboter.py -> Roboter/tabellen/roboter_kennwerte.tex
     \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/roboter_kennwerte.tex}}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/kinematik.pdf}
+    \caption{Kinematiktest: Abweichung der Lage eines fest liegenden ChArUco-Bretts in Roboterkoordinaten, gemessen aus vier Gelenkstellungen, gegenüber der Referenzstellung~1. Die Lage ergibt sich aus Gelenkwinkeln, Hand-Auge-Kalibrierung und Kamera; je Stellung 10 Bilder (Streuung \qtyrange{6}{9}{\micro\metre}).}
+    \label{fig:kinematik}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Gelenkstellungen und Abweichungen im Kinematiktest}
+    \label{tab:kinematik}
+    % Erzeugt im Auswerte-Repo: Roboter/tabelle_kinematik.py -> Roboter/tabellen/kinematik.tex
+    \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/kinematik.tex}}
 \end{table}
 
 \subsection{Lokalisierung der Module}
