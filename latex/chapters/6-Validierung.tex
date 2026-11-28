@@ -294,7 +294,7 @@ Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbild
 \begin{figure}[htbp]
     \centering
     \includegraphics{Bilder/Kapt6/distanzstuecke.pdf}
-    \caption{Prüfung der Handkamera mit Distanzstücken, gemessene minus vorgegebene Lage des Bretts. (a) Tiefe und (b) seitlich in $x$ und $y$, jeweils relativ zur ersten Lage: Prüfung der Intrinsik. (c) Höhe des Bretts über der Roboterbasis, berechnet über Gelenkwinkel, Hand-Auge-Kalibrierung und Kamera: grobe Prüfung der Extrinsik in der Höhe, unter der Annahme, dass Tischebene und Basisebene zusammenfallen. Die Lage bei \qty{59,7}{\milli\metre} in $y$ beruht auf einem Bild, in dem das Brett nicht vollständig zu sehen ist.}
+    \caption{Prüfung der Handkamera mit Distanzstücken, gemessene minus vorgegebene Lage des Bretts. (a) Tiefe und (b) seitlich in $x$ und $y$, jeweils relativ zur ersten Lage. Die Kamera steht still, geprüft wird nur die Intrinsik. Die Lage bei \qty{59,7}{\milli\metre} in $y$ beruht auf einem Bild, in dem das Brett nicht vollständig zu sehen ist.}
     \label{fig:distanzstuecke}
 \end{figure}
 
@@ -302,15 +302,20 @@ Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbild
 \label{subsec:Extrinsik_Hand}
 
 % SKIZZE Methodik:
-% - Hand-Auge-Kalibrierung X verbindet Kamera und Flansch. Prüfgrößen: seitlicher Versatz und Kippung von X
-%   (Drehtest) sowie die Höhe (absolute Höhe der Distanzstücke in Roboterkoordinaten).
+% - Hand-Auge-Kalibrierung X verbindet Kamera und Flansch. Zwei Prüfungen ergänzen sich:
+%   Drehtest für seitlichen Versatz und Kippung von X, Höhentest für die Lage entlang der Blickrichtung (z).
+%   Der Drehtest allein sieht z nicht: ein Fehler entlang der optischen Achse bleibt beim Drehen um diese Achse unsichtbar.
 % - Drehtest: Kamera dreht um die eigene optische Achse über dem Zielblatt. Bei richtiger Kalibrierung bleibt das Blatt
 %   in Roboterkoordinaten an derselben Stelle. Ein Kreis der Blattmitte zeigt den seitlichen Fehler, eine wandernde
 %   Normale die Kippung. Drei Arbeitsabstände (Reihen 900, 902, 904): wächst der Fehler mit dem Abstand, liegt er in der Drehung.
-% - Höhe: Distanzstücke in Roboterkoordinaten 19,35 / 39,43 / 59,10 mm gegen 19,9 / 39,8 / 59,7 mm
-%   (enthält Hand-Auge und Roboter).
-% - Der frühere Höhentest (03.11.) lief mit einer älteren Kalibrierung und wird nur als Entwicklungsschritt genannt:
-%   er deckte einen z-Fehler von 9,8 mm der damaligen Kalibrierung auf. TODO Entscheiden: mit aktiver Kalibrierung neu messen?
+%   Grenze: Der Arm führt dabei nach (Gelenke 1 bis 6 bis 57°), die Kinematik steckt also mit drin.
+% - Höhentest: Kamera fährt senkrecht über dem Zielblatt auf mehrere Höhen (bisher 350/300/250/200/150 mm).
+%   Verglichen wird die Höhe laut Roboter (Kinematik und Hand-Auge) mit der im Bild gemessenen Höhe.
+%   Konstanter Unterschied = z-Fehler der Hand-Auge-Kalibrierung, wachsender Unterschied = Maßstabsfehler.
+%   TODO Meric: Höhentest mit der aktiven Kalibrierung (cam_flange@2026-11-10T10:41:51Z-offline) neu messen,
+%   danach Auswertung im Auswerte-Repo (Kalibrierung/) ergänzen und hier Ergebnis eintragen.
+%   Der frühere Höhentest (03.11.) lief mit einer älteren Kalibrierung und wird nur als Entwicklungsschritt genannt:
+%   er deckte einen z-Fehler von 9,8 mm der damaligen Kalibrierung auf.
 % - Reprojektions-/Restfehler der Hand-Auge-Kalibrierung selbst aus der Ergebnisdatei.
 % - Plausibilität: Ergebnis gegen Soll-Lage aus CAD-Modell des Halters und Datenblatt (subsec:hw-handkamera).
 %   Ergebnis: Soll etwa 50 / 35 / 59 mm, Kalibrierung 47 / 34 / 60 mm, Abweichung unter 3 mm. Soll-Tiefe = 40 + 20 - 1,3 mm
@@ -318,9 +323,9 @@ Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbild
 % SKIZZE Umsetzung/Ergebnis:
 % - Ergebnisdatei der Kalibrierung (59 Aufnahmen): Restfehler 1,41 mm und 0,26° (RMS), Reprojektionsfehler 3,6 px.
 %   Deutlich größer als bei der Intrinsik (0,27 px): Hier gehen Roboterpose und Kinematik mit ein.
-% - Höhe der Distanzstücke über der Roboterbasis: 0,4 bis 0,6 mm zu tief (Abbildung fig:distanzstuecke, Feld c).
-%   Enthält Hand-Auge (z) und Kinematik; setzt Tischebene = Basisebene voraus. Versatz bei allen Höhen gleich:
-%   fester Versatz, kein Maßstabsfehler. Nur grobe z-Prüfung; sauber wäre ein Höhentest mit der aktiven Kalibrierung.
+% - Höhe: [TODO Ergebnis des neuen Höhentests].
+%   Übergangsweise steht in der Tabelle die Höhe der Distanzstücke über der Roboterbasis (0,4 bis 0,6 mm zu tief,
+%   setzt Tischebene = Basisebene voraus). Nach dem Höhentest durch dessen Ergebnis ersetzen.
 % - CAD-Vergleich (Tabelle tab:kalibrierung_kennwerte): Kalibrierung (−47,3; −34,2; 60,3) mm gegen Soll (−50,0; −35,0; 58,65) mm,
 %   Abweichung (+2,7; +0,8; +1,6) mm.
 % - Drehtest in 223, 348 und 534 mm Abstand (Abbildung fig:drehtest): Kreis der Blattmitte mit Radius 0,6 bis 1,5 mm,
