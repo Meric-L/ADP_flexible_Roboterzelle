@@ -7,9 +7,9 @@ Brett (ChArUco 11x7, gemessener Maßstab) und Lage wie in Kalibrierung/extrahier
   T_base_board = flangeInBase · poseFlangeCam · T_cam_board.
 
 Ausgabe:
-  csv/kinematik_bilder.csv   je Bild: Stellung, Gelenkwinkel (°), Ecken, Reprojektions-RMS, Brettmitte (mm) und Brettrotation in Roboterbasis
-  csv/kinematik_stellungen.csv  je Stellung: Gelenkwinkel, Ecken, Mittelwerte, Streuung (µm), Abweichung zur Stellung 1 (mm, °),
-                                größte Gelenkänderung (°); genau die Werte von kinematik.pdf und kinematik.tex
+  csv/kinematik_bilder.csv   je Bild: Stellung, Gelenkwinkel (Grad), Ecken, Reprojektions-RMS, Brettmitte (mm) und Brettrotation in Roboterbasis
+  csv/kinematik_stellungen.csv  je Stellung: Gelenkwinkel, Ecken, Mittelwerte, Streuung (µm), Abweichung zur Stellung 1 (mm, Grad),
+                                größte Gelenkänderung (Grad); genau die Werte von kinematik.pdf und kinematik.tex
   csv/kinematik_quellen.csv  Datei (relativ zu messdaten/), Bytes, sha256
 """
 import argparse

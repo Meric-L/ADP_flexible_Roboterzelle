@@ -1,7 +1,7 @@
 """LaTeX-Tabelle zum Kinematik-Test (booktabs, Dezimalkomma als Text). Liest nur csv/kinematik_stellungen.csv.
 
-Schreibt tabellen/kinematik.tex: je Stellung Gelenkwinkel q1..q7 (°), Ecken, Δx/Δy/Δz/|Δ| (mm) zur Stellung 1,
-Rotationsdifferenz (°) und Streuung (µm).
+Schreibt tabellen/kinematik.tex: je Stellung Gelenkwinkel q1..q7 (Grad), Ecken, Δx/Δy/Δz/|Δ| (mm) zur Stellung 1,
+Rotationsdifferenz (Grad) und Streuung (µm).
 """
 import csv
 from pathlib import Path
@@ -16,9 +16,9 @@ def k(x, n):
 def main():
     rows = list(csv.DictReader(open(HIER / "csv" / "kinematik_stellungen.csv", encoding="utf-8")))
     t = ["\\begin{tabular}{c" + "r" * 7 + "r" + "rrrr" + "rr" + "}", "\\toprule",
-         " & \\multicolumn{7}{c}{Gelenkwinkel in °} & & \\multicolumn{4}{c}{Abweichung zu Stellung 1 in mm} & & \\\\",
+         " & \\multicolumn{7}{c}{Gelenkwinkel in Grad} & & \\multicolumn{4}{c}{Abweichung zu Stellung 1 in mm} & & \\\\",
          "\\cmidrule(lr){2-8}\\cmidrule(lr){10-13}",
-         "Nr. & $q_1$ & $q_2$ & $q_3$ & $q_4$ & $q_5$ & $q_6$ & $q_7$ & Ecken & $\\Delta x$ & $\\Delta y$ & $\\Delta z$ & $|\\Delta|$ & Rot. in ° & Streuung in µm \\\\",
+         "Nr. & $q_1$ & $q_2$ & $q_3$ & $q_4$ & $q_5$ & $q_6$ & $q_7$ & Ecken & $\\Delta x$ & $\\Delta y$ & $\\Delta z$ & $|\\Delta|$ & Rot. in Grad & Streuung in µm \\\\",
          "\\midrule"]
     for r in rows:
         ref = r["stellung"] == "1"

@@ -240,7 +240,7 @@ def abb_180(v, z):
                 mittel_mit_ki(ax, xk + off, werte(v, 1, lage, layer, sp), layer, kz)
                 mus.append(kz["mu"])
             ax.plot([off, 1 + off], mus, color=LAYER_RAND[layer], lw=0.8, zorder=4)
-        ax.set_xticks([0, 1], ["0°", "180°"])
+        ax.set_xticks([0, 1], ["0 Grad", "180 Grad"])
         ax.set_xlim(-0.5, 1.5)
         ax.set_xlabel("Tischlage")
         ax.set_ylabel(rf"$\Delta {ach}_\mathrm{{Blatt}}$ in mm")
@@ -269,7 +269,7 @@ def abb_winkel(v):
     ax.set_xticks(POSEN + [7.2], [str(p) for p in POSEN] + ["gesamt"])
     ax.set_xlim(0.5, 7.9)
     ax.set_xlabel("Pose")
-    ax.set_ylabel("Δθ in °")
+    ax.set_ylabel("Δθ in Grad")
     layer_legende(fig)
     speichern(fig, OUT, "reihe10_winkel")
 
@@ -293,12 +293,12 @@ def abb_karte(v):
             sel = [r for r in v if int(r["pose"]) == p and r["lage"] == lage and int(r["layer"]) == 2]
             x, y, yaw = (np.mean([float(r[k]) for r in sel]) for k in ("tisch_x_m", "tisch_y_m", "tisch_yaw_deg"))
             ecken, mitte = tischrechteck(x, y, yaw)
-            name = f"P{p}" if lage == "0grad" else f"P{p} 180°"
+            name = f"P{p}" if lage == "0grad" else f"P{p} 180 Grad"
             print(f"{name:<8} Ursprung ({x:.3f}, {y:.3f}) yaw {yaw:7.2f}  Mitte ({mitte[0]:.3f}, {mitte[1]:.3f})")
             ax.add_patch(Polygon(ecken, closed=True, facecolor=FARBEN["BackendPastell"], edgecolor=GRAU,
                                  lw=1, ls="-" if lage == "0grad" else "--", alpha=0.9, zorder=2))
             ax.annotate(name, mitte, ha="center", va="center", fontsize=7,
-                        zorder=4, xytext=(0, {"P1": 9, "P1 180°": -9}.get(name, 0)), textcoords="offset points")
+                        zorder=4, xytext=(0, {"P1": 9, "P1 180 Grad": -9}.get(name, 0)), textcoords="offset points")
             ax.plot(x, y, ".", color=GRAU, ms=3, zorder=3)
             basen += [(float(r["basis_x_m"]), float(r["basis_y_m"])) for r in v
                       if int(r["pose"]) == p and r["lage"] == lage]

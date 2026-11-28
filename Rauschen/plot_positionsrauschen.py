@@ -155,7 +155,7 @@ def kamerapose(zeilen):
         for ax, (w1, w2) in ((bp, (sxy, e["s"][2])), (br, (e["kipp"], e["gier"]))):
             ax.bar(i - 0.2, w1, 0.38, color=c, edgecolor=rd, linewidth=0.8, zorder=3)
             ax.bar(i + 0.2, w2, 0.38, color=c, edgecolor=rd, linewidth=0.8, hatch="////", zorder=3)
-    for ax, titel, einheit in ((bp, "(b) σ Position", "mm"), (br, "(c) σ Drehung", "°")):
+    for ax, titel, einheit in ((bp, "(b) σ Position", "mm"), (br, "(c) σ Drehung", "Grad")):
         ax.set_xticks(x, ["gem."] + namen[1:], fontsize=10)
         ax.set_title(titel, fontsize=10)
         ax.set_ylabel(f"σ in {einheit}")

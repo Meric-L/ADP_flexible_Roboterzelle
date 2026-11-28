@@ -101,7 +101,7 @@ def main():
          r" & & \multicolumn{4}{c}{Layer 1} & \multicolumn{4}{c}{Layer 2} & Hebel \\",
          r"\cmidrule(lr){3-6}\cmidrule(lr){7-10}",
          r"Pose & Ordner & $n$ & $\sigma_x$ & $\sigma_y$ & $\sigma_\psi$ & $n$ & $\sigma_x$ & $\sigma_y$ & $\sigma_\psi$ & $l$ \\",
-         r" & & & [mm] & [mm] & [$^\circ$] & & [mm] & [mm] & [$^\circ$] & [mm] \\", r"\midrule"]
+         r" & & & [mm] & [mm] & [Grad] & & [mm] & [mm] & [Grad] & [mm] \\", r"\midrule"]
     for e in erg:
         L.append(f"{e['pose']} & \\texttt{{{e['ordner'].replace('_', chr(92)+'_')}}} & {e['n1']} & {komma(e['sx1'])} & {komma(e['sy1'])} & "
                  f"{komma(e['sw1'], 2)} & {e['n2']} & {komma(e['sx2'])} & {komma(e['sy2'])} & {komma(e['sw2'], 2)} & "
@@ -110,7 +110,7 @@ def main():
           r"\begin{tabular}{lrrrrrr}", r"\toprule",
           r" & \multicolumn{3}{c}{Basis Layer 1: $\sigma$} & \multicolumn{3}{c}{Korrelation Tisch/Basis $\rho$} \\",
           r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}",
-          r"Pose & $x$ [mm] & $y$ [mm] & $\psi$ [$^\circ$] & $x$ & $y$ & $\psi$ \\", r"\midrule"]
+          r"Pose & $x$ [mm] & $y$ [mm] & $\psi$ [Grad] & $x$ & $y$ & $\psi$ \\", r"\midrule"]
     for e in [e for e in erg if e["n1"]] + [g]:
         if e is g:
             L.append(r"\midrule")
@@ -122,7 +122,7 @@ def main():
     fig, axs = figur(hoehe_anteil=0.42, ncols=2)
     x = np.arange(len(POSEN))
     bw = 0.38
-    for ax, key, yl in ((axs[0], "r", r"$\sigma$ Tischposition in mm"), (axs[1], "w", r"$\sigma$ Gierwinkel in $^\circ$")):
+    for ax, key, yl in ((axs[0], "r", r"$\sigma$ Tischposition in mm"), (axs[1], "w", r"$\sigma$ Gierwinkel in Grad")):
         for layer, off in ((1, -bw / 2), (2, bw / 2)):
             if key == "r":
                 v = [e[f"sr{layer}"] for e in erg]
