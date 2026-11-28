@@ -451,9 +451,9 @@ Tabelle~\ref{tab:auswertekette} ordnet jedem Glied der Kette den Versuch zu, mit
         Intrinsik Handkamera & 2 & Distanzstück- und Seitentest & systematisch \\
         Hand-Auge-Kalibrierung & 2 & Kalibrierläufe, Höhentest, Drehtest & beide \\
         Roboter & 2 & Wiederholgenauigkeit, Rückkehr, Literatur & beide \\
-        Lokalisierung der Module & 1, 2 & wiederholte Scans im Anwendungsfall, Lasermessung & beide \\
-        Katalog, Greifen, Prüfmessung & 1, 2 & Nachmessung, Anwendungsfall & beide \\
-        Gesamtkette & 1, 2 & Anwendungsfall & gesamt \\
+        Katalog, Greifen, Prüfmessung & 1, 2 & Nachmessung, Abschätzung & beide \\
+        Anwendungsfall: Modullage & 1, 2 & wiederholte Messungen je Tischlage & zufällig \\
+        Anwendungsfall: Ablage & 1, 2 & Ablagefehler je Tischlage & gesamt \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -617,17 +617,6 @@ Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt da
     \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/roboter_kennwerte.tex}}
 \end{table}
 
-\subsection{Lokalisierung der Module}
-\label{subsec:Lokalisierung_Genauigkeit}
-
-In diesem Glied wird die Lage eines Moduls aus den vorherigen Gliedern zusammengesetzt. Bei Layer~1 hat jeder Versuch im Anwendungsfall einen neuen Scan der Deckenkamera. Die Versuche je Tischlage sind damit Wiederholungen derselben Messung. Daraus ergibt sich die Streuung von Modullage und Basis sowie deren Zusammenhang. Bei Layer~2 wird die Streuung des zusammengeführten Ergebnisses aus mehreren Ansichten betrachtet. Die Lasermessung der Module dient als Plausibilitätsprüfung der absoluten Lage.
-
-% TODO Daten: Reihe 11 (Layer-1-Scans je Pose); Messung 10 (LV2_Messrauschen/lauf_002, zehnmal die komplette Layer-2-Messung);
-%   Lasermessung (Meric reicht nach).
-% TODO Kovarianz Modul/Basis bei Layer 1 berechnen.
-% TODO Prüfen und diskutieren: Ist das Ankern (Basis über WorldTag mit der Handkamera) nötig? Auf die Ablage wirkt es nicht
-%   (Basis kürzt sich heraus), wohl aber auf das Anfahren und Suchen der Tags in Layer 2 und auf die Ablage nur mit Layer 1.
-
 \subsection{Katalog, Greifen und Prüfmessung}
 \label{subsec:Katalog_Greifen}
 
@@ -636,14 +625,52 @@ Zwischen der gemessenen Lage des Tags und der Ablage liegen weitere Größen: di
 % TODO Werte: Katalog/Tag am Tisch <= 1 mm (Typ B), Zielscheibe ca. 1 mm, Würfel im Greifer (mit Greifer drehender Anteil),
 %   Greifen/Absetzen zufällig aus Streuung je Pose, Prüfmessung (synthetisch <= 0,01 mm, real nicht geprüft).
 
-\subsection{Gesamtkette im Anwendungsfall}
+\subsection{Anwendungsfall}
+\label{subsec:Anwendungsfall}
+\label{subsec:Lokalisierung_Genauigkeit}
 \label{subsec:Gesamtkette}
 
-Im Anwendungsfall legt der Roboter einen Würfel auf eine Zielscheibe auf dem Modul ab. Gemessen wird die Abweichung vom Ziel in beiden Richtungen der Ebene sowie die Verdrehung. In jeder Tischlage wird je fünfmal nur mit Layer~1 und fünfmal mit Layer~2 abgelegt. So lassen sich beide Layer unter gleichen Bedingungen vergleichen. Die Ergebnisse werden in die drei Ebenen aus Wiederholbarkeit, lageabhängigem Fehler und konstantem Versatz zerlegt.
+Im Anwendungsfall legt der Roboter einen Würfel auf eine Zielscheibe auf dem Modul ab. In jeder Tischlage wird je fünfmal nur mit Layer~1 und fünfmal mit Layer~2 abgelegt. So lassen sich beide Layer unter gleichen Bedingungen vergleichen. Aus denselben Versuchen werden zwei Größen ausgewertet: die vom System gemessene Lage des Moduls und die Abweichung der Ablage vom Ziel. Der Vergleich beider zeigt, welcher Teil des Ablagefehlers schon in der Lokalisierung entsteht und welcher erst danach, beim Roboter, beim Greifen und bei der Kalibrierung.
 
-% TODO Daten: Reihe 11 (~/ADP/messdaten/02_use_case_reihen/main_use-case/reihe_011, sieben Posen inkl. Pose 1 neu und 180°-Test),
-%   Versuch 41 ausklammern. Reihe 11 ersetzt Reihe 10.
-% TODO Rotationsgenauigkeit (Verdrehung des Würfels) hier mit auswerten.
+% Daten: Reihe 11 (~/ADP/messdaten/02_use_case_reihen/main_use-case/reihe_011, sieben Posen inkl. Pose 1 neu und 180°-Test),
+%   Versuch 41 ausklammern. Reihe 11 ersetzt Reihe 10. Auswerte-Repo Reihe11/.
+
+\paragraph{Gemessene Modullage.}
+Bei Layer~1 macht jeder Versuch einen neuen Scan der Deckenkamera. Die Versuche je Tischlage sind damit Wiederholungen derselben Messung. Daraus ergibt sich die Streuung von Lage und Gierwinkel des Moduls sowie der Roboterbasis und deren Zusammenhang. Bei Layer~2 wird die Streuung des zusammengeführten Ergebnisses aus mehreren Ansichten betrachtet.
+
+% SKIZZE Ergebnis (Auswerte-Repo Reihe11/, Abbildung fig:modullage, Tabelle tab:modullage):
+% - Streuung je Tischlage über 3 bis 5 Messungen: Layer 1 Position 1,2 bis 6,0 mm, Gierwinkel 0,07 bis 0,69°;
+%   Layer 2 Position 0,2 bis 2,6 mm, Gierwinkel 0,01 bis 0,10° (ohne Pose 3). Gierwinkel bei Layer 2 3- bis 10-mal ruhiger.
+% - Wirkung am Ablagepunkt: Hebel Tisch-Ursprung bis Tischmitte 378,7 mm. Layer 1: 0,07 bis 0,69° entsprechen 0,5 bis 4,5 mm.
+%   Bestätigt das Messrauschen: bei Layer 1 dominiert der Gierwinkel.
+% - Layer 1: Gierwinkel von Tisch und Basis hängen zusammen (Korrelation 0,67), ein Teil hebt sich in der Ablage auf.
+% - Wiederverwendete Messungen zählen einmal (Layer 2 Pose 4: Versuche 17/18; Layer 1 Pose 6: 32/33; Layer 1 Pose 7: 43/44).
+% - TODO Klären (Meric): Pose 3 (27.11., pose1) Layer 2 streut 9,9 mm / 1,9°, getrieben von Versuch 9 und 10 (10 vor 9
+%   aufgenommen, 9 mit anderer Tischlage). Tisch bewegt oder neuer Lauf? Dann keine Streuung der Messung, sondern Lageänderung.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/modullage.pdf}
+    \caption{Streuung der vom System gemessenen Tischlage je Pose über die Wiederholungen im Anwendungsfall, Layer~1 gegen Layer~2: (a) Position, (b) Gierwinkel.}
+    \label{fig:modullage}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Streuung der gemessenen Tischlage je Pose im Anwendungsfall ($n$ verschiedene Messungen, $l$ Hebel vom Tisch-Ursprung zum Ablagepunkt)}
+    \label{tab:modullage}
+    % Erzeugt im Auswerte-Repo: Reihe11/ -> Reihe11/tabellen/modullage.tex
+    \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/modullage.tex}}
+\end{table}
+% TODO Absolute Lage: Lasermessung (Fragen an Sven in OFFENE_FRAGEN.md im Auswerte-Repo), bis dahin nicht verwendet.
+% TODO Prüfen und diskutieren: Ist das Ankern (Basis über WorldTag mit der Handkamera) nötig? Auf die Ablage wirkt es nicht
+%   (Basis kürzt sich heraus), wohl aber auf das Anfahren und Suchen der Tags in Layer 2 und auf die Ablage nur mit Layer 1.
+
+\paragraph{Ablagefehler.}
+Gemessen wird die Abweichung des Würfels vom Ziel in beiden Richtungen der Ebene sowie seine Verdrehung, mit einem Kontrollfoto der Handkamera. Die Ergebnisse werden in die drei Ebenen aus Wiederholbarkeit, lageabhängigem Fehler und konstantem Versatz zerlegt.
+
+% TODO Ablagefehler x und y getrennt im Blatt-KS; Richtigkeit (Mittel mit 95-%-Konfidenzintervall), Präzision (Standardabweichung),
+%   Genauigkeit (RMS zum Soll) nach ISO 5725; 180°-Test; Rotationsgenauigkeit (Verdrehung des Würfels).
 
 \subsection{Fehlerfortpflanzung und Abgleich}
 \label{subsec:Fehlerfortpflanzung}
