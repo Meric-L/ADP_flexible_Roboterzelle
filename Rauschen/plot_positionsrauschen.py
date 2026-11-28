@@ -202,19 +202,15 @@ def modulposition(zeilen):
                   f"{daten[(t, v)]['yaw']:9.4f} {h:6.0f}")
 
     b = TEXTBREITE_IN
-    fig, axs = plt.subplots(2, 2, figsize=(b, 0.95 * b), layout="constrained")
+    fig, axs = plt.subplots(2, 2, figsize=(b, 0.84 * b), layout="constrained")
     for i, t in enumerate(tags):
         lim = grenze(*[(daten[(t, v)]["d"][:, 0], daten[(t, v)]["d"][:, 1]) for v, _ in verf])
         for j, (v, name) in enumerate(verf):
             ax = axs[i, j]
             e = daten[(t, v)]
             streupanel(ax, e["d"][:, 0], e["d"][:, 1], lim, LAYER_FARBE[1], LAYER_RAND[1])
-            titel = f"Tag {t}: {name}"
-            if v == "strahl_hoehe":
-                titel += f"\n(h = {komma(e['h'], 0)} mm)"
-            ax.set_title(titel, fontsize=10, linespacing=1.15)
-            ax.set_xlabel(f"Δx in mm\nσx = {zwei_stellen(e['s'][0])} mm, σy = {zwei_stellen(e['s'][1])} mm\n"
-                          f"σGier = {zwei_stellen(e['yaw'])}°", linespacing=1.3)
+            ax.set_title(f"Tag {t}, {name}", fontsize=10)
+            ax.set_xlabel("Δx in mm")
             if j == 0:
                 ax.set_ylabel("Δy in mm")
     speichern(fig, OUT, "modulposition_layer1")
@@ -239,7 +235,7 @@ def quer_entlang(p, R_zeilen):
 
 
 def tagpose_layer2(zeilen):
-    serien = [("LV2_Messrauschen/lauf_003", "2"), ("LV2_Messrauschen/lauf_004", "583"),
+    serien = [("LV2_Messrauschen/lauf_003", "2"),
               ("LV2_Messrauschen/lauf_005", "583"), ("LV2_Messrauschen/lauf_006", "584"),
               ("LV2_Messrauschen/lauf_007", "585"), ("LV2_Messrauschen/lauf_008", "586")]
     print("\n== P3: Tagpose Layer 2 (Kamerarahmen, mm / Grad) ==")
@@ -258,7 +254,8 @@ def tagpose_layer2(zeilen):
         erg.append(dict(lauf=lauf, tag=tag, n=len(z), u=qu, v=qv, quer=quer, ent=ent, dist=dist, kipp=sk, gier=sg))
 
     b = TEXTBREITE_IN
-    fig, axs = plt.subplots(2, 3, figsize=(b, 1.05 * b), layout="constrained")
+    fig, axs = plt.subplots(2, 3, figsize=(b, 0.68 * b), layout="constrained")
+    axs.ravel()[-1].set_visible(False)  # 5 Panels in 3 + 2
     for ax, e in zip(axs.ravel(), erg):
         mikro = max(e["quer"], e["ent"]) < 0.1
         f, einheit = (1000.0, "µm") if mikro else (1.0, "mm")
@@ -266,18 +263,17 @@ def tagpose_layer2(zeilen):
         lim = grenze((u, v))
         streupanel(ax, u, v, lim, LAYER_FARBE[2], LAYER_RAND[2])
         gr = f"{80 if e['tag'] == '2' else 200} mm, {komma(e['dist'] / 1000, 2)} m"
-        ax.set_title(f"Tag {e['tag']} (lauf {e['lauf']})\n{gr}", fontsize=10, linespacing=1.15)
-        ax.set_xlabel(f"Δu in {einheit}\nσ quer {zwei_stellen(e['quer'] * f)} {einheit}\n"
-                      f"σ entlang {zwei_stellen(e['ent'] * f)} {einheit}\nσ Kippen {zwei_stellen(e['kipp'])}°\n"
-                      f"σ Gieren {zwei_stellen(e['gier'])}°", linespacing=1.25, fontsize=10)
+        ax.set_title(f"Tag {e['tag']}\n{gr}", fontsize=10, linespacing=1.15)
+        ax.set_xlabel(f"Δu in {einheit}")
         ax.set_ylabel(f"Δv in {einheit}")
     speichern(fig, OUT, "tagpose_layer2")
     return erg
 
 
 def main():
-    kam = lesen(CSV / "kamerapose_layer1.csv")
-    mod = lesen(CSV / "modulposition_layer1.csv")
+    # nur Betriebszustand (ecken == pixel); der Subpixel-Vergleich geht nur in die Tabellen
+    kam = [r for r in lesen(CSV / "kamerapose_layer1.csv") if r["ecken"] == "pixel"]
+    mod = [r for r in lesen(CSV / "modulposition_layer1.csv") if r["ecken"] == "pixel"]
     l2 = lesen(CSV / "tagpose_layer2.csv")
     kamerapose(kam)
     modulposition(mod)

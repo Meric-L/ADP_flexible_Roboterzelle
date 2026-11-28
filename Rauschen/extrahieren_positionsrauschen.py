@@ -5,7 +5,7 @@ Detektor, Pose, Kamera- und Modullokalisierung kommen aus dem Paket tagloc des M
 
   kamerapose_layer1.csv    Layer 1: Kamerapose je Bild, gemeinsam (Joint-PnP, wie der Job) und je einzelnem Welt-Tag
   modulposition_layer1.csv Layer 1: Modul-Tags 1, 3 je Bild, Verfahren voll3d und strahl_hoehe (wie das Frontend)
-  tagpose_layer2.csv       Layer 2: Tagpose im Kamerarahmen, lauf_003 (Tag 2) und lauf_004-008 (Welt-Tags)
+  tagpose_layer2.csv       Layer 2: Tagpose im Kamerarahmen, lauf_003 (Tag 2) und lauf_005-008 (Welt-Tags; lauf_004 ausgeschlossen)
 
 Das Plotskript plot_positionsrauschen.py liest nur diese CSVs.
 """
@@ -21,7 +21,8 @@ import numpy as np
 
 HIER = Path(__file__).resolve().parent
 SERIE_DECKE = "LV1_Messrauschen/lauf_001"
-SERIEN_HAND = [f"LV2_Messrauschen/lauf_{i:03d}" for i in (3, 4, 5, 6, 7, 8)]
+# lauf_004 (Tag 583, Wiederholung) ist auf Nutzerentscheid ausgeschlossen
+SERIEN_HAND = [f"LV2_Messrauschen/lauf_{i:03d}" for i in (3, 5, 6, 7, 8)]
 MODUL_TAGS = (1, 3)
 WELT_TAGS = (583, 584, 585, 586)
 KALIB_HAND_ID = "cam_flange@2026-11-10T10:41:51Z-offline"
@@ -77,14 +78,22 @@ def bilder_decke(daten):
     return bilder
 
 
-def auswerten_decke(daten, kalib_pfad, tagmap_pfad):
+ECKEN = ("pixel", "subpix")  # pixel = Betriebszustand (cam_ceiling), subpix = Vergleich mit Subpixel-Ecken
+
+
+def auswerten_decke(daten, kalib_pfad, tagmap_pfad, ecken="pixel"):
     kal = load_calibration(Path(kalib_pfad))
     tag_map = load_tag_map(Path(tagmap_pfad))
     bilder = bilder_decke(daten)
-    print(f"Layer 1: {len(bilder)} Bilder, Kalibrierung {kal.calibration_id if hasattr(kal, 'calibration_id') else ''}")
+    print(f"Layer 1 ({ecken}): {len(bilder)} Bilder, Kalibrierung {kal.calibration_id if hasattr(kal, 'calibration_id') else ''}")
     # Voreinstellung cam_ceiling im Messstand (Snapshot server.py): KEINE Subpixel-Ecken, nur Abtastraster 8
-    det = build_detector("tag36h11", "aruco", subpixel_corner_refinement=False,
-                         detector_parameters={"perspectiveRemovePixelPerCell": 8})
+    # Vergleich "subpix": dieselbe Voreinstellung PLUS Subpixel-Ecken
+    if ecken == "subpix":
+        det = build_detector("tag36h11", "aruco", subpixel_corner_refinement=True, corner_refinement_method="subpix",
+                             detector_parameters={"perspectiveRemovePixelPerCell": 8})
+    else:
+        det = build_detector("tag36h11", "aruco", subpixel_corner_refinement=False,
+                             detector_parameters={"perspectiveRemovePixelPerCell": 8})
     referenzen = tag_map.reference_poses()
     kam, mod, zaehler = [], [], {}
     for i, pfad in enumerate(bilder, 1):
@@ -103,12 +112,12 @@ def auswerten_decke(daten, kalib_pfad, tagmap_pfad):
         welt = [t for t in tag_poses if t.tag_id in referenzen]
         # gemeinsame Loesung wie im Job
         T = loc.pose_world_cam
-        kam.append([SERIE_DECKE, i, "gemeinsam", "", loc.solver, len(loc.world_tag_ids),
+        kam.append([SERIE_DECKE, ecken, i, "gemeinsam", "", loc.solver, len(loc.world_tag_ids),
                     fmt(loc.reprojection_error_px)] + pose_spalten(T[:3, 3] * 1000, T[:3, :3]))
         # je Welt-Tag allein: T_world_cam = T_world_tag * T_cam_tag^-1
         for t in welt:
             Tc = compose(referenzen[t.tag_id], invert(t.pose_cam_tag))
-            kam.append([SERIE_DECKE, i, f"einzeln_{t.tag_id}", t.tag_id, "single", 1,
+            kam.append([SERIE_DECKE, ecken, i, f"einzeln_{t.tag_id}", t.tag_id, "single", 1,
                         fmt(t.reprojection_error_px)] + pose_spalten(Tc[:3, 3] * 1000, Tc[:3, :3]))
         # Module wie job.py (locate_modules) und Strahl-Hoehe wie das Frontend (pointOnRayAtHeight)
         orte = locate_modules(tag_poses, tag_map, localization=loc, frame_id="world")
@@ -118,13 +127,13 @@ def auswerten_decke(daten, kalib_pfad, tagmap_pfad):
                 continue
             P = o.pose
             yaw = np.degrees(np.arctan2(P[1, 0], P[0, 0]))
-            mod.append([SERIE_DECKE, i, o.tag_id, "voll3d", fmt(P[0, 3] * 1000), fmt(P[1, 3] * 1000),
+            mod.append([SERIE_DECKE, ecken, i, o.tag_id, "voll3d", fmt(P[0, 3] * 1000), fmt(P[1, 3] * 1000),
                         fmt(P[2, 3] * 1000), fmt(yaw), fmt(o.reprojection_error_px), len(loc.world_tag_ids),
                         fmt(KATALOG_HOEHE_M[o.tag_id] * 1000)])
             hit = point_on_ray_at_height(cam, P[:3, 3], KATALOG_HOEHE_M[o.tag_id])
             if hit is None:  # Frontend: Rueckfall auf die gemessene Position
                 hit = tuple(P[:3, 3])
-            mod.append([SERIE_DECKE, i, o.tag_id, "strahl_hoehe", fmt(hit[0] * 1000), fmt(hit[1] * 1000),
+            mod.append([SERIE_DECKE, ecken, i, o.tag_id, "strahl_hoehe", fmt(hit[0] * 1000), fmt(hit[1] * 1000),
                         fmt(hit[2] * 1000), fmt(yaw), fmt(o.reprojection_error_px), len(loc.world_tag_ids),
                         fmt(KATALOG_HOEHE_M[o.tag_id] * 1000)])
     print("  Tags (Bilder mit Pose je Tag):", dict(sorted(zaehler.items())))
@@ -211,18 +220,22 @@ def main():
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    kam, mod = auswerten_decke(daten, kalib, tagmap)
+    kam, mod = [], []
+    for e in ECKEN:
+        k, m = auswerten_decke(daten, kalib, tagmap, e)
+        kam += k
+        mod += m
     l2 = auswerten_hand(daten, tagmap)
     pose = ["x_mm", "y_mm", "z_mm", "q_w", "q_x", "q_y", "q_z"]
     schreiben(out / "kamerapose_layer1.csv",
-              ["serie", "bild", "verfahren", "tag_id", "loeser", "n_welttags", "reproj_px"] + pose, kam)
+              ["serie", "ecken", "bild", "verfahren", "tag_id", "loeser", "n_welttags", "reproj_px"] + pose, kam)
     schreiben(out / "modulposition_layer1.csv",
-              ["serie", "bild", "tag_id", "verfahren", "x_mm", "y_mm", "z_mm", "yaw_deg", "reproj_px",
+              ["serie", "ecken", "bild", "tag_id", "verfahren", "x_mm", "y_mm", "z_mm", "yaw_deg", "reproj_px",
                "n_welttags", "hoehe_h_mm"], mod)
     schreiben(out / "tagpose_layer2.csv",
               ["serie", "bild", "tag_id", "groesse_mm", "reproj_px", "px_pro_mm"] + pose, l2)
 
-    quellen_schreiben(out / "positionsrauschen_quellen.csv", daten, ["03_messkette/LV1_Messrauschen/lauf_001/*.png", "03_messkette/LV2_Messrauschen/lauf_003/r_*.json", "03_messkette/LV2_Messrauschen/lauf_003/r_*.png", "03_messkette/LV2_Messrauschen/lauf_00[4-8]/*.png"])
+    quellen_schreiben(out / "positionsrauschen_quellen.csv", daten, ["03_messkette/LV1_Messrauschen/lauf_001/*.png", "03_messkette/LV2_Messrauschen/lauf_003/r_*.json", "03_messkette/LV2_Messrauschen/lauf_003/r_*.png", "03_messkette/LV2_Messrauschen/lauf_00[5-8]/*.png"])
 
 
 if __name__ == "__main__":

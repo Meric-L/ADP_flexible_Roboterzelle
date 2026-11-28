@@ -31,16 +31,24 @@ Hinweis: Die frueheren Staende dieser CSVs (Layer 1 mit subpix, Stand `main` 9b0
 
 ### Positionsrauschen: Kamerapose, Modulposition, Tagpose (Stand 28.11.2026)
 
-Skripte: `Rauschen/extrahieren_positionsrauschen.py` → `Rauschen/csv/kamerapose_layer1.csv`, `modulposition_layer1.csv`, `tagpose_layer2.csv` → `Rauschen/plot_positionsrauschen.py`.
+Skripte: `Rauschen/extrahieren_positionsrauschen.py` → `Rauschen/csv/kamerapose_layer1.csv`, `modulposition_layer1.csv`, `tagpose_layer2.csv` (+ `positionsrauschen_quellen.csv` mit sha256) → `Rauschen/plot_positionsrauschen.py` (Abbildungen, nur `ecken == pixel`) und `Rauschen/tabelle_positionsrauschen.py` (Tabellen `Rauschen/tabellen/*.tex`).
+Änderung 28.11.2026: `modulposition_layer1.pdf` und `tagpose_layer2.pdf` ohne Text unter den Panels (σ-Werte stehen in den Tabellen bzw. der Konsolenausgabe; h im LaTeX-Caption), `tagpose_layer2` ohne `lauf_004` (Entscheidung des Nutzers; auch aus CSV und Quellen-CSV entfernt), 5 Panels in 3 + 2. Neue Spalte `ecken` in `kamerapose_layer1.csv` und `modulposition_layer1.csv`.
 Code: Branch `handauge-schachbrett-offline`, Commit `3165885` (Snapshot), `tagloc.localize.localize_camera` (Joint-PnP, `samples_per_job = 3` im Betrieb, hier je Einzelbild), `locate_modules`, `tagloc.geometry.point_on_ray_at_height`. Tagkarte `config/tagmap.json` (Welt-Tags 583–586, 200 mm, z = 0) desselben Stands.
 
 | Abbildung | Layer | Rohdatenordner | Inhalt |
 |---|---|---|---|
 | `kamerapose_layer1.pdf` | 1 | `03_messkette/LV1_Messrauschen/lauf_001` (25 Bilder, Detektor `cam_ceiling` ohne subpix, Kalibrierung `cam_ceiling@2026-10-28T16:54:58`) | Kamerapose je Bild: gemeinsam (alle vier Welt-Tags) gegen je einzelner Welt-Tag |
 | `modulposition_layer1.pdf` | 1 | wie oben, Tags 1 und 3 | Modulposition `voll3d` gegen `strahl_hoehe` (Frontend `cellModules.ts`, `pointOnRayAtHeight`, Repo `webskillcomposition`, Branch `handauge-schachbrett-offline`); h aus Modulkatalog Revision 38 (27.11.2026): Tag 1 989 mm, Tag 3 781 mm |
-| `tagpose_layer2.pdf` | 2 | `03_messkette/LV2_Messrauschen/lauf_003` (Tag 2, 30 Bilder mit JSON) und `lauf_004`–`lauf_008` (je 30 PNG ohne JSON; Welt-Tag 583, 583, 584, 585, 586; Repo `ADP_flexible_Roboterzelle`, Branch `handauge-schachbrett-offline`, Commit `3165885`, `data/rauschen`) | Tagpose im Kamerarahmen quer/entlang der Blickrichtung, Kippen/Gieren |
+| `tagpose_layer2.pdf` | 2 | `03_messkette/LV2_Messrauschen/lauf_003` (Tag 2, 30 Bilder mit JSON) und `lauf_005`–`lauf_008` (je 30 PNG ohne JSON; Welt-Tag 583, 584, 585, 586; `lauf_004` ausgeschlossen; Repo `ADP_flexible_Roboterzelle`, Branch `handauge-schachbrett-offline`, Commit `3165885`, `data/rauschen`) | Tagpose im Kamerarahmen quer zur Blickrichtung (Panels: Tag 2 / lauf_003, 583 / lauf_005, 584 / lauf_006, 585 / lauf_007, 586 / lauf_008) |
 
-Annahmen: Kalibrierung für `lauf_004`–`lauf_008` = die aus den JSONs von `lauf_003` (`cam_flange@2026-11-10T10:41:51Z-offline`, in allen 30 JSONs identisch, per assert geprüft), da gleicher Tag und keine JSONs; Detektor `cam_flange` mit subpix. Katalog-Höhe h gehört zum Katalogstand vom 27.11.2026, nicht zur Messung vom 26.11.
+Annahmen: Kalibrierung für `lauf_005`–`lauf_008` = die aus den JSONs von `lauf_003` (`cam_flange@2026-11-10T10:41:51Z-offline`, in allen 30 JSONs identisch, per assert geprüft), da gleicher Tag und keine JSONs; Detektor `cam_flange` mit subpix. Katalog-Höhe h gehört zum Katalogstand vom 27.11.2026, nicht zur Messung vom 26.11.
+
+| Tabelle (`Rauschen/tabellen/`) | Layer | Rohdatenordner | Inhalt |
+|---|---|---|---|
+| `systematik_layer1.tex` | 1 | `03_messkette/LV1_Messrauschen/lauf_001` (25 Bilder) | Reprojektionsfehler (Mittel, Maximum) der gemeinsamen Kamerapose gegen je einzelnen Welt-Tag 583–586, Ecken `pixel` und `subpix`; mittleres z der Modul-Tags 1, 3 (`voll3d`) gegen Katalog-h |
+| `subpix_vergleich_layer1.tex` | 1 | wie oben | σ je Einzelbild: Kamerapose, Modul-Tags 1, 3 (`strahl_hoehe`, Gieren), gemeinsamer Reprojektionsfehler; Detektor `cam_ceiling` (Betrieb, `pixel`) gegen `cam_ceiling` plus Subpixel-Ecken (`subpix`, Vergleich für den Ausblick), `perspectiveRemovePixelPerCell = 8` in beiden; Faktor = σ_pixel / σ_subpix |
+
+Beide Tabellen lesen nur die CSVs (Spalte `ecken`); gleiche 25 Bilder, gleiche Kalibrierung, gleiche Tagkarte.
 
 ## Reihe 10 (Stand 26.11.2026)
 

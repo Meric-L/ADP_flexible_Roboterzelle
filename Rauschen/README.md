@@ -26,7 +26,8 @@ Regel: `extrahieren_rauschen.py` macht aus Rohdaten (PNG/JSON) CSVs, `plot_rausc
 python Rauschen/extrahieren_rauschen.py      # --daten, --kalibrierung-decke, --adp-src, --out
 python Rauschen/plot_rauschen.py             # schreibt Rauschen/abbildungen/*.pdf
 python Rauschen/extrahieren_positionsrauschen.py   # --daten, --adp-src, --tagmap, --kalibrierung-decke, --out
-python Rauschen/plot_positionsrauschen.py          # schreibt kamerapose_layer1, modulposition_layer1, tagpose_layer2 (+ Konsolentabelle)
+python Rauschen/plot_positionsrauschen.py          # schreibt kamerapose_layer1, modulposition_layer1, tagpose_layer2 (+ Konsolentabelle; nur ecken == pixel)
+python Rauschen/tabelle_positionsrauschen.py       # schreibt tabellen/systematik_layer1.tex, subpix_vergleich_layer1.tex (+ Ausgabe auf der Konsole)
 ```
 
 Hinweis: Layer 1 mittelt im Betrieb 3 Bilder je Job (`samples_per_job = 3`); alle Kennzahlen hier gelten je Einzelbild.
@@ -47,18 +48,19 @@ Hinweis: Layer 1 mittelt im Betrieb 3 Bilder je Job (`samples_per_job = 3`); all
   (`T_world_cam = T_world_tag * T_cam_tag^-1`). (a) Abweichungen der Kameraposition vom Mittel, Draufsicht; (b) σ Position (x/y gemittelt, z) und (c) σ Drehung (Kippen = um die Weltachsen x/y, Gieren = um z), logarithmisch, weil die Einzel-Tag-Werte 1-2 Groessenordnungen groesser sind.
 - `modulposition_layer1`: Modul-Tags 1 und 3, je Bild, Draufsicht der Abweichungen vom Mittel mit 2σ-Ellipse, 2x2: links `voll3d` (Welt-Kamerapose ∘ Tagpose, wie `tagloc.localize.locate_modules`),
   rechts `strahl_hoehe` (wie das Frontend: `pointOnRayAtHeight` in `cellModules.ts`, Strahl Kameraposition → Tagposition auf die Ebene z = h, Mindeststeigung 0,2, sonst Rueckfall auf die Tagposition).
-  Achsen je Tag gleich. Unter jedem Panel σx, σy und σGier (Gieren des Tags um die Welt-z-Achse, aus der vollen Rotation).
+  Achsen je Tag gleich. Keine Texte unter den Panels (σ und Gieren siehe Konsole bzw. Tabelle `subpix_vergleich_layer1`; h im LaTeX-Caption).
   h = Katalogwert wie im Frontend (`floorZ - bounds.min.z + tag.position.z`), Modulkatalog Revision 38: Tag 1 989 mm, Tag 3 781 mm. Das Mittel von z aus `voll3d` liegt 39 mm (Tag 1) bzw. 43 mm (Tag 3) darunter; das verschiebt nur den Mittelwert.
-- `tagpose_layer2`: Layer 2, je Serie ein Panel (Tag 2 in `lauf_003`, Welt-Tags in `lauf_004`-`lauf_008`), Abweichungen der Tagmitte im Kamerarahmen quer zur Blickrichtung (Δu, Δv; u = Bild-x senkrecht zum Strahl), 2σ-Ellipse; darunter σ quer (je Querachse), σ entlang, σ Kippen (um die Tagachsen in der Tagebene) und σ Gieren (um die Tagnormale). Einheit je Panel (µm oder mm) in den Achsenbeschriftungen.
-  Zuordnung: `lauf_003` Tag 2, `lauf_004` und `lauf_005` Tag 583, `lauf_006` Tag 584, `lauf_007` Tag 585, `lauf_008` Tag 586 (jeweils 30/30 Detektionen).
+- `tagpose_layer2`: Layer 2, je Serie ein Panel (5 Panels, 3 + 2), Abweichungen der Tagmitte im Kamerarahmen quer zur Blickrichtung (Δu, Δv; u = Bild-x senkrecht zum Strahl), 2σ-Ellipse; Titel mit Tag, Größe und Abstand, keine Texte unter den Panels. Einheit je Panel (µm oder mm) in den Achsenbeschriftungen.
+  Zuordnung: `lauf_003` Tag 2, `lauf_005` Tag 583, `lauf_006` Tag 584, `lauf_007` Tag 585, `lauf_008` Tag 586 (jeweils 30/30 Detektionen). `lauf_004` (Tag 583) ist auf Entscheidung des Nutzers ausgeschlossen (nicht in Extraktion, CSV und Quellen-CSV).
+- Tabellen (`tabellen/*.tex`, booktabs, Dezimalkomma als Text): `systematik_layer1` (Reprojektionsfehler gemeinsam gegen je Welt-Tag; mittleres z der Module `voll3d` gegen Katalog-h) und `subpix_vergleich_layer1` (σ je Einzelbild, Ecken `pixel` gegen `subpix`, Faktor = σ_pixel / σ_subpix; Faktor < 1 heißt: subpix streut mehr).
 - `positionsrauschen_layer1` wurde mit dem Detektor des Messstands (ohne Subpixel-Ecken) neu erzeugt; `positionsrauschen_layer2` bleibt unveraendert (CSV identisch).
 
 ## CSV-Spalten
 
-`csv/kamerapose_layer1.csv` (je Bild und Verfahren): `serie, bild, verfahren` (`gemeinsam`, `einzeln_583`-`einzeln_586`), `tag_id` (nur Einzel), `loeser` (`joint`, `single`), `n_welttags`, `reproj_px`
+`csv/kamerapose_layer1.csv` (je Bild, Eckenvariante und Verfahren): `serie, ecken` (`pixel` = Betrieb, `subpix` = Vergleich mit Subpixel-Ecken; Plots nutzen nur `pixel`), `bild, verfahren` (`gemeinsam`, `einzeln_583`-`einzeln_586`), `tag_id` (nur Einzel), `loeser` (`joint`, `single`), `n_welttags`, `reproj_px`
 (Joint: RMS ueber alle Ecken), `x_mm, y_mm, z_mm` (Kameraposition im Welt-KS), `q_w..q_z` (Rotation Welt-Kamera als Quaternion).
 
-`csv/modulposition_layer1.csv` (je Bild, Tag, Verfahren): `serie, bild, tag_id, verfahren` (`voll3d`, `strahl_hoehe`), `x_mm, y_mm, z_mm` (Welt-KS), `yaw_deg` (Gieren des Tags in der Welt),
+`csv/modulposition_layer1.csv` (je Bild, Eckenvariante, Tag, Verfahren): `serie, ecken, bild, tag_id, verfahren` (`voll3d`, `strahl_hoehe`), `x_mm, y_mm, z_mm` (Welt-KS), `yaw_deg` (Gieren des Tags in der Welt),
 `reproj_px` (Einzel-Tag-PnP), `n_welttags`, `hoehe_h_mm` (Ebene fuer `strahl_hoehe`).
 
 `csv/tagpose_layer2.csv` (je Bild und Tag): `serie, bild, tag_id, groesse_mm, reproj_px, px_pro_mm`, `x_mm, y_mm, z_mm` (Tagmitte im Kamerarahmen), `q_w..q_z` (Rotation Kamera-Tag).
@@ -80,8 +82,12 @@ Hinweis: Layer 1 mittelt im Betrieb 3 Bilder je Job (`samples_per_job = 3`); all
 - Das Bildrauschen-Diagramm zeigt den Median der Pixel-Std je Grauwertklasse (gestrichelt: 95-%-Quantil), nicht den RMS:
   der RMS wird von wenigen Kantenpixeln dominiert (z. B. Layer 1, Klasse 160-176: RMS 7,1, Median 1,7), die Helligkeit je Bild ist stabil.
   Layer 2 wird als n_pixel-gewichteter Mittelwert der Posen-Mediane gepoolt.
-- `lauf_004`-`lauf_008` haben kein JSON; angenommen wird dieselbe Kalibrierung wie in `lauf_003` (gleicher Tag 27.11., Kalibrierung vom 10.11. in Kraft). Die Welt-Tag-Serien werden mit Detektor `cam_flange` (subpix) und Tag-Groesse 200 mm aus der Tagkarte ausgewertet, ohne Reprojektionsgrenze.
-- Hoehe h des Verfahrens `strahl_hoehe`: aus dem Modulkatalog (Revision 38, 27.11.2026, nach der Messung vom 26.11.); ob Tag 1 und 3 am 26.11. an den dort verzeichneten Stellen (Tag 1: ROBOT_FRANKA, Tag 3: MOD-8) standen, ist nicht belegt.
+- `lauf_005`-`lauf_008` haben kein JSON; angenommen wird dieselbe Kalibrierung wie in `lauf_003` (gleicher Tag 27.11., Kalibrierung vom 10.11. in Kraft). Die Welt-Tag-Serien werden mit Detektor `cam_flange` (subpix) und Tag-Groesse 200 mm aus der Tagkarte ausgewertet, ohne Reprojektionsgrenze.
+- Hoehe h des Verfahrens `strahl_hoehe`: aus dem Modulkatalog (Revision 38, 27.11.2026, nach der Messung vom 26.11.): Tag 1 989 mm, Tag 3 781 mm. Laut Nutzer standen Tag 1 (ROBOT_FRANKA) und Tag 3 (MOD-8) am 26.11.2026 an den Katalogpositionen.
+- Die Welt-Tag-Karte (583-586) wurde mit einem Lasermessgeraet gemessen, Unsicherheit ±2 mm; das ist nur ein Plausibilitaetsrahmen, die Streuung (σ) ist davon unabhaengig.
+- `lauf_004` ist auf Entscheidung des Nutzers ausgeschlossen.
+- `lauf_007` (Tag 585) zeigt in einzelnen Bildern Normalen-Spruenge von 1,3 bis 2,5°, vermutlich die IPPE-Mehrdeutigkeit (zwei Loesungen der planaren Pose); die Ausreisser bleiben wie ausgewertet im Plot und in den σ.
+- Subpixel-Vergleich Layer 1 (`ecken = subpix`): gleiche 25 Bilder, gleicher Detektor `cam_ceiling` plus `subpixel_corner_refinement=True, corner_refinement_method="subpix"`, `perspectiveRemovePixelPerCell = 8`; nur fuer den Ausblick, die Abbildungen zeigen den Betriebszustand (`pixel`).
 - Layer 1: ein Einzel-Tag-PnP je Tag in 1,6 bis 2,7 m Abstand; Layer 2: Einzel-Tag-PnP in ca. 0,35 m Abstand (3,9 px/mm).
 - Ecken und Pose kommen unveraendert aus `tagloc` (gleiche Eckenreihenfolge, Entzerrung und Loesung wie im System); eigene Eckenordnung oder pupil_apriltags gibt es nicht mehr.
 - Gesaettigte Pixel (0 oder 255 in irgendeinem Bild der Gruppe) sind ausgeschlossen.
