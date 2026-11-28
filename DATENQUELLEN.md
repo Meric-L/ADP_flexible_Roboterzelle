@@ -95,3 +95,13 @@ Skriptkette: `Roboter/extrahieren_kinematik.py` → `Roboter/csv/kinematik_bilde
 | Abbildung/Tabelle | Layer | Rohdatenordner | Versuche/Bilder | Herkunft | Kalibrierung | Detektor/Einstellungen |
 |---|---|---|---|---|---|---|
 | `kinematik.pdf`, `kinematik.tex` | 2 (Handkamera) | `01_roboter_wiederholgenauigkeit/rohdaten/2026-11-26_120133_kinematik/02_rauschen` | `r_021`–`r_070` (5 Gelenkstellungen à 10 Bilder, festes Brett) | Messung 26.11.2026; Code Repo `ADP_flexible_Roboterzelle`, Branch `handauge-schachbrett-offline`, Commit `3165885` (Kopie `Kalibrierung/systemcode_3165885/`) | `cam_flange@2026-11-10T10:41:51Z-offline` (Intrinsik `pi.calibration.content`, Hand-Auge `pi.hand_eye.content`, in jeder JSON geprüft) | ChArUco 11x7 `DICT_5X5_100`, `tagloc.boards.detect_board`, Entzerrung + IPPE+LM, Brett 274,8 mm / 11 (x), 174,7 mm / 7 (y), Marker/Feld 0,0185/0,025; `T_Basis_Brett = client.actual.flangeInBase · poseFlangeCam · T_Kamera_Brett`; 1920x1080 |
+
+## Reihe 11 (Modullage)
+
+Skriptkette: `Reihe11/extrahieren_reihe11.py` → `Reihe11/csv/reihe11_lage.csv`, `Reihe11/csv/reihe11_quellen.csv` → `Reihe11/plot_reihe11.py` → `Reihe11/abbildungen/modullage.pdf` + `Reihe11/tabellen/modullage.tex`, `modullage_kennzahlen.csv`.
+
+| Abbildung/Tabelle | Layer | Rohdatenordner, Versuche | Herkunft | Kalibrierung | Detektor/Einstellungen |
+|---|---|---|---|---|---|
+| `modullage.pdf`, `modullage.tex` | 1 und 2 | `02_use_case_reihen/main_use-case/reihe_011/`, alle 7 Posenordner (Versuche 1–40, 42–50, 65–86 `r10_…`; ohne 41; je Layer nur verschiedene Messungen) | Repo `ADP_flexible_Roboterzelle`, Branch `handauge-schachbrett-offline`; Reihe 11 Commit `3165885`, `r10_…` Commit `ce87f94` | Handkamera `cam_flange@2026-11-10T10:41:51Z-offline` (je Versuch in der JSON); Deckenkamera wie im System | System-Messung aus der Versuchs-JSON (`client.table`, `client.baseInWorld`), kein eigener Detektor |
+
+Dateiliste mit Größe und SHA-256 je JSON: `Reihe11/csv/reihe11_quellen.csv`.

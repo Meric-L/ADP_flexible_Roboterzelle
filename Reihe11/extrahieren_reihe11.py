@@ -1,0 +1,98 @@
+"""Extrahiert die vom System gemessene Modullage (Tisch, Roboterbasis) der Reihe 11 aus den Versuchs-JSON.
+
+Ausgabe: csv/reihe11_lage.csv (eine Zeile je verwendetem Versuch) und csv/reihe11_quellen.csv
+(Pfad, Groesse, SHA-256). Das Plotskript liest nur diese CSVs.
+Verschiedene Messungen: Je (Pose, Layer) zaehlt ein Versuch nur als neue Messung, wenn sein Schluessel
+noch nicht in einem zeitlich frueheren Versuch derselben Pose und desselben Layers vorkam.
+Schluessel Layer 2 = Tischpose (x, y, Quaternion) bitgleich; Layer 1 = Tischpose und Basispose bitgleich.
+Versuch 41 (Metadaten von Pose 4) wird ausgeklammert.
+"""
+import argparse
+import csv
+import hashlib
+import json
+import math
+import sys
+from pathlib import Path
+
+HIER = Path(__file__).resolve().parent
+REIHE = "02_use_case_reihen/main_use-case/reihe_011"
+ORDNER = {  # Ordner -> (Pose-Kennung, Beschriftung)
+    "r10_pose1_neu_v065-074": ("R10-1", "10/1"),
+    "r10_pose1_180grad_v075-086": ("R10-1-180", "10/1\n180°"),
+    "pose1_v001-010": ("1", "1"),
+    "pose2_v011-020": ("2", "2"),
+    "pose3_v021-030": ("3", "3"),
+    "pose4_v031-040": ("4", "4"),
+    "pose5_v041-050": ("5", "5"),
+}
+AUSGEKLAMMERT = {41}
+LAYER = {"coarse": 1, "precise": 2}
+SPALTEN = ["pose", "pose_label", "ordner", "datei", "versuch", "gespeichert", "layer", "frame_timestamp",
+           "tisch_x_m", "tisch_y_m", "tisch_yaw_deg", "basis_x_m", "basis_y_m", "basis_yaw_deg",
+           "hebel_mm", "messung_nr", "neue_messung"]
+
+
+def yaw(q):
+    return math.degrees(2 * math.atan2(q[2], q[3]))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--daten", default="~/ADP/messdaten", help="Wurzel der Messdaten")
+    wurzel = Path(ap.parse_args().daten).expanduser()
+    basis = wurzel / REIHE
+    zeilen, quellen = [], []
+    for ordner, (pose, label) in ORDNER.items():
+        eintraege = []
+        for pfad in sorted((basis / ordner).glob("versuch_*.json")):
+            roh = pfad.read_bytes()
+            d = json.loads(roh)
+            if d["versuch"] in AUSGEKLAMMERT or int(pfad.stem.split("_")[1]) in AUSGEKLAMMERT:
+                continue
+            if not d["messung"]["ok"]:
+                sys.exit(f"messung.ok ist nicht True: {pfad}")
+            c = d["client"]
+            t, b = c["table"]["pose"], c["baseInWorld"]
+            layer = LAYER[c["table"]["precision"]]
+            # Platzierpunkt (Tischmitte, place.source=centre) aus Basis-KS in Welt; Hebel = Abstand zum Tisch-Ursprung
+            pb, psi = c["plan"]["placeInBase"], math.radians(yaw(b["orientation"]))
+            px = b["position"][0] + math.cos(psi) * pb[0] - math.sin(psi) * pb[1]
+            py = b["position"][1] + math.sin(psi) * pb[0] + math.cos(psi) * pb[1]
+            hebel = 1000 * math.hypot(px - t["position"][0], py - t["position"][1])
+            schluessel = (tuple(t["position"][:2]), tuple(t["orientation"]))
+            if layer == 1:
+                schluessel += (tuple(b["position"][:2]), tuple(b["orientation"]))
+            eintraege.append((d["gespeichert"], schluessel, dict(
+                pose=pose, pose_label=label.replace("\n", " "), ordner=ordner, datei=pfad.name, versuch=d["versuch"],
+                gespeichert=d["gespeichert"], layer=layer, frame_timestamp=d["pi"]["frame_timestamp"],
+                tisch_x_m=t["position"][0], tisch_y_m=t["position"][1], tisch_yaw_deg=yaw(t["orientation"]),
+                basis_x_m=b["position"][0], basis_y_m=b["position"][1], basis_yaw_deg=yaw(b["orientation"]),
+                hebel_mm=hebel)))
+            quellen.append(dict(datei=str(pfad.relative_to(wurzel)), bytes=len(roh),
+                                sha256=hashlib.sha256(roh).hexdigest()))
+        eintraege.sort(key=lambda e: e[0])
+        bekannt = {1: {}, 2: {}}
+        for _, schl, z in eintraege:
+            k = bekannt[z["layer"]]
+            z["neue_messung"] = int(schl not in k)
+            z["messung_nr"] = k.setdefault(schl, len(k) + 1)
+            zeilen.append(z)
+    (HIER / "csv").mkdir(exist_ok=True)
+    with open(HIER / "csv/reihe11_lage.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, SPALTEN)
+        w.writeheader()
+        w.writerows(zeilen)
+    with open(HIER / "csv/reihe11_quellen.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, ["datei", "bytes", "sha256"])
+        w.writeheader()
+        w.writerows(sorted(quellen, key=lambda r: r["datei"]))
+    print(len(zeilen), "Versuche")
+    for ordner, (pose, _) in ORDNER.items():
+        for layer in (1, 2):
+            zz = [z for z in zeilen if z["pose"] == pose and z["layer"] == layer]
+            print(f"  Pose {pose} L{layer}: {len(zz)} Versuche, {sum(z['neue_messung'] for z in zz)} verschiedene Messungen")
+
+
+if __name__ == "__main__":
+    main()

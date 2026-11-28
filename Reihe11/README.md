@@ -1,0 +1,36 @@
+# Reihe 11: gemessene Modullage (Teil 1 der Use-Case-Auswertung)
+
+Rohdaten: `~/ADP/messdaten/02_use_case_reihen/main_use-case/reihe_011/` (7 Posenordner, README dort). Hier nur die vom System
+gemessene Lage von Tisch und Roboterbasis, nicht der Ablagefehler.
+
+Kette: `extrahieren_reihe11.py` -> `csv/reihe11_lage.csv`, `csv/reihe11_quellen.csv` -> `plot_reihe11.py` -> `abbildungen/modullage.pdf`,
+`tabellen/modullage.tex`, `tabellen/modullage_kennzahlen.csv`.
+
+## Annahmen und Regeln
+- Felder: Tischlage `client.table.pose` (x, y [m], Yaw aus Quaternion), Basis `client.baseInWorld`, Layer aus `client.table.precision`
+  (`coarse` = Layer 1, `precise` = Layer 2). Weltkoordinaten.
+- Versuch 41 ausgeklammert (siehe README der Rohdaten). Laserdateien nicht verwendet. Pose 5 Layer 1 hat daher nur 4 Versuche.
+- **Verschiedene Messungen:** Je Pose und Layer gilt ein Versuch nur dann als neue Messung, wenn sein Schluessel nicht schon in einem zeitlich
+  frueheren Versuch derselben Pose und Layers vorkam. Schluessel Layer 2 = Tischpose (x, y, Quaternion), Layer 1 = Tischpose und Basispose,
+  jeweils bitgleich. Bitgleiche Lagen sind eine wiederverwendete Messung (der Zeitstempel des Fotos `frame_timestamp` ist trotzdem verschieden,
+  er gehoert zum Handkamera-Foto, nicht zur Tischmessung). Die Streuung wird nur ueber verschiedene Messungen gebildet (Spalte `neue_messung`).
+  Ergebnis: Layer 2 Pose 2: Versuche 17/18 identisch (4 verschiedene); Layer 1 Pose 4: 32/33 (4), Pose 5: 43/44 (3). Alle anderen Versuche sind
+  verschieden (teils nur im 5. Nachkommastellen-Bereich, z. B. Pose 4 Layer 2: 37/38/39, die als verschieden zaehlen).
+- Pose 1: Datei `versuch_009.json` traegt die Versuchsnummer 11; sortiert wird nach `gespeichert`. Die Versuche 9 und 10 liegen in Tisch/Basis
+  abseits von 6-8 und erzeugen die grosse Layer-2-Streuung dieser Pose.
+- Pose R10-1 180 Grad, Layer 1, Versuch 75: Basispose bitgleich mit der des vorangehenden Layer-2-Laufs (Pose R10-1, 71-73), also vermutlich
+  nicht aus einem neuen Scan. Der Versuch zaehlt trotzdem, weil seine Tischlage verschieden ist. Das beeinflusst die Basis-Streuung dieser
+  Pose (sigma 4-7 mm) und die Korrelation dort stark.
+- sigma = Stichproben-Standardabweichung (ddof=1). Yaw-Abweichungen werden um das zirkulaere Mittel gewickelt (Pose 2 liegt bei 179 Grad).
+- Korrelation Tisch/Basis: Pearson je Komponente (x, y, Yaw) ueber die Abweichungen vom Posenmittel, nur Layer 1 (gleiches Deckenkamerabild).
+  Je Pose nur 3 bis 5 Werte, daher nur Tendenz. Zeile "gesamt" poolt die mittelwertfreien Abweichungen aller Posen (n = 32).
+- **Hebel:** Platzierpunkt (Tischmitte, `place.source = centre`) aus `plan.placeInBase` ueber die Basispose in Weltkoordinaten, Abstand zum
+  gemessenen Tisch-Ursprung, 378,7 mm (in allen Versuchen gleich). Yaw-Wirkung auf den Platzierpunkt = sigma_Yaw (rad) * Hebel, Spalte `sw_mm*`
+  in `modullage_kennzahlen.csv`. Annahme: Tisch-Ursprung = Ursprung der Tischpose; Platzierpunkt liegt in der Tischebene.
+- Abbildung: (a) radiale Streuung sqrt(sigma_x^2 + sigma_y^2) der Tischposition, (b) sigma des Tisch-Yaw; lineare Achse.
+
+## Ausfuehren
+```
+python3 Reihe11/extrahieren_reihe11.py
+python3 Reihe11/plot_reihe11.py
+```
