@@ -11,5 +11,22 @@
 % TODO Aus Abschnitt subsec:Fehlerfortpflanzung: größte Beiträge zur Ablageabweichung und Szenarien
 %   (Versatz korrigiert, genauere Hand-Auge-Rotation, nötige Unsicherheit für ±3 mm bei 95 %).
 %   Kernaussage: Präzision reicht, mit besserem Kalibrierkonzept ist ±3 mm erreichbar.
+% SKIZZE Subpixel-Ecken an der Deckenkamera (Tabelle tab:subpix_vergleich): Im Betrieb pixelgenaue Ecken. Auf denselben
+%   25 Bildern mit subpixelgenauen Ecken nachgerechnet:
+%   - Gierwinkel der Module 5- bis 7-mal ruhiger (0,69 -> 0,15° und 1,3 -> 0,18°). Das ist der größte Rauschbeitrag
+%     von Layer 1 zur Ablage (Hebel ca. 0,33 m): von 4 bis 7 mm auf etwa 1 mm.
+%   - Kamerapose dagegen etwa doppelt so unruhig, damit auch x/y der Module (Faktor 0,5 bis 0,7).
+%     Grund: Bei den WorldTags (200 mm) bleibt die Hälfte bis drei Viertel der Ecken trotz Verfeinerung ganzzahlig,
+%     die Verfeinerung greift von Bild zu Bild mal und mal nicht. Bei den ModulTags greift sie immer. Ursache nicht untersucht.
+%   - Folgerung: Subpixel-Ecken lohnen sich (ca. 3 % Rechenzeit), aber erst wenn die Verfeinerung auch bei den
+%     WorldTags zuverlässig arbeitet (z. B. Fenstergröße prüfen) oder nur für die ModulTags.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Standardabweichung je Einzelbild der Deckenkamera mit pixelgenauen (Betrieb) und subpixelgenauen Ecken, Faktor $\sigma_\text{pixel}/\sigma_\text{subpix}$ (über 1: subpixelgenau ist ruhiger)}
+    \label{tab:subpix_vergleich}
+    % Erzeugt im Auswerte-Repo: Rauschen/tabelle_positionsrauschen.py -> Rauschen/tabellen/subpix_vergleich_layer1.tex
+    \input{Tabellen/Kapt6/subpix_vergleich_layer1.tex}
+\end{table}
 
 
