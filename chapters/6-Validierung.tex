@@ -8,12 +8,7 @@ Nach der Implementierung des Konzepts wird in diesem Kapitel überprüft, inwiew
 \section{Messmittel und Versuchsbedingungen}
 \label{sec:Messmittel_Verifikation}
 
-% SKIZZE (28.11.2026): Konfiguration als Tabelle, Messrauschen beider Kameras (aus Abschnitt Positionsgenauigkeit hierher verschoben).
-
-Alle Versuche in diesem Kapitel messen mit den beiden Kameras des Systems. Die Kameras sind damit zugleich Prüfling und Messmittel. Bevor die Anforderungen geprüft werden, beschreibt dieser Abschnitt deshalb, wie die Kameras in den Versuchen eingestellt waren und wie stark ihre Messungen bei unveränderter Szene streuen. Auf diese Werte beziehen sich die folgenden Abschnitte. Aufbau und Auslegung der Kameras sind in Abschnitt~\ref{sec:hardwareauslegung} beschrieben und werden hier nicht wiederholt.
-
-\subsection{Konfiguration der Kameras}
-\label{subsec:Konfiguration_Kameras}
+% SKIZZE (28.11.2026): vorerst nur die Konfigurationstabelle. Das Messrauschen steht im Abschnitt Positionsgenauigkeit.
 
 Die Versuche nutzen dieselbe Tagerkennung und Posenberechnung wie das System im Betrieb. Tabelle~\ref{tab:konfiguration_kameras} fasst die Einstellungen zusammen, mit denen die Versuche durchgeführt wurden.
 
@@ -28,53 +23,18 @@ Die Versuche nutzen dieselbe Tagerkennung und Posenberechnung wie das System im 
         Kamera & Raspberry Pi HQ Camera, M12-Objektiv \qty{2,7}{\milli\metre} & Intel RealSense D415, nur Farbbild \\
         Auflösung & \numproduct{4056 x 3040} & \numproduct{1920 x 1080} \\
         Kameramodell & Fischauge & Lochkamera \\
-        Kalibrierung & [TODO Stand] & [TODO Stand, Intrinsik eigen oder Werk] \\
+        Kalibrierung & [TODO Stand] & 10.11.2026 \\
         Belichtung & automatisch & automatisch \\
         Tagfamilie & tag36h11 & tag36h11 \\
-        Eckenbestimmung & [TODO pixel- oder subpixelgenau] & subpixelgenau \\
+        Eckenbestimmung & pixelgenau & subpixelgenau \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-% TODO Subpixel Deckenkamera klären: main/latex-ausarbeitung an (subpix seit 10.11., Commit 107c601),
-%   handauge-schachbrett-offline aus. Welcher Stand lief bei Reihe 10/11 und LV1-Rauschmessung?
-%   Die Offline-Auswertung des Rauschens muss dieselbe Einstellung nutzen wie der Betrieb.
-% TODO Quelle der Werte: src/vision_server/server.py (PI_APRILTAG_PRESETS). Kalibrierstand je Kamera eintragen (Handkamera vermutlich 10.11.2026, Deckenkamera klären).
+% Alle Messungen liefen mit Stand handauge-schachbrett-offline (Deckenkamera ohne Subpixel-Ecken, Handkamera mit subpix).
+% TODO Quelle der Werte: src/vision_server/server.py (PI_APRILTAG_PRESETS). Kalibrierstand Deckenkamera eintragen
+%   (Kandidat cam_ceiling@2026-10-28T16:54:58 laut DATENQUELLEN.md, prüfen). Handkamera: cam_flange@2026-11-10T10:41:51Z-offline.
 % TODO Kapitel 4 (Hardwareauslegung) nennt für die Handkamera noch 640 x 480, heute 1920 x 1080: dort angleichen.
-
-Ein Versuch weicht von dieser Konfiguration ab. Der Lichttest der Handkamera in Abschnitt~\ref{sec:Identifikation der Module_Verifikation} wurde noch mit \numproduct{640 x 480} Pixeln und einer älteren Kalibrierung aufgenommen.
-% TODO Entscheiden: Lichttest Handkamera mit 1080p nachmessen oder Abweichung so stehen lassen und begründen.
-
-\subsection{Messrauschen der Deckenkamera}
-\label{subsec:Messrauschen_Decke}
-
-Das Messrauschen beschreibt die Streuung wiederholter Messungen an einer unveränderten Szene. Es ist der zufällige Anteil des Messfehlers und begrenzt die Präzision jeder Einzelmessung. Zur Bestimmung wird eine ruhende Szene mehrfach aufgenommen und jede Aufnahme einzeln ausgewertet. Kennwert ist die Standardabweichung der berechneten Tagposition über alle Aufnahmen. Die Auswertung nutzt dieselbe Tagerkennung und Posenberechnung wie das System im Betrieb.
-
-Die Position eines Tags wird nicht in allen Richtungen gleich genau bestimmt. Quer zur Blickrichtung ergibt sie sich unmittelbar aus der Lage des Tags im Bild. Der Abstand zur Kamera folgt dagegen aus der abgebildeten Größe des Tags. Er reagiert daher empfindlich auf Abweichungen der erkannten Ecken. Die Streuung wird deshalb in zwei Anteile zerlegt: entlang der Blickrichtung, also der Verbindungslinie zwischen Kamera und Tag, und quer dazu.
-
-Im Versuch nahm die Deckenkamera bei unveränderter Szene und gleichbleibenden Kameraeinstellungen 25 Bilder in voller Auflösung auf, im Abstand von je fünf Sekunden. Im Bildfeld lagen zwei ModulTags mit \qty{80}{\milli\metre} und vier WorldTags mit \qty{200}{\milli\metre} Kantenlänge. Ihr Abstand zur Kamera betrug \qtyrange{1,7}{3,0}{\metre}. Abbildung~\ref{fig:positionsrauschen_decke} zeigt für jeden Tag die Abweichungen der einzelnen Messungen vom Mittelwert.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics{Bilder/Kapt6/positionsrauschen_decke.pdf}
-    \caption{Abweichung der gemessenen Tagposition vom Mittelwert je Tag aus 25 Aufnahmen einer ruhenden Szene der Deckenkamera, mit 2$\sigma$-Ellipse und projizierter Blickrichtung. Darunter die Standardabweichung quer zur und entlang der Blickrichtung.}
-    \label{fig:positionsrauschen_decke}
-\end{figure}
-
-Die Messpunkte liegen bei allen Tags auf einer schmalen Ellipse. Ihre lange Achse fällt nahezu mit der projizierten Blickrichtung zusammen. Die Streuung entsteht also fast vollständig entlang der Blickrichtung. Bei den ModulTags beträgt die Standardabweichung quer zur Blickrichtung weniger als \qty{0,1}{\milli\metre} und entlang der Blickrichtung \qtyrange{1,9}{2,7}{\milli\metre}. Die WorldTags streuen in beiden Richtungen etwa um eine Größenordnung stärker, mit rund \qty{1}{\milli\metre} quer und \qtyrange{24}{37}{\milli\metre} entlang der Blickrichtung. Ursache ist die Bestimmung der Ecken auf Bruchteile eines Pixels. Bei den ModulTags arbeitet sie zuverlässig. Bei den WorldTags bleibt sie in der Mehrzahl der Aufnahmen wirkungslos, sodass die Ecken nur pixelgenau erfasst werden.
-
-Quer zur Blickrichtung ist das Messrauschen gegenüber der geforderten Positioniergenauigkeit von \qty{\pm 3}{\milli\metre} vernachlässigbar. Entlang der Blickrichtung erreicht es dagegen eine relevante Größe, insbesondere bei den WorldTags. Über diese bestimmt die Deckenkamera ihre eigene Lage im Raum. Dieser Anteil wird daher in der Fehlerbetrachtung der Positionsgenauigkeit berücksichtigt (Abschnitt~\ref{sec:Positionsgenauigkeit und Rotationsgenauigkeit_Verifikation}).
-
-\subsection{Messrauschen der Handkamera}
-\label{subsec:Messrauschen_Hand}
-
-Das Messrauschen der Handkamera wird auf dieselbe Weise bestimmt wie bei der Deckenkamera. Der Roboter steht still, die Handkamera nimmt einen WorldTag mehrfach auf, und jede Aufnahme wird einzeln ausgewertet. Da die Deckenkamera dieselben WorldTags sieht, lässt sich das Rauschen beider Kameras an denselben Tags vergleichen.
-
-% TODO Daten: ~/ADP/messdaten/03_messkette/LV2_Messrauschen/lauf_004 bis lauf_008, je 30 Bilder,
-%   WorldTags 583 (zweimal: lauf_004 11:32, lauf_005 15:16), 584, 585, 586, Abstand ca. 1,0 bis 1,3 m, 27.11.2026.
-% TODO Auswertung wie Deckenkamera: Streuung quer und entlang der Blickrichtung, gleiche Abbildungsart, Systemdetektor.
-% TODO Ergebnis und Vergleich mit Deckenkamera (gleiche Tags 583 bis 586).
-% TODO Abschließender Satz: welche Werte als Typ-A-Eingang ins Budget in Abschnitt subsec:Fehlerfortpflanzung gehen.
 
 \section{Identifikation der Module}
 \label{sec:Identifikation der Module_Verifikation}
@@ -177,7 +137,9 @@ Die geringere Lichtmenge gleichen die Kameras durch eine höhere Verstärkung (\
     \caption{Mittlere Verschiebung der erkannten Tagposition in der $x$-$y$-Ebene innerhalb der 25 Aufnahmen je Beleuchtungsstufe}
     \label{fig:Licht_test_positionsbestimmung}
 \end{figure}
-% TODO Auf das Messrauschen in Abschnitt sec:Messmittel_Verifikation beziehen: Stufe 100 % entspricht der Bezugsmessung.
+% ACHTUNG altes Setup: Der Lichttest der Handkamera lief noch mit 640 x 480 Pixeln und der Kalibrierung vom 23.09.2026,
+%   nicht mit dem heutigen Aufbau (1920 x 1080, Kalibrierung 10.11.2026). Im Text kennzeichnen oder nachmessen.
+% TODO Auf das Messrauschen in Abschnitt subsec:Messrauschen_Decke beziehen: Stufe 100 % entspricht der Bezugsmessung.
 %   Kenngröße angleichen (dort Standardabweichung quer/entlang der Blickrichtung, hier mittlere Verschiebung in x-y).
 
 Die Identifikation der Module ist somit über den gesamten untersuchten Beleuchtungsbereich zuverlässig möglich.
@@ -317,7 +279,7 @@ Die Unsicherheiten bestimmen wir nach dem Leitfaden GUM~\cite{JCGM100}. Eine Uns
 
 Die Untersuchung folgt vier Schritten:
 \begin{enumerate}
-    \item \textbf{Messmittel:} Das Rauschen beider Kameras an einer ruhenden Szene (Abschnitt~\ref{sec:Messmittel_Verifikation}) ist die untere Grenze dessen, was alle weiteren Messungen auflösen können.
+    \item \textbf{Messrauschen:} Das Positionsrauschen beider Kameras wird an einer ruhenden Szene bestimmt. Es ist die untere Grenze dessen, was alle weiteren Messungen auflösen können.
     \item \textbf{Glieder der Kette:} Jedes Glied wird einzeln untersucht, getrennt nach zufälligem und systematischem Anteil.
     \item \textbf{Gesamtkette:} Im Anwendungsfall wird die Abweichung der Ablage vom Ziel gemessen.
     \item \textbf{Abgleich:} Aus den Einzelbeiträgen wird eine Vorhersage für die Ablage berechnet und mit der gemessenen Abweichung verglichen.
@@ -351,7 +313,7 @@ Bei Layer~2 misst die Handkamera den Modul-Tag aus mehreren Ansichten. Je Ansich
 \end{equation}
 Dabei ist $\mathbf{F}(\mathbf{q})$ die Vorwärtskinematik bei den Gelenkwinkeln $\mathbf{q}$, $\mathbf{X}$ das Ergebnis der Hand-Auge-Kalibrierung und ${}^{C}\mathbf{T}_{\mathrm{Tag}}$ die Lage des Tags in der Kamera. Da das Ergebnis über die Basis in die Welt und für die Ablage wieder zurück gerechnet wird, kürzt sich ${}^{W}\mathbf{T}_{B}$ in Gleichung~\eqref{eq:ablagepunkt} heraus. Die Verankerung der Basis wirkt bei Layer~2 also nicht auf die Ablage.
 
-Tabelle~\ref{tab:auswertekette} ordnet jedem Glied der Kette den Versuch zu, mit dem es untersucht wird. Das Messrauschen beider Kameras ist bereits in Abschnitt~\ref{sec:Messmittel_Verifikation} bestimmt. Die folgenden Unterabschnitte behandeln die übrigen Glieder in der Reihenfolge der Tabelle.
+Tabelle~\ref{tab:auswertekette} ordnet jedem Glied der Kette den Versuch zu, mit dem es untersucht wird. Die Unterabschnitte folgen dieser Reihenfolge.
 
 \begin{table}[htbp]
     \centering
@@ -362,17 +324,58 @@ Tabelle~\ref{tab:auswertekette} ordnet jedem Glied der Kette den Versuch zu, mit
         Glied & Layer & Versuch & Anteil \\
         \midrule
         Messrauschen Deckenkamera & 1 & ruhende Szene, 25 Bilder & zufällig \\
-        Messrauschen Handkamera & 2 & ruhende Szene je WorldTag, je 30 Bilder & zufällig \\
+        Messrauschen Handkamera & 2 & ruhende Szene, ModulTag aus \qty{0,35}{\metre}, 30 Bilder & zufällig \\
         Intrinsik Deckenkamera & 1 & Linealtest & systematisch \\
         Intrinsik Handkamera & 2 & Distanzstück- und Seitentest & systematisch \\
         Hand-Auge-Kalibrierung & 2 & Kalibrierläufe, Höhentest, Drehtest & beide \\
         Roboter & 2 & Wiederholgenauigkeit, Rückkehr, Kinematiktest & beide \\
         Lokalisierung der Module & 1, 2 & wiederholte Scans im Anwendungsfall, Lasermessung & beide \\
         Katalog, Greifen, Prüfmessung & 1, 2 & Nachmessung, Anwendungsfall & beide \\
-        Gesamtkette & 1, 2 & Anwendungsfall (Reihe 11, Vergleich Reihe 10) & gesamt \\
+        Gesamtkette & 1, 2 & Anwendungsfall & gesamt \\
         \bottomrule
     \end{tabularx}
 \end{table}
+
+\subsection{Messrauschen der Deckenkamera}
+\label{subsec:Messrauschen_Decke}
+
+% UMBAU (28.11.2026), Text und Abbildung unten sind noch der alte Stand:
+% - Werte und Abbildung wurden MIT subpix-Ecken gerechnet. Im Betrieb (handauge-schachbrett-offline) lief die
+%   Deckenkamera OHNE Subpixel-Ecken: neu rechnen.
+% - Einzelne Tagposen gehen im Betrieb nicht direkt ein. Neu aufbauen nach Plots im Auswerte-Repo:
+%   P1 Rauschen der Kamerapose (gemeinsame PnP über alle WorldTags, src/tagloc/localize.py localize_camera),
+%   P2 Rauschen der Modulposition wie im Betrieb: volle 3D-Pose aus der Taggröße gegen Schnitt des Sehstrahls
+%   mit der bekannten Tag-Höhe (Frontend cellModules.ts pointOnRayAtHeight). Beide Verfahren vergleichen und
+%   begründen, warum der Schnitt mit der Höhe gewählt wurde.
+% - Einzeltag-Ellipsen (bisherige Abbildung) erklären, warum die Tiefe aus der Taggröße stark rauscht; ggf. Anhang.
+% - Hinweis: Im Betrieb mittelt Layer 1 über 3 Bilder (samples_per_job), die Plots zeigen Einzelbilder.
+
+Das Messrauschen beschreibt die Streuung wiederholter Messungen an einer unveränderten Szene. Es ist der zufällige Anteil des Messfehlers und begrenzt die Präzision jeder Einzelmessung. Zur Bestimmung wird eine ruhende Szene mehrfach aufgenommen und jede Aufnahme einzeln ausgewertet. Kennwert ist die Standardabweichung der berechneten Tagposition über alle Aufnahmen. Die Auswertung nutzt dieselbe Tagerkennung und Posenberechnung wie das System im Betrieb.
+
+Die Position eines Tags wird nicht in allen Richtungen gleich genau bestimmt. Quer zur Blickrichtung ergibt sie sich unmittelbar aus der Lage des Tags im Bild. Der Abstand zur Kamera folgt dagegen aus der abgebildeten Größe des Tags. Er reagiert daher empfindlich auf Abweichungen der erkannten Ecken. Die Streuung wird deshalb in zwei Anteile zerlegt: entlang der Blickrichtung, also der Verbindungslinie zwischen Kamera und Tag, und quer dazu.
+
+Im Versuch nahm die Deckenkamera bei unveränderter Szene und gleichbleibenden Kameraeinstellungen 25 Bilder in voller Auflösung auf, im Abstand von je fünf Sekunden. Im Bildfeld lagen zwei ModulTags mit \qty{80}{\milli\metre} und vier WorldTags mit \qty{200}{\milli\metre} Kantenlänge. Ihr Abstand zur Kamera betrug \qtyrange{1,7}{3,0}{\metre}. Abbildung~\ref{fig:positionsrauschen_decke} zeigt für jeden Tag die Abweichungen der einzelnen Messungen vom Mittelwert.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/positionsrauschen_decke.pdf}
+    \caption{Abweichung der gemessenen Tagposition vom Mittelwert je Tag aus 25 Aufnahmen einer ruhenden Szene der Deckenkamera, mit 2$\sigma$-Ellipse und projizierter Blickrichtung. Darunter die Standardabweichung quer zur und entlang der Blickrichtung.}
+    \label{fig:positionsrauschen_decke}
+\end{figure}
+
+Die Messpunkte liegen bei allen Tags auf einer schmalen Ellipse. Ihre lange Achse fällt nahezu mit der projizierten Blickrichtung zusammen. Die Streuung entsteht also fast vollständig entlang der Blickrichtung. Bei den ModulTags beträgt die Standardabweichung quer zur Blickrichtung weniger als \qty{0,1}{\milli\metre} und entlang der Blickrichtung \qtyrange{1,9}{2,7}{\milli\metre}. Die WorldTags streuen in beiden Richtungen etwa um eine Größenordnung stärker, mit rund \qty{1}{\milli\metre} quer und \qtyrange{24}{37}{\milli\metre} entlang der Blickrichtung. Ursache ist die Bestimmung der Ecken auf Bruchteile eines Pixels. Bei den ModulTags arbeitet sie zuverlässig. Bei den WorldTags bleibt sie in der Mehrzahl der Aufnahmen wirkungslos, sodass die Ecken nur pixelgenau erfasst werden.
+
+Quer zur Blickrichtung ist das Messrauschen gegenüber der geforderten Positioniergenauigkeit von \qty{\pm 3}{\milli\metre} vernachlässigbar. Entlang der Blickrichtung erreicht es dagegen eine relevante Größe, insbesondere bei den WorldTags. Über diese bestimmt die Deckenkamera ihre eigene Lage im Raum. Dieser Anteil wird daher in der Fehlerbetrachtung der Positionsgenauigkeit berücksichtigt.
+
+\subsection{Messrauschen der Handkamera}
+\label{subsec:Messrauschen_Hand}
+
+Das Messrauschen der Handkamera wird auf dieselbe Weise bestimmt wie bei der Deckenkamera. Der Roboter steht still, die Handkamera nimmt einen ModulTag im Arbeitsabstand von \qty{0,35}{\metre} mehrfach auf, und jede Aufnahme wird einzeln ausgewertet. Zusätzlich nimmt die Handkamera die WorldTags auf, die auch die Deckenkamera sieht. So lässt sich das Rauschen beider Kameras an denselben Tags vergleichen.
+
+% TODO Daten (P3): ~/ADP/messdaten/03_messkette/LV2_Messrauschen/lauf_003, Tag 2 (80 mm), ca. 0,35 m, 30 Bilder mit JSON, 27.11.2026.
+% TODO Daten WorldTags: lauf_004 bis lauf_008, je 30 Bilder ohne JSON, Tags 583 (zweimal), 584, 585, 586, Abstand ca. 1,0 bis 1,3 m.
+%   Für die Ablage nicht nötig (Basis kürzt sich bei Layer 2 heraus), aber für den Vergleich mit Layer 1; ggf. Anhang.
+% TODO Abschließender Satz: welche Werte als Typ-A-Eingang ins Budget in Abschnitt subsec:Fehlerfortpflanzung gehen.
 
 \subsection{Intrinsische Kalibrierung der Kameras}
 \label{subsec:Intrinsik}
@@ -403,8 +406,11 @@ Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt da
 
 In diesem Glied wird die Lage eines Moduls aus den vorherigen Gliedern zusammengesetzt. Bei Layer~1 hat jeder Versuch im Anwendungsfall einen neuen Scan der Deckenkamera. Die Versuche je Tischlage sind damit Wiederholungen derselben Messung. Daraus ergibt sich die Streuung von Modullage und Basis sowie deren Zusammenhang. Bei Layer~2 wird die Streuung des zusammengeführten Ergebnisses aus mehreren Ansichten betrachtet. Die Lasermessung der Module dient als Plausibilitätsprüfung der absoluten Lage.
 
-% TODO Daten: Reihe 11 (Layer-1-Scans je Pose), Reihe 10 zum Vergleich; Lasermessung (Meric reicht nach).
+% TODO Daten: Reihe 11 (Layer-1-Scans je Pose); Messung 10 (LV2_Messrauschen/lauf_002, zehnmal die komplette Layer-2-Messung);
+%   Lasermessung (Meric reicht nach).
 % TODO Kovarianz Modul/Basis bei Layer 1 berechnen.
+% TODO Prüfen und diskutieren: Ist das Ankern (Basis über WorldTag mit der Handkamera) nötig? Auf die Ablage wirkt es nicht
+%   (Basis kürzt sich heraus), wohl aber auf das Anfahren und Suchen der Tags in Layer 2 und auf die Ablage nur mit Layer 1.
 
 \subsection{Katalog, Greifen und Prüfmessung}
 \label{subsec:Katalog_Greifen}
@@ -420,7 +426,7 @@ Zwischen der gemessenen Lage des Tags und der Ablage liegen weitere Größen: di
 Im Anwendungsfall legt der Roboter einen Würfel auf eine Zielscheibe auf dem Modul ab. Gemessen wird die Abweichung vom Ziel in beiden Richtungen der Ebene sowie die Verdrehung. In jeder Tischlage wird je fünfmal nur mit Layer~1 und fünfmal mit Layer~2 abgelegt. So lassen sich beide Layer unter gleichen Bedingungen vergleichen. Die Ergebnisse werden in die drei Ebenen aus Wiederholbarkeit, lageabhängigem Fehler und konstantem Versatz zerlegt.
 
 % TODO Daten: Reihe 11 (~/ADP/messdaten/02_use_case_reihen/main_use-case/reihe_011, sieben Posen inkl. Pose 1 neu und 180°-Test),
-%   Versuch 41 ausklammern. Reihe 10 als Vergleich (zwischendurch evtl. Systemänderungen, klären welche).
+%   Versuch 41 ausklammern. Reihe 11 ersetzt Reihe 10.
 % TODO Rotationsgenauigkeit (Verdrehung des Würfels) hier mit auswerten.
 
 \subsection{Fehlerfortpflanzung und Abgleich}
