@@ -1,7 +1,7 @@
 """Extrahiert die Bilder der Roboter-Wiederholgenauigkeit aus den Rohdaten (Bild-JSON) in CSV.
 
 Ausgabe: csv/roboter_bilder.csv (eine Zeile je Bild: Kamera x/y auf der Brettebene, Flanschposition,
-eingelernte Pose P, Gueltigkeit) und csv/roboter_quellen.csv (Pfad, Bytes, sha256 der gelesenen JSON).
+eingelernte Pose P, Gueltigkeit) und csv/roboter_rueckkehr.csv (Hand-Zyklen: Abweichung vom Mittel + RP) und csv/roboter_quellen.csv (Pfad, Bytes, sha256 der gelesenen JSON).
 Gueltigkeitsregeln und Laufentrennung spiegeln tools/wiederholgenauigkeit/bericht.py (ADP_flexible_Roboterzelle,
 Branch roboter-wiederholgenauigkeit, Commit e9e3736); die Kennzahlen selbst berechnet roboter_kern.py.
 Rauschen: nur Lauf 1 (27 Bilder, Roboter steht), wie im Bericht (Lauf 2 hat 4 Bilder nach einer Fahrt).
@@ -104,6 +104,16 @@ def main():
             w = csv.DictWriter(f, sp)
             w.writeheader()
             w.writerows(zz)
+    # Abweichungen der Hand-Zyklen vom eigenen Mittel (Grundlage Abbildung, Teilbild b)
+    sys.path.insert(0, str(HIER))
+    import roboter_kern as kern
+    h = kern.serie(kern.lesen(), "hand")
+    dk = h["kam"]["mean"], h["fl"]["mean"][:2]
+    with open(HIER / "csv" / "roboter_rueckkehr.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["zyklus", "kam_dx_mm", "kam_dy_mm", "fl_dx_mm", "fl_dy_mm", "rp_kam_mm", "rp_fl_mm"])
+        for i, (c, fl) in enumerate(h["zyklen"], 1):
+            w.writerow([i, *(c - dk[0]), *(fl[:2] - dk[1]), h["kam"]["rp"], h["fl"]["rp"]])
     print(f"{len(zeilen)} Bilder, davon verwendet: {sum(z['verwendet'] for z in zeilen)}")
 
 

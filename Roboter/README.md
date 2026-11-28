@@ -46,7 +46,10 @@ Rohdaten `01_roboter_wiederholgenauigkeit/rohdaten/` (relativ zu `~/ADP/messdate
 
 - Die gestrichelten Kreise sind die RP-Kreise nach ISO 9283: Radius = mittlerer Abstand der Zyklen zu ihrem Schwerpunkt + 3 × Standardabweichung dieser Abstände
   (l̄ + 3·S_l, **kein** 2σ-Kreis). Der Flansch-Kreis ist die 3D-RP, die Punkte zeigen nur x/y.
-- Die Abbildung zeigt nur die unidirektionale Posenwiederholgenauigkeit (gleiche Pose, gleiche Vorpose V).
+- Die Abbildung hat zwei Teilbilder: (a) gleiche Vorpose (Auto-Zyklen, µm), (b) Rückkehr aus verschiedenen Punkten (Hand-Zyklen, 29 Zyklen, mm, eigener
+  Achsenmaßstab; RP Kamera ≈ 3,3 mm, Flansch ≈ 1,4 mm). (b) liest `csv/roboter_rueckkehr.csv` (Abweichung vom eigenen Mittel je Zyklus, RP-Radien), geschrieben von `extrahieren_roboter.py`.
+- Beide Tests fahren P über Gelenkziele an (`client.target.joints` = eingelernte Gelenkwinkel). Sie zeigen daher die Wiederholgenauigkeit auf Gelenkebene
+  ((a) unidirektional, (b) aus verschiedenen Richtungen), **nicht** den kinematischen Modellfehler.
 - Grund für die 4 Läufe und die entfernten Bilder: Die Verbindung zum Roboter brach wiederholt ab und musste neu aufgebaut werden. Die Läufe werden
   bewusst gepoolt. Die fehlerhaften Bilder (Roboter nicht an P) bleiben entfernt.
 
