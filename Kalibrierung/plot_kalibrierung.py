@@ -14,7 +14,7 @@ import numpy as np
 
 HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER.parent))
-from plotstil import GRAU, LAYER_FARBE, LAYER_RAND, LAYER_PASTELL, figur, speichern  # noqa: E402
+from plotstil import GRAU, KOMP_FARBE, KOMP_RAND, LAYER_FARBE, LAYER_RAND, LAYER_PASTELL, figur, speichern  # noqa: E402
 
 CSV = HIER / "csv"
 OUT = HIER / "abbildungen"
@@ -87,18 +87,22 @@ def rechnen_drehtest(dreh):
 
 def abb_distanzstuecke(d):
     fig, axs = figur(0.36, ncols=3, sharey=True)
-    titel = ("(a) Tiefe, relativ", "(b) Seitlich, relativ", "(c) Höhe (Roboter), absolut")
+    titel = ("(a) Tiefe, relativ", "(b) Seitlich, relativ", "(c) Höhe über Roboterbasis")
     for ax, t in zip(axs, titel):
         ax.axhline(0, color=GRAU, lw=0.8)
         ax.set_title(t, fontsize=9)
         ax.set_xlabel("Lage des Distanzstücks in mm", fontsize=8)
-    stil = dict(s=30, color=LAYER_FARBE[2], edgecolor=LAYER_RAND[2], linewidth=0.7, zorder=3)
+    farben = {"tiefe": (LAYER_FARBE[2], LAYER_RAND[2]),
+              "x": (KOMP_FARBE["Frontend"], KOMP_RAND["Frontend"]),
+              "y": (KOMP_FARBE["Roboter"], KOMP_RAND["Roboter"]),
+              "z": (KOMP_FARBE["Backend"], KOMP_RAND["Backend"])}
     for ax, panel, serien in ((axs[0], "tiefe", (("tiefe", "o", None),)),
                               (axs[1], "seitlich", (("x", "o", "x"), ("y", "s", "y"))),
                               (axs[2], "hoehe", (("z", "o", None),))):
         for serie, marker, label in serien:
             z = _zeilen(d, panel, serie)
-            ax.scatter([float(r["lage_soll_mm"]) for r in z], [float(r["abweichung_mm"]) for r in z], marker=marker, label=label, **stil)
+            ax.scatter([float(r["lage_soll_mm"]) for r in z], [float(r["abweichung_mm"]) for r in z], marker=marker, label=label,
+                       s=30, color=farben[serie][0], edgecolor=farben[serie][1], linewidth=0.7, zorder=3)
         xs = sorted({float(r["lage_soll_mm"]) for r in _zeilen(d, panel)})
         ax.set_xticks(xs)
         ax.tick_params(labelsize=9)
