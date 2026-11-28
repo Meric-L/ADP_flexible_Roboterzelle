@@ -1,0 +1,57 @@
+# Roboter: Wiederholgenauigkeit (ISO 9283) über die Kamerapose
+
+Streuung der Pose bei wiederholter Anfahrt derselben Pose P, gemessen mit der Handkamera (ChArUco-Brett, Homographie
+Bild → Brettebene, **ohne** Kalibrierung, da nur die Streuung zählt) und zum Vergleich über die vom Roboter gemeldete
+Flanschpose (`client.actual.flangeInBase`). RP = l̄ + 3·S_l (l̄ Mittel, S_l Stichproben-Std mit ddof=1 der Abstände zum Schwerpunkt).
+Methode und Regeln gespiegelt aus `ADP_flexible_Roboterzelle`, Branch `roboter-wiederholgenauigkeit`, Commit `e9e3736`:
+`tools/wiederholgenauigkeit/bericht.py` (Lauftrennung, Bildfilter, Burst-Mittel) und `src/repeatability_eval/metrics.py` (`repeatability`).
+Die Kennzahlen stimmen mit `auswertung_bisher/roboter_wiederholgenauigkeit.json` überein (z. B. Auto 249,8 / 160,2 µm, Rauschen 9,1 / 6,8 µm).
+
+## Kette
+
+```
+python3 Roboter/extrahieren_roboter.py                  # --daten, Standard ~/ADP/messdaten
+~/ADP/ADP_flexible_Roboterzelle/.venv/bin/python Roboter/plot_roboter.py
+~/ADP/ADP_flexible_Roboterzelle/.venv/bin/python Roboter/tabelle_roboter.py
+```
+
+`extrahieren_roboter.py` → `csv/roboter_bilder.csv` (alle gelesenen Bilder, Spalte `verwendet`/`grund`) und `csv/roboter_quellen.csv` (sha256);
+`roboter_kern.py` (Kennzahlen aus der CSV) → `plot_roboter.py` (`abbildungen/wiederholgenauigkeit.pdf`) und `tabelle_roboter.py` (`tabellen/roboter_kennwerte.tex`).
+
+## Daten
+
+Rohdaten `01_roboter_wiederholgenauigkeit/rohdaten/` (relativ zu `~/ADP/messdaten`), 640×480, ChArUco 11×7, Feld 25 mm, Burst 3, Geschwindigkeit 0,15.
+
+| Serie | Ordner | Bilder / Zyklen |
+|---|---|---|
+| Rauschen (Roboter still) | `2026-11-09_160215/02_rauschen`, nur Lauf 1 | 27 Bilder (Lauf 2 mit 4 Bildern liegt nach einer Fahrt und bleibt wie im Bericht draußen) |
+| Wiederholgenauigkeit (V → P) | `2026-11-09_160215/03_zyklen_auto` | 97 von 99 Bildern → **34 Zyklen in 4 Läufen** (nicht 30) |
+| Rückkehr (Hand geführt) | `2026-11-09_163746/04_zyklen_hand` | 83 von 84 Bildern → 29 Zyklen |
+
+## Annahmen und Regeln
+
+- Gültiges Bild: Messung ok, 60 Ecken, `settled`, nicht `movedDuringCapture`, Flansch ≤ 5 mm von P. Zyklus = Burst-Mittel der gültigen Bilder.
+  Ausgeschlossen: Auto `a_048`, `a_049` (nur 56 Ecken), Hand `h_044` (Roboter in Bewegung).
+- Läufe trennt die Regel „`cycle` wird kleiner als beim vorigen Bild“. Die 34 Auto-Zyklen sind alle vier Läufe gepoolt wie im Bericht (`autoGesamt`);
+  zwischen den Läufen liegt ein Versatz bis 171 µm (Drift/Neustart), er steckt in der RP.
+- Hand: Im Messdatenordner fehlen schon die 12 Bilder, bei denen der Roboter nicht an P war (h_002–006, h_045–048, h_091–093). Die Regel
+  „Flansch ≤ 5 mm von P“ würde sie ebenfalls ausschließen; im vorliegenden Satz greift sie daher bei keinem Bild mehr.
+- Kamera: x/y in der **Brettebene** (`centerOnBoardMm`, Maßstab aus der Homographie, 2D-RP). Flansch: x/y/z in der **Roboterbasis**, RP 3D.
+  Beide Achsensysteme sind verschieden gedreht; im Plot ist jeweils nur die Abweichung vom eigenen Mittel dargestellt, das reicht für einen
+  Streuungsvergleich. Der Flansch-Kreis zeigt die 3D-RP, die Punkte nur x/y. Messunsicherheit der Kette (Rauschen) ≈ 9 µm, 3,7 % der Kamera-RP (gültig ≤ 20 %).
+- z/Kippen werden von der Kamera nicht getrennt bestimmt (z nur als Maßstab, Kippung als seitlicher Versatz).
+- Datenblatt: Franka FR3 Wiederholgenauigkeit ±0,1 mm (Datenblatt R02212), nur als Literaturzeile in der Tabelle.
+
+## Warum nur 14 Ecken im früheren Bericht (Hand-Session)
+
+Die Standardauswertung `repeatability_eval` nimmt ohne Rauschserie als Basis nur Ecken, die in ≥ 90 % **aller** Bilder erkannt wurden
+(`ergebnis.json` der Session: `basisRegel`, 14 Ecken-IDs 4–9, 14–19, 25, 26). In der damaligen Session mit 96 Bildern gab es 9 Bilder ohne
+jede Ecke (Roboter fern vom Brett) und weitere mit nur teilweise sichtbarem Brett (Fahrten aus dem Handführen); das zog die gemeinsame Menge auf 14
+zusammen. Im bereinigten Datensatz (84 Bilder) erkennt dieselbe Detektion in allen Bildern alle 60 Ecken (nachgeprüft), die 14 sind also ein Artefakt
+der unbereinigten Bilder. Die 3 Teilsicht-Bilder sind aus den Daten nicht mehr belegbar (Schluss aus dem Ergebnis: 9 Bilder mit 0 von 14, 87 mit 14).
+Dieses Verfahren verwendet stattdessen die Live-Ecken (`nCorners` = 60) und die Sollzahl 60.
+
+## Beschriftungsvorschlag (LaTeX)
+
+„Abweichung der Zyklusmittel ($n=34$, Burst aus je drei Bildern) vom Mittelwert, Draufsicht: Kamera in der Brettebene, Flansch in der Roboterbasis
+(jeweils eigenes Mittel als Ursprung). Gestrichelt: Wiederholgenauigkeit RP nach ISO 9283.“
