@@ -34,7 +34,7 @@ def main():
     fig, ax = figur(hoehe_anteil=0.62)
     for pkt, name, fc, ec, mk, r, dim in sa:
         ax.scatter(pkt[:, 0], pkt[:, 1], marker=mk, s=34, facecolor=fc, edgecolor=ec, linewidth=0.8, zorder=3,
-                   label=f"{name} ($n={s['n']}$ Zyklen), RP {dim} = {komma(r)} µm")
+                   label=name)
         ax.add_patch(Circle((0, 0), r, fill=False, edgecolor=ec, linestyle="--", linewidth=1.3, zorder=2))
     lim = 1.15 * max(sa[0][5], sa[1][5], np.abs(kam).max(), np.abs(fl).max())
     ax.set_xlim(-lim, lim)
