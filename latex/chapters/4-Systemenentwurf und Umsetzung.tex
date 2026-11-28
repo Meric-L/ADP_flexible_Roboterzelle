@@ -74,17 +74,20 @@ Zum Schluss startet die Zellüberwachung auf dem Decken-Pi. Sie vergleicht laufe
 \end{figure}
 
 % -----------------------------------------------------------------------------
-% Abschnitte 4.2 bis 4.4: Entwurf erstellt mit Claude Opus 5.5 (Anthropic) aus
-% Folien, Code und Projektdoku, siehe KI-Hilfsmittel-Verzeichnis.
-% Offene Stellen sind mit \Add{[OFFEN: ...]} markiert.
-% -----------------------------------------------------------------------------
+
+% Die ganze Methodik muss kürzer 
+-----------------------------------------------------------------------------
 \section{Hardwareauslegung}
 \label{sec:hardwareauslegung}
+%REVIEW MERIC: Find ich gut
 Die Hardware muss das Konzept aus Kapitel~\ref{ch:Kapt3} tragen. Die Deckenkamera soll den Arbeitsbereich von \qtyproduct{2 x 2}{\metre} vollständig sehen (A1). Die Handkamera soll die Module so genau messen, dass die Positioniergenauigkeit von \SI{\pm 3}{\milli\metre} erreichbar ist (A3). Die Kosten dürfen \SI{1000}{\euro} nicht überschreiten, vorhandenes Material ist zu bevorzugen (A2), und kein Aufbau darf Personen gefährden (A6). Dieser Abschnitt legt nacheinander die Deckenkamera, die Handkamera, die Recheneinheiten, die Halterung der Deckenkamera und die Tags aus.
 
 \subsection{Deckenkamera}
 \label{subsec:hw-deckenkamera}
 Bei der Deckenkamera stehen zwei Ziele gegeneinander. Eine kurze Brennweite vergrößert das Bildfeld, bildet einen Tag aber kleiner ab. Eine lange Brennweite bewirkt das Gegenteil. Gesucht ist deshalb ein Bereich von Abständen, in dem beide Ziele erfüllt sind. Ausgelegt wurde auf Tags mit \SI{75}{\milli\metre} Kantenlänge, die mit mindestens 80~Pixeln je Kante abgebildet werden sollen. \Add{[OFFEN: Herkunft der 80 Pixel]}
+
+
+%REVIEW MERIC: Woher kommen die Formel, Quelle, kenne auch eine andere Formel die nicht mit Pixelabstand rechnet.
 
 Damit der Arbeitsbereich mit der Breite $b$ auf die kurze Sensorseite passt, muss die Kamera mindestens den Abstand
 \begin{equation}
@@ -98,6 +101,7 @@ haben. Dabei ist $f$ die Brennweite, $n_{\mathrm{kurz}}$ die Pixelzahl der kurze
 \end{equation}
 vom Tag entfernt sein. Eine Kombination aus Kamera und Objektiv ist geeignet, wenn der Abstand zwischen Kamera und Tag-Ebene in diesem Bereich liegt und die Kamera dort auch montiert werden kann.
 
+%REVIEW MERIC: Quelle, kannst nicht so nen Begriff droppen ohne Quelle
 Außerdem muss das Bild im ganzen Bereich scharf sein. Die Schärfentiefe folgt aus der hyperfokalen Distanz $H$:
 \begin{equation}
     H = f + \frac{f^2}{N \cdot c},
@@ -107,6 +111,8 @@ Außerdem muss das Bild im ganzen Bereich scharf sein. Die Schärfentiefe folgt 
     d_{\mathrm{fern}} = \frac{H \cdot d}{H - (d - f)} .
     \label{eq:hw-schaerfe}
 \end{equation}
+
+%REVIEW MERIC: Das Abtasttheroem ist die untere Grenze die benötigt wird, würde ich aber komplett streichen und die Quelle finden die sagt, dass wir 80px pro Modul haben sollten. Da wir uns daran richten.
 Dabei ist $N$ die Blendenzahl, $d$ der Fokusabstand und $c$ der zulässige Zerstreuungskreis. Für $c$ wurde der doppelte Pixelabstand angesetzt. An einer Kante zwischen Schwarz und Weiß darf ein Pixel damit in den Nachbarn übergehen, aber nicht weiter. Schließlich muss jede Zelle des Tag-Musters nach dem Abtasttheorem mindestens ein Pixel breit abgebildet werden:
 \begin{equation}
     \frac{1}{2\,g_{\mathrm{Sensor}}} \le \frac{1}{2\,p}
@@ -116,6 +122,7 @@ Dabei ist $N$ die Blendenzahl, $d$ der Fokusabstand und $c$ der zulässige Zerst
 \end{equation}
 mit der Zellgröße $g$ auf dem Tag und $g_{\mathrm{Sensor}}$ auf dem Sensor. Bei 80~Pixeln je Kante und acht Zellen über das schwarze Quadrat entfallen etwa zehn Pixel auf eine Zelle. Diese Bedingung ist damit weit erfüllt, maßgebend bleibt Gleichung~\eqref{eq:hw-dmax}.
 
+%REVIEW MERIC: Super Absatz, schön knapp prägnant, net drumherum gesprochen. Industriekammera Basler ace 2 R a2A3536-31umBAS 	3536 px × 3536 px 	2 μm × 2 μm f 6mm müssten passen nach rechnen un d dann auch entsprechend anchrechnen Preis Stand 28.11 380€ + 130€ Objektiv In der Tabelle noch klar machen, dass objektiv Preise mit einberechnet sind.
 Tabelle~\ref{tab:hw-kamerawahl} vergleicht die betrachteten Kameras. Unter der Hallendecke liegen in \SI{3,70}{\metre} Höhe Deckenpaneele und in \SI{3,00}{\metre} Höhe Lampen. Bei Tags in \SI{1,0}{\metre} Höhe bleibt damit ein Abstand von höchstens etwa \SI{2}{\metre}. Die Camera Module~3 mit fester Brennweite und die HQ Camera mit \SI{6}{\milli\metre}-Objektiv müssten über den Lampen hängen. Die Industriekamera wäre geeignet, kostet aber etwa das Achtfache der HQ Camera. Ihr größerer Pixelabstand verbessert zwar das Signal-Rausch-Verhältnis, bei den großen, kontrastreichen Flächen eines AprilTags bringt das jedoch wenig.
 
 \begin{table}[htbp]
@@ -137,6 +144,7 @@ Tabelle~\ref{tab:hw-kamerawahl} vergleicht die betrachteten Kameras. Unter der H
 
 Gewählt wurde die Raspberry Pi HQ Camera (Sensor IMX477) mit einem M12-Weitwinkelobjektiv von \SI{2,7}{\milli\metre} Brennweite und einem Bildwinkel von etwa \qtyproduct{99 x 82}{\degree}. Abbildung~\ref{fig:hw-kamera-auslegung} zeigt die Auslegung. In \SI{2,63}{\metre} Höhe und mit Fokus auf \SI{1,5}{\metre} ist das Bild bei Blende~1,0 von \SIrange{0,91}{4,12}{\metre} scharf ($H = \SI{2,35}{\metre}$). Tische und Boden liegen damit vollständig im scharfen Bereich. Am Boden deckt die kurze Bildseite \SI{4,60}{\metre} ab.
 
+%REVIEW MERIC: Bild als pdf, nochmal in clean un übersichtlicher hier steht soviel mist drin, weniger Text im Bild. Eher im Text erklären oder in der BIldunterschrift
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.75\textwidth]{20_Kamera_Auslegung.png}
@@ -144,19 +152,24 @@ Gewählt wurde die Raspberry Pi HQ Camera (Sensor IMX477) mit einem M12-Weitwink
     \label{fig:hw-kamera-auslegung}
 \end{figure}
 
+%REVIEW MERIC: Auf 2.5m ist die Kamera angebracht, dabei wir der maximale Arbeitsbereich abgedeckt und ein Tag 8x8cm ist erkennbar. Wie wirkt sich die Tiefenschärfe dann auf drauf aus, wenn es keine Blende gibt? Objektiv öffnung herausfinden... D415 Intel RealSense
 Das M12-Objektiv hat keine Blende. Einstellbar ist nur der Fokus, indem das Objektiv im Gewinde gedreht wird. Er ist auf die Bodenebene eingestellt (Abschnitt~\ref{subsec:bv-layer1}). Ein ModulTag wird damit mit etwa 85~Pixeln Kantenlänge abgebildet, also über dem Auslegungsziel. \Add{[OFFEN: tatsächliche Montagehöhe der Kamera]}
 
 \subsection{Handkamera}
 \label{subsec:hw-handkamera}
+%REVIEW MERIC: Das stimmt nicht wir nutzen die volle Auflösung von 1080p die 640x480 sind ein alter Stand und ein Fehler. Tiefenbild ist sehr ungenau. Konzept entscheidung ist, die Tiefe aus dem modulkatalog zu nehmen
 Die Handkamera misst einzelne Tags aus etwa \SIrange{14}{35}{\centi\metre} Entfernung (Abschnitt~\ref{sec:servoing}). Ein Tag füllt dort einen großen Teil des Bildes, sodass eine geringe Auflösung genügt. Eingesetzt wird eine Intel RealSense, von der nur das Farbbild mit \numproduct{640 x 480} Pixeln genutzt wird. \Add{[OFFEN: Modell der RealSense; Grund der Wahl, z.\,B. bereits vorhanden (A2); warum das Tiefenbild nicht genutzt wird]}
 
-Die Kamera sitzt über einen Halter am Werkzeugflansch des Roboters. Gegenüber einer zweiten fest montierten Kamera hat diese Anordnung den Vorteil, dass die Kamera jedes Modul aus kurzer Entfernung und aus mehreren Richtungen sehen kann. Als Halter dient die 3D-druckbare Kamerahalterung von Franka Robotics für die D435, die wegen des gleichen Lochbilds auch die D415 aufnimmt \cite{Franka2026Kamerahalter, RealSense2026Datenblatt}. Aus CAD-Modell und Datenblatt folgt eine Soll-Lage der Kamera am Flansch. Die genaue Lage wird einmal kalibriert (Abschnitt~\ref{subsec:bv-kalibrierung}), die Soll-Lage dient zur Prüfung dieser Kalibrierung (Abschnitt~\ref{subsec:Extrinsik_Hand}). Die Kalibrierung bleibt nur gültig, solange der Halter steif ist und nicht kriecht. \Add{[OFFEN: Werkstoff des gedruckten Halters, Foto]}
+%REVIEW MERIC: Der Grund ist nur die kurze Entfernung nicht die mehrere Richtungen. 
+Die Kamera sitzt über einen Halter am Werkzeugflansch des Roboters. Gegenüber einer zweiten fest montierten Kamera hat diese Anordnung den Vorteil, dass die Kamera jedes Modul aus kurzer Entfernung und aus mehreren Richtungen sehen kann. 
+Als Halter dient die 3D-druckbare Kamerahalterung von Franka Robotics für die D435, die auch kompatible mit der D415 ist. \cite{Franka2026Kamerahalter, RealSense2026Datenblatt}. Aus CAD-Modell und Datenblatt folgt eine Soll-Lage der Kamera am Flansch. Die genaue Lage wird einmal kalibriert (Abschnitt~\ref{subsec:bv-kalibrierung}), die Soll-Lage dient zur Prüfung dieser Kalibrierung (Abschnitt~\ref{subsec:Extrinsik_Hand}). Die Kalibrierung bleibt nur gültig, solange der Halter steif ist und nicht kriecht. \Add{[OFFEN: Werkstoff des gedruckten Halters, Foto]}
 
+%REVIEW Meric: Kurzz als neben Satz, würde hier net so tief ins Kriechverhalten gehen. Müsste PLA sein
 Kunststoffe aus dem 3D-Drucker kriechen unter Dauerlast, wobei die Spannung stärker wirkt als die Temperatur. PLA verformt sich bei \SI{25}{\degreeCelsius} und \SI{20}{\mega\pascal} in drei Stunden um etwa \SI{290}{\micro\metre}, bei \SI{40}{\degreeCelsius} um etwa \SI{1850}{\micro\metre}. Für dauerhaft belastete Teile eignen sich PC, CPE und ABS deutlich besser \tocite{Dogan 2022, Kriechverhalten 3D-gedruckter Kunststoffe}. Die Rangfolge steht in Anhang~\ref{app:Mechanik}. \Add{[OFFEN: welche Teile gedruckt wurden und aus welchem Werkstoff]}
 
 \subsection{Recheneinheiten}
 \label{subsec:hw-rechner}
-Die Recheneinheit wurde über eine Nutzwertanalyse ausgewählt (Tabelle~\ref{tab:hw-nwa-rechner}). Der Raspberry Pi liegt vorn: Er verarbeitet AprilTags schnell genug, ist günstig und lässt sich direkt an der Kamera montieren. Ein Jetson Orin Nano wäre nur dann im Vorteil, wenn KI-Verfahren wie YOLO hinzukommen.
+Die Recheneinheit wurde über eine Nutzwertanalyse ausgewählt (Tabelle~\ref{tab:hw-nwa-rechner}). Dabei stellt sich heraus, dass ein Raspberry ausreichend erscheint. Er verarbeitet AprilTags schnell genug, ist günstig und lässt sich direkt an der Kamera montieren. Ein Jetson Orin Nano wäre nur dann im Vorteil, wenn KI-Verfahren wie YOLO hinzukommen, die mit einer niedrigen Latenz arbeiten sollen.
 
 \begin{table}[htbp]
     \centering
@@ -176,8 +189,11 @@ Die Recheneinheit wurde über eine Nutzwertanalyse ausgewählt (Tabelle~\ref{tab
     \end{tabular}
 \end{table}
 
+%REVIEW MERIC: Finde ich gut
 An der Hand arbeitet ein Raspberry Pi~5. Beim visuellen Servoing wartet der Roboter auf jede Messung, die Rechenzeit verlängert also unmittelbar die Messfahrt. Zudem lässt der Pi~5 Raum für spätere Verfahren wie YOLO (A1). An der Decke genügt ein Raspberry Pi~4. Die Deckenkamera muss Tags zuverlässig erkennen, aber nicht schnell. Da sich die Module zwischen zwei Prozessschritten nicht bewegen, ist die Latenz hier unkritisch (A4). \Add{[OFFEN: bestätigen, dass der Pi~4 aus dem Bestand stammt (A2)]}
 
+
+%REVIEW MERIC: Hier könnte man erwähnen, dass ein feste Montage ein paar Vorteile hätte wie eine einmalige Kalibrierung und dann eine feste Referenz der Decken kamera, wodurch man sich dauerhaft platzierten WorldTags hatte sparen können und eine feste Montage deshalb zu bevorzugen wäre, wir allerdings an dem Gebäude keine dauerhaften Änderungen machen dürfen und daher eine nicht inversive Halterung entwerfen mussten.
 \subsection{Halterung der Deckenkamera}
 \label{subsec:hw-halterung}
 Die Deckenkamera muss etwa über der Mitte der Zelle hängen (Abbildung~\ref{fig:hw-sichtfeld}). Daraus ergeben sich mehrere Anforderungen an die Halterung. Sie darf nichts in der Zelle auf den Boden stellen, sie muss sicher halten (A5, A6), und sie wird ohne Eingriff in die Bausubstanz an einer Säule neben der Zelle befestigt. \Add{[OFFEN: bestätigen, dass in der Säule nicht gebohrt werden durfte]}
@@ -189,6 +205,7 @@ Die Deckenkamera muss etwa über der Mitte der Zelle hängen (Abbildung~\ref{fig
     \label{fig:hw-sichtfeld}
 \end{figure}
 
+%REVIEW MERIC: Würde sgaen, eher 2 einem Galgen und einmal Kragarm mit Strebe, Material waren dann die beiden Option im raum. Holz wegen des Preise. Item profil als allen anderen Gründen
 Betrachtet wurden drei Varianten (Abbildung~\ref{fig:hw-varianten}): ein Kragarm aus Kantholz an der Säule, ein frei stehender Galgen aus Holz und ein Kragarm aus Item-Profilen, der über eine Strebe gegen einen senkrechten Mast abgestützt ist. Für das Kantholz (\qtyproduct{8 x 8}{\centi\metre}, C24) wurde abgeschätzt, wie weit es auf \SI{3}{\metre} Ausladung durchhängt. Die Spitze senkt sich um etwa \SI{7,3}{\milli\metre}, davon \SI{7,1}{\milli\metre} durch das Eigengewicht. Die Biegespannung bleibt weit unter der Festigkeit, doch das Eigengewicht bestimmt Durchbiegung und Moment an der Säule (Anhang~\ref{app:Mechanik}). Der Galgen bräuchte zwei Stützen im Arbeitsbereich.
 
 \begin{figure}[htbp]
@@ -214,14 +231,19 @@ Betrachtet wurden drei Varianten (Abbildung~\ref{fig:hw-varianten}): ein Kragarm
 
 Gewählt wurde der Item-Kragarm. Das Profil wiegt mit \SI[per-mode=symbol]{0,93}{\kilo\gram\per\metre} nur etwa ein Drittel des Kantholzes (\SI[per-mode=symbol]{2,69}{\kilo\gram\per\metre}), und die Strebe entlastet die Verbindung zum Mast. Die Profile sind maßhaltig und lassen sich über ihre Nuten stufenlos verstellen. Der Arbeitsbereich bleibt frei. \Add{[OFFEN: weitere Gründe, z.\,B. Verfügbarkeit im Labor]}
 
+%REVIEW Meric: Der Stil passt gar net, der Abstand auch net einfach nicht erwähnen, es sind zwei Ratschengurte und 2 Edelstahlspanner. Gummi matte erhöht Reibung und Schütz die Säule
 Der Mast wird ohne Bohrung an der Säule gehalten. Zwei Ratschengurte im Abstand von \SI{300}{\milli\metre} umschlingen Säule und Mast und bilden ein Kräftepaar gegen das Kippmoment des Auslegers. Eine Gummimatte zwischen Mast und Säule erhöht die Reibung, ein Schlauchschellenband sichert zusätzlich. Zwei Gelenke verbinden Ausleger und Mast, sodass die Richtung des Auslegers einstellbar ist. Für diese Befestigung wurde eine Sicherheitsabschätzung erstellt. Sie betrachtet den Mast als starren Körper, den nur Gurtkraft und Reibung halten, und prüft drei Fälle:
 \begin{itemize}
     \item \textbf{Klaffen.} Die obere Kontaktebene darf nicht abheben.
     \item \textbf{Rutschen.} Die Reibung muss das Gewicht tragen.
     \item \textbf{Torsion.} Steht der Ausleger schräg zur Säule, entsteht ein Moment um die Wandnormale, das nur die Reibung aufnehmen kann.
 \end{itemize}
+
+%REVIEW MERIC: Ja die Rechnung ist so am Ende nicht aufgegangen weiß net
+%TODO SVEN schau du mal
 Maßgebend ist die Reibung aus Rutschen und Torsion zusammen. Ohne Sicherheitsfaktor ist eine Gurtkraft von \SI{65,8}{\newton} nötig. Bei einer geforderten Sicherheit von~3 ist die Befestigung zu \SI{56,5}{\percent} ausgelastet, die vorhandene Sicherheit beträgt \num{5,31}. Der Nachweis hält bis zu einem Reibwert von \num{0,36}, angenommen wurde \num{0,86} für Beton auf Stahl. Rechnung und Werte stehen in Anhang~\ref{app:Mechanik}.
 
+%REVIEW MERIC: haben genug würde das weglassen
 Durch die Gelenke kann sich die Lage der Kamera ändern. Als Alternative zur Bestimmung der Kamerapose über die WorldTags wurde deshalb ein Drehgeber im Gelenk betrachtet (Abbildung~\ref{fig:hw-drehgeber}). Er misst den Winkel des Auslegers, aus dem ein Kinematikmodell mit einem Freiheitsgrad die Kamerapose berechnet. Ein Drehgeber kann nicht verdeckt werden, braucht aber zusätzliche Hardware, und das Spiel im Gelenk verfälscht die Messung. Mit den WorldTags muss die Halterung die Kamera nicht genau positionieren, sondern nur während einer Messung ruhig halten.
 
 \begin{figure}[htbp]
@@ -231,6 +253,8 @@ Durch die Gelenke kann sich die Lage der Kamera ändern. Als Alternative zur Bes
     \label{fig:hw-drehgeber}
 \end{figure}
 
+
+%REVIEW Sagen, dass die REibung entlang der Wand nicht hochgenug war. Fehler war der Reibkoeffizient vom Gummi und dem Edelstahl 4 Kant
 Nach der ersten Montage zeigte sich, dass die Gurte die Drehung des Mastes um die Säule nicht halten. Nachgerüstet wurden zwei Querprofile, die an den Flächen der Säule anliegen (Abbildung~\ref{fig:hw-montage}). Sie stützen die Drehung formschlüssig ab und nicht mehr nur über Reibung. Die Abschätzung hatte die Torsion allein über Reibung mit dem vollen Reibwert betrachtet. \Add{[OFFEN: Ursache, z.\,B. Gummimatte, Vorspannung der Gurte, eckige Säule]} Am 12.10.2026 wurde die Halterung mit der Deckenkamera montiert.
 
 \begin{figure}[htbp]
@@ -255,6 +279,7 @@ Verwendet werden AprilTags der Familie tag36h11. Die ModulTags haben eine Kanten
 
 Ein Tag muss eben sein und eine genaue Kantenlänge haben, sonst stimmen Abstand und Lage der geschätzten Pose nicht. Zunächst wurden die Tags auf Papier gedruckt. Danach wurden sie mit dem Laser auf Metall graviert (Abbildung~\ref{fig:hw-tag-gelasert}). Eine Mattlackierung veränderte die Oberfläche dieser Tags so stark, dass die Erkennung deutlich schlechter wurde. Eingesetzt werden deshalb laminierte Papiertags. \Add{[OFFEN: Gründe für die Wechsel; wie Kantenlänge und Ebenheit der laminierten Tags geprüft wurden]}
 
+%REVIEW MERIC: Bild austauschen mit wirklich in Alu gelasert. Bisschen noch sagen, dass das halt genauer ist als ein Laser Drucker. Alu Tags wurden wegen Reflektionen der Deckenleuchten nicht eingesetzt. Eine Mattlackierer hat es deutlich schlechter gemacht. Darum wieder mattlamierte Papiertags. Nicht optimal wegen nicht perfekten Maßstab. Eine gelaserte oder geätze Variante wäre bevor zu ziehen.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.2\textwidth]{26_Tag_gelasert.jpg}
@@ -281,6 +306,7 @@ Die Abbildung einer Kamera wird mit dem Lochkameramodell beschrieben. Ein Punkt 
 \end{equation}
 Die Kameramatrix $\mathbf{K}$ enthält die Brennweiten $f_x$, $f_y$ in Pixeln und den Bildhauptpunkt $(c_x, c_y)$. Zusammen mit der Verzeichnung des Objektivs bildet sie die \emph{intrinsischen} Parameter. Diese hängen nur von Kamera und Objektiv ab. Rotation $\mathbf{R}$ und Translation $\mathbf{t}$ sind die \emph{extrinsischen} Parameter. Sie beschreiben die Lage der Kamera im Raum \cite{Hartley2004}.
 
+%REVIEW MERIC: Würde glaube nur das Weitwinkel Modell erläutern oder nutzen die das andere Modelle in der OpenCV Funktion beim kalibieren der Hand kamera, dachte da nutzen wir nur die Matrix K von oben. Bildtest muss ich nochmal schauen, wollte hier wenige Zahlen haben. Aber eventuell brauchen wir das 
 Reale Objektive verzeichnen das Bild, sodass gerade Linien zum Bildrand hin gekrümmt erscheinen. Für Objektive mit kleinem Bildwinkel beschreibt das Modell nach Brown und Conrady die Verzeichnung mit drei radialen und zwei tangentialen Koeffizienten \cite{Brown1966}. Bei Weitwinkel- und Fischaugenobjektiven reicht dieses Modell nicht mehr aus. Das Modell nach Kannala und Brandt bildet stattdessen den Einfallswinkel $\theta$ eines Strahls über ein Polynom auf den Abstand vom Bildhauptpunkt ab \cite{Kannala2006}:
 \begin{equation}
     \theta_d = \theta \left(1 + k_1 \theta^2 + k_2 \theta^4 + k_3 \theta^6 + k_4 \theta^8\right).
@@ -290,8 +316,10 @@ Die Deckenkamera mit ihrem Weitwinkelobjektiv wird deshalb nach Kannala und Bran
 
 \subsection{Erkennung der AprilTags}
 \label{subsec:bv-erkennung}
+%REVIEW MERIC: Checken was Stand der Technik sag, glaube das könnte schon drin stehen.
 Ein AprilTag besteht aus einem schwarzen Quadrat mit einem Raster aus hellen und dunklen Zellen. Bei der Familie tag36h11 sind es \numproduct{6 x 6} Zellen, die 36~Bit tragen. Zwei Codes der Familie unterscheiden sich in mindestens elf Bit. Dadurch lassen sich einzelne Lesefehler korrigieren, ohne dass ein Tag mit einem anderen verwechselt wird \cite{Olson2011,Wang2016}.
 
+%REVIEW MERIC: Ist das die Quelle die OpenCV auch nutzt? Damit das zu unserem passt. Sonst gut. Kurz noch ein Satz, dass die Implentierung über OpenCVs aruco/apriltag Funktion stattgefunden hat, an passender stelle. Aber das alles kürzen also diesen und 4.3.3 zusammenfassen und kürzer schreiben.
 Die Erkennung läuft in mehreren Schritten ab \cite{GarridoJurado2014}:
 \begin{enumerate}
     \item \textbf{Binarisieren.} Ein adaptiver Schwellwert trennt das Graubild in Schwarz und Weiß. Er vergleicht jedes Pixel mit seiner Umgebung und bleibt damit auch bei ungleichmäßiger Beleuchtung stabil.
@@ -304,6 +332,7 @@ Schwächen hat das Verfahren bei unscharfen oder kontrastarmen Bildern. Verwasch
 
 \subsection{Posenschätzung}
 \label{subsec:bv-pose}
+%REVIEW Meric: Wir mitteln nur in der Layer 1 Kamer, layer 2 ist die mehrdeutige Pose nicht so wichtig, da wir den Winkel der Mehrdeutig ist nicht nutzen.
 Aus den vier Ecken und der bekannten Kantenlänge $s$ wird die Pose des Tags relativ zur Kamera geschätzt. Im Tag-Koordinatensystem liegen die Ecken bei $(\pm s/2, \pm s/2, 0)$. Gesucht sind $\mathbf{R}$ und $\mathbf{t}$, die diese Punkte nach Gleichung~\eqref{eq:bv-lochkamera} auf die gemessenen Bildpunkte abbilden. Diese Aufgabe heißt Perspective-n-Point-Problem (PnP). Für ein ebenes Quadrat löst sie das Verfahren IPPE geschlossen \cite{Collins2014}. Das Ergebnis ist die Transformation $\mathbf{T}_{\mathrm{Kamera,Tag}}$ mit sechs Freiheitsgraden, drei der Lage und drei der Orientierung.
 
 Es handelt sich um eine Schätzung. Rauschen in den Bildpunkten der Ecken überträgt sich auf die Pose, und zwar am stärksten auf den Abstand entlang der Sichtlinie und auf die Neigung. Wie gut eine Pose zu den Messungen passt, zeigt der Reprojektionsfehler, also der mittlere Abstand zwischen den gemessenen Ecken $\mathbf{u}_i$ und den mit der geschätzten Pose projizierten Ecken $\hat{\mathbf{u}}_i$:
@@ -327,6 +356,8 @@ $\mathbf{T}_{\mathrm{Tag,Modul}}$ beschreibt, wo der Tag auf dem Modul sitzt, un
 \end{equation}
 Bei der Handkamera folgt die Kamerapose aus der Stellung des Roboters (Abschnitt~\ref{sec:servoing}). Algorithmus~\ref{alg:bv-layer1} fasst die Bildverarbeitung für Layer~1 zusammen.
 
+
+%REVIEW MERIC: Der kommt raus der Algorithmus kommt nicht von uns wir nutzen einfach nur OpenCV. Lieber das Ablaufdiagramm einbinden dafür wie wir es implemtiert haben. Mit wenigen Worten
 \floatname{algorithm}{Algorithmus}
 \renewcommand{\algorithmicrequire}{\textbf{Eingabe:}}
 \renewcommand{\algorithmicensure}{\textbf{Ausgabe:}}
@@ -355,13 +386,18 @@ Bei der Handkamera folgt die Kamerapose aus der Stellung des Roboters (Abschnitt
     \end{algorithmic}
 \end{algorithm}
 
+
+%REVIEW MERIC: Kalibrierung in das Kameramodell rein bzw die beiden subsection müssen zusammengefasst wernde.
 \subsection{Kalibrierung}
 \label{subsec:bv-kalibrierung}
 Für eine Messung müssen drei Größen bekannt sein: die intrinsischen Parameter beider Kameras, die Lage der Handkamera am Flansch und die Lage der WorldTags. Die WorldTags werden einmal eingemessen (Anhang~\ref{app:Mechanik}). Die beiden anderen Größen bestimmt das System selbst mithilfe des Roboters, ohne dass eine Kamera abgebaut werden muss. Fehlt beim Start eine Kalibrierung oder passt sie nicht zur eingestellten Auflösung, wird sie neu erstellt (Abschnitt~\ref{sec:gesamtarchitektur}).
 
 \paragraph{Intrinsische Kalibrierung.}
+%REVIEW MERIC: Charuco Brett erwähnen in einem Satz mit dem einen Vorteil. DIe größen passen auch nicht mehr. Anpassen an den aktuellen Stand.
 Die Kamera nimmt ein Schachbrett bekannter Feldgröße aus vielen Lagen auf. Aus den erkannten Ecken werden Kameramatrix und Verzeichnung so geschätzt, dass die Ecken möglichst genau auf ihre gemessenen Bildpunkte fallen \cite{Zhang2000}. Verwendet wird ein Schachbrett mit \numproduct{7 x 10} Innenecken und \SI{23}{\milli\metre} Feldgröße. Die ungerade Summe der Eckenzahlen macht die Lage des Bretts eindeutig, sodass eine Drehung um \SI{180}{\degree} erkannt wird. Die Aufnahmen übernimmt der Roboter. Für die Deckenkamera hält er das Brett an 16~Positionen, die der Bediener einmal einlernt. Werden mehr Bilder als Positionen gebraucht, fährt er die Positionen erneut ab und dreht dabei das Handgelenk jeweils etwas anders, sodass das Brett unter einem anderen Winkel erscheint. Für die Handkamera ist das Brett vor dem Roboter befestigt, und der Roboter fährt die Kamera um das Brett.
 
+
+%REVIEW MERIC: Kürzer
 \paragraph{Hand-Auge-Kalibrierung.}
 Die Lage der Handkamera am Flansch, $\mathbf{X} = \mathbf{T}_{\mathrm{Flansch,Kamera}}$, ist konstant, aber unbekannt. Zu ihrer Bestimmung sieht die Handkamera ein fest stehendes Kalibrierbrett aus vielen Roboterposen. In jeder Pose $i$ ist die Lage des Flansches $\mathbf{T}_{\mathrm{Basis,Flansch},i}$ aus den Gelenkwinkeln bekannt, die Lage des Bretts $\mathbf{T}_{\mathrm{Kamera,Brett},i}$ wird gemessen. Weil das Brett stillsteht, gilt für je zwei Posen $i$ und $j$
 \begin{equation}
@@ -376,12 +412,16 @@ $\mathbf{A}$ ist die Bewegung des Flansches zwischen beiden Posen, $\mathbf{B}$ 
 
 Genau wird die Lösung nur, wenn die Drehungen zwischen den Posen groß sind und um Achsen in alle Richtungen erfolgen \cite{Tsai1989}. Liegen zudem alle Aufnahmen im selben Abstand, lässt sich der Abstand der Linse vom Flansch kaum vom Maßstab des Bretts unterscheiden. Der digitale Zwilling plant die Aufnahmeposen deshalb selbst in drei Gruppen. Die erste blickt senkrecht auf das Brett, um die Sichtlinie um bis zu \SI{90}{\degree} gedreht und aus zwei Abständen. Die zweite ist ein Ring mit \SI{25}{\degree} Neigung, alle \SI{60}{\degree} um das Brett. Die dritte ist ein Ring mit \SI{40}{\degree} Neigung im 1,3-fachen Abstand, versetzt dazwischen. Die Drehungen um die Sichtlinie wechseln dabei ihr Vorzeichen. Jeder Ring wird einmal umrundet, damit der Roboter nicht hin und her fährt, und unerreichbare Posen entfallen. Nach jeder Aufnahme liest der Zwilling die Gelenkwinkel erneut. Hat sich der Arm währenddessen bewegt, wird die Aufnahme wiederholt.
 
+
+
+%REVIEW MERIC: Raus, wenn schon in verifikation nicht hier. Wir haben auch keine Daten soweit ich weiß. Gerne in Verifikation erwähnen. Dann vielleicht statt dem Drehtest.
 \paragraph{9-Punkte-Prüfung.}
 Ein fester Versatz, der alle Aufnahmen gleich verschiebt, ist in der Streuung der Kalibrierung nicht zu sehen. Deshalb wird $\mathbf{X}$ zusätzlich mit dem Werkzeug des Roboters geprüft. Auf dem Tisch liegt ein Blatt mit vier ArUco-Markern und neun Kreuzen im Abstand von \SI{30}{\milli\metre}. Die Handkamera vermisst das Blatt. Die Lage jedes Kreuzes folgt dabei aus dem Sehstrahl durch das Kreuz, geschnitten mit der Tischebene, weil die Tischhöhe genauer bekannt ist als der Abstand aus der Kamera. Danach fährt der Roboter einen im Greifer gehaltenen Stift nacheinander über jedes Kreuz. Zwischen zwei Kreuzen hebt er ihn an, sodass der Stift nie über das Blatt schleift. Der Bediener trägt ein, wie weit die Stiftspitze neben dem Kreuz steht. Aus den neun Versätzen werden Verschiebung, Drehung und Maßstab geschätzt und als Korrektur in $\mathbf{X}$ übernommen. Eine Drehung entspricht dabei einer Drehung der Kamera um ihre Blickachse, ein Maßstab einem Fehler in der Kamerahöhe. Korrekturen über \SI{2}{\centi\metre} oder \SI{2}{\degree} lehnt der Hand-Pi ab, weil sie auf einen Fehler bei der Eingabe hindeuten. Wie gut die Kalibrierung ist und wie lange sie dauert, zeigt Kapitel~\ref{ch:Verifikation}.
 
 \subsection{Umsetzung für Layer~1}
 \label{subsec:bv-layer1}
-Abbildung~\ref{fig:bv-layer1} zeigt den Ablauf eines Layer-1-Scans. Die Deckenkamera nimmt mit voller Sensorauflösung von \numproduct{4056 x 3040} Pixeln bei höchstens zehn Bildern je Sekunde auf. In halber Auflösung würden die ModulTags aus der Deckenhöhe zu klein abgebildet.
+%REVIEW MERIC: 10fps haben wir ziemlich sicher net ich glaube nur so 2 FPS haben wir.
+Abbildung~\ref{fig:bv-layer1} zeigt den Ablauf eines Layer-1-Scans. Die Deckenkamera nimmt mit voller Sensorauflösung von \numproduct{4056 x 3040} Pixeln bei höchstens zehn Bildern je Sekunde auf. 
 
 \begin{figure}[htbp]
     \centering
