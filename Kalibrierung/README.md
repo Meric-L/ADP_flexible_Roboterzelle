@@ -18,7 +18,7 @@ Code: Paket `tagloc` und `use_case_eval` des Messstands (`systemcode_3165885/`, 
 
 ## Distanzstück-Test (`distanzstuecke.pdf`)
 
-Eine Abbildung, drei Panels mit gemeinsamer y-Achse „gemessen − Soll in mm“, x-Achse jeweils die Soll-Lage des Distanzstücks: (a) Tiefe relativ und (b) seitlich relativ prüfen die Intrinsik, (c) Höhe in Roboterkoordinaten absolut prüft die Extrinsik (Hand-Auge plus Roboter). Daten: `csv/distanzstuecke.csv` (je Panel/Serie/Lage Soll, gemessen, Abweichung, Bildnummern; Bezugslage `bezug = 1`). Frühere Einzelabbildung `extrinsik.pdf` entfällt (ist Panel c); `intrinsik_bilder.csv`/`extrinsik_hoehen.csv` sind in `distanzstuecke.csv` aufgegangen (nur noch Lagenmittel, keine Einzelbilder).
+Eine Abbildung, zwei Panels mit gemeinsamer y-Achse „gemessen − Soll in mm“, x-Achse jeweils die Soll-Lage des Distanzstücks: (a) Tiefe relativ und (b) seitlich relativ prüfen nur die Intrinsik. Die Höhen in Roboterbasis (Extrinsik) zeigt die Abbildung nicht mehr; sie stehen nur noch in der CSV und in der Tabelle `kalibrierung_kennwerte.tex` und werden durch einen neuen Höhentest mit der aktiven Kalibrierung ersetzt (Messung steht aus). Daten: `csv/distanzstuecke.csv` (je Panel/Serie/Lage Soll, gemessen, Abweichung, Bildnummern; Bezugslage `bezug = 1`). Frühere Einzelabbildung `extrinsik.pdf` entfällt (war die Höhe, jetzt nur noch Tabelle); `intrinsik_bilder.csv`/`extrinsik_hoehen.csv` sind in `distanzstuecke.csv` aufgegangen (nur noch Lagenmittel, keine Einzelbilder).
 
 ### Intrinsik (Panels a, b)
 
@@ -41,7 +41,7 @@ Methode wie `auswertung_bisher/distanztest_20261110.md` (dort die frühere Auswe
 
 ## Extrinsik
 
-### Höhe der Distanzstücke in Roboterbasis (Panel c von `distanzstuecke.pdf`)
+### Höhe der Distanzstücke in Roboterbasis (nur Tabelle, nicht in `distanzstuecke.pdf`)
 `r_001..r_040`: z der Brettmitte in Roboterbasis = Roboterpose (`client.actual.flangeInBase`) · Hand-Auge (`pi.hand_eye.content.poseFlangeCam`) · Brettpose. Messwerte 19,345 / 39,426 / 59,095 mm gegen Soll 19,9 / 39,8 / 59,7 (entspricht dem Nachtrag der md: 19,35 / 39,43 / 59,10).
 Enthält Hand-Auge, Roboter, Intrinsik und die Distanzstück-Maße; die Streuung je Lage ist ≤ 6 µm, die Abweichung (−0,37 bis −0,60 mm) ist also systematisch. Lauf 0 (ohne Distanzstück) ist verworfen und nicht in der CSV.
 

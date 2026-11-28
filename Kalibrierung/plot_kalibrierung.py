@@ -1,7 +1,7 @@
 """Abbildungen zur Güte der Handkamera-Kalibrierung (Layer 2). Liest nur die CSVs aus csv/
 (erzeugt von extrahieren_kalibrierung.py).
 
-  distanzstuecke.pdf   Distanzstück-Test, gemessen - Soll: (a) Tiefe, (b) seitlich x/y (Intrinsik), (c) Höhe in Roboterbasis (Extrinsik)
+  distanzstuecke.pdf   Distanzstück-Test, gemessen - Soll: (a) Tiefe, (b) seitlich x/y (nur Intrinsik)
   drehtest.pdf         Extrinsik: Drehtest um die optische Achse, Blattmitte in Roboterbasis je Arbeitsabstand
 
 Die Rechenfunktionen (rechnen_*) werden auch von tabelle_kalibrierung.py benutzt.
@@ -86,19 +86,17 @@ def rechnen_drehtest(dreh):
 # ---------- Abbildungen ----------
 
 def abb_distanzstuecke(d):
-    fig, axs = figur(0.36, ncols=3, sharey=True)
-    titel = ("(a) Tiefe, relativ", "(b) Seitlich, relativ", "(c) Höhe über Roboterbasis")
+    fig, axs = figur(0.36, ncols=2, sharey=True)
+    titel = ("(a) Tiefe, relativ", "(b) Seitlich, relativ")
     for ax, t in zip(axs, titel):
         ax.axhline(0, color=GRAU, lw=0.8)
         ax.set_title(t, fontsize=9)
         ax.set_xlabel("Lage des Distanzstücks in mm", fontsize=8)
     farben = {"tiefe": (LAYER_FARBE[2], LAYER_RAND[2]),
               "x": (KOMP_FARBE["Frontend"], KOMP_RAND["Frontend"]),
-              "y": (KOMP_FARBE["Roboter"], KOMP_RAND["Roboter"]),
-              "z": (KOMP_FARBE["Backend"], KOMP_RAND["Backend"])}
+              "y": (KOMP_FARBE["Roboter"], KOMP_RAND["Roboter"])}
     for ax, panel, serien in ((axs[0], "tiefe", (("tiefe", "o", None),)),
-                              (axs[1], "seitlich", (("x", "o", "x"), ("y", "s", "y"))),
-                              (axs[2], "hoehe", (("z", "o", None),))):
+                              (axs[1], "seitlich", (("x", "o", "x"), ("y", "s", "y")))):
         for serie, marker, label in serien:
             z = _zeilen(d, panel, serie)
             ax.scatter([float(r["lage_soll_mm"]) for r in z], [float(r["abweichung_mm"]) for r in z], marker=marker, label=label,
@@ -107,7 +105,7 @@ def abb_distanzstuecke(d):
         ax.set_xticks(xs)
         ax.tick_params(labelsize=9)
         ax.set_xlim(min(xs) - 8, max(xs) + 8)
-    axs[1].legend(loc="upper left", fontsize=9, handletextpad=0.2, borderpad=0.3)
+    axs[1].legend(loc="upper left", fontsize=9, frameon=True, framealpha=1, edgecolor=GRAU, fancybox=False)
     axs[0].set_ylabel("gemessen − Soll in mm")
     speichern(fig, OUT, "distanzstuecke")
     return fig
