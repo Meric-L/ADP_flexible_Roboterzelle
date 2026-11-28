@@ -3,8 +3,8 @@
 Liest nur csv/reihe11_ablage.csv (dx/dy im Blatt-KS, rel_yaw_deg = Tisch-Yaw relativ zur Roboterbasis).
 Schreibt abbildungen/ablage_posen.pdf, ablage_posen_layer2.pdf und ablage_systematik.pdf. Keine Statistik in den
 Posen-Plots; die Mittelwerte je Pose (Systematik) werden nur im Terminal ausgegeben.
-Annahme: Blatt-x liegt parallel zur Tisch-x-Kante (Aufbau laut Arbeitsplan use-case-messung), Blatt-KS = Tisch-KS.
-Roboter-KS: (dx, dy) um rel_yaw_deg (Yaw von inv(baseInWorld) * Tischpose) gedreht.
+Messfakt: Das Blatt-KS ist gegen das Tisch-KS um 180 Grad um z gedreht (BLATT_IN_TISCH_GRAD, s. u.).
+Roboter-KS: (dx, dy) erst Blatt -> Tisch (180 Grad), dann um rel_yaw_deg (Yaw von inv(baseInWorld) * Tischpose) gedreht.
 """
 import csv
 import sys
@@ -23,6 +23,24 @@ POSEN = ["1", "2", "3a", "3b", "4", "5", "6", "7"]
 PANELS = [("Pose 1 und 2 (180-Grad-Test)", ["1", "2"]), ("Pose 3a und 3b", ["3a", "3b"]), ("Pose 4", ["4"]),
           ("Pose 5", ["5"]), ("Pose 6 und 7", ["6", "7"])]
 MARKER = ["o", "^"]
+
+# Drehung Tisch-KS -> Blatt-KS um z. GEMESSEN, nicht angenommen: Kamera-x-Gierwinkel im Blatt-KS (solvePnP auf den
+# Blattmarkern der Kontrollfotos) minus Kamera-x-Gierwinkel im Tisch-KS (Flanschpose des Roboters * Hand-Auge-X *
+# inverse Tischpose) = 179,8 bis 180,0 Grad in allen Layer-2-Versuchen der Reihe 11 (Versuch 41: 10 Grad, ausgeschlossen).
+# Ein Vektor v im Blatt-KS ist im Tisch-KS also -v (Drehung um 180 Grad).
+BLATT_IN_TISCH_GRAD = 180.0
+
+
+def blatt_zu_tisch(vx, vy):
+    """Vektor aus dem Blatt-KS in das Tisch-KS drehen (um BLATT_IN_TISCH_GRAD; Umkehrung ist identisch)."""
+    a = np.radians(BLATT_IN_TISCH_GRAD)
+    return np.cos(a) * vx - np.sin(a) * vy, np.sin(a) * vx + np.cos(a) * vy
+
+
+def tisch_zu_blatt(vx, vy):
+    """Vektor aus dem Tisch-KS in das Blatt-KS drehen."""
+    a = np.radians(-BLATT_IN_TISCH_GRAD)
+    return np.cos(a) * vx - np.sin(a) * vy, np.sin(a) * vx + np.cos(a) * vy
 FARBEN8 = [KOMP_FARBE["Frontend"], KOMP_FARBE["Roboter"], KOMP_FARBE["AchseX"], KOMP_FARBE["AchseY"],
            KOMP_FARBE["Backend"], LAYER_FARBE[1], LAYER_FARBE[2], "#222222"]
 RAENDER8 = [KOMP_RAND["Frontend"], KOMP_RAND["Roboter"], KOMP_RAND["AchseX"], KOMP_RAND["AchseY"],
@@ -43,9 +61,9 @@ def sel(rows, pose, layer):
 
 
 def blatt(vx, vy, yaw_deg):
-    """Weltvektor in das Blatt-KS (= Tisch-KS) drehen."""
+    """Weltvektor in das Blatt-KS drehen (Welt -> Tisch um -yaw, dann Tisch -> Blatt)."""
     a = np.radians(yaw_deg)
-    return np.cos(a) * vx + np.sin(a) * vy, -np.sin(a) * vx + np.cos(a) * vy
+    return tisch_zu_blatt(np.cos(a) * vx + np.sin(a) * vy, -np.sin(a) * vx + np.cos(a) * vy)
 
 
 def richtungen(rows, pose, layer):
@@ -148,9 +166,10 @@ def abb_systematik(rows):
                 if rahmen == "blatt":
                     xs.append(x["dx"]); ys.append(x["dy"])
                 else:
+                    tx, ty = blatt_zu_tisch(x["dx"], x["dy"])
                     a = np.radians(x["yaw"])
-                    xs.append(np.cos(a) * x["dx"] - np.sin(a) * x["dy"])
-                    ys.append(np.sin(a) * x["dx"] + np.cos(a) * x["dy"])
+                    xs.append(np.cos(a) * tx - np.sin(a) * ty)
+                    ys.append(np.sin(a) * tx + np.cos(a) * ty)
             ax.scatter(xs, ys, marker=MARKER8[i], s=20, color=FARBEN8[i], edgecolor=RAENDER8[i], linewidth=0.4,
                        alpha=0.75, zorder=3)
             mx, my = np.mean(xs), np.mean(ys)
