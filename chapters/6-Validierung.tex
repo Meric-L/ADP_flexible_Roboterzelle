@@ -569,8 +569,43 @@ Die Hand-Auge-Kalibrierung $\mathbf{X}$ verbindet die Handkamera mit dem Flansch
 
 Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt daher nicht der volle Absolutfehler des Roboters, sondern nur der Unterschied zwischen der Stellung bei der Messung und der Stellung bei der Ablage. Untersucht werden die Wiederholgenauigkeit, die Rückkehr aus verschiedenen Stellungen und die Abweichung bei verschiedenen Gelenkstellungen.
 
-% TODO Daten: Wiederholgenauigkeit (Messung 2), Rückkehrgenauigkeit (Messung 3), Kinematiktest (Messung 5), Datenblatt FR3 und Franzese2026Calibration.
-% TODO Doppelzählung vermeiden: Kinematiktest enthält Kinematik und Hand-Auge zusammen.
+% SKIZZE (28.11.2026), grob. Daten/Skripte: Auswerte-Repo Roboter/ (DATENQUELLEN.md).
+% Literatur:
+% - Datenblatt FR3: Wiederholgenauigkeit ±0,1 mm \cite{Franka2025Datenblatt}. Absolutgenauigkeit nicht angegeben.
+% - Absolutfehler unkalibriert bis 8,51 mm (mittlerer Fehler) \cite{Franzese2026Calibration}. Für Layer 2 zählt nur der
+%   Unterschied zwischen Mess- und Ablagestellung, nicht der volle Absolutfehler.
+% Methodik eigene Messungen (Gefühl für die Größenordnung):
+% - Handkamera sieht ein fest liegendes ChArUco-Brett, der Roboter fährt. Lage aus der Homographie des Bretts, ohne
+%   Kalibrierung (nur Streuung zählt). Parallel die vom Roboter gemeldete Flanschpose. Kennwert RP nach ISO 9283.
+% - Rauschen (ein Satz, kein Plot): Roboter still, 27 Bilder: Kamera 9 µm, Flansch 7 µm. Auflösungsgrenze der Messung.
+% - Wiederholgenauigkeit: dieselbe Pose 34-mal aus derselben Vorpose (4 Läufe zusammengefasst): RP Kamera 250 µm (2D),
+%   Flansch 160 µm (3D). Abbildung fig:wiederholgenauigkeit.
+%   Einordnung: Größenordnung des Datenblatts. Die Kamera streut stärker als der Flansch, weil kleine Drehungen über den
+%   Hebel zum Brett als Verschiebung erscheinen. Die Flanschpose stammt aus den Gelenkgebern des Roboters selbst und ist
+%   damit keine unabhängige Messung; die Kamera ist es. Die 4 Läufe liegen bis 171 µm auseinander und sind im RP enthalten.
+% - Rückkehr (von Hand weggeführt, aus verschiedenen Punkten zurück): RP Kamera 3,3 mm, Flansch 1,4 mm. Deutlich größer
+%   als die Wiederholgenauigkeit: die Vorpose zählt. 12 Bilder, auf denen der Roboter nicht an der Zielpose stand, wurden
+%   entfernt (Regel Flansch höchstens 5 mm von der Zielpose).
+% - Wiederholgenauigkeit und Rückkehr liefen am 09.11. noch mit 640 x 480 und ohne Kalibrierung; für die Streuung unkritisch.
+% - Kinematiktest: [TODO, Abstimmung offen: 26.11. ChArUco als Hauptergebnis, 11.11. und 13.11. nur ein Tag als Vergleich]
+%   Bisher (11.11., Tag 0): Lage des Tags weicht über 5 Gelenkstellungen um 1,1 bis 4,3 mm ab, davon bis 3 mm in z,
+%   Streuung je Stellung 27 bis 56 µm. Enthält Kinematik UND Hand-Auge: im Budget nicht doppelt zählen (Drehtest).
+% - Randbedingung: In Ruhestellung (Motoren aus) sackt der Roboter um etwa 10 mm ab, ohne dass die Gelenkwinkel es zeigen.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/wiederholgenauigkeit.pdf}
+    \caption{Wiederholgenauigkeit des Roboters: Abweichung jedes Zyklus vom Mittelwert, gemessen mit der Handkamera (Brettebene, 2D) und aus der vom Roboter gemeldeten Flanschpose ($x$/$y$ der Basis), mit gestricheltem Kreis für RP nach ISO~9283 ($n = 34$ Zyklen; Kamera \qty{250}{\micro\metre} in 2D, Flansch \qty{160}{\micro\metre} in 3D).}
+    \label{fig:wiederholgenauigkeit}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Eigene Messungen zur Genauigkeit des Roboters, Kennwerte nach ISO~9283 ($\bar{l}$ mittlerer Abstand, $S_l$ Standardabweichung, $\mathrm{RP} = \bar{l} + 3 S_l$)}
+    \label{tab:roboter_kennwerte}
+    % Erzeugt im Auswerte-Repo: Roboter/tabelle_roboter.py -> Roboter/tabellen/roboter_kennwerte.tex
+    \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/roboter_kennwerte.tex}}
+\end{table}
 
 \subsection{Lokalisierung der Module}
 \label{subsec:Lokalisierung_Genauigkeit}
