@@ -583,6 +583,8 @@ Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt da
 %   Einordnung: Größenordnung des Datenblatts. Die Kamera streut stärker als der Flansch, weil kleine Drehungen über den
 %   Hebel zum Brett als Verschiebung erscheinen. Die Flanschpose stammt aus den Gelenkgebern des Roboters selbst und ist
 %   damit keine unabhängige Messung; die Kamera ist es. Die 4 Läufe liegen bis 171 µm auseinander und sind im RP enthalten.
+%   Grund für die 4 Läufe: Der Roboter verlor mehrfach die Verbindung und musste neu verbunden werden. Die Läufe werden
+%   bewusst zusammengefasst; Bilder, auf denen der Roboter dabei nicht an der Zielpose stand, sind entfernt.
 % - Rückkehr (von Hand weggeführt, aus verschiedenen Punkten zurück): RP Kamera 3,3 mm, Flansch 1,4 mm. Deutlich größer
 %   als die Wiederholgenauigkeit: die Vorpose zählt. 12 Bilder, auf denen der Roboter nicht an der Zielpose stand, wurden
 %   entfernt (Regel Flansch höchstens 5 mm von der Zielpose).
@@ -595,7 +597,7 @@ Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt da
 \begin{figure}[htbp]
     \centering
     \includegraphics{Bilder/Kapt6/wiederholgenauigkeit.pdf}
-    \caption{Wiederholgenauigkeit des Roboters: Abweichung jedes Zyklus vom Mittelwert, gemessen mit der Handkamera (Brettebene, 2D) und aus der vom Roboter gemeldeten Flanschpose ($x$/$y$ der Basis), mit gestricheltem Kreis für RP nach ISO~9283 ($n = 34$ Zyklen; Kamera \qty{250}{\micro\metre} in 2D, Flansch \qty{160}{\micro\metre} in 3D).}
+    \caption{Wiederholgenauigkeit des Roboters beim Anfahren derselben Pose aus derselben Vorpose: Abweichung jedes Zyklus vom Mittelwert, gemessen mit der Handkamera (Brettebene, 2D) und aus der vom Roboter gemeldeten Flanschpose ($x$/$y$ der Basis). Gestrichelt der Kreis mit Radius $\mathrm{RP} = \bar{l} + 3 S_l$ nach ISO~9283, mit $\bar{l}$ als mittlerem Abstand der Zyklen vom Mittelpunkt und $S_l$ als dessen Standardabweichung ($n = 34$ Zyklen; Kamera \qty{250}{\micro\metre} in 2D, Flansch \qty{160}{\micro\metre} in 3D).}
     \label{fig:wiederholgenauigkeit}
 \end{figure}
 
