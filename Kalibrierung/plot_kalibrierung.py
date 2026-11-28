@@ -93,8 +93,8 @@ def abb_distanzstuecke(d):
         ax.set_title(t, fontsize=9)
         ax.set_xlabel("Lage des Distanzstücks in mm", fontsize=8)
     farben = {"tiefe": (LAYER_FARBE[2], LAYER_RAND[2]),
-              "x": (KOMP_FARBE["Frontend"], KOMP_RAND["Frontend"]),
-              "y": (KOMP_FARBE["Roboter"], KOMP_RAND["Roboter"])}
+              "x": (KOMP_FARBE["AchseX"], KOMP_RAND["AchseX"]),
+              "y": (KOMP_FARBE["AchseY"], KOMP_RAND["AchseY"])}
     for ax, panel, serien in ((axs[0], "tiefe", (("tiefe", "o", None),)),
                               (axs[1], "seitlich", (("x", "o", "x"), ("y", "s", "y")))):
         for serie, marker, label in serien:

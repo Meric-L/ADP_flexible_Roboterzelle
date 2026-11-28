@@ -34,6 +34,7 @@ Rohdaten liegen unter `~/ADP/messdaten`. Die Übersicht steht in `MESSUNGEN.md` 
   - Layer 2 (Handkamera) = `LayerZwei*`, gelb.
   - Roboter = `Roboter*`.
   - Backend = grau.
+  - AchseX* = rot (Messrichtung x), AchseY* = lila (Messrichtung y).
   - Kräftig = Kurven und Punkte.
   - Rand = Marker- und Balkenrand.
   - Pastell = Flächen.

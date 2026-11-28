@@ -31,8 +31,8 @@ LAYER_PASTELL = {1: FARBEN["LayerEinsPastell"], 2: FARBEN["LayerZweiPastell"]}
 LAYER_NAME = {1: "Layer 1 (Deckenkamera)", 2: "Layer 2 (Handkamera)"}
 GRAU = "#666666"
 # Kräftig/Rand je Komponente (Frontend blau, Roboter orange, Backend grau)
-KOMP_FARBE = {k: FARBEN[k + "Kraeftig"] for k in ("Frontend", "Roboter", "Backend")}
-KOMP_RAND = {k: FARBEN[k + "Rand"] for k in ("Frontend", "Roboter", "Backend")}
+KOMP_FARBE = {k: FARBEN[k + "Kraeftig"] for k in ("Frontend", "Roboter", "Backend", "AchseX", "AchseY")}
+KOMP_RAND = {k: FARBEN[k + "Rand"] for k in ("Frontend", "Roboter", "Backend", "AchseX", "AchseY")}
 
 
 def _schrift_laden():
