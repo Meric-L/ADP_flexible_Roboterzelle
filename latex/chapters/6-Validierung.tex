@@ -248,6 +248,112 @@ Person)
 Wie lange dauert ein Kalibrier durchgang?
 Lineal test zeigt ergebnisse vor und nach Kalibrierung
 
+% SKIZZE (28.11.2026): Güte der Kalibrierungen. Grob, wird später ausformuliert.
+% Daten/Skripte: Auswerte-Repo Kalibrierung/ (DATENQUELLEN.md). Aktive Kalibrierung Handkamera in allen Versuchen:
+% cam_flange@2026-11-10T10:41:51Z-offline (auch auf main aktiv).
+
+Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbildern passt. Er sagt nicht, wie genau die Kamera danach eine Strecke im Raum misst. Deshalb wird jede Kalibrierung zusätzlich an Größen geprüft, die unabhängig vom System bekannt sind. Das Ergebnis ist ein Kennwert in Millimetern oder Prozent, der neben dem Reprojektionsfehler steht.
+
+\subsection{Intrinsische Kalibrierung der Deckenkamera}
+\label{subsec:Intrinsik_Decke}
+
+% TODO Sven: Linealtest (~/ADP/messdaten/05_linealtest, messung_001 bis 008). Methodik, Umsetzung, Ergebnis.
+%   Offen: welche der 8 Messungen gültig sind, Soll-Abstände des Lineals.
+%   Hinweis: Alle Messungen liefen mit cam_ceiling@2026-10-28T16:54:58; auf main ist inzwischen cam_ceiling@2026-11-17 aktiv.
+[TODO Sven: Linealtest]
+
+\subsection{Einmessen der WorldTags}
+\label{subsec:Einmessen_WorldTags}
+
+% TODO Sven: Vorgehen beim Einmessen der WorldTags 583 bis 586 mit dem Lasermessgerät (Genauigkeit ±2 mm),
+%   Ergebnis = config/tagmap.json. Bezug zu Tabelle tab:systematik_decke (Reprojektionsfehler der gemeinsamen Lösung 3,3 px).
+[TODO Sven: Einmessen der WorldTags]
+
+\subsection{Intrinsische Kalibrierung der Handkamera}
+\label{subsec:Intrinsik_Hand}
+
+% SKIZZE Methodik:
+% - Prüfgröße: Maßstab. Bekannte Strecken werden mit der Kamera gemessen und mit dem Sollwert verglichen.
+% - Kamera steht still, nur das Brett (ChArUco, Feldgröße nachgemessen) wird verschoben. Roboter und Hand-Auge gehen
+%   damit nicht ein, geprüft wird nur die Intrinsik.
+% - Tiefe: Brett auf Distanzstücken 19,9 / 39,8 / 59,7 mm, Abstand Kamera zur Brettebene je Bild.
+%   Seitlich: Distanzstücke zwischen festem Anschlag und Brettkante, getrennt in x und y.
+% - Es standen keine kalibrierten Endmaße zur Verfügung. Als Distanzstücke dienen Item-Profile, deren Höhe mit einem
+%   Messschieber bestimmt wurde (TODO Meric: Modell und Genauigkeit des Messschiebers).
+% - Vergleich: aktive Kalibrierung gegen die Werks-Intrinsik der D415.
+% SKIZZE Umsetzung/Ergebnis:
+% - Kamera etwa 0,35 m über dem Tisch, je Lage 10 Bilder, 1920 x 1080, aktive Kalibrierung.
+% - Tiefe: Schritte 19,954 mm (Soll 19,9) und 39,792 mm (Soll 39,8), Maßstabsfehler +0,04 %. Bei 0,35 m Abstand
+%   entspricht das etwa 0,15 mm.
+% - Seitlich: x +0,06 %, Rest 0,043 mm; y +0,65 %, Rest 0,065 mm. Der größte Fehler in y (+0,31 mm) ist ein Einzelbild
+%   am Bildrand, nachdem das Brett quer verrutscht war.
+% - Lage ohne Distanzstück verworfen: Brett lag nicht plan (1,4° geneigt, Streuung 125 µm statt 10 µm).
+% - Der Vergleich mit der Werks-Intrinsik entfällt, die vollständigen Werkswerte für 1080p liegen nicht vor.
+% - Fazit: Intrinsik der Handkamera sehr gut, Beitrag zur Ablage vernachlässigbar.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/distanzstuecke.pdf}
+    \caption{Prüfung der intrinsischen Kalibrierung der Handkamera mit Distanzstücken: gemessener minus vorgegebener Schritt. (a) in der Tiefe, (b) seitlich in $x$ und $y$. Offenes Symbol: Einzelbild am Bildrand.}
+    \label{fig:distanzstuecke}
+\end{figure}
+
+\subsection{Extrinsische Kalibrierung der Handkamera}
+\label{subsec:Extrinsik_Hand}
+
+% SKIZZE Methodik:
+% - Hand-Auge-Kalibrierung X verbindet Kamera und Flansch. Prüfgrößen: seitlicher Versatz und Kippung von X
+%   (Drehtest) sowie die Höhe (absolute Höhe der Distanzstücke in Roboterkoordinaten).
+% - Drehtest: Kamera dreht um die eigene optische Achse über dem Zielblatt. Bei richtiger Kalibrierung bleibt das Blatt
+%   in Roboterkoordinaten an derselben Stelle. Ein Kreis der Blattmitte zeigt den seitlichen Fehler, eine wandernde
+%   Normale die Kippung. Drei Arbeitsabstände (Reihen 900, 902, 904): wächst der Fehler mit dem Abstand, liegt er in der Drehung.
+% - Höhe: Distanzstücke in Roboterkoordinaten 19,35 / 39,43 / 59,10 mm gegen 19,9 / 39,8 / 59,7 mm
+%   (enthält Hand-Auge und Roboter).
+% - Der frühere Höhentest (03.11.) lief mit einer älteren Kalibrierung und wird nur als Entwicklungsschritt genannt:
+%   er deckte einen z-Fehler von 9,8 mm der damaligen Kalibrierung auf. TODO Entscheiden: mit aktiver Kalibrierung neu messen?
+% - Reprojektions-/Restfehler der Hand-Auge-Kalibrierung selbst aus der Ergebnisdatei.
+% SKIZZE Umsetzung/Ergebnis:
+% - Ergebnisdatei der Kalibrierung (59 Aufnahmen): Restfehler 1,41 mm und 0,26° (RMS), Reprojektionsfehler 3,6 px.
+%   Deutlich größer als bei der Intrinsik (0,27 px): Hier gehen Roboterpose und Kinematik mit ein.
+% - Höhe der Distanzstücke in Roboterkoordinaten: 0,4 bis 0,6 mm zu tief (Abbildung fig:extrinsik_hoehe).
+% - Drehtest in 223, 348 und 534 mm Abstand (Abbildung fig:drehtest): Kreis der Blattmitte mit Radius 0,6 bis 1,5 mm,
+%   Kippung der Blattnormale 0,5 bis 0,6°. Die Kippung ist in allen Abständen etwa gleich, der Radius wächst nicht mit
+%   dem Abstand. Grenze: Der Drehtest enthält auch die Kinematik des Roboters (Drehung vor allem im letzten Gelenk),
+%   Hand-Auge und Roboter lassen sich damit nicht trennen.
+% - Bedeutung: 0,5 bis 0,6° über den Hebel vom Tag zum Ablagepunkt (etwa 0,33 m) ergeben etwa 3 mm. Das passt zur
+%   lageabhängigen Abweichung im Anwendungsfall und ist der größte Beitrag der Kalibrierung.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/extrinsik.pdf}
+    \caption{Höhe der Distanzstücke in Roboterkoordinaten minus Sollwert, berechnet über Roboterpose und Hand-Auge-Kalibrierung.}
+    \label{fig:extrinsik_hoehe}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/drehtest.pdf}
+    \caption{Drehtest der Hand-Auge-Kalibrierung: Lage der Blattmitte in Roboterkoordinaten quer zur Blickrichtung, während sich die Kamera in 12 Schritten um ihre optische Achse dreht, in drei Arbeitsabständen. Raute: Ausgangslage, gestrichelt: angepasster Kreis.}
+    \label{fig:drehtest}
+\end{figure}
+
+\subsection{Zusammenfassung der Kalibrierungen}
+\label{subsec:Kalibrierung_Zusammenfassung}
+
+% SKIZZE: Neben dem Reprojektionsfehler je Kalibrierung ein Kennwert in mm/% (Ziel des Abschnitts).
+%   Intrinsik Hand: 0,04 % (etwa 0,15 mm bei 0,35 m). Extrinsik Hand: Höhe 0,4 bis 0,6 mm, seitlich 0,6 bis 1,5 mm,
+%   Kippung 0,5 bis 0,6°. Deckenkamera und Tagkarte: TODO Sven.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Kennwerte der Kalibrierungen der Handkamera}
+    \label{tab:kalibrierung_kennwerte}
+    % Erzeugt im Auswerte-Repo: Kalibrierung/tabelle_kalibrierung.py -> Kalibrierung/tabellen/kalibrierung_kennwerte.tex
+    % TODO Tabelle schmaler fassen statt skalieren
+    \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/kalibrierung_kennwerte.tex}}
+\end{table}
+% TODO Kalibrierdauer (Bewertungsstufe oben): Hand-Auge-Aufnahme 4,5 bis 6,8 min je Lauf (NACHMESSEN.md F3), Layer 1 offen.
+
 \section{Kosten}
 \label{sec:Kosten_Verifikation}
 1 P: 750 bis 1000 €
@@ -432,16 +538,15 @@ Das Messrauschen der Handkamera wird auf dieselbe Weise bestimmt. Der Roboter st
 
 Die intrinsische Kalibrierung legt fest, wie die Kamera einen Punkt im Raum auf das Bild abbildet. Ein Fehler darin wirkt vor allem als Maßstabsfehler und ist systematisch. Er zeigt sich daher nicht im Rauschen. Zur Prüfung werden Strecken mit bekannter Länge gemessen und mit dem Sollwert verglichen.
 
-% TODO Deckenkamera: Linealtest (Messung 14, ~/ADP/messdaten/05_linealtest), Auswertung durch Sven. Gültige Messungen und Soll-Abstände klären.
-% TODO Handkamera: Distanzstück- und Seitentest (Messungen 6 und 7), Maßstabsfehler mit eigener Kalibrierung gegen Werks-Intrinsik.
+% Versuche und Ergebnisse stehen in Abschnitt sec:Kalibrierbarkeit_Verifikation (subsec:Intrinsik_Decke, subsec:Intrinsik_Hand).
+% TODO Hier nur die Werte als Eingang ins Budget übernehmen und verweisen.
 
 \subsection{Hand-Auge-Kalibrierung}
 \label{subsec:HandAuge}
 
-Die Hand-Auge-Kalibrierung $\mathbf{X}$ verbindet die Handkamera mit dem Flansch des Roboters. Ein Fehler in ihrer Drehung wirkt über den Abstand zwischen Kamera und Tag als Verschiebung. Er hängt daher von der Stellung des Roboters ab. Untersucht werden die Streuung zwischen mehreren Kalibrierläufen und die verbleibende Abweichung der aktiven Kalibrierung.
+Die Hand-Auge-Kalibrierung $\mathbf{X}$ verbindet die Handkamera mit dem Flansch des Roboters. Ein Fehler in ihrer Drehung wirkt über den Abstand zwischen Kamera und Tag als Verschiebung. Er hängt daher von der Stellung des Roboters ab. Die verbleibende Abweichung der aktiven Kalibrierung ist in Abschnitt~\ref{subsec:Extrinsik_Hand} bestimmt.
 
-% TODO Daten: 7 Kalibrierläufe (Messung 12/13, ~/ADP/messdaten/04_handauge_kalibrierung),
-%   Höhentest (Messung 8, 03_messkette/hoehentest, Lauf 6), Drehtest in drei Arbeitsabständen (Messung 9, Reihen 900/902/904, noch nicht ausgewertet).
+% TODO Hier nur die Werte als Eingang ins Budget übernehmen und verweisen.
 
 \subsection{Roboter}
 \label{subsec:Roboter_Genauigkeit}
