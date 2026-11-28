@@ -39,7 +39,7 @@ SPALTEN = ["pose", "pose_label", "ordner", "datei", "versuch", "gespeichert", "l
            "rel_x_m", "rel_y_m", "rel_yaw_deg",
            "hebel_mm", "messung_nr", "neue_messung"]
 SPALTEN_ABLAGE = ["pose", "pose_label", "ordner", "datei", "versuch", "gespeichert", "layer",
-                  "dx_mm", "dy_mm", "dtheta_deg", "r_mm"]
+                  "dx_mm", "dy_mm", "dtheta_deg", "r_mm", "rel_yaw_deg"]
 TAGMAP = HIER.parent / "Rauschen/systemcode_3165885/config/tagmap.json"
 KAMERAPOSE = HIER.parent / "Rauschen/csv/kamerapose_layer1.csv"
 WELTTAGS = (583, 584, 585, 586)

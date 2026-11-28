@@ -1,0 +1,143 @@
+"""Einzelne Ablagen je Tischort (Draufsicht auf das Zielblatt) und Systematik-Test Blatt-KS gegen Roboter-KS.
+
+Liest nur csv/reihe11_ablage.csv (dx/dy im Blatt-KS, rel_yaw_deg = Tisch-Yaw relativ zur Roboterbasis).
+Schreibt abbildungen/ablage_posen.pdf, ablage_posen_layer2.pdf und ablage_systematik.pdf. Keine Statistik in den
+Posen-Plots; die Mittelwerte je Pose (Systematik) werden nur im Terminal ausgegeben.
+Annahme: Blatt-x liegt parallel zur Tisch-x-Kante (Aufbau laut Arbeitsplan use-case-messung), Blatt-KS = Tisch-KS.
+Roboter-KS: (dx, dy) um rel_yaw_deg (Yaw von inv(baseInWorld) * Tischpose) gedreht.
+"""
+import csv
+import sys
+from pathlib import Path
+
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+
+HIER = Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parent))
+from plotstil import (GRAU, KOMP_FARBE, KOMP_RAND, LAYER_FARBE, LAYER_NAME, LAYER_RAND,  # noqa: E402
+                      figur, komma_achsen, speichern)
+
+POSEN = ["1", "2", "3a", "3b", "4", "5", "6", "7"]
+PANELS = [("Pose 1 und 2 (180-Grad-Test)", ["1", "2"]), ("Pose 3a und 3b", ["3a", "3b"]), ("Pose 4", ["4"]),
+          ("Pose 5", ["5"]), ("Pose 6 und 7", ["6", "7"])]
+MARKER = ["o", "^"]
+FARBEN8 = [KOMP_FARBE["Frontend"], KOMP_FARBE["Roboter"], KOMP_FARBE["AchseX"], KOMP_FARBE["AchseY"],
+           KOMP_FARBE["Backend"], LAYER_FARBE[1], LAYER_FARBE[2], "#222222"]
+RAENDER8 = [KOMP_RAND["Frontend"], KOMP_RAND["Roboter"], KOMP_RAND["AchseX"], KOMP_RAND["AchseY"],
+            KOMP_RAND["Backend"], LAYER_RAND[1], LAYER_RAND[2], "#000000"]
+MARKER8 = ["o", "s", "^", "v", "D", "P", "X", "*"]
+
+
+def lesen():
+    with open(HIER / "csv/reihe11_ablage.csv", newline="", encoding="utf-8") as f:
+        return [dict(r, layer=int(r["layer"]), dx=float(r["dx_mm"]), dy=float(r["dy_mm"]), yaw=float(r["rel_yaw_deg"]))
+                for r in csv.DictReader(f)]
+
+
+def sel(rows, pose, layer):
+    return [r for r in rows if r["pose_label"] == pose and r["layer"] == layer]
+
+
+def kreise(ax, kleinste=3.0, nur_ziel=False):
+    t = np.linspace(0, 2 * np.pi, 200)
+    for rad, ls in ((3, "-"), (10, "--")):
+        if nur_ziel and rad != 3:
+            continue
+        ax.plot(rad * np.cos(t), rad * np.sin(t), color=GRAU, lw=0.5, ls=ls, zorder=1)
+    ax.plot([0], [0], marker="+", color="black", ms=9, mew=0.9, zorder=2)
+
+
+def abb_posen(rows, lim, layer_liste, name, ncols=3):
+    fig, axs = figur(0.62, ncols=3, nrows=2)
+    axs = axs.ravel()
+    for ax, (titel, posen) in zip(axs, PANELS):
+        kreise(ax)
+        for p, m in zip(posen, MARKER):
+            for layer in layer_liste:
+                r = sel(rows, p, layer)
+                ax.scatter([x["dx"] for x in r], [x["dy"] for x in r], marker=m, s=22, color=LAYER_FARBE[layer],
+                           edgecolor=LAYER_RAND[layer], linewidth=0.5, alpha=0.85, zorder=3)
+        ax.set_xlim(-lim, lim)
+        ax.set_ylim(-lim, lim)
+        ax.set_aspect("equal")
+        ax.set_title(titel, fontsize=9)
+        ax.tick_params(labelsize=8)
+    for ax in axs[:3]:
+        ax.set_xlabel("")
+    for ax in axs[3:5]:
+        ax.set_xlabel("Δx in mm", fontsize=9)
+    for ax in (axs[0], axs[3]):
+        ax.set_ylabel("Δy in mm", fontsize=9)
+    leg = axs[5]
+    leg.axis("off")
+    h = [Line2D([], [], marker="o", ls="", color=LAYER_FARBE[l], markeredgecolor=LAYER_RAND[l], label=LAYER_NAME[l])
+         for l in layer_liste]
+    h += [Line2D([], [], marker="o", ls="", color="white", markeredgecolor="black", label="Kreis: erste Pose im Feld"),
+          Line2D([], [], marker="^", ls="", color="white", markeredgecolor="black", label="Dreieck: zweite Pose im Feld"),
+          Line2D([], [], color=GRAU, lw=0.5, label="3 mm (A3)"),
+          Line2D([], [], color=GRAU, lw=0.5, ls="--", label="10 mm (Greiferlimit)"),
+          Line2D([], [], marker="+", ls="", color="black", label="Soll")]
+    leg.legend(handles=h, frameon=True, loc="center", fontsize=8)
+    speichern(fig, HIER / "abbildungen", name)
+
+
+def abb_systematik(rows):
+    l2 = [r for r in rows if r["layer"] == 2]
+    fig, axs = figur(0.55, ncols=2, sharey=True)
+    pro_pose = {}
+    for ax, rahmen in zip(axs, ("blatt", "roboter")):
+        kreise(ax, nur_ziel=True)
+        for i, p in enumerate(POSEN):
+            r = [x for x in l2 if x["pose_label"] == p]
+            xs, ys = [], []
+            for x in r:
+                if rahmen == "blatt":
+                    xs.append(x["dx"]); ys.append(x["dy"])
+                else:
+                    a = np.radians(x["yaw"])
+                    xs.append(np.cos(a) * x["dx"] - np.sin(a) * x["dy"])
+                    ys.append(np.sin(a) * x["dx"] + np.cos(a) * x["dy"])
+            ax.scatter(xs, ys, marker=MARKER8[i], s=20, color=FARBEN8[i], edgecolor=RAENDER8[i], linewidth=0.4,
+                       alpha=0.75, zorder=3)
+            mx, my = np.mean(xs), np.mean(ys)
+            pro_pose.setdefault(p, {})[rahmen] = (mx, my, len(xs))
+            ax.scatter([mx], [my], marker=MARKER8[i], s=95, color=FARBEN8[i], edgecolor="black", linewidth=1.1,
+                       zorder=5)
+        ax.set_aspect("equal")
+        ax.set_xlim(-14, 14)
+        ax.set_ylim(-14, 14)
+        ax.tick_params(labelsize=8)
+    axs[0].set_title("(a) im Blatt-KS (wie gemessen)", fontsize=9)
+    axs[1].set_title("(b) im Roboter-KS (gedreht)", fontsize=9)
+    axs[0].set_xlabel("Δx in mm", fontsize=9); axs[1].set_xlabel("Δx in mm", fontsize=9)
+    axs[0].set_ylabel("Δy in mm", fontsize=9)
+    axs[1].tick_params(labelleft=True)
+    h = [Line2D([], [], marker=MARKER8[i], ls="", color=FARBEN8[i], markeredgecolor=RAENDER8[i], label=f"Pose {p}")
+         for i, p in enumerate(POSEN)]
+    h += [Line2D([], [], marker="o", ls="", color="white", markeredgecolor="black", markeredgewidth=1.1, ms=9,
+                 label="groß: Mittel je Pose"),
+          Line2D([], [], color=GRAU, lw=0.5, label="3 mm (A3)")]
+    fig.legend(handles=h, frameon=True, loc="outside right center", fontsize=8)
+    speichern(fig, HIER / "abbildungen", "ablage_systematik")
+    print("Layer 2, Mittel (dx, dy) je Pose in mm: Blatt-KS | Roboter-KS")
+    for p in POSEN:
+        (a, b, n), (c, d, _) = pro_pose[p]["blatt"], pro_pose[p]["roboter"]
+        print(f"  {p:>2} n={n}: ({a:6.2f}, {b:6.2f}) | ({c:6.2f}, {d:6.2f})")
+    for rahmen in ("blatt", "roboter"):
+        m = np.array([pro_pose[p][rahmen][:2] for p in POSEN])
+        print(f"RMS der Posenmittel um Gesamtmittel, {rahmen}: {np.sqrt(((m - m.mean(0)) ** 2).sum(1).mean()):.2f} mm")
+
+
+def main():
+    rows = lesen()
+    print("Layer 1 max |d|:", max(max(abs(r["dx"]), abs(r["dy"])) for r in rows if r["layer"] == 1),
+          "Layer 2 max |d|:", max(max(abs(r["dx"]), abs(r["dy"])) for r in rows if r["layer"] == 2))
+    abb_posen(rows, 28, (1, 2), "ablage_posen")
+    abb_posen(rows, 12, (2,), "ablage_posen_layer2")
+    abb_systematik(rows)
+
+
+if __name__ == "__main__":
+    main()

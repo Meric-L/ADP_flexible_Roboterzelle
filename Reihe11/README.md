@@ -65,10 +65,18 @@ Kette: `extrahieren_reihe11.py` -> `csv/reihe11_ablage.csv` (dx/dy/dtheta/r aus 
   gegen 3a verschoben, nur Layer 2); gezeichnet ist 3a. Posen 1/2 und 6/7 ueberlappen sich real, daher versetzt beschriftet. Die Quellen-CSV enthaelt zusaetzlich
   die beiden Repo-Dateien (Praefix `[Repo]`).
 
+## Einzelablagen je Tischort und Systematik (`ablage_posen.pdf`, `ablage_posen_layer2.pdf`, `ablage_systematik.pdf`)
+Kette: `csv/reihe11_ablage.csv` (jetzt mit Spalte `rel_yaw_deg`) -> `plot_ablage_posen.py`. Keine Statistik in den Posen-Plots, nur Einzelversuche (gleiche Ausschluesse: 41, 75).
+- `ablage_posen.pdf`: Draufsicht Blatt-KS (dx rechts, dy oben), je Tischort ein Panel mit gleichen Achsen (+-28 mm), Kreise 3 mm (A3) und 10 mm (Greiferlimit), Kreuz = Soll;
+  Layer 1 gruen, Layer 2 gelb; Kreis/Dreieck = erste/zweite Pose im Panel (1/2, 3a/3b, 6/7). `ablage_posen_layer2.pdf`: nur Layer 2, Achsen +-12 mm.
+- `ablage_systematik.pdf`: alle Layer-2-Ablagen, (a) Blatt-KS wie gemessen, (b) in das Roboter-Basis-KS gedreht: (dx, dy) um `rel_yaw_deg` (Yaw von inv(baseInWorld)*Tischpose) gedreht. Je Pose Farbe und Marker, grosser Marker = Posenmittel.
+- **Blatt-KS gegen Tisch-KS:** Im Code gibt es keine Drehung zwischen beiden (Blattmessung in `use_case_eval/measure.py` ist nur relativ zum Blatt). Der Aufbau (Arbeitsplan use-case-messung) legt das Blatt von Hand mit der 0-Grad-Achse parallel zur Tisch-x-Kante; Blatt-KS = Tisch-KS wird daher angenommen, ohne Messung der realen Blattdrehung (Legegenauigkeit von Hand).
+
 ## Ausfuehren
 ```
 python3 Reihe11/extrahieren_reihe11.py
 python3 Reihe11/auswerten_r95.py
 python3 Reihe11/plot_reihe11.py
 python3 Reihe11/plot_ablage.py
+python3 Reihe11/plot_ablage_posen.py
 ```
