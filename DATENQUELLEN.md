@@ -18,7 +18,7 @@ Skripte: `Rauschen/extrahieren_rauschen.py` → `Rauschen/csv/rauschen_pixel.csv
 | `positionsrauschen_vergleich.pdf` | 1 und 2 | beide oben | wie oben | Zusammenfassung beider Layer. |
 | `bildrauschen.pdf` | 1 und 2 | beide oben | wie oben | Zeitliches Grauwertrauschen je Pixel (nur Anhang). |
 
-Auswertung (identisch zum Messstand, Code aus `ADP_flexible_Roboterzelle/src/tagloc`, Branch `handauge-schachbrett-offline`, Commit `3165885`, Snapshot per `git archive`; Stand der Neuberechnung 28.11.2026):
+Auswertung (identisch zum Messstand, Code aus `ADP_flexible_Roboterzelle/src/tagloc`, Branch `handauge-schachbrett-offline`, Commit `3165885`, Kopie im Repo unter `Rauschen/systemcode_3165885/`; Stand der Neuberechnung 28.11.2026). Eingelesene Rohdateien mit sha256: `Rauschen/csv/rauschen_quellen.csv` und `Rauschen/csv/positionsrauschen_quellen.csv`.
 
 | | Layer 1 (Decke) | Layer 2 (Hand) |
 |---|---|---|

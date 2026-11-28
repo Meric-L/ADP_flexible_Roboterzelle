@@ -11,7 +11,7 @@ Regel: `extrahieren_rauschen.py` macht aus Rohdaten (PNG/JSON) CSVs, `plot_rausc
   30 Standbilder 1920x1080, Roboter in einer Stellung, 27.11.2026 09:24:08-09:24:58 (Gruppe `statisch`).
   Sichtbar ist ein AprilTag (Id 2, 80 mm, `pi.apriltag.tag_size_m`), 30/30 Detektionen. Die Pi-eigene `messung` (Brett erwartet, schlaegt fehl) wird nicht benutzt.
   Herkunft: Repo `ADP_flexible_Roboterzelle`, Branch `roboter-wiederholgenauigkeit`, Commit `e9e3736`.
-- Detektor, Pose und Kalibrierung stammen aus dem Paket `tagloc` des Messstands (`--adp-src`, Standard: Snapshot `adp-handauge-3165885/src`, `git archive` von Branch `handauge-schachbrett-offline`, Commit `3165885`, Repo `ADP_flexible_Roboterzelle`):
+- Detektor, Pose und Kalibrierung stammen aus dem Paket `tagloc` des Messstands (`--adp-src`, Standard: Ordner `Rauschen/systemcode_3165885/src` im Repo, siehe dessen `README.md`; `git archive` von Branch `handauge-schachbrett-offline`, Commit `3165885`, Repo `ADP_flexible_Roboterzelle`):
   `build_detector`, `estimate_tag_pose` (Ecken entzerren, IPPE_SQUARE, LM-Verfeinerung), `load_calibration`.
   - Decke: Voreinstellung `cam_ceiling` aus `vision_server/server.py` des Messstands (Branch `handauge-schachbrett-offline`, Commit `3165885`):
     `tag36h11`, aruco, **keine** Subpixel-Ecken, `perspectiveRemovePixelPerCell = 8`.
@@ -85,3 +85,8 @@ Hinweis: Layer 1 mittelt im Betrieb 3 Bilder je Job (`samples_per_job = 3`); all
 - Layer 1: ein Einzel-Tag-PnP je Tag in 1,6 bis 2,7 m Abstand; Layer 2: Einzel-Tag-PnP in ca. 0,35 m Abstand (3,9 px/mm).
 - Ecken und Pose kommen unveraendert aus `tagloc` (gleiche Eckenreihenfolge, Entzerrung und Loesung wie im System); eigene Eckenordnung oder pupil_apriltags gibt es nicht mehr.
 - Gesaettigte Pixel (0 oder 255 in irgendeinem Bild der Gruppe) sind ausgeschlossen.
+
+## Quellen-CSV und Systemcode
+
+- `csv/rauschen_quellen.csv` und `csv/positionsrauschen_quellen.csv`: jede eingelesene Rohdatei (relativ zu `messdaten/`) mit Bytes und sha256. Sie werden von den Extraktionsskripten mitgeschrieben.
+- `systemcode_3165885/`: unveränderte Kopie von `tagloc`, Tagkarte und Kalibrierungen des Messstands (Herkunft in `systemcode_3165885/README.md`). Nicht bearbeiten; bei einem neuen Messstand einen neuen Ordner mit dem neuen Commit anlegen.

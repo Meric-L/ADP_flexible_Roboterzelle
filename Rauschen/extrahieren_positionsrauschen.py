@@ -182,10 +182,22 @@ def schreiben(pfad, kopf, zeilen):
     print(f"{pfad}: {len(zeilen)} Zeilen")
 
 
+def quellen_schreiben(pfad, daten, muster):
+    """Quellen-CSV: jede eingelesene Rohdatei mit Bytes und sha256 (Pfad relativ zu messdaten/)."""
+    import hashlib
+    dateien = sorted({f for m in muster for f in daten.glob(m) if f.is_file()})
+    with open(pfad, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["datei", "bytes", "sha256"])
+        for d in dateien:
+            w.writerow([d.relative_to(daten).as_posix(), d.stat().st_size, hashlib.sha256(d.read_bytes()).hexdigest()])
+    print(f"{pfad}: {len(dateien)} Rohdateien")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--daten", default="~/ADP/messdaten")
-    p.add_argument("--adp-src", default="/home/meric/.claude/jobs/5ed7c9be/tmp/adp-handauge-3165885/src",
+    p.add_argument("--adp-src", default=str(HIER / "systemcode_3165885" / "src"),
                    help="src-Ordner des Messstand-Systems (Paket tagloc, Commit 3165885)")
     p.add_argument("--kalibrierung-decke", default=None, help="Standard: <adp-src>/../data/calibration/cam_ceiling.json")
     p.add_argument("--tagmap", default=None, help="Standard: <adp-src>/../config/tagmap.json")
@@ -209,6 +221,8 @@ def main():
                "n_welttags", "hoehe_h_mm"], mod)
     schreiben(out / "tagpose_layer2.csv",
               ["serie", "bild", "tag_id", "groesse_mm", "reproj_px", "px_pro_mm"] + pose, l2)
+
+    quellen_schreiben(out / "positionsrauschen_quellen.csv", daten, ["03_messkette/LV1_Messrauschen/lauf_001/*.png", "03_messkette/LV2_Messrauschen/lauf_003/r_*.json", "03_messkette/LV2_Messrauschen/lauf_003/r_*.png", "03_messkette/LV2_Messrauschen/lauf_00[4-8]/*.png"])
 
 
 if __name__ == "__main__":
