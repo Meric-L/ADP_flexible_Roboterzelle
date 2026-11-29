@@ -248,7 +248,6 @@ Person)
 Wie lange dauert ein Kalibrier durchgang?
 Lineal test zeigt ergebnisse vor und nach Kalibrierung
 
-% SKIZZE (28.11.2026): Güte der Kalibrierungen. Grob, wird später ausformuliert.
 % Daten/Skripte: Auswerte-Repo Kalibrierung/ (DATENQUELLEN.md). Aktive Kalibrierung Handkamera in allen Versuchen:
 % cam_flange@2026-11-10T10:41:51Z-offline (auch auf main aktiv).
 
@@ -272,34 +271,17 @@ Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbild
 \subsection{Intrinsische Kalibrierung der Handkamera}
 \label{subsec:Intrinsik_Hand}
 
-% SKIZZE Methodik:
-% - Prüfgröße: Maßstab. Bekannte Strecken werden mit der Kamera gemessen und mit dem Sollwert verglichen.
-% - Kamera steht still, nur das Brett (ChArUco, Feldgröße nachgemessen) wird verschoben. Roboter und Hand-Auge gehen
-%   damit nicht ein, geprüft wird nur die Intrinsik.
-% - Tiefe: Brett auf Distanzstücken 19,9 / 39,8 / 59,7 mm, Abstand Kamera zur Brettebene je Bild.
-%   Seitlich: Distanzstücke zwischen festem Anschlag und Brettkante, getrennt in x und y.
-% - Es standen keine kalibrierten Endmaße zur Verfügung. Als Distanzstücke dienen Item-Profile, deren Höhe mit einem
-%   Messschieber bestimmt wurde (TODO Meric: Modell und Genauigkeit des Messschiebers).
-% - Vergleich: aktive Kalibrierung gegen die Werks-Intrinsik der D415.
-% SKIZZE Umsetzung/Ergebnis:
-% - Kamera etwa 0,35 m über dem Tisch, je Lage 10 Bilder, 1920 x 1080, aktive Kalibrierung.
-% - Tiefe: Schritte 19,954 mm (Soll 19,9) und 39,792 mm (Soll 39,8), Maßstabsfehler +0,04 %. Bei 0,35 m Abstand
-%   entspricht das etwa 0,15 mm.
-% - Seitlich: x +0,06 %, Rest 0,043 mm; y +0,65 %, Rest 0,065 mm.
-% - Randeffekt in y (Diagnose 28.11.): Die x-Reihe läuft quer durch die Bildmitte, alle 60 Ecken erkannt, Abweichung
-%   ±0,07 bis 0,13 mm ohne Trend. Die y-Reihe läuft zum unteren Bildrand: bei 19,9 mm noch 60 Ecken und +0,07 mm,
-%   bei 39,8 und 59,7 mm nur 50 Ecken (eine Reihe außerhalb des Bilds), Ecken bis 988 px bei 1080 px Bildhöhe,
-%   +0,15 und +0,46 mm. Zurück am Anschlag 0,01 mm. Ausgeschlossen: fx/fy (0,04 %), Feldgröße des Bretts in y
-%   (ändert die Lage um 0,01 mm), Verrutschen/Verkippen (Neigung konstant 1,6 bis 1,8°), Rauschen (etwa 10 µm).
-%   Ursache: teilweise sichtbares Brett und/oder schwach abgesichertes Verzeichnungsmodell am Bildrand; mit den
-%   vorhandenen Bildern nicht zu trennen. Aussage: Bildmitte etwa 0,1 mm, am Rand bis etwa 0,5 mm. Im Betrieb wird
-%   der Tag zentriert, der Randeffekt trifft die Ablage kaum.
-%   TODO Meric: y-Reihe wiederholen, Brett vollständig im Bild und Verschiebung quer durch die Bildmitte (wie x),
+Geprüft wird der Maßstab der Kamera. Dazu werden bekannte Strecken mit der Kamera gemessen und mit dem Sollwert verglichen. Die Kamera steht dabei still, nur ein ChArUco-Brett mit nachgemessener Feldgröße wird verschoben. Roboter und Hand-Auge-Kalibrierung gehen so nicht ein. Für die Tiefe liegt das Brett auf Distanzstücken mit \qty{19,9}{}, \qty{39,8}{} und \qty{59,7}{\milli\metre} Höhe. Gemessen wird je Bild der Abstand der Kamera zur Brettebene. Für die seitliche Richtung werden die Distanzstücke zwischen einen festen Anschlag und die Brettkante gelegt, getrennt in $x$ und $y$. Kalibrierte Endmaße standen nicht zur Verfügung. Als Distanzstücke dienen deshalb Item-Profile, deren Höhe mit einem Messschieber bestimmt wurde. % TODO Meric: Modell und Genauigkeit des Messschiebers
+Ein Vergleich mit der Werks-Intrinsik der D415 war geplant. Er entfällt, da die vollständigen Werkswerte für $1920 \times 1080$ Pixel nicht vorliegen.
+
+Die Kamera stand etwa \qty{0,35}{\metre} über dem Tisch und nahm je Lage zehn Bilder mit $1920 \times 1080$ Pixeln auf. Ausgewertet wurde mit der aktiven Kalibrierung. Abbildung~\ref{fig:distanzstuecke} zeigt das Ergebnis. In der Tiefe ergeben sich Schritte von \qty{19,954}{\milli\metre} (Soll \qty{19,9}{\milli\metre}) und \qty{39,792}{\milli\metre} (Soll \qty{39,8}{\milli\metre}). Der Maßstabsfehler beträgt \qty{+0,04}{\percent}. Bei \qty{0,35}{\metre} Abstand entspricht das etwa \qty{0,15}{\milli\metre}. Seitlich beträgt der Maßstabsfehler \qty{+0,06}{\percent} in $x$ und \qty{+0,65}{\percent} in $y$. Die Restabweichung liegt bei \qty{0,043}{} und \qty{0,065}{\milli\metre}. Die Lage ohne Distanzstück wurde verworfen. Das Brett lag dort nicht plan, es war um \qty{1,4}{\degree} geneigt und streute um \qty{125}{\micro\metre} statt \qty{10}{\micro\metre}.
+
+Der größere Fehler in $y$ entsteht am Bildrand. Die $x$-Reihe verläuft quer durch die Bildmitte. Dort werden alle 60 Ecken erkannt, und die Abweichung beträgt ohne erkennbaren Trend \qtyrange{0,07}{0,13}{\milli\metre} in beide Richtungen. Die $y$-Reihe verläuft zum unteren Bildrand. Bei \qty{19,9}{\milli\metre} werden noch alle 60 Ecken erkannt, die Abweichung beträgt \qty{+0,07}{\milli\metre}. Bei \qty{39,8}{} und \qty{59,7}{\milli\metre} liegt eine Eckenreihe außerhalb des Bilds, es bleiben 50 Ecken. Die übrigen Ecken reichen bis \qty{988}{px} bei \qty{1080}{px} Bildhöhe. Die Abweichung steigt auf \qty{+0,15}{} und \qty{+0,46}{\milli\metre}. Zurück am Anschlag beträgt sie wieder \qty{0,01}{\milli\metre}. Mehrere Ursachen lassen sich ausschließen: die Brennweiten (\qty{0,04}{\percent}), die Feldgröße des Bretts in $y$ (Einfluss \qty{0,01}{\milli\metre}), ein Verrutschen oder Verkippen (Neigung konstant \qtyrange{1,6}{1,8}{\degree}) und das Rauschen (etwa \qty{10}{\micro\metre}). Als Ursache bleiben das nur teilweise sichtbare Brett und ein am Bildrand schwach abgesichertes Verzeichnungsmodell. Beides lässt sich mit den vorhandenen Bildern nicht trennen.
+% TODO Meric: y-Reihe wiederholen, Brett vollständig im Bild und Verschiebung quer durch die Bildmitte (wie x),
 %   je Lage etwa 10 Bilder. Wird y dann so gut wie x, war es der Aufbau; sonst Abdeckung des unteren Bildrands in den
 %   Kalibrierbildern prüfen. Danach Auswertung im Auswerte-Repo (Kalibrierung/) neu laufen lassen.
-% - Lage ohne Distanzstück verworfen: Brett lag nicht plan (1,4° geneigt, Streuung 125 µm statt 10 µm).
-% - Der Vergleich mit der Werks-Intrinsik entfällt, die vollständigen Werkswerte für 1080p liegen nicht vor.
-% - Fazit: Intrinsik der Handkamera sehr gut, Beitrag zur Ablage vernachlässigbar.
+
+Die Intrinsik der Handkamera misst in der Bildmitte auf etwa \qty{0,1}{\milli\metre} genau, am Rand auf bis zu \qty{0,5}{\milli\metre}. Im Betrieb wird der Tag in der Bildmitte gemessen. Der Randeffekt trifft die Ablage daher kaum. Der Beitrag der Intrinsik zur Ablage ist vernachlässigbar.
 
 \begin{figure}[htbp]
     \centering
@@ -311,39 +293,23 @@ Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbild
 \subsection{Extrinsische Kalibrierung der Handkamera}
 \label{subsec:Extrinsik_Hand}
 
-% SKIZZE Methodik:
-% - Hand-Auge-Kalibrierung X verbindet Kamera und Flansch. Zwei Prüfungen ergänzen sich:
-%   Drehtest für seitlichen Versatz und Kippung von X, Höhentest für die Lage entlang der Blickrichtung (z).
-%   Der Drehtest allein sieht z nicht: ein Fehler entlang der optischen Achse bleibt beim Drehen um diese Achse unsichtbar.
-% - Drehtest: Kamera dreht um die eigene optische Achse über dem Zielblatt. Bei richtiger Kalibrierung bleibt das Blatt
-%   in Roboterkoordinaten an derselben Stelle. Ein Kreis der Blattmitte zeigt den seitlichen Fehler, eine wandernde
-%   Normale die Kippung. Drei Arbeitsabstände (Reihen 900, 902, 904): wächst der Fehler mit dem Abstand, liegt er in der Drehung.
-%   Grenze: Der Arm führt dabei nach (Gelenke 1 bis 6 bis 57°), die Kinematik steckt also mit drin.
-% - Höhentest: Kamera fährt senkrecht über dem Zielblatt auf mehrere Höhen (bisher 350/300/250/200/150 mm).
-%   Verglichen wird die Höhe laut Roboter (Kinematik und Hand-Auge) mit der im Bild gemessenen Höhe.
-%   Konstanter Unterschied = z-Fehler der Hand-Auge-Kalibrierung, wachsender Unterschied = Maßstabsfehler.
-%   TODO Meric: Höhentest mit der aktiven Kalibrierung (cam_flange@2026-11-10T10:41:51Z-offline) neu messen,
+Die Hand-Auge-Kalibrierung $\mathbf{X}$ verbindet die Kamera mit dem Flansch des Roboters. Zwei Prüfungen ergänzen sich. Der Drehtest prüft den seitlichen Versatz und die Kippung von $\mathbf{X}$. Der Höhentest prüft die Lage entlang der Blickrichtung. Der Drehtest allein reicht nicht aus. Ein Fehler entlang der optischen Achse bleibt beim Drehen um diese Achse unsichtbar.
+
+Beim Drehtest dreht sich die Kamera über dem Zielblatt um ihre eigene optische Achse. Ist die Kalibrierung richtig, bleibt das Blatt in Roboterkoordinaten an derselben Stelle. Beschreibt die Blattmitte einen Kreis, zeigt das einen seitlichen Fehler. Wandert die Normale des Blatts, zeigt das eine Kippung. Der Test läuft in drei Arbeitsabständen. Wächst der Fehler mit dem Abstand, liegt er in der Drehung von $\mathbf{X}$. Der Test hat eine Grenze: Der Arm führt beim Drehen nach, die Gelenke 1 bis 6 bewegen sich um bis zu \qty{57}{\degree}. Die Kinematik des Roboters geht also mit ein.
+
+Beim Höhentest fährt die Kamera senkrecht über dem Zielblatt auf mehrere Höhen, bisher \qtylist{350;300;250;200;150}{\milli\metre}. Verglichen wird die Höhe laut Roboter, also aus Kinematik und Hand-Auge-Kalibrierung, mit der im Bild gemessenen Höhe. Ein konstanter Unterschied zeigt einen Fehler von $\mathbf{X}$ entlang der Blickrichtung. Ein mit der Höhe wachsender Unterschied zeigt einen Maßstabsfehler. Ein früherer Höhentest lief am 03.11. mit einer älteren Kalibrierung. Er deckte bei ihr einen Fehler von \qty{9,8}{\milli\metre} entlang der Blickrichtung auf.
+% TODO Meric: Höhentest mit der aktiven Kalibrierung (cam_flange@2026-11-10T10:41:51Z-offline) neu messen,
 %   danach Auswertung im Auswerte-Repo (Kalibrierung/) ergänzen und hier Ergebnis eintragen.
-%   Der frühere Höhentest (03.11.) lief mit einer älteren Kalibrierung und wird nur als Entwicklungsschritt genannt:
-%   er deckte einen z-Fehler von 9,8 mm der damaligen Kalibrierung auf.
-% - Reprojektions-/Restfehler der Hand-Auge-Kalibrierung selbst aus der Ergebnisdatei.
-% - Plausibilität: Ergebnis gegen Soll-Lage aus CAD-Modell des Halters und Datenblatt (subsec:hw-handkamera).
-%   Ergebnis: Soll etwa 50 / 35 / 59 mm, Kalibrierung 47 / 34 / 60 mm, Abweichung unter 3 mm. Soll-Tiefe = 40 + 20 - 1,3 mm
-%   (Franka-STEP, Gehäuse, Datenblatt 1,1 mm + Werks-Extrinsik 0,2 mm); Flansch zu Halteroberkante nicht bemaßt.
-% SKIZZE Umsetzung/Ergebnis:
-% - Ergebnisdatei der Kalibrierung (59 Aufnahmen): Restfehler 1,41 mm und 0,26° (RMS), Reprojektionsfehler 3,6 px.
-%   Deutlich größer als bei der Intrinsik (0,27 px): Hier gehen Roboterpose und Kinematik mit ein.
-% - Höhe: [TODO Ergebnis des neuen Höhentests].
-%   Übergangsweise steht in der Tabelle die Höhe der Distanzstücke über der Roboterbasis (0,4 bis 0,6 mm zu tief,
-%   setzt Tischebene = Basisebene voraus). Nach dem Höhentest durch dessen Ergebnis ersetzen.
-% - CAD-Vergleich (Tabelle tab:kalibrierung_kennwerte): Kalibrierung (−47,3; −34,2; 60,3) mm gegen Soll (−50,0; −35,0; 58,65) mm,
-%   Abweichung (+2,7; +0,8; +1,6) mm.
-% - Drehtest in 223, 348 und 534 mm Abstand (Abbildung fig:drehtest): Kreis der Blattmitte mit Radius 0,6 bis 1,5 mm,
-%   Kippung der Blattnormale 0,5 bis 0,6°. Die Kippung ist in allen Abständen etwa gleich, der Radius wächst nicht mit
-%   dem Abstand. Grenze: Der Drehtest enthält auch die Kinematik des Roboters (Drehung vor allem im letzten Gelenk),
-%   Hand-Auge und Roboter lassen sich damit nicht trennen.
-% - Bedeutung: 0,5 bis 0,6° über den Hebel vom Tag zum Ablagepunkt (etwa 0,33 m) ergeben etwa 3 mm. Das passt zur
-%   lageabhängigen Abweichung im Anwendungsfall und ist der größte Beitrag der Kalibrierung.
+
+Zusätzlich wird das Ergebnis auf Plausibilität geprüft. Dazu wird es mit der Soll-Lage aus dem CAD-Modell des Halters und dem Datenblatt der Kamera verglichen (Abschnitt~\ref{subsec:hw-handkamera}). Die Soll-Tiefe ergibt sich aus \qty{40}{\milli\metre} Halter und \qty{20}{\milli\metre} Gehäuse abzüglich \qty{1,3}{\milli\metre}. Davon entfallen \qty{1,1}{\milli\metre} auf die Lage des Sensors hinter dem Glas laut Datenblatt und \qty{0,2}{\milli\metre} auf die Werks-Extrinsik. Der Abstand vom Flansch zur Oberkante des Halters ist im CAD-Modell nicht bemaßt.
+
+Die Kalibrierung beruht auf 59 Aufnahmen. Ihr Restfehler beträgt \qty{1,41}{\milli\metre} und \qty{0,26}{\degree} (RMS), der Reprojektionsfehler \qty{3,6}{px}. Das ist deutlich mehr als bei der Intrinsik mit \qty{0,27}{px}, da hier Roboterpose und Kinematik mit eingehen. Für die Höhe steht in Tabelle~\ref{tab:kalibrierung_kennwerte} vorerst die Höhe der Distanzstücke über der Roboterbasis. Sie liegt \qtyrange{0,4}{0,6}{\milli\metre} zu tief. Dieser Wert setzt voraus, dass Tischebene und Basisebene gleich hoch liegen.
+% TODO Nach dem neuen Höhentest durch dessen Ergebnis ersetzen.
+Gegenüber dem CAD-Modell liegt die Kamera laut Kalibrierung bei $(-47,3;\, -34,2;\, 60,3)$\,\unit{\milli\metre} statt bei $(-50,0;\, -35,0;\, 58,65)$\,\unit{\milli\metre}. Die Abweichung beträgt $(+2,7;\, +0,8;\, +1,6)$\,\unit{\milli\metre} und liegt damit unter \qty{3}{\milli\metre}.
+
+Der Drehtest lief in \qtylist{223;348;534}{\milli\metre} Abstand (Abbildung~\ref{fig:drehtest}). Die Blattmitte beschreibt einen Kreis mit \qtyrange{0,6}{1,5}{\milli\metre} Radius. Die Normale des Blatts kippt um \qtyrange{0,5}{0,6}{\degree}. Die Kippung ist in allen Abständen etwa gleich, und der Radius wächst nicht mit dem Abstand. Da der Drehtest die Kinematik des Roboters enthält, lassen sich Hand-Auge-Kalibrierung und Roboter damit nicht trennen. Die Drehung erfolgt vor allem im letzten Gelenk.
+
+Über den Hebel vom Tag zum Ablagepunkt von etwa \qty{0,33}{\metre} ergeben \qtyrange{0,5}{0,6}{\degree} etwa \qty{3}{\milli\metre}. Das passt zur lageabhängigen Abweichung im Anwendungsfall. Es ist der größte Beitrag der Kalibrierung zum Ablagefehler.
 
 
 \begin{figure}[htbp]
@@ -356,9 +322,8 @@ Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbild
 \subsection{Zusammenfassung der Kalibrierungen}
 \label{subsec:Kalibrierung_Zusammenfassung}
 
-% SKIZZE: Neben dem Reprojektionsfehler je Kalibrierung ein Kennwert in mm/% (Ziel des Abschnitts).
-%   Intrinsik Hand: 0,04 % (etwa 0,15 mm bei 0,35 m). Extrinsik Hand: Höhe 0,4 bis 0,6 mm, seitlich 0,6 bis 1,5 mm,
-%   Kippung 0,5 bis 0,6°. Deckenkamera und Tagkarte: TODO Sven.
+Tabelle~\ref{tab:kalibrierung_kennwerte} stellt neben den Reprojektionsfehler jeder Kalibrierung einen Kennwert in Millimetern oder Prozent. Die Intrinsik der Handkamera erreicht einen Maßstabsfehler von \qty{0,04}{\percent}, bei \qty{0,35}{\metre} etwa \qty{0,15}{\milli\metre}. Die Hand-Auge-Kalibrierung weicht in der Höhe um \qtyrange{0,4}{0,6}{\milli\metre} und seitlich um \qtyrange{0,6}{1,5}{\milli\metre} ab. Ihre Kippung beträgt \qtyrange{0,5}{0,6}{\degree}.
+% TODO Sven: Kennwerte Deckenkamera und Tagkarte ergänzen.
 
 \begin{table}[htbp]
     \centering
