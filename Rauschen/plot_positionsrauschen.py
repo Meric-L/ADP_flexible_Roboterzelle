@@ -257,8 +257,7 @@ def tagpose_layer2(zeilen):
     fig, axs = plt.subplots(2, 3, figsize=(b, 0.68 * b), layout="constrained")
     axs.ravel()[-1].set_visible(False)  # 5 Panels in 3 + 2
     for ax, e in zip(axs.ravel(), erg):
-        mikro = max(e["quer"], e["ent"]) < 0.1
-        f, einheit = (1000.0, "µm") if mikro else (1.0, "mm")
+        f, einheit = 1000.0, "µm"  # alle Panels einheitlich in µm (Wunsch Meric, 29.11.2026)
         u, v = e["u"] * f, e["v"] * f
         lim = grenze((u, v))
         streupanel(ax, u, v, lim, LAYER_FARBE[2], LAYER_RAND[2])
