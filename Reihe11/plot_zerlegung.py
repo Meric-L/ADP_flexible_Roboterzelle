@@ -42,7 +42,7 @@ def main():
         ax.plot([0], [0], marker="+", color="black", ms=7, mew=0.8, zorder=2)
         ax.scatter(e[:, 0], e[:, 1], s=7, color=GRAU, alpha=0.45, linewidths=0, zorder=3)
         pfeil(ax, (0, 0), L, LAYER_FARBE[2], 4)
-        pfeil(ax, L, me, KOMP_FARBE["Roboter"], 5)
+        pfeil(ax, L, me, KOMP_FARBE["Frontend"], 5)
         ax.scatter([me[0]], [me[1]], s=16, color="black", zorder=6)
         ax.set_xlim(-LIM, LIM)
         ax.set_ylim(-LIM, LIM)
@@ -60,7 +60,7 @@ def main():
     for ax in axs[:, 0]:
         ax.set_ylabel("Δy in mm", fontsize=9)
     h = [Line2D([], [], color=LAYER_FARBE[2], lw=1.4, label="Lokalisierung L"),
-         Line2D([], [], color=KOMP_FARBE["Roboter"], lw=1.4, label="Ausführung A"),
+         Line2D([], [], color=KOMP_FARBE["Frontend"], lw=1.4, label="Ausführung A"),
          Line2D([], [], marker="o", ls="", color="black", ms=4, label="Ablagefehler e (Mittel)"),
          Line2D([], [], marker="o", ls="", color=GRAU, alpha=0.45, ms=3, label="Einzelversuche"),
          Line2D([], [], color=GRAU, lw=0.5, label="3-mm-Kreis (A3)")]
