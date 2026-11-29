@@ -1,0 +1,83 @@
+\cleardoublepage
+% Anhang E zu Abschnitt subsec:Anwendungsfall (Ergänzungen zum Anwendungsfall).
+\chapter{Ergänzungen zum Anwendungsfall}
+\label{app:Anwendungsfall}
+
+Dieser Anhang enthält die Ergebnisse des Anwendungsfalls aus Abschnitt~\ref{subsec:Anwendungsfall}, die dort nur zusammengefasst sind.
+
+\section{Gemessene Modullage}
+\label{app:Modullage}
+
+Bei Layer~1 macht jeder Versuch einen neuen Scan der Deckenkamera. Die Versuche je Tischlage sind damit Wiederholungen derselben Messung. Daraus ergibt sich die Streuung von Lage und Gierwinkel des Moduls sowie der Roboterbasis und deren Zusammenhang. Bei Layer~2 wird die Streuung des zusammengeführten Ergebnisses aus mehreren Ansichten betrachtet.
+
+% SKIZZE Ergebnis (Auswerte-Repo Reihe11/, Abbildung fig:modullage, Tabelle tab:modullage):
+% - Ausgewertet wird die Tischlage relativ zur Roboterbasis: Das ist die Größe, mit der abgelegt wird. Bei Layer 2 kürzt sich
+%   die Verankerung der Basis heraus (sie ändert sich von Lauf zu Lauf), bei Layer 1 hebt sich der gemeinsame Anteil von
+%   Tisch und Basis aus demselben Scan teilweise auf (Korrelation der Gierwinkel 0,67).
+% - Streuung je Tischlage relativ zur Basis: Layer 1 Position 0,5 bis 7 mm, Gierwinkel 0,07 bis 0,59°;
+%   Layer 2 Position 0,06 bis 2,6 mm, Gierwinkel 0,01 bis 0,10°.
+% - Wirkung am Ablagepunkt: Hebel Tisch-Ursprung bis Tischmitte 378,7 mm. Layer 1: 0,07 bis 0,59° entsprechen 0,5 bis 3,9 mm.
+%   Bestätigt das Messrauschen: bei Layer 1 dominiert der Gierwinkel.
+% - Wiederverwendete Messungen zählen einmal (Versuche 17/18, 32/33, 43/44).
+% - Pose 3: Der Tisch wurde nach Versuch 8 beim Ausmessen angestoßen (etwa 10 mm, 2,5°). Versuche 9 und 10 sind deshalb als
+%   eigene Tischlage 3b gewertet. Der Ablagefehler bleibt in allen fünf Versuchen bei 7,2 bis 7,4 mm: Layer 2 hat die neue Lage
+%   richtig gemessen. Im Text als Halbsatz oder Fußnote nennen.
+% - Warum Pose 3a bei Layer 1 am stärksten streut: Die Kamerapose ist stabil (Welt-Tags in allen Versuchen < 1,5 mm),
+%   auch die Position des Tisch-Tags (2 bis 4 mm). Der Gierwinkel des einen 80-mm-Tags springt aber zwischen zwei Zuständen
+%   (-39,7° und -40,8°). Der Tag sitzt etwa 640 mm vom Bezugspunkt des Tischs entfernt: 1° ergibt dort etwa 11 mm.
+%   Vermutete Ursache: pixelgenaue Ecken (Subpixel aus), Tag aus 2 m nur etwa 70 px groß, ein Pixel entspricht bis 0,8°;
+%   ob eine Ecke springt, hängt von der Lage zum Pixelraster ab und streut daher von Pose zu Pose (Abstand ist überall gleich,
+%   1,86 bis 1,96 m). Nicht nachrechenbar, da die Bilder der Deckenkamera je Versuch nicht gespeichert wurden.
+%   Passt zum Subpixel-Vergleich (Gierwinkel der Modul-Tags 5- bis 7-mal ruhiger).
+% - Ausgeklammert wie Versuch 41: Versuch 75 (Layer 1 ohne eigenen Scan der Basis, Basis noch aus dem Layer-2-Lauf davor;
+%   Tisch relativ zur Basis dadurch etwa 45 mm daneben, Ablage 31 mm). Zeigt, warum Tisch und Basis aus demselben Scan stammen müssen.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/modullage.pdf}
+    \caption{Streuung der vom System gemessenen Tischlage relativ zur Roboterbasis je Pose über die Wiederholungen im Anwendungsfall, Layer~1 gegen Layer~2: (a) Position, (b) Gierwinkel. Pose~3 ist in zwei Tischlagen geteilt, weil der Tisch zwischen den Versuchen angestoßen wurde; für 3b liegen nur Layer-2-Versuche vor.}
+    \label{fig:modullage}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Streuung der gemessenen Tischlage je Pose im Anwendungsfall ($n$ verschiedene Messungen, $l$ Hebel vom Tisch-Ursprung zum Ablagepunkt)}
+    \label{tab:modullage}
+    % Erzeugt im Auswerte-Repo: Reihe11/ -> Reihe11/tabellen/modullage.tex
+    \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/modullage.tex}}
+\end{table}
+% TODO Absolute Lage: Lasermessung (Fragen an Sven in OFFENE_FRAGEN.md im Auswerte-Repo), bis dahin nicht verwendet.
+% TODO Prüfen und diskutieren: Ist das Ankern (Basis über WorldTag mit der Handkamera) nötig? Auf die Ablage wirkt es nicht
+%   (Basis kürzt sich heraus), wohl aber auf das Anfahren und Suchen der Tags in Layer 2 und auf die Ablage nur mit Layer 1.
+
+\section{Verdrehung des Würfels}
+\label{app:Drehung}
+
+Der abgelegte Würfel ist in fast allen Posen und bei beiden Layern um \qtyrange{0,5}{2}{\degree} verdreht. Der Anteil ist also fest und hängt nicht vom Layer ab.
+% TODO Ursache prüfen: Würfel in der Form oder im Greifer, oder Ausrichtung der Zielscheibe.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/drehung.pdf}
+    \caption{Verdrehung des abgelegten Würfels je Pose, Mittelwert mit 95-\%-Konfidenzintervall.}
+    \label{fig:drehung}
+\end{figure}
+
+\section{Einzelablagen je Pose}
+\label{app:Einzelablagen}
+
+Abbildung~\ref{fig:ablage_posen} zeigt jede einzelne Ablage. Abbildung~\ref{fig:ablage_systematik} prüft, ob der Versatz der Posen im Koordinatensystem der Roboterbasis einheitlicher ist als auf dem Zielblatt. Das ist nicht der Fall: Der Fehler ist weder fest am Tisch noch fest an der Basis.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/ablage_posen.pdf}
+    \caption{Einzelne Ablagen je Tischlage im Koordinatensystem des Zielblatts, Layer~1 (grün) und Layer~2 (gelb). Der Strich durch jede Ablage zeigt die Verdrehung des Würfels, zehnfach überhöht. Die Linien zeigen die Richtung vom Ablagepunkt und vom Tisch-Tag zur Roboterbasis. Kreise mit \qty{3}{\milli\metre} (A3) und \qty{10}{\milli\metre} Radius.}
+    \label{fig:ablage_posen}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/ablage_systematik.pdf}
+    \caption{Ablagen mit Layer~2, (a) im Koordinatensystem des Zielblatts wie gemessen, (b) in das Koordinatensystem der Roboterbasis gedreht. Große Marker sind die Mittelwerte je Pose.}
+    \label{fig:ablage_systematik}
+\end{figure}

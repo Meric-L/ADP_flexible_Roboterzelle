@@ -450,8 +450,8 @@ Tabelle~\ref{tab:auswertekette} ordnet jedem Glied der Kette den Versuch zu, mit
         Intrinsik Deckenkamera & 1 & Linealtest & systematisch \\
         Intrinsik Handkamera & 2 & Distanzstück- und Seitentest & systematisch \\
         Hand-Auge-Kalibrierung & 2 & Kalibrierläufe, Höhentest, Drehtest & beide \\
-        Roboter & 2 & Wiederholgenauigkeit, Rückkehr, Literatur & beide \\
         Katalog, Greifen, Prüfmessung & 1, 2 & Nachmessung, Abschätzung & beide \\
+        Roboter & 2 & Wiederholgenauigkeit, Rückkehr, Literatur & beide \\
         Anwendungsfall: Modullage & 1, 2 & wiederholte Messungen je Tischlage & zufällig \\
         Anwendungsfall: Ablage & 1, 2 & Ablagefehler je Tischlage & gesamt \\
         \bottomrule
@@ -495,7 +495,7 @@ Im Versuch nahm die Deckenkamera bei unveränderter Szene 25 Bilder in voller Au
 \begin{figure}[htbp]
     \centering
     \includegraphics{Bilder/Kapt6/modulposition_layer1.pdf}
-    \caption{Abweichung der Position der ModulTags 1 und 3 vom Mittelwert aus 25 Bildern der Deckenkamera, mit 2$\sigma$-Ellipse. Links volle 3D-Lage aus der Taggröße ($\sigma_x$/$\sigma_y$ \qty{1,5}{}/\qty{1,3}{\milli\metre} für Tag~1, \qty{1,7}{}/\qty{2,0}{\milli\metre} für Tag~3), rechts Schnitt des Sehstrahls mit der Höhe aus dem Katalog ($h = \qty{989}{\milli\metre}$ bzw. \qty{781}{\milli\metre}; \qty{1,2}{}/\qty{0,97}{\milli\metre} bzw. \qty{0,94}{}/\qty{0,85}{\milli\metre}). Standardabweichung des Gierwinkels \num{0,69}~Grad (Tag~1) und \num{1,3}~Grad (Tag~3).}
+    \caption{Abweichung der Position der ModulTags 1 und 3 vom Mittelwert aus 25 Bildern der Deckenkamera, mit 2$\sigma$-Ellipse. Links volle 3D-Lage aus der Taggröße ($\sigma_x$/$\sigma_y$ \qty{1,5}{}/\qty{1,3}{\milli\metre} für Tag~1, \qty{1,7}{}/\qty{2,0}{\milli\metre} für Tag~3), rechts Schnitt des Sehstrahls mit der Höhe aus dem Katalog ($h = \qty{989}{\milli\metre}$ bzw. \qty{781}{\milli\metre}; \qty{1,2}{}/\qty{0,97}{\milli\metre} bzw. \qty{0,94}{}/\qty{0,85}{\milli\metre}). Standardabweichung des Gierwinkels \qty{0,69}{\degree} (Tag~1) und \qty{1,3}{\degree} (Tag~3).}
     \label{fig:modulposition_decke}
 \end{figure}
 
@@ -549,20 +549,38 @@ Das Messrauschen der Handkamera wird auf dieselbe Weise bestimmt. Der Roboter st
 
 % TODO Abschließender Satz: welche Werte als Typ-A-Eingang ins Budget in Abschnitt subsec:Fehlerfortpflanzung gehen.
 
-\subsection{Intrinsische Kalibrierung der Kameras}
+\subsection{Kalibrierung, Katalog und Greifen}
 \label{subsec:Intrinsik}
+\label{subsec:HandAuge}
+\label{subsec:Katalog_Greifen}
 
+Diese Glieder gehen als systematische Größen in die Kette ein. Die Kalibrierungen sind in Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation} untersucht, Katalog und Greifen wurden nachgemessen. Hier wird nur zusammengefasst, wie sie auf die Ablage wirken und welcher Wert ins Budget eingeht.
+
+% TODO Eine Tabelle der Eingangsgrößen (Größe, Wert, Typ A/B, Herkunft) statt Einzelwerten im Text.
+
+\paragraph{Intrinsik.}
 Die intrinsische Kalibrierung legt fest, wie die Kamera einen Punkt im Raum auf das Bild abbildet. Ein Fehler darin wirkt vor allem als Maßstabsfehler und ist systematisch. Er zeigt sich daher nicht im Rauschen. Zur Prüfung werden Strecken mit bekannter Länge gemessen und mit dem Sollwert verglichen.
 
 % Versuche und Ergebnisse stehen in Abschnitt sec:Kalibrierbarkeit_Verifikation (subsec:Intrinsik_Decke, subsec:Intrinsik_Hand).
 % TODO Hier nur die Werte als Eingang ins Budget übernehmen und verweisen.
 
-\subsection{Hand-Auge-Kalibrierung}
-\label{subsec:HandAuge}
-
+\paragraph{Hand-Auge-Kalibrierung.}
 Die Hand-Auge-Kalibrierung $\mathbf{X}$ verbindet die Handkamera mit dem Flansch des Roboters. Ein Fehler in ihrer Drehung wirkt über den Abstand zwischen Kamera und Tag als Verschiebung. Er hängt daher von der Stellung des Roboters ab. Die verbleibende Abweichung der aktiven Kalibrierung ist in Abschnitt~\ref{subsec:Extrinsik_Hand} bestimmt.
 
 % TODO Hier nur die Werte als Eingang ins Budget übernehmen und verweisen.
+
+\paragraph{Katalog, Greifen und Prüfmessung.}
+Zwischen der gemessenen Lage des Tags und der Ablage liegen weitere Größen: die Lage des Tags am Modul und der Ablagepunkt aus dem Katalog, die Lage des Würfels im Greifer und das Absetzen. Hinzu kommt die Unsicherheit des Kontrollfotos selbst. Diese Größen werden aus Nachmessungen und aus dem Anwendungsfall abgeschätzt.
+
+% SKIZZE Werte (Typ B, Angaben Meric 28.11.2026):
+% - Lage der Tags am Modul (Katalog): <= 1 mm. Mit einem Geodreieck ausgemessen; größte Unsicherheit sind die abgerundeten
+%   Ecken der Module. Rechteckverteilung: u = 1/sqrt(3) = 0,58 mm.
+% - CAD-Daten der Module: ±1 mm; die Oberfläche des Tischs wurde nachgemessen und im Modell angepasst. u = 0,58 mm.
+% - Greifen: Der Würfel liegt in einer eigenen, am Tisch festgeschraubten Form und wird so reproduzierbar gegriffen. Der
+%   Parallelgreifer fasst ihn möglichst mittig; mit dem Messschieber über 10 Greifvorgänge gemittelt: +0,1 ± 0,1 mm.
+% - Zielscheibe mittig: etwa 1 mm. Würfel im Greifer (mit dem Greifer drehender Anteil): etwa 0,9 mm aus Reihe 10, mit
+%   Reihe 11 prüfen. Absetzen zufällig aus der Streuung je Pose.
+% - Prüfmessung (Kontrollfoto): synthetisch <= 0,01 mm, am realen Aufbau nicht geprüft (TODO optional: Prüfung mit Distanzstücken).
 
 \subsection{Roboter}
 \label{subsec:Roboter_Genauigkeit}
@@ -618,21 +636,6 @@ Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt da
     \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/roboter_kennwerte.tex}}
 \end{table}
 
-\subsection{Katalog, Greifen und Prüfmessung}
-\label{subsec:Katalog_Greifen}
-
-Zwischen der gemessenen Lage des Tags und der Ablage liegen weitere Größen: die Lage des Tags am Modul und der Ablagepunkt aus dem Katalog, die Lage des Würfels im Greifer und das Absetzen. Hinzu kommt die Unsicherheit des Kontrollfotos selbst. Diese Größen werden aus Nachmessungen und aus dem Anwendungsfall abgeschätzt.
-
-% SKIZZE Werte (Typ B, Angaben Meric 28.11.2026):
-% - Lage der Tags am Modul (Katalog): <= 1 mm. Mit einem Geodreieck ausgemessen; größte Unsicherheit sind die abgerundeten
-%   Ecken der Module. Rechteckverteilung: u = 1/sqrt(3) = 0,58 mm.
-% - CAD-Daten der Module: ±1 mm; die Oberfläche des Tischs wurde nachgemessen und im Modell angepasst. u = 0,58 mm.
-% - Greifen: Der Würfel liegt in einer eigenen, am Tisch festgeschraubten Form und wird so reproduzierbar gegriffen. Der
-%   Parallelgreifer fasst ihn möglichst mittig; mit dem Messschieber über 10 Greifvorgänge gemittelt: +0,1 ± 0,1 mm.
-% - Zielscheibe mittig: etwa 1 mm. Würfel im Greifer (mit dem Greifer drehender Anteil): etwa 0,9 mm aus Reihe 10, mit
-%   Reihe 11 prüfen. Absetzen zufällig aus der Streuung je Pose.
-% - Prüfmessung (Kontrollfoto): synthetisch <= 0,01 mm, am realen Aufbau nicht geprüft (TODO optional: Prüfung mit Distanzstücken).
-
 \subsection{Anwendungsfall}
 \label{subsec:Anwendungsfall}
 \label{subsec:Lokalisierung_Genauigkeit}
@@ -647,52 +650,12 @@ Im Anwendungsfall legt der Roboter einen Würfel auf eine Zielscheibe auf dem Mo
 \begin{figure}[htbp]
     \centering
     \includegraphics{Bilder/Kapt6/raumskizze.pdf}
-    \caption{Lage der Tische in den sieben Posen des Anwendungsfalls in der Draufsicht, mit WorldTags, Deckenkamera und Roboterbasis. Tischumriss nach der von Layer~2 gemessenen Tischlage. Pose~2 ist Pose~1, um 180~Grad gedreht und leicht verschoben (180-Grad-Test); die beiden Umrisse liegen deshalb fast übereinander.}
+    \caption{Lage der Tische in den sieben Posen des Anwendungsfalls in der Draufsicht, mit WorldTags, Deckenkamera und Roboterbasis. Tischumriss nach der von Layer~2 gemessenen Tischlage. Pose~2 ist Pose~1, um \qty{180}{\degree} gedreht und leicht verschoben (\qty{180}{\degree}-Test); die beiden Umrisse liegen deshalb fast übereinander.}
     \label{fig:raumskizze}
 \end{figure}
 
 \paragraph{Gemessene Modullage.}
-Bei Layer~1 macht jeder Versuch einen neuen Scan der Deckenkamera. Die Versuche je Tischlage sind damit Wiederholungen derselben Messung. Daraus ergibt sich die Streuung von Lage und Gierwinkel des Moduls sowie der Roboterbasis und deren Zusammenhang. Bei Layer~2 wird die Streuung des zusammengeführten Ergebnisses aus mehreren Ansichten betrachtet.
-
-% SKIZZE Ergebnis (Auswerte-Repo Reihe11/, Abbildung fig:modullage, Tabelle tab:modullage):
-% - Ausgewertet wird die Tischlage relativ zur Roboterbasis: Das ist die Größe, mit der abgelegt wird. Bei Layer 2 kürzt sich
-%   die Verankerung der Basis heraus (sie ändert sich von Lauf zu Lauf), bei Layer 1 hebt sich der gemeinsame Anteil von
-%   Tisch und Basis aus demselben Scan teilweise auf (Korrelation der Gierwinkel 0,67).
-% - Streuung je Tischlage relativ zur Basis: Layer 1 Position 0,5 bis 7 mm, Gierwinkel 0,07 bis 0,59°;
-%   Layer 2 Position 0,06 bis 2,6 mm, Gierwinkel 0,01 bis 0,10°.
-% - Wirkung am Ablagepunkt: Hebel Tisch-Ursprung bis Tischmitte 378,7 mm. Layer 1: 0,07 bis 0,59° entsprechen 0,5 bis 3,9 mm.
-%   Bestätigt das Messrauschen: bei Layer 1 dominiert der Gierwinkel.
-% - Wiederverwendete Messungen zählen einmal (Versuche 17/18, 32/33, 43/44).
-% - Pose 3: Der Tisch wurde nach Versuch 8 beim Ausmessen angestoßen (etwa 10 mm, 2,5°). Versuche 9 und 10 sind deshalb als
-%   eigene Tischlage 3b gewertet. Der Ablagefehler bleibt in allen fünf Versuchen bei 7,2 bis 7,4 mm: Layer 2 hat die neue Lage
-%   richtig gemessen. Im Text als Halbsatz oder Fußnote nennen.
-% - Warum Pose 3a bei Layer 1 am stärksten streut: Die Kamerapose ist stabil (Welt-Tags in allen Versuchen < 1,5 mm),
-%   auch die Position des Tisch-Tags (2 bis 4 mm). Der Gierwinkel des einen 80-mm-Tags springt aber zwischen zwei Zuständen
-%   (-39,7° und -40,8°). Der Tag sitzt etwa 640 mm vom Bezugspunkt des Tischs entfernt: 1° ergibt dort etwa 11 mm.
-%   Vermutete Ursache: pixelgenaue Ecken (Subpixel aus), Tag aus 2 m nur etwa 70 px groß, ein Pixel entspricht bis 0,8°;
-%   ob eine Ecke springt, hängt von der Lage zum Pixelraster ab und streut daher von Pose zu Pose (Abstand ist überall gleich,
-%   1,86 bis 1,96 m). Nicht nachrechenbar, da die Bilder der Deckenkamera je Versuch nicht gespeichert wurden.
-%   Passt zum Subpixel-Vergleich (Gierwinkel der Modul-Tags 5- bis 7-mal ruhiger).
-% - Ausgeklammert wie Versuch 41: Versuch 75 (Layer 1 ohne eigenen Scan der Basis, Basis noch aus dem Layer-2-Lauf davor;
-%   Tisch relativ zur Basis dadurch etwa 45 mm daneben, Ablage 31 mm). Zeigt, warum Tisch und Basis aus demselben Scan stammen müssen.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics{Bilder/Kapt6/modullage.pdf}
-    \caption{Streuung der vom System gemessenen Tischlage relativ zur Roboterbasis je Pose über die Wiederholungen im Anwendungsfall, Layer~1 gegen Layer~2: (a) Position, (b) Gierwinkel. Pose~3 ist in zwei Tischlagen geteilt, weil der Tisch zwischen den Versuchen angestoßen wurde; für 3b liegen nur Layer-2-Versuche vor.}
-    \label{fig:modullage}
-\end{figure}
-
-\begin{table}[htbp]
-    \centering
-    \caption{Streuung der gemessenen Tischlage je Pose im Anwendungsfall ($n$ verschiedene Messungen, $l$ Hebel vom Tisch-Ursprung zum Ablagepunkt)}
-    \label{tab:modullage}
-    % Erzeugt im Auswerte-Repo: Reihe11/ -> Reihe11/tabellen/modullage.tex
-    \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/modullage.tex}}
-\end{table}
-% TODO Absolute Lage: Lasermessung (Fragen an Sven in OFFENE_FRAGEN.md im Auswerte-Repo), bis dahin nicht verwendet.
-% TODO Prüfen und diskutieren: Ist das Ankern (Basis über WorldTag mit der Handkamera) nötig? Auf die Ablage wirkt es nicht
-%   (Basis kürzt sich heraus), wohl aber auf das Anfahren und Suchen der Tags in Layer 2 und auf die Ablage nur mit Layer 1.
+Die Wiederholungen je Tischlage zeigen, wie stark die gemessene Lage des Tischs relativ zur Roboterbasis streut. Bei Layer~1 sind es je Pose \qtyrange{0,5}{7}{\milli\metre} in der Position und bis \qty{0,59}{\degree} im Gierwinkel, bei Layer~2 höchstens \qty{2,6}{\milli\metre} und \qty{0,10}{\degree}. Das bestätigt das Messrauschen aus Abschnitt~\ref{subsec:Messrauschen_Decke} und~\ref{subsec:Messrauschen_Hand}. Abbildung und Einzelwerte je Pose stehen in Anhang~\ref{app:Modullage}.
 
 \paragraph{Ablagefehler.}
 Gemessen wird die Abweichung des Würfels vom Ziel in beiden Richtungen der Ebene sowie seine Verdrehung, mit einem Kontrollfoto der Handkamera. Die Ergebnisse werden in die drei Ebenen aus Wiederholbarkeit, lageabhängigem Fehler und konstantem Versatz zerlegt.
@@ -716,18 +679,13 @@ Gemessen wird die Abweichung des Würfels vom Ziel in beiden Richtungen der Eben
 % - Verdrehung des Würfels: in fast allen Posen und bei beiden Layern -0,5 bis -2°, also ein fester Versatz
 %   (Würfel in Form/Greifer oder Ausrichtung der Zielscheibe?) TODO prüfen.
 
+Abbildung~\ref{fig:ablage} und Tabelle~\ref{tab:ablage} zeigen das Ergebnis.\footnote{Nicht ausgewertet sind Versuch~41, bei dem nach der Tischlage der vorherigen Pose abgelegt wurde, und Versuch~75, ein Layer-1-Versuch ohne eigenen Scan der Basis. In Pose~3 wurde der Tisch nach Versuch~8 angestoßen; die Versuche~9 und~10 zählen deshalb als eigene Tischlage~3b.} Mit Layer~2 liegen 12 von 35 Ablagen im \qty{3}{\milli\metre}-Kreis, mit Layer~1 nur 2 von 33. Der \qty{95}{\percent}-Radius beträgt \qty{9,7}{\milli\metre} für Layer~2 und \qty{23,2}{\milli\metre} für Layer~1. A3 wird damit von keinem Layer erfüllt. Bei Layer~2 streuen die Ablagen innerhalb einer Pose nur um \qty{1,2}{\milli\metre} in $x$ und \qty{0,8}{\milli\metre} in $y$, die Posen liegen aber gegeneinander versetzt. Nur in Pose~2 und~6 liegen alle fünf Ablagen im Kreis. Der Fehler ist also vor allem systematisch je Pose. Woher er kommt, untersucht Abschnitt~\ref{subsec:Fehlerfortpflanzung}. Der Würfel liegt außerdem in fast allen Posen um \qtyrange{0,5}{2}{\degree} verdreht (Anhang~\ref{app:Drehung}).
+
 \begin{figure}[htbp]
     \centering
     \includegraphics{Bilder/Kapt6/ablage.pdf}
     \caption{Ablagefehler im Anwendungsfall je Pose im Koordinatensystem des Zielblatts, (a) in $x$, (b) in $y$: Einzelversuche (kleine Punkte) und Mittelwert mit 95-\%-Konfidenzintervall, Layer~1 gegen Layer~2. Gestrichelt die geforderten \qty{\pm 3}{\milli\metre}.}
     \label{fig:ablage}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics{Bilder/Kapt6/drehung.pdf}
-    \caption{Verdrehung des abgelegten Würfels je Pose, Mittelwert mit 95-\%-Konfidenzintervall.}
-    \label{fig:drehung}
 \end{figure}
 
 \begin{table}[htbp]
@@ -745,6 +703,38 @@ Die Ergebnisse der einzelnen Glieder werden in einem Unsicherheitsbudget zusamme
 
 % TODO Budgettabelle (8 bis 10 Zeilen: Größe, Typ, u, Beitrag), vollständige Tabelle im Anhang.
 % TODO Abbildungen: Budget-Balken je Layer; Verteilung radialer Fehler (Monte Carlo) mit gemessenen Radien und 3-mm-Linie; Vorhersage gegen Messung je Pose.
+
+\paragraph{Zerlegung am Kontrollfoto.}
+Das Kontrollfoto zeigt nicht nur, wo der Würfel liegt. Es zeigt auch, wo die Kamera über der Zielscheibe stand. Der Roboter meldet zugleich, wie weit die Kamera neben ihrer geplanten Stellung stand. Daraus lässt sich der Ablagefehler $\mathbf{e}$ bei Layer~2 in zwei Teile zerlegen. Der Anteil $\mathbf{L}$ entsteht vor der Fahrt, bei der Lokalisierung des Tischs einschließlich Hand-Auge-Kalibrierung und Kinematik. Der Rest $\mathbf{A} = \mathbf{e} - \mathbf{L}$ entsteht bei der Ausführung, also beim Absetzen des Würfels. Die Gelenkwinkel beim Absetzen wurden in Reihe~11 nicht gespeichert. $\mathbf{A}$ ist deshalb ein Rest und nicht direkt gemessen. Abbildung~\ref{fig:zerlegung} zeigt die Zerlegung je Pose.
+
+% SKIZZE Werte (Auswerte-Repo Reihe11/extrahieren_zerlegung.py, csv/reihe11_zerlegung.csv), |e| / |L| / |A| in mm:
+% Pose 1: 5,2 / 3,7 / 8,0; Pose 2: 1,2 / 1,6 / 0,8; 3a: 7,3 / 9,0 / 1,7; 3b: 7,4 / 7,3 / 1,5;
+% Pose 4: 10,7 / 5,6 / 15,7; Pose 5: 4,1 / 4,3 / 1,2; Pose 6: 1,1 / 2,2 / 3,1; Pose 7: 2,9 / 7,4 / 4,6.
+% L und A können sich teilweise aufheben (Pose 7: 7,4 und 4,6 mm ergeben nur 2,9 mm).
+% Methode: C = Kamerazentrum über dem Blatt aus solvePnP auf den Blattmarkern; dcam = gemeldete Ist- minus Soll-Kamerapose
+% am Foto (Flanschpose mal Hand-Auge), im Blatt-KS; L = C - dcam. Blatt-KS = Tisch-KS um 180 Grad gedreht (aus den Fotos
+% gemessen, 179,8 bis 180,0 Grad).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/zerlegung.pdf}
+    \caption{Zerlegung des mittleren Ablagefehlers je Pose bei Layer~2 im Koordinatensystem des Zielblatts: Lokalisierung $\mathbf{L}$ (gelb) und Ausführung beim Absetzen $\mathbf{A}$ (blau) ergeben zusammen den Ablagefehler $\mathbf{e}$ (schwarzer Punkt). Graue Punkte sind die Einzelversuche, der Kreis hat \qty{3}{\milli\metre} Radius.}
+    \label{fig:zerlegung}
+\end{figure}
+
+\paragraph{Ursachen.}
+Die Zerlegung führt auf drei Ursachen.
+
+\emph{Gelenkgrenze.} In Pose~4 steht der Tisch hinter dem Roboter. Die Planung legte Gelenk~3 dort genau auf seine Grenze. Der Roboter blieb etwa \qty{2}{\degree} davor stehen und meldete die Fahrt trotzdem als beendet. Über den langen Hebel des überstreckten Arms ergibt das den größten Ausführungsfehler der Reihe mit \qty{15,7}{\milli\metre}.
+
+\emph{Stehenbleiben vor dem Ziel.} Auch fern der Grenzen erreicht der Roboter die geplanten Gelenkwinkel nicht ganz. An der Fotostellung, deren Gelenkwinkel gespeichert sind, fehlen je Gelenk \qtyrange{0,2}{0,5}{\degree}. Die Kamera steht dadurch \qtyrange{0,6}{6,5}{\milli\metre} neben ihrer geplanten Lage. Die Abweichung ist je Stellung gleich: Innerhalb einer Pose streut $\mathbf{A}$ nur um \qtyrange{0,1}{0,4}{\milli\metre}. Das passt zu einem Roboter, der jedes Mal an derselben Stelle vor dem Ziel stehen bleibt, und nicht zu einem Würfel, der beim Loslassen verrutscht. In Pose~1 ist dieser Anteil mit \qty{8}{\milli\metre} der größte.\footnote{Die Absetzhöhe musste in Reihe~11 auf etwa \qty{-16}{\milli\metre} gestellt werden. Die Planung nahm die Höhe der Würfelaufnahme beim Greifen mit null an, sie liegt aber etwa \qty{18}{\milli\metre} höher. In der Ebene wirkt das nur über die Neigung des Flanschs, um höchstens \qty{0,9}{\milli\metre}.}
+
+\emph{Messstellung.} Die Lokalisierung $\mathbf{L}$ beträgt je Pose \qtyrange{1,6}{9}{\milli\metre} und ist in Pose~3, 5 und~7 der größere Anteil. Sie hängt von der Stellung ab, aus der Layer~2 den Tag misst. Fehler, die mit dem Flansch mitdrehen, etwa in der Hand-Auge-Kalibrierung, heben sich nur auf, wenn der Flansch beim Messen und beim Absetzen gleich gedreht ist. In einzelnen Versuchen wählte die Planung eine um \qty{90}{\degree} oder \qty{180}{\degree} gedrehte Messstellung. $\mathbf{L}$ änderte sich dabei innerhalb derselben Pose um \qtyrange{1,8}{5,7}{\milli\metre}. Welche Größe dahinter überwiegt, lässt sich aus diesen wenigen Fällen nicht trennen.
+
+Die Einzelablagen je Pose und der Vergleich im Koordinatensystem der Roboterbasis stehen in Anhang~\ref{app:Einzelablagen}.
+
+% TODO Nach der Stichprobe mit dem neuen Frontend-Stand (Abstand zu den Gelenkgrenzen 2,9 Grad, Nachregeln an Ablage und
+%   Foto, Ist-Gelenke beim Absetzen gespeichert, Option Messstellung wie Ablage): Ergebnis hier ergänzen oder in den Ausblick.
 
 \subsection{Bewertung}
 \label{subsec:Bewertung_Genauigkeit}
