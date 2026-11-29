@@ -29,7 +29,7 @@ Rohdaten liegen unter `~/ADP/messdaten`. Die Übersicht steht in `MESSUNGEN.md` 
   - Schrift XCharter 11 pt wie das Dokument (`fontsize=11pt`).
   - Dezimalkomma über `speichern()`.
 - Keine eigenen Schriftgrößen oder Farben in den Plotskripten. Ausnahme: kleine Tick- bzw. Titelgrößen bei vielen Panels.
-- Winkel-Einheiten als Wort: „in Grad“, nicht „°“.
+- Winkel-Einheiten in Abbildungen als Wort: „in Grad“, nicht „°“. In Tabellen (LaTeX) und im Text dagegen „°“.
 - Farben nur aus `farben_layer.tex`. Das ist eine Kopie der Farbtabelle der LaTeX-Arbeit `ADP_flexible_Roboterzelle`, Branch `latex-ausarbeitung`, Datei `latex/farben_layer.tex`. Bei Änderungen dort wird `farben_layer.tex` angeglichen.
   - Layer 1 (Deckenkamera) = `LayerEins*`, grün.
   - Layer 2 (Handkamera) = `LayerZwei*`, gelb.

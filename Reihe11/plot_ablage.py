@@ -114,7 +114,7 @@ def tabelle(rows):
     kopf = (r"\begin{tabular}{llrrrrrrrrrr}" "\n" r"\toprule" "\n"
             r"Pose & Layer & $n$ & $\mu_x\pm\mathrm{KI}$ & $\mu_y\pm\mathrm{KI}$ & $\sigma_x$ & $\sigma_y$ & "
             r"RMS$_x$ & RMS$_y$ & $\bar r$ & $\overline{\Delta\theta}$ & $r\le 3$\,mm \\" "\n"
-            r" & & & [mm] & [mm] & [mm] & [mm] & [mm] & [mm] & [mm] & [Grad] & $k/n$ \\" "\n" r"\midrule")
+            r" & & & [mm] & [mm] & [mm] & [mm] & [mm] & [mm] & [mm] & [°] & $k/n$ \\" "\n" r"\midrule")
     zeilen.append(kopf)
 
     def zeile(name, layer, x, y, r, th, sx=None, sy=None):

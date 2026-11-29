@@ -37,7 +37,7 @@ def main():
         None,
         ["Extrinsik Handkamera (Hand-Auge)", k(erg[("hand_auge", "reprojektion_verfeinert_px")]), str(n_h),
          "Position / Rotation der Kalibrierung (RMS)",
-         f"{k(erg[('hand_auge', 'rms_position_mm')])} mm / {k(erg[('hand_auge', 'rms_rotation_deg')])} Grad"],
+         f"{k(erg[('hand_auge', 'rms_position_mm')])} mm / {k(erg[('hand_auge', 'rms_rotation_deg')])}°"],
         ["", "", "", "Höhe der Distanzstücke in Roboterbasis (gemessen $-$ Soll)",
          " / ".join(k(x, 2, True) for x in h) + " mm"],
         ["", "", "", "Kamera zum Flansch gegen CAD, $\\Delta x$ / $\\Delta y$ / $\\Delta z$ (Hand-Auge $-$ CAD)",
@@ -46,7 +46,7 @@ def main():
     for r in sorted(d, key=lambda r: d[r]["hoehe"]):
         e = d[r]
         zeilen.append(["", "", "", f"Drehtest, Abstand {k(e['hoehe'], 0)} mm: Radius Blattmitte / Kippen",
-                       f"{k(e['r'], 1)} mm / {k(e['kipp'], 1)} Grad"])
+                       f"{k(e['r'], 1)} mm / {k(e['kipp'], 1)}°"])
     s = ["\\begin{tabular}{lrrll}", "\\toprule",
          "Kalibrierung & Reprojektionsfehler in px & Aufnahmen & Prüfgröße & Ergebnis \\\\", "\\midrule"]
     for z in zeilen:

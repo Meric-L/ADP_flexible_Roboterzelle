@@ -74,13 +74,13 @@ def sigmas(kam, mod, e):
     s = p.std(axis=0, ddof=1)
     sk, sg = sigma_kipp_gier(rot_abweichungen(rotationen(z), lokal=False))
     out = [("Kameraposition $x$", "mm", s[0]), ("Kameraposition $y$", "mm", s[1]), ("Kameraposition $z$", "mm", s[2]),
-           ("Kamera Kippen", "Grad", sk), ("Kamera Gieren", "Grad", sg)]
+           ("Kamera Kippen", "°", sk), ("Kamera Gieren", "°", sg)]
     for t in ("1", "3"):
         m = sel(mod, ecken=e, tag_id=t, verfahren="strahl_hoehe")
         q = spalten(m, "x_mm", "y_mm")
         out += [(f"Modul-Tag {t} $x$ (Strahl auf $h$)", "mm", q[:, 0].std(ddof=1)),
                 (f"Modul-Tag {t} $y$ (Strahl auf $h$)", "mm", q[:, 1].std(ddof=1)),
-                (f"Modul-Tag {t} Gieren", "Grad", winkel_abw(spalten(m, "yaw_deg")[:, 0]).std(ddof=1))]
+                (f"Modul-Tag {t} Gieren", "°", winkel_abw(spalten(m, "yaw_deg")[:, 0]).std(ddof=1))]
     rp = np.mean([float(r["reproj_px"]) for r in z])
     out.append(("gemeinsamer Reprojektionsfehler (Mittel)", "px", rp))
     return out
