@@ -121,3 +121,12 @@ Skriptkette: `Reihe11/extrahieren_reihe11.py` → `Reihe11/csv/reihe11_ablage.cs
 | `raumskizze.pdf` | 1 und 2 | wie oben (Tisch- und Basislage Layer 2, Tischmaße `place.measurement.size`); Welt-Tags `Rauschen/systemcode_3165885/config/tagmap.json`; Deckenkamera `Rauschen/csv/kamerapose_layer1.csv` (Lösung joint) | wie oben; Rauschen-Serie siehe dort | wie oben | Systemmessung, kein eigener Detektor; Ablagepunkt und Tag 3 je Lage (Mittel Layer 2) in `reihe11_raum.csv` |
 
 Posen 1 und 2 = 180°-Test (gleiche Tischposition, Tisch um 180° gedreht). Pose 3b in der Raumskizze nicht gezeichnet.
+
+### Reihe 11: Zerlegung des Layer-2-Ablagefehlers
+Skriptkette: `Reihe11/extrahieren_zerlegung.py` → `Reihe11/csv/reihe11_zerlegung.csv`, `reihe11_zerlegung_quellen.csv` → `Reihe11/plot_zerlegung.py` → `Reihe11/abbildungen/zerlegung.pdf`.
+
+| Abbildung | Layer | Rohdaten | Herkunft | Kalibrierung | Detektor/Einstellungen |
+|---|---|---|---|---|---|
+| `zerlegung.pdf` | 2 | `02_use_case_reihen/main_use-case/reihe_011/`, alle 7 Posenordner, nur `precision = precise` (Versuche 1–40, 42–50, 65–86 `r10_…`, ohne 41), JSON und Kontrollfoto-PNG je Versuch | Repo `ADP_flexible_Roboterzelle`, Branch `handauge-schachbrett-offline`; Commit `3165885` (Reihe 11), `ce87f94` (`r10_…`) | Handkamera `cam_flange@2026-11-10T10:41:51Z-offline` (je Versuch in der JSON), Hand-Auge `client.poseFlangeCam` | Kamerazentrum C aus solvePnP (IPPE + LM) auf den Blattmarkern des Kontrollfotos mit dem Systemcode `use_case_eval`/`tagloc` (`Kalibrierung/systemcode_3165885`); Ablagefehler `messung.dx_mm/dy_mm`; Soll-/Ist-Kamerapose aus `route[role=photo].flangeInBase` und `actual.flangeInBase`; L = C − dcam, A = e − L (Annahmen in `Reihe11/README.md`) |
+
+Dateiliste mit Größe und SHA-256 je JSON und PNG: `Reihe11/csv/reihe11_zerlegung_quellen.csv`.

@@ -88,3 +88,19 @@ python3 Reihe11/plot_reihe11.py
 python3 Reihe11/plot_ablage.py
 python3 Reihe11/plot_ablage_posen.py
 ```
+
+## Zerlegung des Layer-2-Ablagefehlers (`zerlegung.pdf`)
+Kette: `extrahieren_zerlegung.py` -> `csv/reihe11_zerlegung.csv`, `csv/reihe11_zerlegung_quellen.csv` -> `plot_zerlegung.py` -> `abbildungen/zerlegung.pdf`.
+Je Pose wird der Ablagefehler e in eine Lokalisierungskomponente L und eine Ausfuehrungskomponente A zerlegt (e = L + A), alles im Blatt-KS in mm.
+- Nur Layer-2-Versuche (`table.precision == "precise"`), `messung.ok`, Versuch 41 ausgeklammert (35 Versuche). Posen: `r10_pose1_neu` = 1, `r10_pose1_180grad` = 2,
+  `pose1_v001-010` = 3a (Versuche 9 und 10 = 3b), `pose2` = 4, `pose3` = 5, `pose4` = 6, `pose5` = 7. Versuchsnummer = Dateinummer.
+- **C:** Kamerazentrum ueber dem Blatt aus solvePnP (IPPE + LM) auf den Blattmarkern des Kontrollfotos, mit der Kalibrierung aus der Versuchs-JSON
+  (gleicher Detektor wie die Auswertung: Systemcode `use_case_eval`/`tagloc`, `Kalibrierung/systemcode_3165885`).
+- **dcam:** Ist- minus Soll-Kameraposition am Fotoschritt: gemeldete Flanschpose `client.actual.flangeInBase` gegen den Routenschritt mit `role = photo`
+  (`flangeInBase`), jeweils mal Hand-Auge `client.poseFlangeCam`; Differenz in x, y ins Blatt-KS gedreht. Das Blatt-KS ist das Tisch-KS um 180 Grad um z gedreht
+  (gemessen, siehe `plot_ablage_posen.py`), daher Basis -> Blatt: Rs = -R(-psi) mit psi = Tisch-Yaw minus Basis-Yaw.
+- **L = C - dcam:** wohin das System das Ziel relativ zum realen Blatt gelegt hat (Lokalisierung der Ebene 2 inklusive Hand-Auge und Kinematik am Foto).
+  **A = e - L:** Ausfuehrung beim Absetzen inklusive allem, was nach der Referenz der Fotopose kommt.
+- Grenze: Die tatsaechlichen Gelenkwinkel beim Absetzen wurden in Reihe 11 nicht protokolliert. A ist daher der Rest e - L, nicht direkt gemessen.
+- CSV-Werte auf 3 Nachkommastellen gerundet; Vergleich mit dem Prototyp (ungerundet): maximale Abweichung 0,0005 mm.
+- Abbildung: je Pose das Mittel als Vektorkette (Ursprung -> L -> e), Einzelversuche als helle Punkte, 3-mm-Kreis (A3); gleiche Achsen in allen Panels.
