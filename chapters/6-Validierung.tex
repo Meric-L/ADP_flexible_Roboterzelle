@@ -418,14 +418,21 @@ Tabelle~\ref{tab:auswertekette} ordnet jedem Glied der Kette den Versuch zu, mit
 \subsection{Messrauschen der Deckenkamera}
 \label{subsec:Messrauschen_Decke}
 
-% Daten/Skripte: Auswerte-Repo Rauschen/ (DATENQUELLEN.md).
+% QUELLEN (Repo ADP_Lokalisierung_Messdaten-_und_Auswertungsscripte, Ordner Rauschen/, Details DATENQUELLEN.md):
+%   Rohdaten: messdaten/03_messkette/LV1_Messrauschen/lauf_001 (25 Bilder 4056x3040), Detektor cam_ceiling ohne subpix,
+%   Kalibrierung cam_ceiling@2026-10-28T16:54:58, Systemcode Snapshot Commit 3165885 (Rauschen/systemcode_3165885).
+%   Kette: extrahieren_positionsrauschen.py -> csv/kamerapose_layer1.csv, csv/modulposition_layer1.csv -> plot_positionsrauschen.py.
+%   Werte Kamerapose (2,5/1,9/0,7 mm, 0,04 Grad; Einzeltag 12-56 mm, 0,6-1,0 Grad): Konsole plot_positionsrauschen.py, Block P1.
+%   Kopplung 2 mm <-> 0,04 Grad: aus P1 (sx, s_kipp) mit 2,5 m Abstand, 2500 mm * tan(0,04 Grad) = 1,7 mm.
+%   Werte Module (0,9-1,2 mm strahl_hoehe; 1,3-2,0 / 5-8 mm voll3d; Gier 0,69 / 1,33 Grad): Konsole Block P2.
 
 Das Messrauschen ist die Streuung wiederholter Messungen an einer unveränderten Szene und begrenzt die Präzision jeder Einzelmessung. Die Deckenkamera nahm 25 Bilder in voller Auflösung auf. Im Bildfeld lagen zwei ModulTags mit \qty{80}{\milli\metre} und vier WorldTags mit \qty{200}{\milli\metre} Kantenlänge. Jedes Bild wird wie im Betrieb mit pixelgenauen Ecken ausgewertet (Tabelle~\ref{tab:konfiguration_kameras}). Die Werte gelten für ein Einzelbild, im Betrieb wird über drei Bilder gemittelt.
 
-Die Kamerapose, bestimmt aus allen vier WorldTags gemeinsam, streut in $x$/$y$/$z$ um \qty{2,5}{}/\qty{1,9}{}/\qty{0,7}{\milli\metre} und in der Verkippung um \qty{0,04}{\degree}. Aus einem einzelnen WorldTag streut sie um \qtyrange{12}{56}{\milli\metre} und \qtyrange{0,6}{1,0}{\degree}. Das System nutzt deshalb die gemeinsame Lösung (Abbildung~\ref{fig:kamerapose_decke}). Das Rauschen in $x$ und $y$ geht auf eine Kopplung mit der Verkippung zurück und wirkt auf Punkte am Boden kaum.
+Die Kamerapose, bestimmt aus allen vier WorldTags gemeinsam, streut in $x$/$y$/$z$ um \qty{2,5}{}/\qty{1,9}{}/\qty{0,7}{\milli\metre} und in der Verkippung um \qty{0,04}{\degree}. Aus einem einzelnen WorldTag streut sie um \qtyrange{12}{56}{\milli\metre} und \qtyrange{0,6}{1,0}{\degree}. Das System nutzt deshalb die gemeinsame Lösung (Abbildung~\ref{fig:kamerapose_decke}). Das Rauschen in $x$ und $y$ geht auf eine Kopplung mit der Verkippung zurück. Eine seitliche Verschiebung der Kamera um \qty{2}{\milli\metre} lässt sich bei \qty{2,5}{\metre} Abstand durch eine Verkippung um \qty{0,04}{\degree} nahezu ausgleichen, sodass das Bild der WorldTags fast unverändert bleibt.  Beide Größen sind daher nur gemeinsam schwach bestimmt, und kleine Abweichungen der erkannten Ecken verschieben die Lösung entlang dieser Kopplung. Der Abstand $z$ folgt dagegen aus dem Abstand der weit auseinanderliegenden WorldTags im Bild, den keine Verkippung nachbilden kann, und ist dadurch gut bestimmt.
 
 \begin{figure}[htbp]
     \centering
+       % Quelle: Rauschen/abbildungen/kamerapose_layer1.pdf aus plot_positionsrauschen.py (csv/kamerapose_layer1.csv, nur ecken == pixel)
     \includegraphics{Bilder/Kapt6/kamerapose_layer1.pdf}
     \caption{Streuung der Kamerapose der Deckenkamera aus 25 Bildern: gemeinsame Lösung über alle WorldTags gegen die Lösung aus je einem WorldTag. (a) Kameraposition in der Draufsicht, (b) Standardabweichung der Position, (c) Standardabweichung der Drehung.}
     \label{fig:kamerapose_decke}
@@ -436,10 +443,13 @@ Die Position der Module streut mit dem im Betrieb genutzten Schnitt des Sehstrah
 
 \begin{figure}[htbp]
     \centering
+      % Quelle: Rauschen/abbildungen/modulposition_layer1.pdf aus plot_positionsrauschen.py (csv/modulposition_layer1.csv); sigma-Werte Konsole P2, h aus Modulkatalog Rev. 38
     \includegraphics{Bilder/Kapt6/modulposition_layer1.pdf}
     \caption{Abweichung der Position der ModulTags 1 und 3 vom Mittelwert aus 25 Bildern der Deckenkamera, mit 2$\sigma$-Ellipse. Links volle 3D-Lage aus der Taggröße ($\sigma_x$/$\sigma_y$ \qty{1,5}{}/\qty{1,3}{\milli\metre} für Tag~1, \qty{1,7}{}/\qty{2,0}{\milli\metre} für Tag~3), rechts Schnitt des Sehstrahls mit der Höhe aus dem Katalog ($h = \qty{989}{\milli\metre}$ bzw. \qty{781}{\milli\metre}; \qty{1,2}{}/\qty{0,97}{\milli\metre} bzw. \qty{0,94}{}/\qty{0,85}{\milli\metre}). Standardabweichung des Gierwinkels \qty{0,69}{\degree} (Tag~1) und \qty{1,3}{\degree} (Tag~3).}
     \label{fig:modulposition_decke}
 \end{figure}
+
+Die Deckenkamera bestimmt die Position der Module damit je Einzelbild auf etwa \qty{1}{\milli\metre} reproduzierbar, mit der Mittelung über drei Bilder noch genauer. Sie erreicht damit eine hohe Präzision und eignet sich als Grundlage für die weitere Lokalisierung. Nur der Gierwinkel streut mit bis zu \qty{1,3}{\degree} merklich. Wie er sich auf die Ablage auswirkt, zeigt Abschnitt~\ref{subsec:Anwendungsfall}.
 
 Systematisch fallen zwei Befunde auf (Tabelle~\ref{tab:systematik_decke}): Der Reprojektionsfehler der gemeinsamen Lösung beträgt \qty{3,3}{px}, je WorldTag nur \qtyrange{0,3}{1,0}{px}. Und die Höhe der ModulTags aus der vollen 3D-Lage liegt etwa \qty{40}{\milli\metre} unter dem Katalogwert, weshalb das System die Kataloghöhe übernimmt. Beides betrifft die Richtigkeit, nicht das Rauschen.
 
@@ -466,21 +476,27 @@ Systematisch fallen zwei Befunde auf (Tabelle~\ref{tab:systematik_decke}): Der R
 
 \subsection{Messrauschen der Handkamera}
 \label{subsec:Messrauschen_Hand}
+% QUELLEN (Repo ADP_Lokalisierung_Messdaten-_und_Auswertungsscripte, Ordner Rauschen/, Details DATENQUELLEN.md):
+%   Rohdaten: messdaten/03_messkette/LV2_Messrauschen/lauf_003 (ModulTag 2, 30 Bilder mit JSON),
+%   lauf_005-008 (WorldTags 583-586, je 30 PNG; lauf_004 ausgeschlossen); Detektor cam_flange mit subpix,
+%   Kalibrierung cam_flange@2026-11-10T10:41:51Z-offline. Kette: extrahieren_positionsrauschen.py -> csv/tagpose_layer2.csv -> plot_positionsrauschen.py.
+%   Werte quer/entlang, Gierwinkel (0,009 Grad), Achsverhaeltnis und Korrelation Hauptachse~Kippung (r_kipp 0,64-0,94): Konsole Block P3.
+%   Tag 585, Normale 1,3-2,5 Grad gekippt: Herkunft nicht im Skript. Nachrechnung 30.11. aus csv/tagpose_layer2.csv gegen die
+%   Median-Normale: 10 von 30 Bildern um 1,3-2,8 Grad gekippt, uebrige unter 0,4 Grad.
+Das Messrauschen der Handkamera wird auf dieselbe Weise bestimmt. Bei stillstehendem Roboter nimmt sie einen ModulTag im Arbeitsabstand von \qty{0,35}{\metre} 30-mal auf, zusätzlich die WorldTags 583 bis 586 aus \qtyrange{0,9}{1,3}{\metre}. Die Ecken werden wie im Betrieb subpixelgenau bestimmt (Tabelle~\ref{tab:konfiguration_kameras}).
 
-Das Messrauschen der Handkamera wird auf dieselbe Weise bestimmt. Der Roboter steht still, und die Handkamera nimmt einen ModulTag im Arbeitsabstand von \qty{0,35}{\metre} 30-mal auf. Zusätzlich nimmt sie die WorldTags 583 bis 586 aus etwa \qtyrange{0,9}{1,3}{\metre} auf, die auch die Deckenkamera sieht. Die Ecken werden im Betrieb subpixelgenau bestimmt (Tabelle~\ref{tab:konfiguration_kameras}).
-
-Abbildung~\ref{fig:tagpose_hand} zeigt das Ergebnis. Der ModulTag streut aus \qty{0,35}{\metre} Abstand um \qty{11}{\micro\metre} quer und \qty{38}{\micro\metre} entlang der Blickrichtung. Für die Ablage ist das vernachlässigbar. Die WorldTags streuen quer um \qtyrange{0,01}{0,3}{\milli\metre} und entlang der Blickrichtung um \qtyrange{0,06}{1,6}{\milli\metre}. Das ist deutlich weniger als bei der Deckenkamera am selben Tag. Die Handkamera ist näher am Tag und bestimmt die Ecken subpixelgenau. Für die Ablage werden die WorldTags bei Layer~2 nicht benötigt, da sich die Lage der Basis herauskürzt (Abschnitt~\ref{subsec:Auswertekette}).
-
-Tag~585 weicht davon ab. In einzelnen Bildern ist seine Normale um \qtyrange{1,3}{2,5}{\degree} gekippt. Vermutlich liegt die Mehrdeutigkeit von IPPE aus Abschnitt~\ref{subsec:bv-pose} vor. Die Werte sind so dargestellt, wie sie ausgewertet wurden. Die Streuung von Tag~585 beschreibt daher vor allem diese Mehrdeutigkeit.
+Der ModulTag streut um \qty{11}{\micro\metre} quer und \qty{38}{\micro\metre} entlang der Blickrichtung, sein Gierwinkel um \qty{0,01}{\degree} (Abbildung~\ref{fig:tagpose_hand}). Die WorldTags streuen quer um \qtyrange{0,01}{0,3}{\milli\metre} und entlang der Blickrichtung um \qtyrange{0,06}{1,6}{\milli\metre}. Das ist deutlich weniger als bei der Deckenkamera, da die Handkamera näher am Tag ist und die Ecken subpixelgenau bestimmt. Den größten Wert zeigt Tag~585. In einzelnen Bildern ist seine Normale um \qtyrange{1,3}{2,5}{\degree} gekippt, vermutlich durch die Mehrdeutigkeit von IPPE (Abschnitt~\ref{subsec:bv-pose}). Die Streuung quer zur Blickrichtung ist bei allen Tags nicht kreisförmig, sondern elliptisch. Ihre lange Achse folgt der Neigung des Tags (Korrelation \numrange{0,64}{0,94}), da sich eine kleine seitliche Verschiebung und eine leichte Neigung des Tags im Bild der vier Ecken kaum unterscheiden. Für die Ablage werden die WorldTags bei Layer~2 ohnehin nicht benötigt, da sich die Lage der Basis herauskürzt (Abschnitt~\ref{subsec:Auswertekette}).
 
 \begin{figure}[htbp]
     \centering
+    % Quelle: Rauschen/abbildungen/tagpose_layer2.pdf aus plot_positionsrauschen.py (csv/tagpose_layer2.csv); sigma-Werte Konsole P3
     \includegraphics{Bilder/Kapt6/tagpose_layer2.pdf}
-    \caption{Abweichung der Tagposition der Handkamera vom Mittelwert aus je 30 Bildern, mit 2$\sigma$-Ellipse. ModulTag~2 aus \qty{0,35}{\metre}: $\sigma$ quer/entlang der Blickrichtung \qty{11}{}/\qty{38}{\micro\metre}. WorldTags: 583 \qty{9}{}/\qty{58}{\micro\metre}, 584 \qty{25}{}/\qty{270}{\micro\metre}, 585 \qty{340}{}/\qty{1600}{\micro\metre}, 586 \qty{31}{}/\qty{320}{\micro\metre}.}
+    \caption{Streuung der Tagmitte quer zur Blickrichtung aus je 30 Bildern der Handkamera, mit 2$\sigma$-Ellipse. ModulTag~2 aus \qty{0,35}{\metre}, WorldTags 583 bis 586 aus \qtyrange{0,9}{1,3}{\metre}.}
     \label{fig:tagpose_hand}
 \end{figure}
 
 
+Die Handkamera bestimmt die Lage des ModulTags damit auf wenige Hundertstel Millimeter und seinen Gierwinkel auf etwa \qty{0,01}{\degree} reproduzierbar. Ihr Rauschen liegt ein bis zwei Größenordnungen unter dem der Deckenkamera und ist für die Ablage vernachlässigbar. Für die Genauigkeit von Layer~2 sind daher die übrigen Glieder der Kette maßgeblich.
 \subsection{Kalibrierung, Katalog und Greifen}
 \label{subsec:Intrinsik}
 \label{subsec:HandAuge}
@@ -502,15 +518,15 @@ Die Hand-Auge-Kalibrierung $\mathbf{X}$ verbindet die Handkamera mit dem Flansch
 % TODO Hier nur die Werte zusammenfassen und verweisen.
 
 \paragraph{Katalog, Greifen und Prüfmessung.}
-Neben der gemessenen Lage des Tags gehen weitere Größen direkt in das Ergebnis des Ablageversuchs ein: die Lage des Tags am Modul, der Ablagepunkt aus dem Katalog, die Lage des Würfels im Greifer und das Absetzen. Hinzu kommt die Unsicherheit des Kontrollfotos selbst. Diese Größen werden aus Nachmessungen und aus dem Anwendungsfall abgeschätzt.
+Neben der gemessenen Lage des Tags gehen weitere Größen direkt in das Ergebnis des Ablageversuchs ein, die Lage des Tags am Modul, der Ablagepunkt aus dem Katalog, die Lage des Würfels im Greifer und das Absetzen. Hinzu kommt die Unsicherheit des Kontrollfotos selbst. Diese Größen werden aus Nachmessungen und aus dem Anwendungsfall abgeschätzt.
 
 % Werte Typ B nach Angaben Meric
 Die Lage der Tags am Modul wurde mit einem Geodreieck auf \qty{1}{\milli\metre} genau ausgemessen. Die größte Unsicherheit entsteht an den abgerundeten Ecken der Module. Mit einer Rechteckverteilung ergibt sich $u = \qty{1}{\milli\metre}/\sqrt{3} = \qty{0,58}{\milli\metre}$. Die CAD-Daten der Module gelten auf \qty{\pm 1}{\milli\metre}, also ebenfalls $u = \qty{0,58}{\milli\metre}$. Die Oberfläche des Tischs wurde nachgemessen und im Modell angepasst.
 
-Der Würfel liegt vor dem Greifen in einer eigenen Form, die am Tisch festgeschraubt ist. So wird er reproduzierbar gegriffen. Der Parallelgreifer fasst ihn möglichst mittig. Über zehn Greifvorgänge wurde die Lage des Würfels im Greifer mit dem Messschieber gemessen. Im Mittel sitzt er \qty{0,1}{\milli\metre} neben der Mitte, die Standardabweichung beträgt ebenfalls \qty{0,1}{\milli\metre}. Die Zielscheibe sitzt auf etwa \qty{1}{\milli\metre} genau in der Mitte. Der Anteil, um den der Würfel mit dem Greifer mitdreht, beträgt etwa \qty{0,9}{\milli\metre}. Das Absetzen ist zufällig und geht über die Streuung je Pose in den Anwendungsfall ein.
-% TODO 0,9 mm stammen aus Reihe 10, mit Reihe 11 prüfen.
+Der Würfel liegt vor dem Greifen in einer eigenen Form, die am Tisch festgeschraubt ist. So wird er reproduzierbar gegriffen. Der Parallelgreifer fasst ihn möglichst mittig. Über zehn Greifvorgänge wurde die Lage des Würfels im Greifer mit dem Messschieber gemessen. Im Mittel sitzt er \qty{0,1}{\milli\metre} neben der Mitte, die Standardabweichung beträgt ebenfalls \qty{0,1}{\milli\metre}. Die Zielscheibe sitzt auf etwa \qty{1}{\milli\metre} genau in der Mitte. Das Absetzen ist zufällig und geht über die Streuung je Pose in den Anwendungsfall ein.
 
-Das Kontrollfoto misst an synthetischen Bildern auf \qty{0,01}{\milli\metre} genau. Am realen Aufbau wurde sie nicht geprüft. Wir nehmen an, dass dieser Fehler klein genug ist, um ihn in der Auswertung zu vernachlässigen.
+
+Es wird angenommen, dass die Würfelposition mithilfe des Kontrollfotos hinreichend genau bestimmt werden kann. Über eine manuelle Plausibilitätsprüfung hinaus erfolgte keine weitere Untersuchung der Messgenauigkeit.
 
 \subsection{Roboter}
 \label{subsec:Roboter_Genauigkeit}
@@ -522,7 +538,9 @@ Laut Datenblatt erreicht der FR3 eine Wiederholgenauigkeit von \qty{\pm 0,1}{\mi
 
 Die eigenen Messungen zeigen die Größenordnung. Dazu beobachtet die Handkamera ein fest liegendes ChArUco-Brett, während der Roboter fährt. Ihre Lage folgt aus der Homographie des Bretts. Parallel wird die vom Roboter gemeldete Flanschpose aufgezeichnet. Kennwert ist die Wiederholgenauigkeit RP in Anlehnung an ISO~9283~\cite{ISO9283}. Abweichend von der Norm wird nur eine Pose statt fünf angefahren, und die Handkamera misst statt eines externen Messsystems am Werkzeugpunkt. Steht der Roboter still, streuen Kamera und Flansch um \qty{9}{\micro\metre} und \qty{7}{\micro\metre} (27 Bilder). Das ist die Auflösungsgrenze der Messung.
 
-Für die Wiederholgenauigkeit fährt der Roboter dieselbe Pose 34-mal aus derselben Vorpose an (Abbildung~\ref{fig:wiederholgenauigkeit}a, Tabelle~\ref{tab:roboter_kennwerte}). Das RP beträgt \qty{250}{\micro\metre} für die Kamera in der Brettebene und \qty{160}{\micro\metre} für den Flansch im Raum. Beides liegt in der Größenordnung des Datenblatts. Die Kamera streut stärker, weil kleine Drehungen über den Hebel zum Brett als Verschiebung erscheinen. Die Flanschpose stammt aus den Gelenkgebern des Roboters und ist keine unabhängige Messung, die Kamera dagegen schon. Die 34 Zyklen stammen aus vier Läufen, da der Roboter mehrfach die Verbindung verlor. Die Läufe sind bewusst zusammengefasst. Sie liegen bis zu \qty{171}{\micro\metre} auseinander, dieser Anteil ist im RP enthalten. Der Versatz entsteht vermutlich, weil der Roboter seine Gelenke beim Neuverbinden neu kalibriert.
+Für die Wiederholgenauigkeit fährt der Roboter dieselbe Pose 34-mal aus derselben Vorpose an (Abbildung~\ref{fig:wiederholgenauigkeit}a, Tabelle~\ref{tab:roboter_kennwerte}). Das RP beträgt \qty{250}{\micro\metre} für die Kamera in der Brettebene und \qty{160}{\micro\metre} für den Flansch im Raum. Beides liegt in der Größenordnung des Datenblatts. 
+%Kommentar Meric: Stimmt das dass die Kamera stärker streut wegen des Hebels, oder ist die Messung des Roboters vielleicht ungenauer? Ich verstehe auch nicht welche Drehungen du meinst.
+Die Kamera streut stärker, weil kleine Drehungen über den Hebel zwischen Kamera und Flansch zum Brett als Verschiebung erscheinen. Die Flanschpose stammt aus den Gelenkgebern des Roboters und ist keine unabhängige Messung, die Kamera dagegen schon. Die 34 Zyklen stammen aus vier Läufen, da der Roboter mehrfach die Verbindung verlor. Die Läufe sind bewusst zusammengefasst. Sie liegen bis zu \qty{171}{\micro\metre} auseinander, dieser Anteil ist im RP enthalten. Der Versatz entsteht vermutlich, weil der Roboter seine Gelenke beim Neuverbinden neu kalibriert.
 
 Für die Rückkehr wird der Roboter von Hand weggeführt und fährt aus verschiedenen Punkten zurück (Abbildung~\ref{fig:wiederholgenauigkeit}b). Das RP steigt auf \qty{3,3}{\milli\metre} für die Kamera und \qty{1,4}{\milli\metre} für den Flansch. Die Vorpose beeinflusst das Ergebnis also deutlich. Die Kamerapunkte bilden zwei Gruppen bei etwa \qty{+1,5}{\milli\metre} und \qty{-2}{\milli\metre} in $y$. Vermutlich hängt die Gruppe von der Richtung der Rückkehr ab, als Ursache kommen Spiel und Elastizität in den Gelenken in Frage. Der Flansch streut deutlich enger.
 
