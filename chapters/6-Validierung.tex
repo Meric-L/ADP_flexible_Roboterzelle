@@ -364,17 +364,17 @@ Wie lange haben wir für die Umnsetzuing gebraucht + Zeitplan
 Anforderung A3 fordert eine Positioniergenauigkeit von \qty{\pm 3}{\milli\metre}. Wir werten sie so aus, dass \qty{95}{\percent} der Ablagen innerhalb eines Kreises mit \qty{3}{\milli\metre} Radius um den Sollpunkt liegen müssen. Geprüft wird das im Anwendungsfall, der Ablage eines Würfels auf einer Zielscheibe. Dieser Versuch zeigt, ob das Ziel erreicht wird. Er zeigt aber nicht, woher eine Abweichung kommt. Deshalb untersuchen wir zusätzlich die gesamte Messkette Glied für Glied.
 
 Die Genauigkeit setzt sich aus zwei Teilen zusammen. Die Präzision beschreibt, wie stark wiederholte Messungen streuen. Die Richtigkeit beschreibt, wie weit ihr Mittelwert vom Sollwert entfernt ist~\cite{ISO5725-1}. Beim Roboter entspricht das der Wiederholgenauigkeit und der Positioniergenauigkeit nach ISO~9283~\cite{ISO9283}. Die eigenen Versuche lehnen sich an diese Normen an, folgen aber nicht ihrem genormten Ablauf.
-Die Unsicherheiten bestimmen wir nach dem Leitfaden GUM~\cite{JCGM100}. Eine Unsicherheit vom Typ~A stammt aus eigenen Messreihen und wird als Standardabweichung angegeben. Eine Unsicherheit vom Typ~B stammt aus anderen Quellen, etwa aus einem Datenblatt. Ist dort nur eine Grenze $\pm a$ angegeben, setzen wir eine Rechteckverteilung mit $u = a/\sqrt{3}$ an.
+Die Unsicherheit der Einzelwerte ordnen wir nach dem Leitfaden GUM ein~\cite{JCGM100}. Eine Unsicherheit vom Typ~A stammt aus eigenen Messreihen und wird als Standardabweichung angegeben. Eine Unsicherheit vom Typ~B stammt aus anderen Quellen, etwa aus einem Datenblatt. Ist dort nur eine Grenze $\pm a$ angegeben, setzen wir eine Rechteckverteilung mit $u = a/\sqrt{3}$ an.
 
 Die Untersuchung folgt vier Schritten:
 \begin{enumerate}
     \item \textbf{Messrauschen:} Das Positionsrauschen beider Kameras wird an einer ruhenden Szene bestimmt. Es ist die untere Grenze dessen, was alle weiteren Messungen auflösen können.
     \item \textbf{Glieder der Kette:} Jedes Glied wird einzeln untersucht, getrennt nach zufälligem und systematischem Anteil.
     \item \textbf{Gesamtkette:} Im Anwendungsfall wird die Abweichung der Ablage vom Ziel gemessen.
-    \item \textbf{Abgleich:} Aus den Einzelbeiträgen wird eine Vorhersage für die Ablage berechnet und mit der gemessenen Abweichung verglichen.
+    \item \textbf{Ursachen:} Der gemessene Ablagefehler wird am Kontrollfoto in Lokalisierung und Ausführung zerlegt und mit den Ergebnissen der einzelnen Glieder erklärt.
 \end{enumerate}
 
-Für den Abgleich pflanzen wir die Einzelbeiträge durch die Kette fort. Kleine Winkelfehler lassen sich dabei linearisieren. Ein Punkt im Abstand $r$ vom Drehpunkt verschiebt sich dann um $\delta p \approx \delta t + \delta\theta \cdot r$. Diese lineare Rechnung liefert die Rangfolge der Fehlerquellen. Der radiale Fehler der Ablage ist jedoch nicht normalverteilt. Seine Verteilung und der \qty{95}{\percent}-Radius werden deshalb zusätzlich mit einer Monte-Carlo-Simulation nach~\cite{JCGM101} bestimmt. Stimmen beide Rechnungen überein, ist die Linearisierung bestätigt.
+Die Einzelergebnisse werden nicht zu einem rechnerischen Fehlerbudget zusammengeführt. Für einige Glieder, etwa das Kinematikmodell des Roboters, liegen keine eigenen Messwerte vor. Ein solches Budget würde daher vor allem Annahmen addieren. Um die Größe eines Beitrags an der Ablage abzuschätzen, rechnen wir Winkelfehler über ihren Hebel in eine Verschiebung um. Ein Punkt im Abstand $r$ vom Drehpunkt verschiebt sich um $\delta p \approx \delta\theta \cdot r$.
 
 Die gemessene Abweichung der Ablage zerlegen wir in drei Ebenen. Die erste ist die Wiederholbarkeit je Pose, also die Streuung bei mehrfacher Ablage in derselben Tischlage. Die zweite ist ein Fehler, der je Tischlage fest ist, sich aber von Lage zu Lage ändert. Die dritte ist ein konstanter Versatz, der in allen Lagen gleich ist. Die erste Ebene beschreibt die Präzision, die beiden anderen die Richtigkeit.
 
@@ -479,14 +479,13 @@ Tag~585 weicht davon ab. In einzelnen Bildern ist seine Normale um \qtyrange{1,3
     \label{fig:tagpose_hand}
 \end{figure}
 
-% TODO Abschließender Satz: welche Werte als Typ-A-Eingang ins Budget in Abschnitt subsec:Fehlerfortpflanzung gehen.
 
 \subsection{Kalibrierung, Katalog und Greifen}
 \label{subsec:Intrinsik}
 \label{subsec:HandAuge}
 \label{subsec:Katalog_Greifen}
 
-Diese Glieder gehen als systematische Größen in die Kette ein. Die Kalibrierungen sind in Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation} untersucht, Katalog und Greifen wurden nachgemessen. Hier wird nur zusammengefasst, wie sie auf die Ablage wirken und welcher Wert ins Budget eingeht.
+Diese Glieder gehen als systematische Größen in die Kette ein. Die Kalibrierungen sind in Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation} untersucht, Katalog und Greifen wurden nachgemessen. Hier wird nur zusammengefasst, wie sie auf die Ablage wirken.
 
 % TODO Eine Tabelle der Eingangsgrößen (Größe, Wert, Typ A/B, Herkunft) statt Einzelwerten im Text.
 
@@ -494,12 +493,12 @@ Diese Glieder gehen als systematische Größen in die Kette ein. Die Kalibrierun
 Die intrinsische Kalibrierung legt fest, wie die Kamera einen Punkt im Raum auf das Bild abbildet. Ein Fehler darin wirkt vor allem als Maßstabsfehler und ist systematisch. Er zeigt sich daher nicht im Rauschen. Zur Prüfung werden Strecken mit bekannter Länge gemessen und mit dem Sollwert verglichen.
 
 % Versuche und Ergebnisse stehen in Abschnitt sec:Kalibrierbarkeit_Verifikation (subsec:Intrinsik_Decke, subsec:Intrinsik_Hand).
-% TODO Hier nur die Werte als Eingang ins Budget übernehmen und verweisen.
+% TODO Hier nur die Werte zusammenfassen und verweisen.
 
 \paragraph{Hand-Auge-Kalibrierung.}
 Die Hand-Auge-Kalibrierung $\mathbf{X}$ verbindet die Handkamera mit dem Flansch des Roboters. Ein Fehler in ihrer Drehung wirkt über den Abstand zwischen Kamera und Tag als Verschiebung. Er hängt daher von der Stellung des Roboters ab. Die verbleibende Abweichung der aktiven Kalibrierung ist in Abschnitt~\ref{subsec:Extrinsik_Hand} bestimmt.
 
-% TODO Hier nur die Werte als Eingang ins Budget übernehmen und verweisen.
+% TODO Hier nur die Werte zusammenfassen und verweisen.
 
 \paragraph{Katalog, Greifen und Prüfmessung.}
 Neben der gemessenen Lage des Tags gehen weitere Größen direkt in das Ergebnis des Ablageversuchs ein: die Lage des Tags am Modul, der Ablagepunkt aus dem Katalog, die Lage des Würfels im Greifer und das Absetzen. Hinzu kommt die Unsicherheit des Kontrollfotos selbst. Diese Größen werden aus Nachmessungen und aus dem Anwendungsfall abgeschätzt.
@@ -603,19 +602,16 @@ Abbildung~\ref{fig:ablage} und Tabelle~\ref{tab:ablage} zeigen das Ergebnis.\foo
 
 \begin{table}[htbp]
     \centering
-    \caption{Ablagefehler je Pose und Layer: Richtigkeit (Mittelwert mit halber Breite des 95-\%-Konfidenzintervalls), Präzision (Standardabweichung) und Genauigkeit (RMS zum Soll) in Anlehnung an ISO~5725-1}
+    \caption{Ablagefehler je Pose und Layer: Richtigkeit (Mittelwert mit halber Breite des 95-\%-Konfidenzintervalls), Präzision (Standardabweichung) und Genauigkeit (RMS zum Soll) in Anlehnung an ISO~5725-1. $R_{95}$ empirisch aus allen Ablagen; Modell: je Pose eine Normalverteilung mit gemessenem Versatz und gemessener Streuung, daraus simuliert}
     \label{tab:ablage}
     % Erzeugt im Auswerte-Repo: Reihe11/plot_ablage.py -> Reihe11/tabellen/ablage.tex
     \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/ablage.tex}}
 \end{table}
 
-\subsection{Fehlerfortpflanzung und Abgleich}
+\subsection{Ursachen des Ablagefehlers}
 \label{subsec:Fehlerfortpflanzung}
 
-Die Ergebnisse der einzelnen Glieder werden in einem Unsicherheitsbudget zusammengefasst und über die Ketten aus Gleichung~\eqref{eq:bv-kette} und~\eqref{eq:vs-kette} bis zur Ablage fortgepflanzt. Die Vorhersage wird für jede Ebene mit der Messung im Anwendungsfall verglichen. Bleibt ein Anteil unerklärt, weist er auf eine Fehlerquelle hin, die in den Einzelversuchen nicht erfasst wurde.
-
-% TODO Budgettabelle (8 bis 10 Zeilen: Größe, Typ, u, Beitrag), vollständige Tabelle im Anhang.
-% TODO Abbildungen: Budget-Balken je Layer; Verteilung radialer Fehler (Monte Carlo) mit gemessenen Radien und 3-mm-Linie; Vorhersage gegen Messung je Pose.
+Der Ablagefehler wird hier nicht aus den Einzelbeiträgen vorhergesagt, sondern direkt zerlegt. Die Anteile werden anschließend mit den Ergebnissen der einzelnen Glieder erklärt.
 
 \paragraph{Zerlegung am Kontrollfoto.}
 Das Kontrollfoto zeigt nicht nur, wo der Würfel liegt. Es zeigt auch, wo die Kamera über der Zielscheibe stand. Der Roboter meldet zugleich, wie weit die Kamera neben ihrer geplanten Stellung stand. Daraus lässt sich der Ablagefehler $\mathbf{e}$ bei Layer~2 in zwei Teile zerlegen. Der Anteil $\mathbf{L}$ entsteht vor der Fahrt, bei der Lokalisierung des Tischs einschließlich Hand-Auge-Kalibrierung und Kinematik. Der Rest $\mathbf{A} = \mathbf{e} - \mathbf{L}$ entsteht bei der Ausführung, also beim Absetzen des Würfels. Die Gelenkwinkel beim Absetzen wurden in Reihe~11 nicht gespeichert. $\mathbf{A}$ ist deshalb ein Rest und nicht direkt gemessen. Abbildung~\ref{fig:zerlegung} zeigt die Zerlegung je Pose.
