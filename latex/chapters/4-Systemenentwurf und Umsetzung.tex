@@ -160,8 +160,7 @@ Das M12-Objektiv hat keine Blende. Einstellbar ist nur der Fokus, indem das Obje
 %REVIEW MERIC: Das stimmt nicht wir nutzen die volle Auflösung von 1080p die 640x480 sind ein alter Stand und ein Fehler. Tiefenbild ist sehr ungenau. Konzept entscheidung ist, die Tiefe aus dem modulkatalog zu nehmen
 Die Handkamera misst einzelne Tags aus etwa \SIrange{14}{35}{\centi\metre} Entfernung (Abschnitt~\ref{sec:servoing}). Ein Tag füllt dort einen großen Teil des Bildes, sodass eine geringe Auflösung genügt. Eingesetzt wird eine Intel RealSense, von der nur das Farbbild mit \numproduct{640 x 480} Pixeln genutzt wird. \Add{[OFFEN: Modell der RealSense; Grund der Wahl, z.\,B. bereits vorhanden (A2); warum das Tiefenbild nicht genutzt wird]}
 
-%REVIEW MERIC: Der Grund ist nur die kurze Entfernung nicht die mehrere Richtungen. 
-Die Kamera sitzt über einen Halter am Werkzeugflansch des Roboters. Gegenüber einer zweiten fest montierten Kamera hat diese Anordnung den Vorteil, dass die Kamera jedes Modul aus kurzer Entfernung und aus mehreren Richtungen sehen kann. 
+Die Kamera sitzt über einen Halter am Werkzeugflansch des Roboters. Gegenüber einer zweiten fest montierten Kamera hat diese Anordnung den Vorteil, dass die Kamera jedes Modul aus kurzer Entfernung sehen kann. 
 Als Halter dient die 3D-druckbare Kamerahalterung von Franka Robotics für die D435, die auch kompatible mit der D415 ist. \cite{Franka2026Kamerahalter, RealSense2026Datenblatt}. Aus CAD-Modell und Datenblatt folgt eine Soll-Lage der Kamera am Flansch. Die genaue Lage wird einmal kalibriert (Abschnitt~\ref{subsec:bv-kalibrierung}), die Soll-Lage dient zur Prüfung dieser Kalibrierung (Abschnitt~\ref{subsec:Extrinsik_Hand}). Die Kalibrierung bleibt nur gültig, solange der Halter steif ist und nicht kriecht. \Add{[OFFEN: Werkstoff des gedruckten Halters, Foto]}
 
 %REVIEW Meric: Kurzz als neben Satz, würde hier net so tief ins Kriechverhalten gehen. Müsste PLA sein
@@ -513,13 +512,8 @@ Ist der Tag zentriert, fährt die Kamera entlang der Sichtlinie näher heran. Je
 \end{equation}
 Mit $\varphi = \SI{21}{\degree}$, $k = \num{0,75}$ und $t = \SI{80}{\milli\metre}$ liegt der Nahabstand bei etwa \SI{14}{\centi\metre}. Vorrang haben ein Mindestabstand von \SI{12}{\centi\metre} und ein Abstand von \SI{5}{\centi\metre} zwischen Werkzeugspitze und Tag-Ebene.
 
-Aus der Nahposition wird der Tag zusätzlich aus Ansichten gemessen, die um etwa \SI{12}{\degree} um seine Achsen gekippt sind. Ist eine Ansicht nicht erreichbar, kommen Ersatzansichten mit bis zu \SI{24}{\degree} hinzu. Ein fester Messfehler einer einzelnen Blickrichtung mittelt sich so teilweise heraus, und die Drehung des Tags wird erst durch übereinstimmende Ansichten belastbar. Die Messungen werden wie folgt vereint:
-\begin{itemize}
-    \item \textbf{Lage und Orientierung.} Die Lage ist das Mittel aller Ansichten, die Orientierung das Mittel der eindeutigen Ansichten.
-    \item \textbf{Ausreißer.} Ab drei Messungen wird höchstens eine verworfen. Sie muss mehr als \SI{3}{\milli\metre} bzw. \SI{1}{\degree} vom Mittel der übrigen abweichen, und die übrigen müssen untereinander auf \SI{1,5}{\milli\metre} bzw. \SI{0,5}{\degree} übereinstimmen.
-    \item \textbf{Mindestzahl.} Eine Modulpose wird nur aus mindestens drei Messungen gebildet.
-    \item \textbf{Drehung.} Die Drehung des Moduls wird nur übernommen, wenn mindestens zwei eindeutige Ansichten auf \SI{0,5}{\degree} übereinstimmen. Andernfalls bleibt die Drehung aus Layer~1 erhalten, und der Vorschlag weist darauf hin.
-\end{itemize}
+Aus der Nahposition wird der Tag aus genau einer Ansicht gemessen. Lage und Drehung des Moduls folgen aus dieser Messung, gemittelt über mehrere frische Bilder (Abschnitt~\ref{subsec:bv-pose}). Eine Ansicht hält die Messfahrt kurz. Ein fester Messfehler dieser Blickrichtung mittelt sich dabei allerdings nicht heraus. Er geht vollständig in die gemessene Lage ein.
+% TODO Meric: Prüfen, wie eine mehrdeutige Orientierung (IPPE) bei nur einer Ansicht behandelt wird (Rückfall auf die Drehung aus Layer 1?).
 Algorithmus~\ref{alg:vs-tag} fasst die Messung eines Tags zusammen.
 
 \begin{algorithm}[htbp]
@@ -540,11 +534,8 @@ Algorithmus~\ref{alg:vs-tag} fasst die Messung eines Tags zusammen.
                 \State Schritt auf Erreichbarkeit und Kollision prüfen und fahren
             \EndIf
         \Until{zentriert oder Höchstzahl an Schritten erreicht}
-        \State auf $d_{\mathrm{nah}}$ nach Gl.~\eqref{eq:vs-nahabstand} heranfahren und messen
-        \ForAll{gekippten Ansichten}
-            \If{erreichbar und kollisionsfrei} \State anfahren und messen \EndIf
-        \EndFor
-        \State Messungen vereinen, Ausreißer verwerfen, Mindestzahl und Drehung prüfen
+        \State auf $d_{\mathrm{nah}}$ nach Gl.~\eqref{eq:vs-nahabstand} heranfahren
+        \State Stillstand abwarten, Tag aus dieser Ansicht messen
     \end{algorithmic}
 \end{algorithm}
 
