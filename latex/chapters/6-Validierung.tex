@@ -378,7 +378,7 @@ Für den Abgleich pflanzen wir die Einzelbeiträge durch die Kette fort. Kleine 
 
 Die gemessene Abweichung der Ablage zerlegen wir in drei Ebenen. Die erste ist die Wiederholbarkeit je Pose, also die Streuung bei mehrfacher Ablage in derselben Tischlage. Die zweite ist ein Fehler, der je Tischlage fest ist, sich aber von Lage zu Lage ändert. Die dritte ist ein konstanter Versatz, der in allen Lagen gleich ist. Die erste Ebene beschreibt die Präzision, die beiden anderen die Richtigkeit.
 
-Eine unabhängige Referenz mit höherer Genauigkeit stand nicht zur Verfügung. Die absolute Lage der Module wurde mit einem Laser-Entfernungsmesser Bosch GLM 40-31 erfasst. Der Hersteller gibt eine typische Messgenauigkeit von \qty{\pm 1,5}{\milli\metre} an, zuzüglich einsatzabhängiger Abweichungen~\cite{Bosch2026GLM4031}. Wir setzen daher eine Grenze von \qty{\pm 2}{\milli\metre} an und werten sie als Typ-B-Unsicherheit mit Rechteckverteilung. Diese Messung dient nur zur Plausibilitätsprüfung.
+Eine unabhängige Referenz mit höherer Genauigkeit stand nicht zur Verfügung. Die absolute Lage der Module wurde mit einem Laser-Entfernungsmesser Bosch GLM 40-31 erfasst. Der Hersteller gibt eine typische Messgenauigkeit von \qty{\pm 1,5}{\milli\metre} an, zuzüglich einsatzabhängiger Abweichungen~\cite{Bosch2026GLM4031}. Diese Messung dient nur zur Plausibilitätsprüfung.
 Die Ablage selbst wird relativ gemessen, mit einem Kontrollfoto der Handkamera, das Zielscheibe und Würfel zugleich zeigt.
 
 \subsection{Auswertekette}
@@ -420,15 +420,9 @@ Tabelle~\ref{tab:auswertekette} ordnet jedem Glied der Kette den Versuch zu, mit
 
 % Daten/Skripte: Auswerte-Repo Rauschen/ (DATENQUELLEN.md).
 
-Das Messrauschen beschreibt die Streuung wiederholter Messungen an einer unveränderten Szene. Es ist der zufällige Anteil des Messfehlers und begrenzt die Präzision jeder Einzelmessung. Zur Bestimmung wird eine ruhende Szene mehrfach aufgenommen und jede Aufnahme einzeln ausgewertet. Kennwert ist die Standardabweichung der berechneten Tagposition über alle Aufnahmen. Die Auswertung nutzt dieselbe Tagerkennung und Posenberechnung wie das System im Betrieb.
+Das Messrauschen ist die Streuung wiederholter Messungen an einer unveränderten Szene und begrenzt die Präzision jeder Einzelmessung. Die Deckenkamera nahm 25 Bilder in voller Auflösung auf. Im Bildfeld lagen zwei ModulTags mit \qty{80}{\milli\metre} und vier WorldTags mit \qty{200}{\milli\metre} Kantenlänge. Jedes Bild wird wie im Betrieb mit pixelgenauen Ecken ausgewertet (Tabelle~\ref{tab:konfiguration_kameras}). Die Werte gelten für ein Einzelbild; im Betrieb wird über drei Bilder gemittelt.
 
-Die Position eines Tags wird nicht in allen Richtungen gleich genau bestimmt. Quer zur Blickrichtung ergibt sie sich unmittelbar aus der Lage des Tags im Bild. Der Abstand zur Kamera folgt dagegen aus der abgebildeten Größe des Tags. Er reagiert daher empfindlich auf Abweichungen der erkannten Ecken. Die Streuung wird deshalb in zwei Anteile zerlegt: entlang der Blickrichtung, also der Verbindungslinie zwischen Kamera und Tag, und quer dazu.
-
-Im Versuch nahm die Deckenkamera bei unveränderter Szene 25 Bilder in voller Auflösung auf, im Abstand von je fünf Sekunden. Im Bildfeld lagen zwei ModulTags mit \qty{80}{\milli\metre} und vier WorldTags mit \qty{200}{\milli\metre} Kantenlänge. Jedes Bild wird so ausgewertet wie im Betrieb, mit pixelgenauen Ecken (Tabelle~\ref{tab:konfiguration_kameras}). Die Deckenkamera bestimmt zuerst ihre eigene Lage aus den WorldTags und danach die Lage der Module. Im Betrieb wird zusätzlich über drei Bilder gemittelt; die folgenden Werte gelten für ein Einzelbild.
-
-Abbildung~\ref{fig:kamerapose_decke} vergleicht zwei Wege, die Kamerapose zu bestimmen. Im ersten Fall wird sie gemeinsam aus allen vier WorldTags berechnet, im zweiten aus jeweils einem WorldTag. Die gemeinsame Lösung streut deutlich weniger. Ihre Standardabweichung beträgt in $x$/$y$/$z$ \qty{2,5}{}/\qty{1,9}{}/\qty{0,7}{\milli\metre} und in der Verkippung \qty{0,04}{\degree}. Die Lösungen aus einem einzelnen Tag streuen um \qtyrange{12}{56}{\milli\metre} und \qtyrange{0,6}{1,0}{\degree}. Das System nutzt deshalb die gemeinsame Lösung.
-
-Die Position der Kamera streut in $x$ und $y$ stärker als in $z$. Ursache ist eine Kopplung zwischen seitlicher Verschiebung und Verkippung der Kamera. Beide sind vollständig korreliert (Korrelationskoeffizient \num{1,00}). Eine Verkippung um \qty{0,04}{\degree} verschiebt die Kamera bei \qty{2,5}{\metre} Abstand um etwa \qty{2}{\milli\metre}. Das Bild der WorldTags am Boden bleibt dabei nahezu gleich. Ohne diese Kopplung bleibt eine Streuung von \qty{0,3}{\milli\metre}. Der Abstand $z$ ist dagegen über die große Grundfläche der vier Tags gut bestimmt. Auf Punkte am Boden wirkt die gekoppelte Bewegung kaum. Die Module streuen deshalb weniger als die Kamera selbst.
+Die Kamerapose, bestimmt aus allen vier WorldTags gemeinsam, streut in $x$/$y$/$z$ um \qty{2,5}{}/\qty{1,9}{}/\qty{0,7}{\milli\metre} und in der Verkippung um \qty{0,04}{\degree}. Aus einem einzelnen WorldTag streut sie um \qtyrange{12}{56}{\milli\metre} und \qtyrange{0,6}{1,0}{\degree}. Das System nutzt deshalb die gemeinsame Lösung (Abbildung~\ref{fig:kamerapose_decke}). Das Rauschen in $x$ und $y$ geht auf eine Kopplung mit der Verkippung zurück und wirkt auf Punkte am Boden kaum.
 
 \begin{figure}[htbp]
     \centering
@@ -437,9 +431,7 @@ Die Position der Kamera streut in $x$ und $y$ stärker als in $z$. Ursache ist e
     \label{fig:kamerapose_decke}
 \end{figure}
 
-Für die Position der Module werden ebenfalls zwei Verfahren verglichen (Abbildung~\ref{fig:modulposition_decke}). Das erste bestimmt die volle 3D-Lage des Tags, den Abstand also aus der Taggröße. Das zweite schneidet den Sehstrahl zum Tag mit der bekannten Höhe aus dem Modulkatalog. Dieses Verfahren nutzt das System im Betrieb. Die volle 3D-Lage rauscht vor allem in der Höhe, mit \qtyrange{5}{8}{\milli\metre}. In $x$ und $y$ streut sie um \qtyrange{1,3}{2,0}{\milli\metre}. Mit der Höhe aus dem Katalog entfällt das Rauschen der Höhe. Die Streuung in $x$ und $y$ sinkt auf \qtyrange{0,9}{1,2}{\milli\metre}. Das Verfahren liefert damit eine stabile Höhe. Zudem umgeht es die systematische Abweichung der Höhe aus Tabelle~\ref{tab:systematik_decke}.
-
-Der Gierwinkel der Module streut je Bild um \qty{0,7}{\degree} (Tag~1) und \qty{1,3}{\degree} (Tag~3). Gemittelt über drei Bilder wie im Betrieb sind es \qtyrange{0,4}{0,8}{\degree}. Der Ablagepunkt liegt etwa \qty{0,33}{\metre} vom Tag entfernt. Über diesen Hebel verschiebt der Gierwinkel eines Einzelbilds den Ablagepunkt um \qtyrange{4}{7}{\milli\metre}. Das ist der größte Rauschbeitrag von Layer~1. Er passt zur Streuung der Scans im Anwendungsfall (Abschnitt~\ref{subsec:Anwendungsfall}).
+Die Position der Module streut mit dem im Betrieb genutzten Schnitt des Sehstrahls mit der Kataloghöhe nur um \qtyrange{0,9}{1,2}{\milli\metre} in $x$ und $y$. Die volle 3D-Lage rauscht stärker, in $x$ und $y$ um \qtyrange{1,3}{2,0}{\milli\metre} und in der Höhe um \qtyrange{5}{8}{\milli\metre} (Abbildung~\ref{fig:modulposition_decke}). Größter Rauschbeitrag ist der Gierwinkel mit \qty{0,7}{\degree} (Tag~1) und \qty{1,3}{\degree} (Tag~3). Über den Hebel von \qty{0,33}{\metre} verschiebt er den Ablagepunkt je Einzelbild um \qtyrange{4}{7}{\milli\metre}.
 
 \begin{figure}[htbp]
     \centering
@@ -448,8 +440,7 @@ Der Gierwinkel der Module streut je Bild um \qty{0,7}{\degree} (Tag~1) und \qty{
     \label{fig:modulposition_decke}
 \end{figure}
 
-
-Neben dem Rauschen zeigt der Versuch zwei systematische Befunde (Tabelle~\ref{tab:systematik_decke}). Erstens beträgt der Reprojektionsfehler der gemeinsamen Lösung im Mittel \qty{3,3}{px}, je einzelnem WorldTag nur \qtyrange{0,3}{1,0}{px}. Karte der WorldTags und Kalibrierung der Kamera passen also nicht vollständig zusammen. Die WorldTags wurden mit dem Lasermessgerät auf \qty{\pm 2}{\milli\metre} eingemessen, und auch die Kalibrierung hat einen Restfehler. Dieser Befund betrifft die Richtigkeit, nicht das Rauschen. Zweitens liegt die Höhe der ModulTags aus der vollen 3D-Lage etwa \qty{40}{\milli\metre} unter dem Katalogwert, obwohl die Tags an ihrer Katalogposition lagen. Deshalb übernimmt das System die Höhe aus dem Katalog.
+Systematisch fallen zwei Befunde auf (Tabelle~\ref{tab:systematik_decke}): Der Reprojektionsfehler der gemeinsamen Lösung beträgt \qty{3,3}{px}, je WorldTag nur \qtyrange{0,3}{1,0}{px}. Und die Höhe der ModulTags aus der vollen 3D-Lage liegt etwa \qty{40}{\milli\metre} unter dem Katalogwert, weshalb das System die Kataloghöhe übernimmt. Beides betrifft die Richtigkeit, nicht das Rauschen.
 
 \begin{table}[htbp]
     \centering
