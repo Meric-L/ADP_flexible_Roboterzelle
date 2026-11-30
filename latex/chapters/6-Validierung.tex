@@ -420,7 +420,7 @@ Tabelle~\ref{tab:auswertekette} ordnet jedem Glied der Kette den Versuch zu, mit
 
 % Daten/Skripte: Auswerte-Repo Rauschen/ (DATENQUELLEN.md).
 
-Das Messrauschen ist die Streuung wiederholter Messungen an einer unveränderten Szene und begrenzt die Präzision jeder Einzelmessung. Die Deckenkamera nahm 25 Bilder in voller Auflösung auf. Im Bildfeld lagen zwei ModulTags mit \qty{80}{\milli\metre} und vier WorldTags mit \qty{200}{\milli\metre} Kantenlänge. Jedes Bild wird wie im Betrieb mit pixelgenauen Ecken ausgewertet (Tabelle~\ref{tab:konfiguration_kameras}). Die Werte gelten für ein Einzelbild; im Betrieb wird über drei Bilder gemittelt.
+Das Messrauschen ist die Streuung wiederholter Messungen an einer unveränderten Szene und begrenzt die Präzision jeder Einzelmessung. Die Deckenkamera nahm 25 Bilder in voller Auflösung auf. Im Bildfeld lagen zwei ModulTags mit \qty{80}{\milli\metre} und vier WorldTags mit \qty{200}{\milli\metre} Kantenlänge. Jedes Bild wird wie im Betrieb mit pixelgenauen Ecken ausgewertet (Tabelle~\ref{tab:konfiguration_kameras}). Die Werte gelten für ein Einzelbild, im Betrieb wird über drei Bilder gemittelt.
 
 Die Kamerapose, bestimmt aus allen vier WorldTags gemeinsam, streut in $x$/$y$/$z$ um \qty{2,5}{}/\qty{1,9}{}/\qty{0,7}{\milli\metre} und in der Verkippung um \qty{0,04}{\degree}. Aus einem einzelnen WorldTag streut sie um \qtyrange{12}{56}{\milli\metre} und \qtyrange{0,6}{1,0}{\degree}. Das System nutzt deshalb die gemeinsame Lösung (Abbildung~\ref{fig:kamerapose_decke}). Das Rauschen in $x$ und $y$ geht auf eine Kopplung mit der Verkippung zurück und wirkt auf Punkte am Boden kaum.
 
@@ -431,7 +431,8 @@ Die Kamerapose, bestimmt aus allen vier WorldTags gemeinsam, streut in $x$/$y$/$
     \label{fig:kamerapose_decke}
 \end{figure}
 
-Die Position der Module streut mit dem im Betrieb genutzten Schnitt des Sehstrahls mit der Kataloghöhe nur um \qtyrange{0,9}{1,2}{\milli\metre} in $x$ und $y$. Die volle 3D-Lage rauscht stärker, in $x$ und $y$ um \qtyrange{1,3}{2,0}{\milli\metre} und in der Höhe um \qtyrange{5}{8}{\milli\metre} (Abbildung~\ref{fig:modulposition_decke}). Größter Rauschbeitrag ist der Gierwinkel mit \qty{0,7}{\degree} (Tag~1) und \qty{1,3}{\degree} (Tag~3). Über den Hebel von \qty{0,33}{\metre} verschiebt er den Ablagepunkt je Einzelbild um \qtyrange{4}{7}{\milli\metre}.
+Die Position der Module streut mit dem im Betrieb genutzten Schnitt des Sehstrahls mit der Kataloghöhe nur um \qtyrange{0,9}{1,2}{\milli\metre} in $x$ und $y$. Die volle 3D-Lage rauscht stärker, in $x$ und $y$ um \qtyrange{1,3}{2,0}{\milli\metre} und in der Höhe um \qtyrange{5}{8}{\milli\metre} (Abbildung~\ref{fig:modulposition_decke}). Größter Rauschbeitrag ist der Gierwinkel mit \qty{0,7}{\degree} (Tag~1) und \qty{1,3}{\degree} (Tag~3). 
+%FÜr später nicht hier: Über den Hebel von \qty{0,33}{\metre} verschiebt er den Ablagepunkt je Einzelbild um \qtyrange{4}{7}{\milli\metre}.
 
 \begin{figure}[htbp]
     \centering
@@ -470,7 +471,7 @@ Das Messrauschen der Handkamera wird auf dieselbe Weise bestimmt. Der Roboter st
 
 Abbildung~\ref{fig:tagpose_hand} zeigt das Ergebnis. Der ModulTag streut aus \qty{0,35}{\metre} Abstand um \qty{11}{\micro\metre} quer und \qty{38}{\micro\metre} entlang der Blickrichtung. Für die Ablage ist das vernachlässigbar. Die WorldTags streuen quer um \qtyrange{0,01}{0,3}{\milli\metre} und entlang der Blickrichtung um \qtyrange{0,06}{1,6}{\milli\metre}. Das ist deutlich weniger als bei der Deckenkamera am selben Tag. Die Handkamera ist näher am Tag und bestimmt die Ecken subpixelgenau. Für die Ablage werden die WorldTags bei Layer~2 nicht benötigt, da sich die Lage der Basis herauskürzt (Abschnitt~\ref{subsec:Auswertekette}).
 
-Tag~585 weicht davon ab. In einzelnen Bildern ist seine Normale um \qtyrange{1,3}{2,5}{\degree} gekippt. Vermutlich liegt die Mehrdeutigkeit von IPPE aus Abschnitt~\ref{subsec:bv-pose} vor. Die Werte sind so dargestellt, wie sie ausgewertet wurden. Die Streuung von Tag~585 beschreibt daher vor allem diese Umklapper.
+Tag~585 weicht davon ab. In einzelnen Bildern ist seine Normale um \qtyrange{1,3}{2,5}{\degree} gekippt. Vermutlich liegt die Mehrdeutigkeit von IPPE aus Abschnitt~\ref{subsec:bv-pose} vor. Die Werte sind so dargestellt, wie sie ausgewertet wurden. Die Streuung von Tag~585 beschreibt daher vor allem diese Mehrdeutigkeit.
 
 \begin{figure}[htbp]
     \centering
