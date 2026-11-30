@@ -1,0 +1,84 @@
+\cleardoublepage
+% Anhang F: Software und Dokumentation. Inhalt nach README.md des Repos kamerasystem
+% (git@gitlab.hefdi.de:tuda/fb16/plcm/intern/ai-in-production/projects/opc-ua-server/kamerasystem.git,
+% main @ 2ec2563, 18.11.2026), ins Deutsche übertragen und gekürzt. Code und Doku mit Claude erstellt,
+% siehe KI-Hilfsmittel-Verzeichnis.
+% Dokumentanzahl (kamerasystem origin/main, doc/project_docs, 30.11.2026): code/ 7, components/ 5, interfaces/ 3 = 15;
+%   außerdem usage/ 3, topics/ 7, adr/ 12, Root 2; work-plans/ bewusst nicht genannt.
+% Stände geprüft am 30.11.2026:
+%   kamerasystem main = 2ec2563 (Merge adp-src-update; der Revert 001aa8b liegt nur auf Branch revert-2ec25630, nicht gemergt)
+%   ADP_flexible_Roboterzelle main = 9c1026f (5 Commits nach a7c122d, 74 Zeilen in src/)
+%   webskillcomposition (hefdi) ADP_Lokalisierung = 785049f (30.11., development.md/features.md auf dev-Stand); lokal 1 Commit voraus (255b594, nicht gepusht)
+% Pfade in Monospace, umbrechbar (xurl)
+\DeclareUrlCommand\pfad{\urlstyle{tt}}
+\chapter{Software und Dokumentation}
+\label{app:Software}
+
+Der Code des Kamerasystems und seine Dokumentation liegen im Repository \pfad{kamerasystem} im GitLab des PLCM (Tabelle~\ref{tab:repos}). Der Stand wurde am 18.11.2026 aus dem Entwicklungsrepository \pfad{ADP_flexible_Roboterzelle} übernommen. Danach kamen dort nur noch kleine Anpassungen hinzu. Die Erweiterungen von Backend und Frontend liegen im Branch \pfad{ADP_Lokalisierung} von \pfad{webskillcomposition}. Die Dokumentation ist englisch verfasst. 15 Dokumente beschreiben die Komponenten, ihre Schnittstellen und den Code, dazu kommen Anleitungen, Themendokumente und Architekturentscheidungen. Einstieg ist die Datei \pfad{README.md}, deren Inhalt dieser Anhang wiedergibt.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Repositories mit dem Stand dieser Arbeit}
+    \label{tab:repos}
+    \small
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.3\textwidth}X>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+        \toprule
+        Repository & Inhalt & Stand \\
+        \midrule
+        \pfad{kamerasystem} & Code (\pfad{src/}) und Dokumentation (\pfad{doc/project_docs/}) des Kamerasystems & \pfad{main} @ \pfad{2ec2563} \\
+        \pfad{ADP_flexible_Roboterzelle} & Entwicklungsrepository mit Werkzeugen, Tests und Kalibrierdaten & \pfad{main} @ \pfad{9c1026f} \\
+        \pfad{webskillcomposition} & Backend und Frontend der Zelle mit den Erweiterungen dieser Arbeit & \pfad{ADP_Lokalisierung} @ \pfad{785049f} \\
+        \pfad{ADP_Lokalisierung_Messdaten-_und_Auswertungsscripte} & Auswertung der Messdaten, Abbildungen und Tabellen aus Kapitel~\ref{ch:Verifikation} & \pfad{main} @ \pfad{43ff5d0} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\noindent\begin{minipage}{\textwidth}
+\paragraph{Einstieg.}\leavevmode\par\smallskip
+{\small
+\begin{tabularx}{\textwidth}{@{}X>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+    \toprule
+    Ziel & Dokument (unter \pfad{doc/project_docs/}) \\
+    \midrule
+    Layer~1 und Layer~2 verstehen & \pfad{layers.md} \\
+    Vision-Pi, Part-10-Programm und webskillcomposition installieren & \pfad{usage/installation.md} \\
+    Ein minimales Beispiel ausführen & \pfad{usage/quickstart.md} \\
+    Ein Gerät oder Programm so einbinden, dass das Backend es findet & \pfad{usage/integration.md} \\
+    Nachvollziehen, warum etwas so gebaut ist & \pfad{adr/README.md} \\
+    \bottomrule
+\end{tabularx}}
+\end{minipage}
+
+\noindent\begin{minipage}{\textwidth}
+\paragraph{Komponenten.}\leavevmode\par\smallskip
+{\small
+\begin{tabularx}{\textwidth}{@{}X>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}@{}}
+    \toprule
+    Komponente & Code & Dokument (unter \pfad{components/}) \\
+    \midrule
+    Vision-Server (Pi, OPC UA, OPC 40100) & \pfad{src/vision_server/} & \pfad{vision-server/README.md} \\
+    Part-10-Programm (\pfad{VisionProgram}) & \pfad{src/ua_program/} & \pfad{part10/README.md} \\
+    Bibliothek zur AprilTag-Lokalisierung & \pfad{src/tagloc/} & \pfad{tagloc/README.md} \\
+    Backend von webskillcomposition & \pfad{backend/} & \pfad{webskill-backend/README.md} \\
+    Frontend von webskillcomposition & \pfad{frontend/} & \pfad{webskill-frontend/README.md} \\
+    \bottomrule
+\end{tabularx}}
+\end{minipage}
+
+\noindent\begin{minipage}{\textwidth}
+\paragraph{Ordner.}\leavevmode\par\smallskip
+{\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}X@{}}
+    \toprule
+    Ordner & Inhalt \\
+    \midrule
+    \pfad{components/} & Je Komponente ein README: Funktionsweise und weiterführende Dokumente \\
+    \pfad{usage/} & Installation, Schnelleinstieg, Einbindung \\
+    \pfad{interfaces/} & OPC-UA-Schnittstellen: Vision-Server (Kurzfassung und vollständige Referenz), Part-10-Programm \\
+    \pfad{topics/} & Themendokumente: Kamerasystem, Einbindung, AprilTag-Lokalisierung, Regeln für Layer~2 \\
+    \pfad{code/} & Referenz je Datei und Funktion \\
+    \pfad{adr/} & Architekturentscheidungen (Architecture Decision Records) \\
+    \pfad{work-plans/} & Verlauf der einzelnen Umsetzungsschritte \\
+    \bottomrule
+\end{tabularx}}
+\end{minipage}
