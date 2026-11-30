@@ -256,6 +256,8 @@ Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbild
 \subsection{Intrinsische Kalibrierung der Deckenkamera}
 \label{subsec:Intrinsik_Decke}
 
+Die Anforderung an die Kalibrierbarkeit des Konzepts, ist eine Kalibrierung von einer person ohne demontage und unter 2 Stunden durchführbar ist. Die einzelnen Kalibrierungen können unabhängig voneinander gemacht werden. wenn beispielsweise ein Welt-Tag verschoben wurde, muss nur dieses erneut eingemssen werden. Damit Giubt es 3 Systeme, die nach veränderung neu kalibriert wrden müssen.  Die absolutpositionen der Worldtags müssen ausgemessen werden, wenn diese verschoben wurden. Die Erste und zweite Layer kamera muss neu Kalibriert werden, wenn diese im Fokus verändert wird, ein neues Objektiov montiert oder eine neue Kamera montiert wird AUßerdem muss die Zweite Layer Kamera Position relativ zum TCP kalibriert werden, wenn dich diese ändert.
+
 % TODO Sven: Linealtest (~/ADP/messdaten/05_linealtest, messung_001 bis 008). Methodik, Umsetzung, Ergebnis.
 %   Offen: welche der 8 Messungen gültig sind, Soll-Abstände des Lineals.
 %   Hinweis: Alle Messungen liefen mit cam_ceiling@2026-10-28T16:54:58; auf main ist inzwischen cam_ceiling@2026-11-17 aktiv.
@@ -337,11 +339,78 @@ Tabelle~\ref{tab:kalibrierung_kennwerte} stellt neben den Reprojektionsfehler je
 
 \section{Kosten}
 \label{sec:Kosten_Verifikation}
-1 P: 750 bis 1000 €
-2 P: 500 bis 749 €
-3 P: 250 bis 499 €
-4 P: < 25
-BOM aufzeigen
+
+Die Kosten der beschafften Materialien belaufen sich auf insgesamt 406,41\,\euro{}
+(siehe Tabelle~\ref{tab:materialliste}). In der Nutzwertanalyse sind die Kosten mit
+unter 250\,\euro{} veranschlagt und mit 4 Punkten bewertet. Diese Annahme ist im
+Nachhinein zu revidieren.
+
+Das Messmaterial (Posten 14 bis 16) schlägt mit 97,68\,\euro{} zu Buche und ist in der
+ursprünglichen Abschätzung zu niedrig angesetzt. Diese Materialien sind jedoch für jedes
+der betrachteten Konzepte erforderlich, um eine absolute Vermessung zu ermöglichen. Sie
+wirken daher als konstanter Offset für alle Konzepte und verschieben deren relative
+Bewertung nicht.
+
+Die Materialien für die AprilTags (Posten 1 und 17) verursachen Kosten von 94,08\,\euro{}. Im
+Projektverlauf zeigt sich, dass die
+Aluminiumplatten zu stark reflektieren und einen zu geringen Kontrast aufweisen, um eine
+zuverlässige Erkennung der Marker zu gewährleisten und auf Papier gedruckte Tags aus einem Kopiershop bessere Ergebnisse erzielen.  Die Kosten für die Aluminium- sowie die Gravierplatten
+sind somit vollständig vermeidbar.
+
+Den größten Kostenblock bildet die Montage des Kragbalkens (Posten 2 bis 11) mit
+201,67\,\euro{}. Ursache ist die aufwendige, zerstörungsfreie Befestigung des Trägers.
+Eine Montage mittels Bohrung in der Decke würde diese Kosten erheblich senken. Die
+gewählte Lösung erlaubt jedoch einen rückstandsfreien Rückbau der Vorrichtung, wie ihn
+die Anforderungen vorsehen. Die verbleibenden 12,98\,\euro{} entfallen auf die
+Verkabelung des Raspberry Pi~5 (Posten 12 und 13).
+
+Nicht in der Aufstellung enthalten sind die Kameras, die den größten Kostenfaktor dieses
+Konzepts darstellen. Da sie bereits vorhanden sind, fließen sie nicht in die
+Kostenbetrachtung ein. Dieser Umstand begründet das gute Abschneiden des Konzepts im
+Kriterium Kosten. Ohne diesen Vorteil fielen für beide Kameras zusätzlich etwa
+560\,\euro{} an, was das Budget deutlich stärker belasten würde.
+
+Zusammenfassend ist eine Bewertung mit 3 Punkten realistisch, da die Umsetzung des
+Gesamtkonzepts die Grenze von 250\,\euro{} überschreitet. Unter Verzicht auf die
+Aluminiumtargets, mit einer festen Deckenmontage sowie unter Nutzung vorhandener Kameras
+und vorhandenen Messwerkzeugs wären Gesamtkosten unter 150\,\euro{} erreichbar.
+
+% Im Preamble:
+% \usepackage{booktabs}
+% \usepackage{tabularx}
+% \usepackage{eurosym}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Materialliste und Kosten des Versuchsaufbaus}
+  \label{tab:materialliste}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}r X c r r@{}}
+    \toprule
+    \textbf{Nr.} & \textbf{Bezeichnung} & \textbf{Menge} & \textbf{Einzelpreis} & \textbf{Gesamt} \\
+    \midrule
+    1  & 5 Aluplatten eloxiert als Kalibriertarget und AprilTags & 1 & 79,09\,\euro & 79,09\,\euro \\
+    2  & Item 6 30x30 Leicht, 800\,mm lang & 1 & 18,00\,\euro & 18,00\,\euro \\
+    3  & Item 6 30x30 Leicht, 1000\,mm lang + M6-Gewind & 1 & 27,49\,\euro & 27,49\,\euro \\
+    4  & Item 6 30x30 Leicht, 2700\,mm lang & 1 & 53,23\,\euro & 53,23\,\euro \\
+    5  & Item 6 30x30-45 Winkelverbinder & 2 & 7,02\,\euro & 14,04\,\euro \\
+    6  & Item 6 30\,mm M6 Winkel Schwer & 1 & 24,55\,\euro & 24,55\,\euro \\
+    7  & Item 6 M6 Befestigungssatz Winkel & 2 & 7,63\,\euro & 15,26\,\euro \\
+    8  & Item Gelenk & 2 & 4,57\,\euro & 9,14\,\euro \\
+    9  & Gummimatte & 2 & 8,99\,\euro & 17,98\,\euro \\
+    10 & Ratschen & 1 & 11,99\,\euro & 11,99\,\euro \\
+    11 & M6 Nutstein + Schrauben 30er & 1 & 9,99\,\euro & 9,99\,\euro \\
+    12 & Ladekabel 5\,m Raspberry Pi 5 & 1 & 8,99\,\euro & 8,99\,\euro \\
+    13 & USB-C-Coupler & 1 & 3,99\,\euro & 3,99\,\euro \\
+    14 & Stahllineal 1\,m & 1 & 16,07\,\euro & 16,07\,\euro \\
+    15 & Lot & 1 & 5,34\,\euro & 5,34\,\euro \\
+    16 & Lasermessgerät Bosch & 1 & 76,27\,\euro & 76,27\,\euro \\
+    17 & Beschichtete Gravierplatten für AprilTags & 1 & 14,99\,\euro & 14,99\,\euro \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textbf{Summe}} & \textbf{406,41\,\euro} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \section{Entwicklungszeit}
 \label{sec:Entwicklungszeit_Verifikation}
