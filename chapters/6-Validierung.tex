@@ -293,7 +293,9 @@ Die Intrinsik der Handkamera misst in der Bildmitte auf etwa \qty{0,1}{\milli\me
 \subsection{Extrinsische Kalibrierung der Handkamera}
 \label{subsec:Extrinsik_Hand}
 
-Die Hand-Auge-Kalibrierung $\mathbf{X}$ verbindet die Kamera mit dem Flansch des Roboters. Zwei Prüfungen ergänzen sich. Der Drehtest prüft den seitlichen Versatz und die Kippung von $\mathbf{X}$. Der Höhentest prüft die Lage entlang der Blickrichtung. Der Drehtest allein reicht nicht aus. Ein Fehler entlang der optischen Achse bleibt beim Drehen um diese Achse unsichtbar.
+Die Hand-Auge-Kalibrierung $\mathbf{X}$ verbindet die Kamera mit dem Flansch des Roboters. In der Literatur wird sie meist über den Restfehler der Kalibriergleichung und den Reprojektionsfehler bewertet~\cite{Enebuse2022Accuracy,Koide2019HandEye}. Beide zeigen nur, wie gut die Kalibrierung zu ihren eigenen Aufnahmen passt. Wir haben deshalb zwei zusätzliche Versuche entworfen, die die Konsistenz an einem fest liegenden Ziel prüfen.
+
+Beide Prüfungen ergänzen sich. Der Drehtest prüft den seitlichen Versatz und die Kippung von $\mathbf{X}$. Der Höhentest prüft die Lage entlang der Blickrichtung. Der Drehtest allein reicht nicht aus. Ein Fehler entlang der optischen Achse bleibt beim Drehen um diese Achse unsichtbar.
 
 Beim Drehtest dreht sich die Kamera über dem Zielblatt um ihre eigene optische Achse. Ist die Kalibrierung richtig, bleibt das Blatt in Roboterkoordinaten an derselben Stelle. Beschreibt die Blattmitte einen Kreis, zeigt das einen seitlichen Fehler. Wandert die Normale des Blatts, zeigt das eine Kippung. Der Test läuft in drei Arbeitsabständen. Wächst der Fehler mit dem Abstand, liegt er in der Drehung von $\mathbf{X}$. Der Test hat eine Grenze: Der Arm führt beim Drehen nach, die Gelenke 1 bis 6 bewegen sich um bis zu \qty{57}{\degree}. Die Kinematik des Roboters geht also mit ein.
 
