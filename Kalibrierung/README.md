@@ -57,10 +57,14 @@ Die Kamera dreht sich um ihre optische Achse. Mit idealem Hand-Auge X bleibt das
 
 - `T_Basis_Flansch` = `client.reachedFlangeInBase`, X = `pi.hand_eye.content.poseFlangeCam`.
 - `T_Kamera_Blatt`: `cv2.solvePnP` (IPPE + LM) auf den **rohen Eckpixeln der Blattmarker 0–3** (`messung.zwischenwerte.marker.*.eckenRohPx`, vorher mit `tagloc.lens` entzerrt), Blattgeometrie aus `use_case_eval.target` (20 mm, Mittelpunkte ±45 mm), wie `use_case_eval.measure`; ohne die dortige Kantenverfeinerung (braucht das Bild).
-- Abweichung der Blattmitte vom Mittel über alle Winkel, in der Ebene senkrecht zur optischen Achse (Kamera-x/y der Referenz in Basis, `client.referenceCameraInBase`). Der **Radius** ist der einer algebraischen Kreisanpassung (Kåsa) an die 12 Punkte; er entspricht dem seitlichen Fehler von X (Versatz plus Kippen · Abstand).
-  **Kippen** = Kreisradius der in dieselbe Ebene projizierten Blattnormale, in Grad (Kegelhalbwinkel).
+- Abweichung der Blattmitte vom Mittel über alle Winkel in **x/y der Roboterbasis** (die Kamera blickt annähernd senkrecht nach unten, Blickrichtung bis 4,9 Grad von −z; Projektionsfehler < 0,4 %).
+  Kennwert ist der **RMS-Abstand** der 12 Punkte vom Mittelpunkt (bei einem reinen seitlichen Fehler von X = Kreisradius). Die frühere Kåsa-Kreisanpassung entfällt in Abbildung und Tabelle (Werte praktisch gleich).
+  **Kippen** = Kreisradius (Kåsa) der Blattnormale in der x/y-Ebene, in Grad (Kegelhalbwinkel).
+- Abbildung: Punkte in Winkelreihenfolge zu einer geschlossenen Bahn verbunden, Raute = 0 Grad. Achsen Δx/Δy in mm (Roboterbasis).
+  Auffälliger Einzelwert Reihe 902 bei 120 Grad (letzter Winkel vor Umkehr der Drehrichtung, Δz −0,69 mm) ist rot markiert, bleibt aber in der Rechnung (`AUSREISSER` in `plot_kalibrierung.py`).
 - Arbeitsabstand = Höhe der Kamera über dem Blatt |n·t| (Mittel der 12 Versuche): 902: 222,7 mm, 900: 347,6 mm, 904: 533,9 mm (Abstand entlang der Achse 223,1 / 347,8 / 535,3 mm). Kamera in 904 nahe z = 0 der Basis, Blatt tiefer.
-- Ergebnis (Radius / Kippen): 222,7 mm: 1,53 mm / 0,49°; 347,6 mm: 0,62 mm / 0,61°; 533,9 mm: 1,30 mm / 0,57°. Kein monotoner Zusammenhang mit dem Abstand.
-- Grenzen: Der Kreis ist nur grob erfüllt (RMS-Rest 0,10 / 0,41 / 0,39 mm); das Rauschen der Blattpose (4 Marker à 20 mm, Pixel-Ecken) geht direkt ein. Die Drehachse ist die der Referenzpose, nicht die wahre Kameraachse.
+- Ergebnis (RMS-Abstand / Kippen): 222,7 mm: 1,46 mm / 0,49°; 347,6 mm: 0,61 mm / 0,61°; 533,9 mm: 1,29 mm / 0,57°. Kein monotoner Zusammenhang mit dem Abstand.
+- Form: Die Bahnen sind gestreckt statt kreisförmig (Hauptachsen-Std 0,83/1,28, 0,38/0,51, 0,48/1,26 mm). Ein reiner Fehler von X ergäbe einen Kreis; die Streckung deutet auf einen Anteil, der von der Gelenkstellung abhängt (Kinematik), nicht geprüft.
+- Grenzen: Das Rauschen der Blattpose (4 Marker à 20 mm, Pixel-Ecken) geht direkt ein. Die Drehachse ist die der Referenzpose, nicht die wahre Kameraachse.
 
 Nicht verwendet: Höhentest `03_messkette/hoehentest` (alte Kalibrierung `cam_flange@2026-09-23`).

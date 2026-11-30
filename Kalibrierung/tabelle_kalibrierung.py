@@ -45,8 +45,8 @@ def main():
     ]
     for r in sorted(d, key=lambda r: d[r]["hoehe"]):
         e = d[r]
-        zeilen.append(["", "", "", f"Drehtest, Abstand {k(e['hoehe'], 0)} mm: Radius Blattmitte / Kippen",
-                       f"{k(e['r'], 1)} mm / {k(e['kipp'], 1)}°"])
+        zeilen.append(["", "", "", f"Drehtest, Abstand {k(e['hoehe'], 0)} mm: RMS-Abstand Blattmitte / Kippen",
+                       f"{k(e['rms_abstand'], 1)} mm / {k(e['kipp'], 1)}°"])
     s = ["\\begin{tabular}{lrrll}", "\\toprule",
          "Kalibrierung & Reprojektionsfehler in px & Aufnahmen & Prüfgröße & Ergebnis \\\\", "\\midrule"]
     for z in zeilen:

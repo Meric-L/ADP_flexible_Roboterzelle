@@ -62,23 +62,33 @@ def kreis(p):
     return c, r, float(np.sqrt(np.mean((np.linalg.norm(p - c, axis=1) - r) ** 2)))
 
 
+# Auffaelliger Einzelwert, nur markiert, nicht aus der Rechnung genommen (Reihe, Winkel in Grad)
+AUSREISSER = {("902", 120.0)}
+
+
 def rechnen_drehtest(dreh):
-    """Je Reihe: Abweichung der Blattmitte vom Mittel in der Ebene senkrecht zur optischen Achse (Kamera-x/y des Referenzzustands,
-    in Roboterbasis), Kreisanpassung, Kippen der Blattnormale (Kreisradius der Normalenprojektion in Grad)."""
+    """Je Reihe: Abweichung der Blattmitte vom Mittel in x/y der Roboterbasis (die Kamera blickt in allen Reihen
+    annähernd senkrecht nach unten, Blickrichtung ~ -z der Basis, Abweichung bis 4,9 Grad), RMS-Abstand der Punkte vom Mittelpunkt
+    (bei einem reinen Hand-Auge-Fehler = Kreisradius), Hauptachsen der Punktwolke, Kippen der Blattnormale
+    (Kreisradius der Normalenprojektion in Grad, Kasa-Anpassung)."""
     out = {}
     for reihe in sorted({r["reihe"] for r in dreh}):
         z = [r for r in dreh if r["reihe"] == reihe]
         g = lambda *n: np.array([[float(r[k]) for k in n] for r in z])
         P = g("blattmitte_x_mm", "blattmitte_y_mm", "blattmitte_z_mm")
         N = g("normale_x", "normale_y", "normale_z")
-        u, v, w = g("ref_ux", "ref_uy", "ref_uz")[0], g("ref_vx", "ref_vy", "ref_vz")[0], g("ref_wx", "ref_wy", "ref_wz")[0]
+        w = g("ref_wx", "ref_wy", "ref_wz")[0]
         d = P - P.mean(0)
-        uv = np.c_[d @ u, d @ v]
-        c, r, rms = kreis(uv)
-        cn, rn, rmsn = kreis(np.c_[N @ u, N @ v])
-        out[reihe] = dict(winkel=g("winkel_deg")[:, 0], uv=uv, axial=d @ w, c=c, r=r, rms_kreis=rms,
-                          streuung=float(np.sqrt(np.mean(np.sum(uv ** 2, axis=1)))),
+        xy = d[:, :2]
+        abst = np.linalg.norm(xy, axis=1)
+        eig = np.sqrt(np.linalg.eigvalsh(np.cov(xy.T)))
+        cn, rn, rmsn = kreis(N[:, :2])
+        winkel = g("winkel_deg")[:, 0]
+        out[reihe] = dict(winkel=winkel, xy=xy, axial=d @ w, rms_abstand=float(np.sqrt(np.mean(abst ** 2))),
+                          achse_klein=float(eig[0]), achse_gross=float(eig[1]),
+                          blick_abw_deg=float(np.degrees(np.arccos(abs(w[2])))),
                           kipp=float(np.degrees(np.arcsin(rn))), kipp_rms=float(np.degrees(rmsn)),
+                          ausreisser=[i for i, a in enumerate(winkel) if (reihe, float(a)) in AUSREISSER],
                           hoehe=float(g("hoehe_mm").mean()), abstand=float(g("abstand_z_mm").mean()), n=len(z))
     return out
 
@@ -115,20 +125,25 @@ def abb_drehtest(dreh):
     d = rechnen_drehtest(dreh)
     reihen = sorted(d, key=lambda r: d[r]["hoehe"])
     fig, axs = figur(0.52, ncols=len(reihen), sharex=True, sharey=True)
-    lim = max(np.abs(d[r]["uv"]).max() for r in reihen) * 1.25
-    t = np.linspace(0, 2 * np.pi, 200)
+    lim = max(np.abs(d[r]["xy"]).max() for r in reihen) * 1.3
     for ax, r in zip(axs, reihen):
         e = d[r]
         ax.axhline(0, color=GRAU, lw=0.5)
         ax.axvline(0, color=GRAU, lw=0.5)
-        ax.plot(e["c"][0] + e["r"] * np.cos(t), e["c"][1] + e["r"] * np.sin(t), color=LAYER_RAND[2], ls="--", lw=1.0, zorder=2)
-        ax.plot(*e["uv"].T, color=LAYER_PASTELL[2], lw=0.8, zorder=2)
-        ax.scatter(*e["uv"].T, s=16, color=LAYER_FARBE[2], edgecolor=LAYER_RAND[2], linewidth=0.5, zorder=3)
-        ax.scatter(*e["uv"][0], s=34, marker="D", color=LAYER_FARBE[2], edgecolor="black", linewidth=0.8, zorder=4)
-        ax.set_title(f"{komma(e['hoehe'], 0)} mm, Radius {komma(e['r'], 1)} mm", fontsize=10)
+        o = np.argsort(e["winkel"])  # Bahn in Winkelreihenfolge, geschlossen
+        bahn = e["xy"][np.r_[o, o[0]]]
+        ax.plot(*bahn.T, color=LAYER_RAND[2], lw=0.8, zorder=2)
+        ax.scatter(*e["xy"].T, s=16, color=LAYER_FARBE[2], edgecolor=LAYER_RAND[2], linewidth=0.5, zorder=3)
+        i0 = int(np.argmin(np.abs(e["winkel"])))
+        ax.scatter(*e["xy"][i0], s=34, marker="D", color=LAYER_FARBE[2], edgecolor="black", linewidth=0.8, zorder=4)
+        for i in e["ausreisser"]:
+            ax.scatter(*e["xy"][i], s=70, facecolor="none", edgecolor=KOMP_RAND["AchseX"], linewidth=1.0, zorder=5)
+            ax.annotate(f"{komma(e['winkel'][i], 0)} Grad", e["xy"][i], xytext=(6, -10), textcoords="offset points",
+                        fontsize=8, color=KOMP_RAND["AchseX"])
+        ax.set_title(f"Abstand {komma(e['hoehe'], 0)} mm", fontsize=10)
         ax.set_aspect("equal")
-        ax.set_xlabel("quer 1 in mm")
-    axs[0].set_ylabel("quer 2 in mm")
+        ax.set_xlabel("Δx in mm")
+    axs[0].set_ylabel("Δy in mm")
     axs[0].set_xlim(-lim, lim)
     axs[0].set_ylim(-lim, lim)
     speichern(fig, OUT, "drehtest")
