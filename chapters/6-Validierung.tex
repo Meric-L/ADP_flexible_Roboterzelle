@@ -106,6 +106,7 @@ Dabei bezeichnet $C_M$ den Michelson-Kontrast, $I_{\max}$ den mittleren Grauwert
 
 \begin{figure}[H]
     \centering
+    % Quelle: Repo ADP_Lokalisierung_Messdaten-_und_Auswertungsscripte, Lichttest/lichttest_auswertung.py (grafik_kompakt) -> helligkeit_kompakt_kontrast.png
     \includegraphics[width=0.9\textwidth]{Bilder/Kapt6/helligkeit_kompakt_kontrast.png}
     \caption{Aufnahmen des Tags durch Decken- und Handkamera bei 100\,\% und 0\,\% Beleuchtung mit dem jeweils gemessenen Michelson-Kontrast}
     \label{fig:Tags_Lichttest}
@@ -379,7 +380,7 @@ Die Einzelergebnisse werden nicht zu einem rechnerischen Fehlerbudget zusammenge
 Die gemessene Abweichung der Ablage zerlegen wir in drei Ebenen. Die erste ist die Wiederholbarkeit je Pose, also die Streuung bei mehrfacher Ablage in derselben Tischlage. Die zweite ist ein Fehler, der je Tischlage fest ist, sich aber von Lage zu Lage ändert. Die dritte ist ein konstanter Versatz, der in allen Lagen gleich ist. Die erste Ebene beschreibt die Präzision, die beiden anderen die Richtigkeit.
 
 Eine unabhängige Referenz mit höherer Genauigkeit stand nicht zur Verfügung. Die absolute Lage der Module wurde mit einem Laser-Entfernungsmesser Bosch GLM 40-31 erfasst. Der Hersteller gibt eine typische Messgenauigkeit von \qty{\pm 1,5}{\milli\metre} an, zuzüglich einsatzabhängiger Abweichungen~\cite{Bosch2026GLM4031}. Diese Messung dient nur zur Plausibilitätsprüfung.
-Die Ablage selbst wird relativ gemessen, mit einem Kontrollfoto der Handkamera, das Zielscheibe und Würfel zugleich zeigt.
+Die Ablage selbst wird relativ gemessen, mit einem Kontrollfoto der Handkamera, das Zielscheibe und Würfel zugleich zeigt. Es liefert die Abweichung des Würfels vom Ziel in beiden Richtungen der Ebene sowie seine Verdrehung.
 
 \subsection{Auswertekette}
 \label{subsec:Auswertekette}
@@ -445,7 +446,7 @@ Die Position der Module streut mit dem im Betrieb genutzten Schnitt des Sehstrah
     \centering
       % Quelle: Rauschen/abbildungen/modulposition_layer1.pdf aus plot_positionsrauschen.py (csv/modulposition_layer1.csv); sigma-Werte Konsole P2, h aus Modulkatalog Rev. 38
     \includegraphics{Bilder/Kapt6/modulposition_layer1.pdf}
-    \caption{Abweichung der Position der ModulTags 1 und 3 vom Mittelwert aus 25 Bildern der Deckenkamera, mit 2$\sigma$-Ellipse. Links volle 3D-Lage aus der Taggröße ($\sigma_x$/$\sigma_y$ \qty{1,5}{}/\qty{1,3}{\milli\metre} für Tag~1, \qty{1,7}{}/\qty{2,0}{\milli\metre} für Tag~3), rechts Schnitt des Sehstrahls mit der Höhe aus dem Katalog ($h = \qty{989}{\milli\metre}$ bzw. \qty{781}{\milli\metre}; \qty{1,2}{}/\qty{0,97}{\milli\metre} bzw. \qty{0,94}{}/\qty{0,85}{\milli\metre}). Standardabweichung des Gierwinkels \qty{0,69}{\degree} (Tag~1) und \qty{1,3}{\degree} (Tag~3).}
+    \caption{Abweichung der Position der ModulTags 1 und 3 vom Mittelwert aus 25 Bildern der Deckenkamera, mit 2$\sigma$-Ellipse. Links volle 3D-Lage aus der Taggröße, rechts Schnitt des Sehstrahls mit der Höhe aus dem Katalog. %Standardabweichung des Gierwinkels \qty{0,69}{\degree} (Tag~1) und \qty{1,3}{\degree} (Tag~3).}
     \label{fig:modulposition_decke}
 \end{figure}
 
@@ -539,12 +540,17 @@ Laut Datenblatt erreicht der FR3 eine Wiederholgenauigkeit von \qty{\pm 0,1}{\mi
 Die eigenen Messungen zeigen die Größenordnung. Dazu beobachtet die Handkamera ein fest liegendes ChArUco-Brett, während der Roboter fährt. Ihre Lage folgt aus der Homographie des Bretts. Parallel wird die vom Roboter gemeldete Flanschpose aufgezeichnet. Kennwert ist die Wiederholgenauigkeit RP in Anlehnung an ISO~9283~\cite{ISO9283}. Abweichend von der Norm wird nur eine Pose statt fünf angefahren, und die Handkamera misst statt eines externen Messsystems am Werkzeugpunkt. Steht der Roboter still, streuen Kamera und Flansch um \qty{9}{\micro\metre} und \qty{7}{\micro\metre} (27 Bilder). Das ist die Auflösungsgrenze der Messung.
 
 Für die Wiederholgenauigkeit fährt der Roboter dieselbe Pose 34-mal aus derselben Vorpose an (Abbildung~\ref{fig:wiederholgenauigkeit}a, Tabelle~\ref{tab:roboter_kennwerte}). Das RP beträgt \qty{250}{\micro\metre} für die Kamera in der Brettebene und \qty{160}{\micro\metre} für den Flansch im Raum. Beides liegt in der Größenordnung des Datenblatts. 
-%Kommentar Meric: Stimmt das dass die Kamera stärker streut wegen des Hebels, oder ist die Messung des Roboters vielleicht ungenauer? Ich verstehe auch nicht welche Drehungen du meinst.
-Die Kamera streut stärker, weil kleine Drehungen über den Hebel zwischen Kamera und Flansch zum Brett als Verschiebung erscheinen. Die Flanschpose stammt aus den Gelenkgebern des Roboters und ist keine unabhängige Messung, die Kamera dagegen schon. Die 34 Zyklen stammen aus vier Läufen, da der Roboter mehrfach die Verbindung verlor. Die Läufe sind bewusst zusammengefasst. Sie liegen bis zu \qty{171}{\micro\metre} auseinander, dieser Anteil ist im RP enthalten. Der Versatz entsteht vermutlich, weil der Roboter seine Gelenke beim Neuverbinden neu kalibriert.
+% QUELLE Lauf-Versatz (171 / 128 µm) und RP ohne Versatz (195 / 104 µm): Repo ADP_Lokalisierung_Messdaten-_und_Auswertungsscripte,
+%   Roboter/tabelle_roboter.py -> Konsole "Lauf-Versatz" und Roboter/tabellen/roboter_laufversatz.csv (Funktion roboter_kern.lauf_versatz,
+%   liest Roboter/csv/roboter_bilder.csv, Serie auto, Spalte lauf). Rohdaten 01_roboter_wiederholgenauigkeit/rohdaten/2026-11-09_160215/03_zyklen_auto.
+%   Bolzenbremse: Franka FR3 Product Manual R02210 1.5, Abschnitt 4.8 "Fail-safe locking system", S. 24.
+Die Kamera streut stärker, weil kleine Drehungen über den Hebel zwischen Kamera und Flansch zum Brett als Verschiebung erscheinen. Die Flanschpose stammt aus den Gelenkgebern des Roboters und ist keine unabhängige Messung, die Kamera dagegen schon. Die 34 Zyklen stammen aus vier Läufen, da der Roboter mehrfach die Verbindung verlor. Die Läufe sind bewusst zusammengefasst. Sie liegen bis zu \qty{171}{\micro\metre} auseinander, auch die gemeldete Flanschpose versetzt sich um bis zu \qty{128}{\micro\metre}. Bei jedem Verbindungsabbruch greift die Bolzenbremse der Gelenke, und beim Lösen bewegt sich jede Achse ein Stück. Der Roboter erreicht die Pose danach vermutlich deshalb leicht anders. Dieser Anteil ist im RP enthalten.
 
 Für die Rückkehr wird der Roboter von Hand weggeführt und fährt aus verschiedenen Punkten zurück (Abbildung~\ref{fig:wiederholgenauigkeit}b). Das RP steigt auf \qty{3,3}{\milli\metre} für die Kamera und \qty{1,4}{\milli\metre} für den Flansch. Die Vorpose beeinflusst das Ergebnis also deutlich. Die Kamerapunkte bilden zwei Gruppen bei etwa \qty{+1,5}{\milli\metre} und \qty{-2}{\milli\metre} in $y$. Vermutlich hängt die Gruppe von der Richtung der Rückkehr ab, als Ursache kommen Spiel und Elastizität in den Gelenken in Frage. Der Flansch streut deutlich enger.
 
-Beide Versuche liefen am 09.11. noch mit $640 \times 480$ Pixeln. Für diese Auflösung war eine Kalibrierung der Handkamera aktiv. Die Auswertung nutzt sie aber nicht. Die Lage der Kamera in Millimetern folgt aus der Homographie zwischen Bild und Brettebene. Den Maßstab liefert die bekannte Feldgröße des Bretts von \qty{25}{\milli\metre}. Für die Streuung reicht das aus. Beide fahren die Pose über die eingelernten Gelenkwinkel an. Sie zeigen also, wie genau der Roboter dieselben Gelenkwinkel wieder erreicht, nicht den Fehler des Kinematikmodells. Bisherige Versuche zur Kinematik waren nicht sauber genug ausgeführt und werden nicht verwendet. Für die Kinematik bleibt daher nur der Literaturwert.
+Beide Versuche liefen am 09.11. noch mit $640 \times 480$ Pixeln. 
+%Die Lage der Kamera in Millimetern folgt aus der Homographie zwischen Bild und Brettebene. Den Maßstab liefert die bekannte Feldgröße des Bretts von etwa \qty{25}{\milli\metre}. Für die Streuung reicht das aus. 
+Beide fahren die Pose über die eingelernten Gelenkwinkel an. Sie zeigen also, wie genau der Roboter dieselben Gelenkwinkel wieder erreicht, nicht den Fehler des Kinematikmodells. Für die Kinematik bleibt daher nur der Literaturwert~\cite{Franzese2026Calibration}.
 % TODO Meric: Kinematiktest ggf. wiederholen. Aufbau: Roboter frei (nichts greifen), ChArUco-Brett fest, dieselbe Flanschpose mit
 %   verschiedenen Ellbogenstellungen (7. Gelenk) anfahren, je Stellung etwa 10 Bilder. Dann fällt die Hand-Auge-
 %   Kalibrierung heraus und es bleibt der stellungsabhängige Fehler der Kinematik. Auswertung: Auswerte-Repo
@@ -571,12 +577,12 @@ Beide Versuche liefen am 09.11. noch mit $640 \times 480$ Pixeln. Für diese Auf
 \label{subsec:Lokalisierung_Genauigkeit}
 \label{subsec:Gesamtkette}
 
-Im Anwendungsfall legt der Roboter einen Würfel auf eine Zielscheibe auf dem Modul ab. In jeder Tischlage wird je fünfmal nur mit Layer~1 und fünfmal mit Layer~2 abgelegt. So lassen sich beide Layer unter gleichen Bedingungen vergleichen. Aus denselben Versuchen werden zwei Größen ausgewertet: die vom System gemessene Lage des Moduls und die Abweichung der Ablage vom Ziel. Der Vergleich beider zeigt, welcher Teil des Ablagefehlers schon in der Lokalisierung entsteht und welcher erst danach, beim Roboter, beim Greifen und bei der Kalibrierung.
+Im Anwendungsfall legt der Roboter einen Würfel auf eine Zielscheibe auf dem Modul ab. In jeder Tischlage wird je fünfmal nur mit Layer~1 und fünfmal mit Layer~2 abgelegt. So lassen sich beide Layer unter gleichen Bedingungen vergleichen. Aus denselben Versuchen werden zwei Größen ausgewertet. Die vom System gemessene Lage des Moduls und die Abweichung der Ablage vom Ziel. Der Vergleich beider zeigt, welcher Teil des Ablagefehlers schon in der Lokalisierung entsteht und welcher erst danach, beim Roboter, beim Greifen und bei der Kalibrierung.
 
 % Daten: Reihe 11 (~/ADP/messdaten/02_use_case_reihen/main_use-case/reihe_011, sieben Posen inkl. Pose 1 neu und 180°-Test),
 %   Versuch 41 ausklammern. Reihe 11 ersetzt Reihe 10. Auswerte-Repo Reihe11/.
 
-Abbildung~\ref{fig:raumskizze} zeigt die sieben Tischlagen. Pose~2 ist Pose~1, um \qty{180}{\degree} gedreht. Dieser Test prüft, ob die Ausrichtung des Tischs das Ergebnis beeinflusst.
+Abbildung~\ref{fig:raumskizze} zeigt die sieben Tischlagen. Pose~2 ist Pose~1, um \qty{180}{\degree} gedreht. Auch Pose~6 und 7 sind um grobe \qty{180}{\degree} gedreht. Der Winkel musst allerdings leicht angepasst werden, da sonst das Ablage Ziel für den Roboter nicht mehr erreichbar ist. Dieser Test prüft, ob die Ausrichtung des Tischs das Ergebnis beeinflusst.
 
 \begin{figure}[htbp]
     \centering
@@ -587,33 +593,24 @@ Abbildung~\ref{fig:raumskizze} zeigt die sieben Tischlagen. Pose~2 ist Pose~1, u
 
 \paragraph{Gemessene Modullage.}
 Die Wiederholungen je Tischlage zeigen, wie stark die gemessene Lage des Tischs relativ zur Roboterbasis streut. Bei Layer~1 sind es je Pose \qtyrange{0,5}{7}{\milli\metre} in der Position und bis \qty{0,59}{\degree} im Gierwinkel, bei Layer~2 höchstens \qty{2,6}{\milli\metre} und \qty{0,10}{\degree}. Das bestätigt das Messrauschen aus Abschnitt~\ref{subsec:Messrauschen_Decke} und~\ref{subsec:Messrauschen_Hand}. Abbildung und Einzelwerte je Pose stehen in Anhang~\ref{app:Modullage}.
+%TODO Tabelle mit Sven
 
 \paragraph{Ablagefehler.}
-Gemessen wird die Abweichung des Würfels vom Ziel in beiden Richtungen der Ebene sowie seine Verdrehung, mit einem Kontrollfoto der Handkamera. Die Ergebnisse werden in die drei Ebenen aus Wiederholbarkeit, lageabhängigem Fehler und konstantem Versatz zerlegt.
+% QUELLEN: Repo ADP_Lokalisierung_Messdaten-_und_Auswertungsscripte, Reihe11/plot_ablage.py -> Reihe11/tabellen/ablage.tex
+%   (= Tabellen/Kapt6/ablage.tex) und abbildungen/ablage.pdf; alle Zahlen dieses Absatzes stehen in der Tabelle
+%   (Zeilen je Pose und "gesamt", R95-Zeilen). 2,6 mm Streuung der Tischlage: Absatz "Gemessene Modullage" / Anhang app:Modullage.
+% TODO Ursache der Verdrehung prüfen (Würfel in Form/Greifer oder Ausrichtung der Zielscheibe?).
 
-% SKIZZE Ergebnis (Auswerte-Repo Reihe11/plot_ablage.py; Abbildungen fig:ablage, fig:drehung, Tabelle tab:ablage):
-% - Ablagefehler x und y getrennt im Blatt-KS; Richtigkeit (Mittel mit 95-%-Konfidenzintervall), Präzision
-%   (Standardabweichung), Genauigkeit (RMS zum Soll); Begriffe nach ISO 5725-1.
-% - Über alle Posen (Layer 1 n = 33, Layer 2 n = 35):
-%   Richtigkeit x/y: Layer 1 -4,5 ± 4,7 / -0,6 ± 2,2 mm; Layer 2 -1,1 ± 1,7 / +0,5 ± 0,9 mm.
-%   Präzision x/y (innerhalb der Posen): Layer 1 1,3 / 1,6 mm; Layer 2 1,2 / 0,8 mm.
-%   Genauigkeit (RMS) x/y: Layer 1 13,7 / 6,3 mm; Layer 2 5,1 / 2,7 mm.
-% - Kriterium A3: 95 % der Ablagen im 3-mm-Kreis (95-%-Radius R95). Je Pose nur 4 bis 5 Versuche, daher je Pose nur
-%   "k von n im 3-mm-Kreis", R95 je Layer über alle Posen (empirisch und Monte Carlo aus Versatz und Streuung je Pose).
-%   Layer 1: R95 23,2 mm (empirisch und Modell), 2 von 33 Ablagen im 3-mm-Kreis (6 %).
-%   Layer 2: R95 9,7 mm empirisch, 11,6 mm Modell, 12 von 35 im 3-mm-Kreis (34 %).
-%   A3 wird von keinem Layer erfüllt. Layer 2 erfüllt es in zwei Posen vollständig (5 von 5 in Pose 2 und 6).
-% - Layer 1 bis über 20 mm in x. Layer 2 in y meist innerhalb, in x reißen Pose 3a, 3b und 4 aus (6 bis 11 mm).
-%   Präzision bei beiden Layern ähnlich: der Fehler ist systematisch je Pose.
-% - Vergleich mit der Modullage: Layer 2 misst den Tisch auf unter 1 mm wiederholbar; der Ablagefehler von 5 bis 11 mm
-%   in einzelnen Posen entsteht also nach der Lokalisierung (Kalibrierung, Roboter, Katalog), siehe Fehlerfortpflanzung.
-% - Verdrehung des Würfels: in fast allen Posen und bei beiden Layern -0,5 bis -2°, also ein fester Versatz
-%   (Würfel in Form/Greifer oder Ausrichtung der Zielscheibe?) TODO prüfen.
+Abbildung~\ref{fig:ablage} und Tabelle~\ref{tab:ablage} zeigen das Ergebnis.\footnote{In Pose~3 wurde der Tisch nach Versuch~8 angestoßen, die Versuche~9 und~10 zählen deshalb als eigene Tischlage~3b.} Mit Layer~2 liegen 12 von 35 Ablagen im \qty{3}{\milli\metre}-Kreis, mit Layer~1 nur 2 von 33. Der \qty{95}{\percent}-Radius beträgt \qty{9,7}{\milli\metre} für Layer~2 und \qty{23,2}{\milli\metre} für Layer~1. A3 wird damit von keinem Layer erfüllt.
 
-Abbildung~\ref{fig:ablage} und Tabelle~\ref{tab:ablage} zeigen das Ergebnis.\footnote{Nicht ausgewertet sind Versuch~41, bei dem nach der Tischlage der vorherigen Pose abgelegt wurde, und Versuch~75, ein Layer-1-Versuch ohne eigenen Scan der Basis. In Pose~3 wurde der Tisch nach Versuch~8 angestoßen; die Versuche~9 und~10 zählen deshalb als eigene Tischlage~3b.} Mit Layer~2 liegen 12 von 35 Ablagen im \qty{3}{\milli\metre}-Kreis, mit Layer~1 nur 2 von 33. Der \qty{95}{\percent}-Radius beträgt \qty{9,7}{\milli\metre} für Layer~2 und \qty{23,2}{\milli\metre} für Layer~1. A3 wird damit von keinem Layer erfüllt. Bei Layer~2 streuen die Ablagen innerhalb einer Pose nur um \qty{1,2}{\milli\metre} in $x$ und \qty{0,8}{\milli\metre} in $y$, die Posen liegen aber gegeneinander versetzt. Nur in Pose~2 und~6 liegen alle fünf Ablagen im Kreis. Der Fehler ist also vor allem systematisch je Pose. Woher er kommt, untersucht Abschnitt~\ref{subsec:Fehlerfortpflanzung}. Der Würfel liegt außerdem in fast allen Posen um \qtyrange{0,5}{2}{\degree} verdreht (Anhang~\ref{app:Drehung}).
+Die drei Ebenen tragen sehr unterschiedlich bei. Die Wiederholbarkeit je Pose ist bei beiden Layern ähnlich, die Standardabweichung beträgt in $x$/$y$ \qty{1,2}{}/\qty{0,8}{\milli\metre} bei Layer~2 und \qty{1,3}{}/\qty{1,6}{\milli\metre} bei Layer~1. Den größten Anteil hat der lageabhängige Fehler. Die Posen liegen gegeneinander versetzt, bei Layer~1 um bis zu \qty{22}{\milli\metre} in $x$, bei Layer~2 um \qtyrange{6}{11}{\milli\metre} in $x$ in den Posen 3a, 3b und~4. Nur in Pose~2 und~6 liegen bei Layer~2 alle fünf Ablagen im Kreis. Ein konstanter Versatz ist dagegen nicht nachweisbar. 
+%Das Gesamtmittel schließt bei beiden Layern null in seinem Konfidenzintervall ein, bei Layer~2 mit \qty{-1,1 \pm 1,7}{\milli\metre} in $x$ und \qty{0,5 \pm 0,9}{\milli\metre} in $y$.
+
+Die gemessene Tischlage streut bei Layer~2 je Pose um höchstens \qty{2,6}{\milli\metre}. Die Versätze von bis zu \qty{11}{\milli\metre} sind also nicht durch die Streuung der Lokalisierung erklärt, sondern systematisch. Woher sie kommen, untersucht Abschnitt~\ref{subsec:Fehlerfortpflanzung}. Der Würfel liegt zudem in fast allen Posen in dieselbe Richtung verdreht, im Mittel um \qty{0,9}{\degree} bei Layer~2 und \qty{1,8}{\degree} bei Layer~1 (Anhang~\ref{app:Drehung}).
 
 \begin{figure}[htbp]
     \centering
+    % Quelle: Reihe11/abbildungen/ablage.pdf aus Reihe11/plot_ablage.py (Auswerte-Repo)
     \includegraphics{Bilder/Kapt6/ablage.pdf}
     \caption{Ablagefehler im Anwendungsfall je Pose im Koordinatensystem des Zielblatts, (a) in $x$, (b) in $y$: Einzelversuche (kleine Punkte) und Mittelwert mit 95-\%-Konfidenzintervall, Layer~1 gegen Layer~2. Gestrichelt die geforderten \qty{\pm 3}{\milli\metre}.}
     \label{fig:ablage}
