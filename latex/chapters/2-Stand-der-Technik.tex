@@ -472,17 +472,29 @@ Die Rekonfiguration eines Produktionssystems betrifft jedoch nicht ausschließli
 
 \section{PLCM: Vision und aktueller Stand}
 \label{sec:PLCM Vision}
-% DAS Kapitel safe nochmal umbenennen
+
+Am Fachgebiet Product Life Cycle Management (PLCM) der Technischen Universität Darmstadt wird die Entwicklung einer modularen und flexibel rekonfigurierbaren Roboterzelle verfolgt. Die Vision besteht darin, Änderungen der physischen Roboterumgebung automatisch zu erfassen und in einem digitalen Zwilling abzubilden. Dadurch soll eine flexible Anpassung an unterschiedliche Fertigungsaufgaben mit möglichst geringem manuellem Aufwand ermöglicht werden.
+
+Hierzu sollen einzelne Prozessmodule flexibel innerhalb des Arbeitsbereichs eines Roboters positioniert und bei Bedarf ausgetauscht werden können. Nach dem Hinzufügen oder Verschieben eines Moduls soll das System dessen Identität, Position und Orientierung automatisch bestimmen. Zusätzlich sollen Informationen über die jeweilige Funktion des Moduls verfügbar sein. Anhand dieser Daten soll der digitale Zwilling die aktuelle Konfiguration der Roboterzelle darstellen.
+
+Am PLCM existiert bereits Software, welche die vorhandenen Roboter erfasst und deren Steuerung ermöglicht. Diese bildet eine bestehende Grundlage für die digitale Darstellung und Steuerung der Roboterzelle. Die Positionen zusätzlicher Prozessmodule werden bislang jedoch nicht automatisch erfasst. Veränderungen an der physischen Umgebung müssen daher manuell in die Software übertragen werden. Wird beispielsweise ein Modul innerhalb des Arbeitsbereichs verschoben, ist eine erneute Anpassung der hinterlegten Position erforderlich. Die automatische Identifikation und Lokalisierung der Module stellt somit eine wesentliche noch zu lösende Herausforderung dar.
+
+Eine thematisch verwandte Vorarbeit entstand im Rahmen der am PLCM betreuten Masterarbeit von Ali (2026). Darin wurde eine adaptive Robotersteuerung für variable Montageprozesse auf Grundlage kamerabasierter Objekterkennung entwickelt und experimentell untersucht. Das System kombiniert eine stationäre Kamera zur Erkennung kleiner Werkstücke mit einer am Roboter montierten Kamera zur visuellen Bewegungsführung. Zur Objekterkennung wurde ein YOLOv11-Modell eingesetzt, dessen Trainingsdaten mithilfe synthetischer Bildgenerierung erstellt wurden. Während sich diese Arbeit auf die Erkennung und Handhabung von Werkstücken konzentriert, liegt der Schwerpunkt des vorliegenden Projekts auf der Identifikation und Lokalisierung der Module einer Roboterzelle \cite{Ali2026}.
+
+Dieses ADP knüpft an die bestehenden Entwicklungsarbeiten des PLCM an. Ziel ist die Konzeption und der Aufbau einer modularen Roboterzelle, in der Roboter, Sensoren, Aktoren und weitere Komponenten zu einem erweiterbaren Gesamtsystem integriert werden können. Ein wesentlicher Schwerpunkt liegt auf der automatischen Identifikation und Lokalisierung der Prozessmodule. Die ermittelten Positionsdaten sollen an die vorhandene Softwareplattform übertragen werden, sodass die Module innerhalb der Benutzeroberfläche entsprechend ihrer tatsächlichen räumlichen Anordnung dargestellt werden können.
+
+Durch die Integration der Positionsinformationen wird eine Grundlage geschaffen, um weitere Module in die bestehende Systemarchitektur einzubinden und perspektivisch deren Funktionen über geeignete Kommunikationsschnittstellen verfügbar zu machen. Die entwickelte Roboterzelle soll anhand eines ausgewählten Pick-and-Place-Anwendungsfalls verifiziert und validiert werden. Das Projekt leistet damit einen Beitrag zur schrittweisen Umsetzung der PLCM-Vision einer flexibel rekonfigurierbaren Roboterzelle mit digitalem Zwilling.
 
 \section{Modulare Roboterzellen}
 \label{sec:Modulare Roboterzellen}
-%REVIEW MERIC: Hier fehlt noch eine Einleitung, die erklärt warum wir das erklären
+
+Die Modularisierung industrieller Roboterzellen ermöglicht eine Anpassung an unterschiedliche Fertigungsanforderungen durch den Austausch und die Erweiterung einzelner Komponenten. Hierfür existieren sowohl kommerzielle Lösungen als auch wissenschaftliche Forschungsansätze, die sich hinsichtlich ihres modularen Aufbaus und ihrer Rekonfigurierbarkeit unterscheiden. Im Folgenden werden mit dem Mössner FlexCube und dem Forschungsprojekt PoPCoRN zwei unterschiedliche Ansätze vorgestellt um einen Einblick in bereits existierende Systeme zu geben.
 
 \subsubsection{Mössner FlexCube}
 
 Der Mössner FlexCube (MFC) ist eine modular aufgebaute Roboterbearbeitungszelle der Firma August Mössner GmbH \& Co. KG (siehe Abbildung~\ref{fig:MoessnerFlexCube}). Die Roboterzelle ist für verschiedenste Prozesse, wie beispielsweise Fräsen, Bohren und Schleifen geeignet. Die Zelle besteht aus weitgehend unabhängigen, konfigurierbaren Modulen, die bei veränderten Anforderungen getauscht werden können \cite{MoessnerFlexCube}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.75\textwidth]{Bilder/Kapt2/moessner-flex-cube.jpg}
     \caption{Modulare Roboterzelle Mössner FlexCube \cite{MoessnerGIFA2023}}
@@ -497,7 +509,7 @@ Zusätzlich bietet der Hersteller die Integration kamerabasierter Erkennungssyst
 
 Im Rahmen des Forschungsprojekts PoPCoRN wird eine rekonfigurierbare Roboterzelle untersucht, bei der Prozessmodule innerhalb weniger Minuten hinzugefügt werden können (siehe Abbildung ~\ref{fig:PoPCoRN}) oder entfernt werden können. Durch standardisierte Anschlüsse und Steuerfunktionen wird eine flexible Anpassung der Zelle an unterschiedliche Fertigungsaufgaben ermöglicht \cite{Bennulf2025}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.75\textwidth]{Bilder/Kapt2/popcorn-aufbau.png}
     \caption{Modulare Plug-and-Produce-Roboterzelle an der University West in Schweden \cite{Bennulf2025}}
@@ -508,6 +520,8 @@ Bennulf et al. stellen ein Konzept vor, das die automatische Kalibrierung der Mo
 
 Die kamerabasierte Kalibrierung wurde an einem physischen Demonstrator experimentell untersucht. Dabei erzielten die Autoren einen maximalen Translationsfehler von etwa 0,43 mm auf einer einzelnen Achse und einen mittleren Fehler von weniger als 0,051 mm \cite{Bennulf2025}.
 
+Die vorgestellten Roboterzellen zeigen unterschiedliche Ansätze zur Modularisierung industrieller Fertigungssysteme. Während beim Mössner FlexCube vor allem der modulare Aufbau und die Austauschbarkeit einzelner Anlagenkomponenten im Vordergrund stehen, konzentriert sich PoPCoRN auf die automatische Kalibrierung von Prozessmodulen und deren Einbindung in einen digitalen Zwilling \cite{MoessnerFlexCube,Bennulf2025}. Beide Ansätze verdeutlichen die Bedeutung modularer Systemarchitekturen für die Rekonfigurierbarkeit von Roboterzellen. Für das vorliegende Projekt ist insbesondere die automatische Erfassung der Position und Orientierung von Prozessmodulen relevant, um Änderungen der physischen Roboterumgebung in der bestehenden Softwareplattform abbilden zu können.
+
 \section{Kommunikationstechnologien}
 \label{sec:Kommunikationstechnologien}
 
@@ -516,15 +530,13 @@ Mit der zunehmenden Vernetzung industrieller Produktionssysteme steigt auch der 
 
 \subsubsection{Industrial Ethernet}
 
-
 Unter Industrial Ethernet werden verschiedene Ethernet-basierte Kommunikationsprotokolle zusammengefasst, die in der industriellen Automatisierung eingesetzt werden. Beispiele sind hierbei PROFINET, EtherCAT und EtherNet/IP. Sie dienen der Vernetzung industrieller Komponenten und können, je nach Protokollvariante, auch zeitkritische Kommunikationsanforderungen erfüllen. Ein wesentlicher Vorteil liegt in der breiten Unterstützung der Ethernet-Technologie durch unterschiedliche Hardwareplattformen und Betriebssysteme \cite{Halenar2023,Profanter2019}.
 
 \subsubsection{OPC UA}
 
 Open Platform Communications Unified Architecture (OPC UA) ist ein plattformunabhängiger Kommunikationsstandard, der vor allem in der industriellen Automatisierung Anwendung findet und in der Normenreihe IEC 62541 spezifiziert ist. OPC UA basiert auf einer serviceorientierten Architektur und ermöglicht den herstellerübergreifenden Informationsaustausch zwischen unterschiedlichsten Systemkomponenten \cite{Gonzalez2019}.
 
-% REVIEW Meric: Würde 2 Sätze draus machen: Die Kommunikation kann über eine Client Server architektur erfolgen. Dabie stellt ein Server Informatonen bereit und Clients greifen auf diese zu.
-Die Kommunikation kann über eine Client-Server-Architektur erfolgen, das bedeutet, dass ein Server Informationen bereitstellt und Clients auf diese zugreifen. Neben der direkten Datenabfrage können Clients auch Änderungen von Variablen abonnieren. Zusätzlich unterstützt OPC UA das Publish-Subscribe-Modell \cite{Profanter2019,Hlayel2026}.
+Die Kommunikation kann über eine Client-Server-Architektur erfolgen. Dabei stellt ein Server Informationen bereit und Clients greifen auf diese zu. Neben der direkten Datenabfrage können Clients auch Änderungen von Variablen abonnieren. Zusätzlich unterstützt OPC UA das Publish-Subscribe-Modell \cite{Profanter2019,Hlayel2026}.
 
 
 Eine Besonderheit von OPC UA ist die semantische Beschreibung der bereitgestellten Daten mittels Informationsmodellen. Durch anwendungsspezifische Erweiterungen, die sogenannten Companion Specifications, lassen sich diese Modelle für verschiedene Einsatzbereiche wie die Robotik oder die industrielle Bildverarbeitung standardisieren. Darüber hinaus verfügt OPC UA über integrierte Sicherheitsmechanismen zur Authentifizierung und Verschlüsselung \cite{Gonzalez2019,Profanter2019}.
@@ -546,50 +558,59 @@ Technologien innerhalb eines industriellen Gesamtsystems ergänzend eingesetzt w
 
 \section{Lokalisierungstechnologien}
 \label{sec:Lokalisierungstechnologien}
-\textbf{Vorschlag Einleitung KI:} Für die Lokalisierung von Objekten gibt es verschiedene technische Ansätze, die sich vor allem im Messprinzip unterscheiden. Im Folgenden werden visuelle, ultrabreitbandbasierte und feldbasierte Verfahren vorgestellt. Im Mittelpunkt stehen dabei die erreichbare Genauigkeit, die Größe des abdeckbaren Bereichs und der nötige Installationsaufwand. Abschließend werden die Verfahren gegenübergestellt.
+
+Für die Lokalisierung von Objekten gibt es verschiedene technische Ansätze, die sich vor allem im Messprinzip unterscheiden. Im Folgenden werden visuelle, ultrabreitbandbasierte und feldbasierte Verfahren vorgestellt. Im Mittelpunkt stehen dabei die erreichbare Genauigkeit, die Größe des abdeckbaren Bereichs und der nötige Installationsaufwand. Abschließend werden die Verfahren gegenübergestellt.
+
+
 \subsection{Visuelle Lokalisierung}
+\label{subsec:VisuelleLokalisierung}
 
 Visuelle Lokalisierungsverfahren ermöglichen die Bestimmung der Position und Orientierung von Objekten anhand von Bildinformationen. Hierzu werden Kameras eingesetzt, deren Bilddaten mithilfe geeigneter Bildverarbeitungsalgorithmen ausgewertet werden. Eine Möglichkeit zur Lokalisierung besteht in der Verwendung sogenannter Fiducial Marker. Dabei handelt es sich um künstlich erzeugte, visuell eindeutig identifizierbare Markierungen, die an den zu lokalisierenden Objekten angebracht werden. Durch die Erkennung dieser Marker innerhalb eines Kamerabildes können sowohl eine eindeutige Identifikation des jeweiligen Objekts als auch die Bestimmung seiner räumlichen Lage erfolgen \cite{Kalaitzakis2021}.
 
-%REVIEW Meric: Ist das wirklich neutral geschrieben, warum nur Einsatz bei quadratischen Markern. Glaube hier entweder überall, keine oder allgemein. Außerdem dopplung mit dem nächsten Absatz
-Fiducial Marker lassen sich hinsichtlich ihrer geometrischen Gestaltung und ihres Erkennungsverfahrens unterscheiden. Zu den grundlegenden Kategorien zählen kreisförmige, quadratische und topologische Marker sowie auf Deep Learning basierende Ansätze. Kreisförmige Marker besitzen aufgrund ihrer Geometrie Eigenschaften, die bei perspektivischen Verzerrungen vorteilhaft sein können. Quadratische Marker sind insbesondere in der Robotik und im Bereich der Augmented Reality weit verbreitet. Topologische Marker ermöglichen die Darstellung einer großen Anzahl unterschiedlicher Identifikationsmuster, während lernbasierte Verfahren trainierte Modelle zur Erkennung und Identifikation der Markierungen einsetzen \cite{Kuzmenko2025}. Abbildung \ref{fig:markerarten} zeigt eine Übersicht der verschiedenen Fiducial-Marker-Typen.
+Fiducial Marker lassen sich hinsichtlich ihrer geometrischen Gestaltung und ihres Erkennungsverfahrens unterscheiden. Zu den grundlegenden Kategorien zählen kreisförmige, quadratische und topologische Marker sowie auf Deep Learning basierende Ansätze. Kreisförmige Marker besitzen aufgrund ihrer Geometrie Eigenschaften, die bei perspektivischen Verzerrungen vorteilhaft sein können. Quadratische Marker sind insbesondere in der Robotik und im Bereich der Augmented Reality weit verbreitet. Topologische Marker ermöglichen die Darstellung einer großen Anzahl unterschiedlicher Identifikationsmuster, während lernbasierte Verfahren trainierte Modelle zur Erkennung und Identifikation der Markierungen einsetzen \cite{Kuzmenko2025}. Abbildung~\ref{fig:markerarten} zeigt eine Übersicht der verschiedenen Fiducial-Marker-Typen.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{Bilder/Kapt2/marker-overview.jpg}
-    \caption{Übersicht verschiedener Fiducial-Marker-Systeme.
-    \cite{Kuzmenko2025}}
+    \caption{Übersicht verschiedener Fiducial-Marker-Systeme \cite{Kuzmenko2025}.}
     \label{fig:markerarten}
 \end{figure}
 
-Für die industrielle Robotik sind insbesondere quadratische Fiducial Marker relevant. Zu den etablierten Verfahren zählen AprilTag, ArUco und ARTag. Diese verwenden charakteristische Muster, anhand derer einzelne Marker identifiziert und ihre Position sowie Orientierung relativ zur Kamera bestimmt werden können. Voraussetzung für eine zuverlässige Positionsbestimmung ist neben der bekannten Markergröße eine geeignete Kalibrierung des Kamerasystems \cite{Kalaitzakis2021}.
+Zu den etablierten quadratischen Fiducial-Marker-Verfahren zählen AprilTag, ArUco und ARTag. Diese verwenden charakteristische Muster, anhand derer einzelne Marker identifiziert und ihre Position sowie Orientierung relativ zur Kamera bestimmt werden können. Voraussetzung für eine zuverlässige Positionsbestimmung ist neben der bekannten Markergröße eine geeignete Kalibrierung des Kamerasystems \cite{Kalaitzakis2021}.
 
-%REVIEW Meric: Langer Absatz, eventuell in Ergebnisse und Einflussfaktoren teilen.
-% REVIEW Meric: AprilTag schneidet hier schlechter ab als ArUco, wir müssen uns noch eine Brügungun aus dem Arsch ziehen warum wir doch AprilTags genommen haben. @sven @Ming
-Die Leistungsfähigkeit verschiedener Fiducial-Marker-Verfahren wurde von Jurado-Rodriguez et al. anhand experimenteller Untersuchungen verglichen. Dabei wurden insgesamt 13 Markererkennungsverfahren hinsichtlich ihrer Positionsgenauigkeit, Erkennungsreichweite, Robustheit gegenüber Verdeckungen und Verarbeitungsgeschwindigkeit untersucht. Die Ergebnisse zeigen, dass insbesondere ArUco3 bei der Positionsbestimmung eine hohe Genauigkeit erreicht. Mit einem mittleren Positionsfehler von \SI{11,5}{\milli\metre} erzielte ArUco3 das beste Ergebnis, gefolgt von STag mit \SI{12,9}{\milli\metre} und ArUco mit \SI{13,2}{\milli\metre}. AprilTag3 und AprilTag2 erreichten dagegen mittlere Positionsfehler von \SI{14,9}{\milli\metre} beziehungsweise \SI{15,9}{\milli\metre}. Diese Werte wurden über die untersuchten Aufnahmen bei unterschiedlichen Aufnahmebedingungen ermittelt, wobei Kamera-Marker-Abstände zwischen \num{1} und \SI{6}{\metre} betrachtet wurden. Die angegebenen mittleren Positionsfehler sind daher nicht als konstante Genauigkeitswerte der jeweiligen Markerverfahren zu verstehen. % REVIEW Meric: Wie sonst?
-Auch hinsichtlich der Verarbeitungsgeschwindigkeit zeigte ArUco3 mit 106,1 Bildern pro Sekunde die höchste Leistung. Bei der Untersuchung der zeitlichen Stabilität der erkannten Markerecken erzielten hingegen AprilTag3 und AprilTag2 die besten Ergebnisse. Die erzielbare Positionsgenauigkeit hängt darüber hinaus wesentlich von den jeweiligen Versuchsbedingungen ab. Insbesondere der Abstand zwischen Kamera und Marker, die Markerkantenlänge, die Kameraauflösung sowie der Betrachtungswinkel beeinflussen die Genauigkeit der Positionsbestimmung. %REVIEW Meric: Hab das Gefühl, wenn wir das hier so benennen müssen wir das bei uns ein wenig mehr prüfen für Kapital 5
-Abbildung \ref{fig:markeraccuracy} zeigt den Einfluss des Kamera-Marker-Abstands und des Betrachtungswinkels auf den Positionsfehler der untersuchten Markerverfahren. Dabei ist zu erkennen, dass der Positionsfehler mit zunehmendem Abstand sowie bei abnehmendem Betrachtungswinkel tendenziell ansteigt. Insbesondere ArUco3 weist über einen großen Teil der untersuchten Abstände und Betrachtungswinkel vergleichsweise geringe Positionsfehler auf \cite{JuradoRodriguez2023}. %REVIEW Meric: Warum ist ArUco hier eigt die ganze das beste, wir müssen das uns irgendwie zurecht legen, warum wir AprilTags genutzt haben. Andere Quellen oder so haha
+% REVIEW Philipp: Performance-Abschnitt grundlegend überarbeitet.
+% - Allgemeine Einführung und Vorstellung der Markerarten beibehalten.
+% - Dopplung bei der Beschreibung quadratischer Marker entfernt.
+% - Vergleichsstudie von Kalaitzakis2020 ergänzt.
+% - Liu2024MultiTag zur Einordnung von AprilTag3 aufgenommen.
+% - Experimentelle Genauigkeitswerte aus Guan2025 ergänzt. ==> Quelle für sehr gute Genauigkeit
+% - Versuchsbedingungen bei Guan2025 genauer beschrieben.
+% - JuradoRodriguez2023 weiterhin als Vergleichsstudie verwendet.
+% - Markergröße und Kamera-Marker-Abstandsbereich ergänzt.
+% - Fehlerwerte von Jurado als Fehler der Kamerapositionsschätzung eingeordnet.
+% - Ergebnisse stärker nach Erkennungsrate, Genauigkeit und
+%   Einflussfaktoren strukturiert.
+% - Zweite Abbildung entfernt, da der Vergleich nun anhand
+%   mehrerer wissenschaftlicher Untersuchungen erfolgt.
+% - Projektspezifische Anforderungen werden hier nicht behandelt.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{Bilder/Kapt2/marker-distance.png}
-    \caption{Einfluss (a) des Kamera-Marker-Abstands
-    und (b) des Betrachtungswinkels auf den
-    Positionsfehler verschiedener Fiducial-Marker-Verfahren.
-    \cite{JuradoRodriguez2023}}
-    \label{fig:markeraccuracy}
-\end{figure}
-%REVIEW Meric: Auch das scheiß Diagramm sagt, dass wir rmit ArUco3 besser währen, laut dem Diagramm kommen wir mit AprilTags net mal auf unsere geforderte Auflösung. Hab langsam das gefühl wir müssen neue Tags drucken und den Code minimal umbauen vielleicht klappt es dann am Ende
+Die Leistungsfähigkeit verschiedener Fiducial-Marker-Verfahren wurde von Kalaitzakis et al. anhand experimenteller Untersuchungen verglichen. Dabei wurden AprilTag, ArUco, ARTag und STag hinsichtlich ihrer Erkennungsrate, Positions- und Orientierungsgenauigkeit sowie ihres Rechenaufwands untersucht. AprilTag erzielte in den Distanzversuchen die höchste Erkennungsrate und zeigte insbesondere bei der Orientierungsschätzung gute Ergebnisse. Hinsichtlich der Positionsbestimmung erreichte dagegen STag häufig die höchste Genauigkeit. Die Ergebnisse zeigen, dass die Leistungsfähigkeit der einzelnen Verfahren vom jeweiligen Bewertungskriterium und den Aufnahmebedingungen abhängt \cite{Kalaitzakis2020}.
 
-% REVIEW Meric: "erscheint daher grundsätzlich möglich" ist vage. Würde sowas wie daraus sieht man, dass Verbesserung der Lokalisierung bis zu unter einem mm ge anu sind.
-% REVIEW John: ich denke man sollte auf jeden Fall wie der AprilTag bei diesen Versuchen aussah, also was die Kantenlaenge war, da es ein Essenzieller Parameter auch bei unserer Untersuchung war.
-Die Untersuchung verdeutlicht somit, dass die Eignung eines Markererkennungsverfahrens sowohl von dessen Genauigkeit, Stabilität und Verarbeitungsgeschwindigkeit als auch von den konkreten Einsatzbedingungen abhängt. Insbesondere Abbildung \ref{fig:markeraccuracy} zeigt, dass bei geringen Kamera-Marker-Abständen deutlich niedrigere Positionsfehler erzielt werden als bei größeren Entfernungen. So lässt sich für ArUco3 bei einem Abstand von \SI{1}{\metre} ein Positionsfehler von etwa \SI{1,7}{\milli\metre} ablesen, während der über die verschiedenen Versuchsbedingungen gemittelte Positionsfehler \SI{11,5}{\milli\metre} beträgt. Für Anwendungen mit Abständen unter \SI{1}{\metre} erscheint daher eine weitere Verbesserung der Genauigkeit grundsätzlich möglich.
+Auch Liu et al. untersuchen die Eignung unterschiedlicher Markersysteme zur visuellen Lokalisierung. Für ihren Ansatz zur Positionsbestimmung mithilfe mehrerer Marker wählen die Autoren AprilTag3 aufgrund seiner hohen Erkennungsrate und guten Orientierungsschätzung. Das entwickelte Verfahren kombiniert die Messinformationen mehrerer AprilTags und erreicht in den untersuchten dynamischen Szenarien Positionsfehler von weniger als \SI{3}{\centi\metre} sowie Orientierungsfehler unter \SI{3}{\degree} \cite{Liu2024MultiTag}.
+
+Dass AprilTag-basierte Lokalisierungsverfahren unter geeigneten Bedingungen auch eine Genauigkeit im Millimeterbereich erreichen können, zeigen die Untersuchungen von Guan et al. Die Autoren untersuchten den Einfluss unterschiedlicher Aufnahmebedingungen, darunter den Kamera-Marker-Abstand, seitliche Verschiebungen und Veränderungen des Betrachtungswinkels. Bei einer auf \SI{1,5}{\metre} eingestellten Fokusdistanz wurden Arbeitsabstände zwischen \SI{1}{\metre} und \SI{2}{\metre} untersucht. Dabei ergaben sich mittlere Positionsfehler von \SI{1,5}{\milli\metre} in x-Richtung und \SI{1,7}{\milli\metre} in y-Richtung. Die Ergebnisse beziehen sich auf die untersuchte Versuchskonfiguration und lassen sich nicht unmittelbar auf andere Kamerasysteme übertragen \cite{Guan2025}.
+
+Die erzielbare Genauigkeit wird wesentlich durch den Kamera-Marker-Abstand, die Markergröße, die Kameraauflösung und den Betrachtungswinkel beeinflusst. Jurado-Rodriguez et al. vergleichen hierzu 13 unterschiedliche Markererkennungsverfahren. Die Untersuchungen wurden mit quadratischen Markern einer Kantenlänge von \SI{10}{\centi\metre} bei Kamera-Marker-Abständen zwischen \SI{1,2}{\metre} und \SI{6,2}{\metre} sowie unterschiedlichen Betrachtungswinkeln durchgeführt. Bei der Schätzung der Kameraposition relativ zum Marker erreichte ArUco3 mit einem mittleren Fehler von \SI{11,5}{\milli\metre} das beste Ergebnis, während AprilTag3 einen mittleren Fehler von \SI{14,9}{\milli\metre} erzielte. Bei der Untersuchung der zeitlichen Stabilität der erkannten Markerecken schnitten hingegen AprilTag3 und AprilTag2 besonders gut ab. Die angegebenen mittleren Fehler beziehen sich somit auf die untersuchten Aufnahmebedingungen und stellen keine allgemeingültigen Genauigkeitswerte der jeweiligen Verfahren dar \cite{JuradoRodriguez2023}.
+
+Zusammenfassend zeigen die Untersuchungen, dass AprilTag ein etabliertes Verfahren zur visuellen Identifikation und Lokalisierung von Objekten darstellt. Insbesondere die hohe Erkennungsrate, die gute Orientierungsschätzung und die zeitliche Stabilität der erkannten Markerecken sprechen für dessen Einsatz. Darüber hinaus zeigen die Ergebnisse von Guan et al., dass unter geeigneten Versuchsbedingungen auch Positionsfehler im Millimeterbereich erreicht werden. Die Leistungsfähigkeit der einzelnen Markerverfahren hängt jedoch wesentlich von der jeweiligen Systemkonfiguration und den Aufnahmebedingungen ab \cite{Kalaitzakis2020,Liu2024MultiTag,Guan2025,JuradoRodriguez2023}.
+
+%%%%%% ÜBERARBEITUNG MARKER ENDE
+
+
 
 \subsection{Ultrabreitbandbasierte Lokalisierung}
 
-%REVIEW Meric: HAb die Einheiten zu SI Einheiten gemacht, würde vergleichweise streichen
-Ultra-Wideband (UWB) ist eine funkbasierte Technologie, die zur drahtlosen Kommunikation und zur Positionsbestimmung von Objekten eingesetzt werden kann. Im Gegensatz zu schmalbandigen Funktechnologie nutzt UWB Signale mit einer besonders großen Bandbreite von mindestens \SI{500}{\mega\hertz} beziehungsweise einer relativen Bandbreite von mindestens \SI{20}{\percent}. Insbesondere bei impulsbasierten UWB-Verfahren ermöglichen kurze Funkimpulse eine hohe zeitliche Auflösung der Signallaufzeitmessung und damit eine vergleichsweise präzise Abstandsmessung \cite{Elsanhoury2022}.
-
+Ultra-Wideband (UWB) ist eine funkbasierte Technologie, die zur drahtlosen Kommunikation und zur Positionsbestimmung von Objekten eingesetzt werden kann. Im Gegensatz zu schmalbandigen Funktechnologie nutzt UWB Signale mit einer besonders großen Bandbreite von mindestens \SI{500}{\mega\hertz} beziehungsweise einer relativen Bandbreite von mindestens \SI{20}{\percent}. Insbesondere bei impulsbasierten UWB-Verfahren ermöglichen kurze Funkimpulse eine hohe zeitliche Auflösung der Signallaufzeitmessung und damit eine präzise Abstandsmessung \cite{Elsanhoury2022}.
 
 Die Positionsbestimmung erfolgt typischerweise mithilfe mehrerer Referenzstationen, sogenannter Anchors, deren räumliche Positionen bekannt sind. Das zu lokalisierende Objekt wird mit einem UWB-Sender beziehungsweise Tag ausgestattet, der Funksignale mit den Referenzstationen austauscht. Aus den empfangenen Signalen können mithilfe unterschiedlicher Verfahren Informationen über die Entfernung zu den einzelnen Referenzstationen gewonnen werden. Zu den verbreiteten Methoden zählen Time of Arrival (ToA), Time Difference of Arrival (TDoA) und Two-Way Ranging (TWR). Während ToA auf der Messung der absoluten Signallaufzeit basiert, werden bei TDoA die Laufzeitunterschiede zwischen mehreren Empfangsstationen ausgewertet. TWR ermöglicht dagegen die Entfernungsschätzung anhand eines Signalaustauschs zwischen zwei Geräten \cite{Elsanhoury2022}.
 
@@ -600,13 +621,9 @@ Bei der laufzeitbasierten Entfernungsmessung ergibt sich der Abstand zwischen Se
     \label{eq:uwb_distance}
 \end{equation}
 
-%REVIEW Meric: Da Adrian meinte wir sollen uns kurz fassen beim Stand der Technik sehe ich hier bisschen einsparpotential. Einfach alles bisschen komprimieren. Trilateration in 2-3 knappen Sätzen
-Dabei bezeichnet \(d\) die Entfernung zwischen Sender und Empfänger, \(c\) die Lichtgeschwindigkeit und \(\Delta t\) die einfache Signallaufzeit. Bei Two-Way Ranging (TWR) wird diese unter Berücksichtigung der Antwortverzögerung aus der gemessenen Hin- und Rücklaufzeit ermittelt. Durch die Kombination mehrerer Entfernungsmessungen zu bekannten Referenzstationen kann anschließend mithilfe der Trilateration die Position des Objekts bestimmt werden. Für die dreidimensionale Positionsbestimmung werden typischerweise mindestens vier geeignet angeordnete Referenzstationen eingesetzt. Bei bekannten Entfernungen können unter geeigneten geometrischen Bedingungen auch drei Referenzstationen ausreichen, sofern die Mehrdeutigkeit der Positionslösung aufgelöst werden kann. Muss zusätzlich eine unbekannte Zeitabweichung geschätzt werden, sind weitere unabhängige Messungen erforderlich. Die Genauigkeit der Positionsschätzung hängt dabei unter anderem von der räumlichen Anordnung der Referenzstationen und der Genauigkeit der einzelnen Entfernungsmessungen ab
-\cite{Elsanhoury2022}.
+Dabei bezeichnet \(d\) die Entfernung zwischen Sender und Empfänger, \(c\) die Lichtgeschwindigkeit und \(\Delta t\) die einfache Signallaufzeit. Bei Two-Way Ranging (TWR) wird diese aus der gemessenen Hin- und Rücklaufzeit unter Berücksichtigung der Antwortverzögerung bestimmt. Mithilfe der Trilateration kann anschließend aus den Entfernungen zu mehreren Referenzstationen die Position des Objekts berechnet werden. Für die dreidimensionale Positionsbestimmung werden typischerweise mindestens vier geeignet angeordnete Referenzstationen verwendet, wobei die Genauigkeit von deren Anordnung und den einzelnen Entfernungsmessungen abhängt \cite{Elsanhoury2022}.
 
-
-%REVIEW Meric: IST AoA und RSS relevant insbesondere RSS klingt sehr ungenau, weil ich schätze es fällt mit r^3 ab. Hier eventuell prägantner
-Ein wesentlicher Vorteil der UWB-Technologie liegt in ihrer vergleichsweise hohen Genauigkeit gegenüber vielen anderen funkbasierten Lokalisierungsverfahren. Elsanhoury et al. beschreiben für Anwendungen in der Indoor-Logistik Positionsgenauigkeiten im Bereich von etwa \SIrange{5}{30}{\centi\metre}. Die tatsächlich erreichbare Genauigkeit ist jedoch von der eingesetzten Hardware, dem Lokalisierungsverfahren und den Umgebungsbedingungen abhängig. Insbesondere in industriellen Umgebungen können metallische Objekte und andere Hindernisse durch Signalreflexionen und Abschattungen die Positionsbestimmung beeinträchtigen. Neben den laufzeitbasierten Verfahren kann die Positionsbestimmung auch anhand der Einfallswinkel empfangener Funksignale (Angle of Arrival, AoA) oder der empfangenen Signalstärke (Received Signal Strength, RSS) erfolgen. Während bei AoA die Einfallsrichtung des Signals bestimmt wird, dient bei RSS die empfangene Signalstärke zur Abschätzung der Entfernung zwischen Sender und Empfänger \cite{Elsanhoury2022}. Abbildung \ref{fig:uwb_localization} veranschaulicht die unterschiedlichen Verfahren der funkbasierten Positionsbestimmung anhand von Einfallswinkeln, Entfernungen und Signallaufzeitdifferenzen.
+UWB ermöglicht eine vergleichsweise genaue funkbasierte Positionsbestimmung. Elsanhoury et al. beschreiben für Anwendungen in der Indoor-Logistik Positionsgenauigkeiten im Bereich von etwa \SIrange{5}{30}{\centi\metre}. Die tatsächlich erreichbare Genauigkeit hängt jedoch von der eingesetzten Hardware, dem Lokalisierungsverfahren und den Umgebungsbedingungen ab. Insbesondere Signalreflexionen und Abschattungen können die Positionsbestimmung beeinträchtigen. Neben den laufzeitbasierten Verfahren existieren mit Angle of Arrival (AoA) und Received Signal Strength (RSS) weitere Ansätze zur Positionsbestimmung, die in Abbildung~\ref{fig:uwb_localization} gemeinsam mit den laufzeitbasierten Verfahren dargestellt sind \cite{Elsanhoury2022}.
 
 \begin{figure}[H]
     \centering
@@ -622,9 +639,7 @@ Ein wesentlicher Vorteil der UWB-Technologie liegt in ihrer vergleichsweise hohe
 
 Eine besondere Herausforderung stellen sogenannte Non-Line-of-Sight-Bedingungen (NLOS) dar, bei denen keine direkte Sichtverbindung zwischen Sender und Empfänger besteht. In solchen Situationen können Funksignale über reflektierte Ausbreitungswege empfangen werden, wodurch sich die gemessene Signallaufzeit gegenüber dem direkten Übertragungsweg erhöht. Dies kann zu systematischen Fehlern bei der Entfernungsschätzung und damit zu einer ungenauen Positionsbestimmung führen. Trotz der vergleichsweise guten Eigenschaften von UWB bei Mehrwegausbreitung können solche Fehler nicht vollständig vermieden werden \cite{Elsanhoury2022}.
 
-UWB-basierte Lokalisierungssysteme werden insbesondere zur Positionsbestimmung von Fahrzeugen, mobilen Robotern, Materialien und anderen Ressourcen in industriellen Innenräumen eingesetzt. Die Technologie ermöglicht eine funkbasierte Ortung ohne kamerabasierte Erkennung und ist daher nicht unmittelbar von den Beleuchtungsverhältnissen abhängig. 
-%REVIEW Meric: Trivial dass es keine Kamera hat würde ich nicht schreiben.
-Allerdings erfordert die Positionsbestimmung die Installation geeigneter Referenzstationen sowie die Ausstattung der zu lokalisierenden Objekte mit entsprechender Hardware \cite{Elsanhoury2022}.
+UWB-basierte Lokalisierungssysteme werden insbesondere zur Positionsbestimmung von Fahrzeugen, mobilen Robotern, Materialien und anderen Ressourcen in industriellen Innenräumen eingesetzt. Die Umsetzung erfordert die Installation geeigneter Referenzstationen sowie die Ausstattung der zu lokalisierenden Objekte mit entsprechender Hardware \cite{Elsanhoury2022}.
 
 Bei konventionellen laufzeitbasierten UWB-Systemen wird zunächst die räumliche Position eines einzelnen Tags bestimmt. Aus dieser Position allein lässt sich die vollständige Orientierung eines Moduls jedoch nicht ableiten. Hierfür sind zusätzliche Informationen erforderlich. Chen et al. zeigen, dass durch den Einsatz mehrerer räumlich getrennter UWB-Tags mit bekannter geometrischer Anordnung sowohl die Position als auch die Orientierung eines Objekts bestimmt werden können \cite{Chen2025UWB}.
 
@@ -632,15 +647,25 @@ Zusammenfassend stellt UWB eine Möglichkeit zur flexiblen Positionsbestimmung v
 
 \subsection{Feldbasierte Lokalisierung}
 
-\textbf{Vorschlag KI:} Feldbasierte Verfahren bestimmen die Lage eines Objekts über ein elektromagnetisches oder magnetisches Feld. Gemessen wird dabei nur in einem begrenzten Nahbereich um das Lesegerät oder den Sensor. Im Folgenden werden mit dem RFID-Grid und dem Hall-Sensor-Array zwei Vertreter dieses Prinzips vorgestellt.
-
-
+Feldbasierte Verfahren bestimmen die Lage eines Objekts über ein elektromagnetisches oder magnetisches Feld. Gemessen wird dabei nur in einem begrenzten Nahbereich um das Lesegerät oder den Sensor. Im Folgenden werden mit dem RFID-Grid und dem Hall-Sensor-Array zwei Vertreter dieses Prinzips vorgestellt.
 
 \subsubsection{RFID-Grid}
 
-Radio Frequency Identification (RFID) ist eine funkbasierte Technologie, mit der sich Objekte kontaktlos über elektromagnetische Felder identifizieren lassen. Ein typisches System besteht aus einem Lesegerät (Reader) mit Antenne und einem Transponder, dem RFID-Tag. Jeder der verwendeten RFID-Tags besitzt eine eindeutige Kennung, die das Lesegerät erfasst und einem bestimmten Objekt oder einer bekannten Position zuordnen kann. Bei passiven Tags erfolgt die Energieversorgung ausschließlich über das Feld des Readers, sodass keine eigene Stromquelle nötig ist \cite{MiTakahashi2016}.
+% CHANGES Philipp: RFID-Grid-Abschnitt überarbeitet und gekürzt.
+% - Grundlagen und Funktionsprinzip beibehalten.
+% - Monte-Carlo-Lokalisierung (MCL) entfernt, da für die
+%   Lokalisierung unserer stationären Module wenig relevant.
+% - Erklärung beibehalten, warum eine einzelne Tag-Erkennung
+%   keine exakte Positionsbestimmung ermöglicht.
+% - Experimentelle Details reduziert, konkrete Genauigkeitswerte
+%   und Tag-Dichten aus quelle beibehalten
+% - Triviale Aussage zur Beleuchtungsunabhängigkeit gestrichen.
+% - Fazit zur Übertragbarkeit auf unsere Roboterzelle beibehalten.
+% - Quelle weiterhin verwendet, da sie das grid an sich gut erläutert ==> WEniger auf den roboter eingegangen.
 
-Für die Positionsbestimmung können die Tags in einem regelmäßigen räumlichen Raster angeordnet werden, dem sogenannten RFID-Grid. Die Positionen der einzelnen Tags sind dabei bekannt und werden in einer Karte hinterlegt. Ein mit RFID-Lesegeräten ausgestatteter Roboter liest die Kennungen der Tags in seinem Erfassungsbereich und kann daraus Informationen über seine eigene Position ableiten. Mi und Takahashi beschreiben ein solches System, bei dem passive Tags rasterförmig im Boden installiert und mehrere Reader an der Unterseite eines mobilen Roboters angebracht sind \cite{MiTakahashi2016}. Abbildung~\ref{fig:rfid_grid} veranschaulicht die Anordnung der RFID-Tags und des mobilen Roboters.
+Radio Frequency Identification (RFID) ist eine funkbasierte Technologie, mit der sich Objekte kontaktlos über elektromagnetische Felder identifizieren lassen. Ein typisches System besteht aus einem Lesegerät (Reader) mit Antenne und einem Transponder, dem RFID-Tag. Jeder Tag besitzt eine Kennung, die das Lesegerät erfassen und einem bestimmten Objekt oder einer bekannten Position zuordnen kann. Passive Tags beziehen ihre Energie aus dem elektromagnetischen Feld des Readers und benötigen daher keine eigene Stromversorgung \cite{MiTakahashi2016}.
+
+Für die Positionsbestimmung können die Tags in einem regelmäßigen räumlichen Raster angeordnet werden, dem sogenannten RFID-Grid. Die Positionen der einzelnen Tags sind dabei bekannt und werden im System hinterlegt. Ein mit RFID-Lesegeräten ausgestatteter Roboter kann anhand der erkannten Tag-IDs Informationen über seine eigene Position ableiten. Mi und Takahashi beschreiben ein solches System, bei dem passive Tags rasterförmig im Boden installiert und mehrere Reader an der Unterseite eines mobilen Roboters angebracht sind \cite{MiTakahashi2016}. Abbildung~\ref{fig:rfid_grid} veranschaulicht den Aufbau.
 
 \begin{figure}[H]
     \centering
@@ -652,18 +677,13 @@ Für die Positionsbestimmung können die Tags in einem regelmäßigen räumliche
     \label{fig:rfid_grid}
 \end{figure}
 
-%REVIEW Meric: der MCL Teil scheint mir sehr bezogen auf Roboter zu sein und nicht direkt auf unser Problem, da wir recht stationär sind.
-Die eigentliche Lokalisierung erfolgt über die Zuordnung der erkannten Tag-IDs zu den bekannten Koordinaten im Raster. Da die bloße Erkennung eines Tags nur anzeigt, dass sich dieser im Erfassungsbereich eines Readers befindet, lässt sich die exakte Position nicht aus einer einzelnen Messung ableiten. Für eine genauere Schätzung werden daher mehrere Messungen und Informationen über die Bewegung des Roboters einbezogen. Mi und Takahashi setzen hierzu die Monte-Carlo-Lokalisierung (MCL) ein, ein probabilistisches Verfahren, das mögliche Positionen und Orientierungen anhand eines Bewegungsmodells und der beobachteten Tags bewertet. Auf diese Weise können sowohl die Position als auch die Orientierung des Roboters in der Ebene geschätzt werden \cite{MiTakahashi2016}.
+Die Lokalisierung erfolgt über die Zuordnung der erkannten Tag-IDs zu den bekannten Koordinaten im Raster. Da die Erkennung eines Tags zunächst nur dessen Anwesenheit im Erfassungsbereich eines Readers anzeigt, ist die genaue Position nicht unmittelbar aus einer einzelnen Messung bestimmbar. Zur Verbesserung der Positionsschätzung können daher mehrere Messungen und geeignete Auswerteverfahren kombiniert werden \cite{MiTakahashi2016}.
 
-%REVIEW Meric: Glaube das mobile Roboterpaper ist kacke für unseren Use Case, aber alles umschreiben will ich auch net xD
-Die erreichbare Genauigkeit hängt unter anderem von der Dichte und Anordnung der Tags, der Zahl und Größe der Reader-Antennen sowie dem gewählten Lokalisierungsverfahren ab. In den Untersuchungen von Mi und Takahashi kam ein HF-RFID-System mit acht Lesegeräten und passiven Tags zum Einsatz, die mit 100 bzw. 16 Tags pro Quadratmeter im Boden verteilt waren. Zur experimentellen Bestimmung der Lokalisierungsfehler
-wurde die Position des Roboters an acht bekannten Messpunkten ausgewertet, wobei der Roboter an jedem Messpunkt für \SI{20}{\second} angehalten wurde. Bei der höheren Dichte von 100 Tags/m² ergaben sich mit dem kombinierten Wahrscheinlichkeitsmodell mittlere Fehler von \SI{4,7}{\milli\metre} in x-Richtung und \SI{22,8}{\milli\metre} in y-Richtung. Bei der geringeren Dichte von 16 Tags/m² lagen die mittleren Abweichungen bei \SI{13,0}{\milli\metre} bzw. \SI{8,7}{\milli\metre}. Die Ergebnisse verdeutlichen, dass auch bei einer geringeren Tag-Dichte unter den untersuchten Bedingungen eine Lokalisierung mit vergleichsweise geringen Abweichungen möglich ist. Allerdings treten bei niedrigerer Dichte teilweise größere maximale Abweichungen auf \cite{MiTakahashi2016}.
+Die erreichbare Genauigkeit hängt unter anderem von der Dichte und Anordnung der Tags, den Erfassungsbereichen der Reader sowie dem eingesetzten Lokalisierungsverfahren ab. Mi und Takahashi untersuchten ein System mit acht Lesegeräten und Tag-Dichten von 16 beziehungsweise 100 Tags pro Quadratmeter. Bei einer Dichte von 100 Tags/m² wurden mittlere Positionsabweichungen von \SI{4,7}{\milli\metre} in x-Richtung und \SI{22,8}{\milli\metre} in y-Richtung ermittelt. Bei 16 Tags/m² lagen diese bei \SI{13,0}{\milli\metre} beziehungsweise \SI{8,7}{\milli\metre}. Die Ergebnisse sind jedoch vom jeweiligen Versuchsaufbau abhängig und lassen sich nicht unmittelbar auf andere Anwendungen übertragen \cite{MiTakahashi2016}.
 
-%REVIEW Meric: Wieder trivial mit Licht würde ich so nicht nennen.
-Ein klarer Vorteil der RFID-Grid-Lokalisierung liegt darin, dass die Identifikation der Tags ohne optische Sensoren auskommt und damit weitgehend unabhängig von den Lichtverhältnissen ist. Passive Tags ermöglichen zudem die Installation zahlreicher Referenzpunkte, ohne dass an jedem einzelnen eine Energieversorgung vorgesehen werden muss. Demgegenüber steht der Aufwand für die Installation des Rasters und die Notwendigkeit, die genauen Positionen aller Tags zu kennen. Außerdem beeinflussen die Erfassungsbereiche der Reader und mögliche Störungen bei der Tag-Erkennung sowohl die Genauigkeit als auch die Zuverlässigkeit der Positionsbestimmung \cite{MiTakahashi2016}.
+Passive RFID-Tags ermöglichen die Installation zahlreicher Referenzpunkte ohne eigene Energieversorgung. Allerdings erfordert das Verfahren die Installation eines Rasters mit bekannten Tag-Positionen. Zudem beeinflussen die Erfassungsbereiche der Reader und mögliche Störungen bei der Tag-Erkennung die Genauigkeit und Zuverlässigkeit der Positionsbestimmung \cite{MiTakahashi2016}.
 
-%REVIEW Meric: Fazit gefällt mir sehr, hatte viele Kommentare geschrieben, dass wir uns mit dem mobilen Roboter bisschen f**ken. Aber würde genau deswegen oben die Abschnitte stark kürzen, weil es halt alles auf einen mobilen Roboter sich bezieht und wir daraum nur die grundlegende Idee dahinter erklären sollten.
-RFID-Grid-Systeme eignen sich damit grundsätzlich zur Lokalisierung von Objekten in strukturierten Umgebungen. Die untersuchten Ansätze sind vor allem für mobile Roboter gedacht, die sich über einem bekannten Tag-Raster bewegen. Für die Lokalisierung modularer Komponenten innerhalb einer Roboterzelle wäre eine entsprechende Anpassung der Tag- und Reader-Anordnung erforderlich. Dabei ist zu beachten, dass die in der Literatur berichteten Genauigkeiten stark von der jeweiligen Systemkonfiguration abhängen und nicht ohne Weiteres auf andere Anwendungen übertragbar sind.
+RFID-Grid-Systeme eignen sich damit grundsätzlich zur Lokalisierung in strukturierten Umgebungen. Der untersuchte Ansatz ist jedoch für mobile Roboter ausgelegt, die sich über einem bekannten Tag-Raster bewegen. Für die Lokalisierung modularer Komponenten innerhalb einer Roboterzelle wäre eine entsprechende Anpassung der Tag- und Reader-Anordnung erforderlich. Die berichteten Genauigkeiten lassen sich daher nicht unmittelbar auf die vorliegende Anwendung übertragen.
 
 \subsubsection{Hall-Sensor-Array}
 
@@ -685,16 +705,10 @@ Für die eigentliche Positionsberechnung können unterschiedliche Auswerteverfah
 
 Neben der Position kann unter geeigneten Bedingungen auch die Orientierung eines Körpers aus magnetischen Messungen bestimmt werden. Kawato und Kim untersuchen hierzu einen magnetisch gelagerten Positioniertisch, der sich über einer Halbach-Magnetmatrix bewegt. Zwei zweiachsige Hall-Sensoren erfassen dabei unterschiedliche Komponenten des räumlich veränderlichen Magnetfeldes. Mithilfe eines modellbasierten Auswerteverfahrens, der Gaussian Least Squares Differential Correction (GLSDC), bestimmen die Autoren sowohl die Position in der Ebene als auch den Rotationswinkel um die vertikale Achse. Die Untersuchung zeigt damit die Möglichkeit einer magnetfeldbasierten Positions- und Orientierungsbestimmung in drei Freiheitsgraden \cite{KawatoKim2005}.
 
-Die erreichbare Genauigkeit hängt von der jeweiligen Systemkonfiguration und dem eingesetzten Auswerteverfahren ab. Kawato und Kim berichten für ihren magnetisch gelagerten Positioniertisch nach entsprechender Kalibrierung eine Positionsauflösung im Bereich unter \SI{10}{\micro\metre} sowie einen maximalen Positionsfehler von etwa \SI{1,4}{\milli\metre} \cite{KawatoKim2005}. Song et al. erreichen bei der Lokalisierung der Spitze eines flexiblen Roboters einen Positionsfehler von ungefähr \SI{3}{\milli\metre}. Die mithilfe dieser Positionsinformationen realisierte geschlossene Regelung weist bei den untersuchten Bewegungsbahnen einen Positionsregelungsfehler von etwa \SI{5}{\milli\metre} auf \cite{Song2026Magnetic}.
-%REVIEW Meric: Der Positionsregelfehler scheint mir nicht so relevant zu sein, würde den Satz streichen.
-Németh et al. berichten für die Positionsvorhersage ihres neuronalen Netzes mittlere absolute Fehler zwischen \num{0,0263} und \SI{0,0381}{\milli\metre} innerhalb der untersuchten Versuchskonfiguration. Diese Ergebnisse beziehen sich auf ein magnetisches Schwebesystem mit einem begrenzten Arbeitsbereich und lassen sich daher nicht unmittelbar auf andere Anwendungen übertragen \cite{Nemeth2025Hall}.
+Die erreichbare Genauigkeit hängt von der jeweiligen Systemkonfiguration und dem eingesetzten Auswerteverfahren ab. Kawato und Kim berichten für ihren magnetisch gelagerten Positioniertisch nach entsprechender Kalibrierung eine Positionsauflösung unter \SI{10}{\micro\metre} sowie einen maximalen Positionsfehler von etwa \SI{1,4}{\milli\metre} \cite{KawatoKim2005}. Song et al. erreichen bei der Lokalisierung der Spitze eines flexiblen Roboters einen Positionsfehler von ungefähr \SI{3}{\milli\metre} \cite{Song2026Magnetic}. Németh et al. berichten für die Positionsvorhersage ihres neuronalen Netzes mittlere absolute Fehler zwischen \num{0,0263} und \SI{0,0381}{\milli\metre} innerhalb ihrer untersuchten Versuchskonfiguration \cite{Nemeth2025Hall}.
 
-%REVIEW Meric: Trivial, warum hatest du die optische Sichtverbindung so
-Ein Vorteil der magnetfeldbasierten Lokalisierung besteht darin, dass keine optische Sichtverbindung zwischen Sensoren und dem zu lokalisierenden Objekt erforderlich ist. Bei Verwendung eines Permanentmagneten benötigt das Objekt zudem weder eine eigene Energieversorgung noch eine elektrische Verbindung zur Sensorik. Allerdings ist die erreichbare Lokalisierungsgenauigkeit unter anderem vom Abstand zwischen Magnet und Sensorarray sowie von der räumlichen Anordnung der Sensoren abhängig. Song et al. weisen außerdem darauf hin, dass externe magnetische Störfelder, beispielsweise durch ferromagnetische Objekte oder elektronische Geräte, die Positionsschätzung beeinträchtigen können \cite{Song2026Magnetic}. 
-%REVIEW Meric: Würde Temperatur noch hinzufügen, aber Sensorausgangsfehler und Rauschen sind glaube allgemeine Fehler die nicht extra genannt werden müssen.
-Auch Sensorausgangsfehler, Rauschen und Temperatureinflüsse können die Messgenauigkeit begrenzen \cite{KawatoKim2005}.
+Bei Verwendung eines Permanentmagneten benötigt das zu lokalisierende Objekt keine eigene Energieversorgung. Die erreichbare Genauigkeit hängt jedoch unter anderem vom Abstand zwischen Magnet und Sensorarray sowie von der räumlichen Anordnung der Sensoren ab. Darüber hinaus können externe magnetische Störfelder, beispielsweise durch ferromagnetische Objekte oder elektronische Geräte, die Positionsschätzung beeinträchtigen \cite{Song2026Magnetic}. Auch Temperatureinflüsse und Messrauschen können die Genauigkeit begrenzen \cite{KawatoKim2005}.
 
-%REVIEW Meric: Fazit finde ich top
 Hall-Sensor-Arrays stellen somit eine Möglichkeit zur kontaktlosen Lokalisierung magnetisch markierter Objekte dar. Die untersuchten Verfahren zeigen, dass sowohl die Positionsbestimmung als auch unter geeigneten Bedingungen die Erfassung der Orientierung möglich ist. Bei einer Übertragung auf die Lokalisierung modularer Komponenten innerhalb einer Roboterzelle wären insbesondere die Anordnung der Sensoren, die Positionierung der Magnete sowie mögliche magnetische Störeinflüsse zu berücksichtigen. Die in den Untersuchungen erzielten Genauigkeiten sind dabei an die jeweiligen experimentellen Bedingungen gebunden und können nicht ohne Weiteres auf eine andere Systemkonfiguration übertragen werden.
 
 \subsection{Gegenüberstellung der Lokalisierungstechnologien}

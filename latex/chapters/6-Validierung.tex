@@ -240,36 +240,148 @@ Lv2 Wiederholgenauigkeit
 
 \section{Kalibrierbarkeit}
 \label{sec:Kalibrierbarkeit_Verifikation}
-1 P: Keine Kalibrierung möglich
-2 P: Kalibrierung nur mit Demontage möglich, Zeitaufwand > 8 h (eine
-Person)
-3 P: Kalibrierung ohne Demontage möglich, Zeitaufwand < 8 h (eine Person)
-4 P: Kalibrierung ohne Demontage in < 2 h möglich (eine Person)
 
-Wie lange dauert ein Kalibrier durchgang?
-Lineal test zeigt ergebnisse vor und nach Kalibrierung
+Die Anforderung an die Kalibrierbarkeit sieht vor, dass eine Kalibrierung von einer
+einzelnen Person ohne Demontage und in weniger als zwei Stunden durchführbar ist. Die
+einzelnen Kalibrierungen sind voneinander unabhängig. Wird beispielsweise ein Welt-Tag
+verschoben, ist ausschließlich dieser erneut einzumessen. Insgesamt existieren vier
+Kalibrierungen, die nach einer Veränderung am Aufbau erneut durchzuführen sind:
+
+\begin{itemize}
+  \item \textbf{Absolutpositionen der Welt-Tags:} Die Position eines Welt-Tags ist neu
+        einzumessen, sobald der Tag verschoben wird.
+  \item \textbf{Intrinsische Kalibrierung der Kameras:} Die Layer-1- und die
+        Layer-2-Kamera sind neu zu kalibrieren, wenn sich der Fokus ändert, ein anderes
+        Objektiv oder eine andere Kamera montiert wird.
+  \item \textbf{Extrinsische Kalibrierung der Handkamera:} Die Lage der Layer-2-Kamera
+        relativ zum TCP ist neu zu bestimmen, sobald sich ihre Montageposition ändert.
+ \item \textbf{Tagposition am Modul:} Die Position und Rotation des Tags am Modul muss neu eingemessen werden, sobald diese verändert wird.
+\end{itemize}
+
+Im Folgenden werden die einzelnen Kalibrierungen erläutert.
 
 % Daten/Skripte: Auswerte-Repo Kalibrierung/ (DATENQUELLEN.md). Aktive Kalibrierung Handkamera in allen Versuchen:
 % cam_flange@2026-11-10T10:41:51Z-offline (auch auf main aktiv).
 
-Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbildern passt. Er sagt nicht, wie genau die Kamera danach eine Strecke im Raum misst. Deshalb wird jede Kalibrierung zusätzlich an Größen geprüft, die unabhängig vom System bekannt sind. Das Ergebnis ist ein Kennwert in Millimetern oder Prozent, der neben dem Reprojektionsfehler steht.
+%Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbildern passt. Er sagt nicht, wie genau die Kamera danach eine Strecke im Raum misst. Deshalb wird jede Kalibrierung zusätzlich an Größen geprüft, die unabhängig vom System bekannt sind. Das Ergebnis ist ein Kennwert in Millimetern oder Prozent, der neben dem Reprojektionsfehler steht.
 
 \subsection{Intrinsische Kalibrierung der Deckenkamera}
 \label{subsec:Intrinsik_Decke}
 
-Die Anforderung an die Kalibrierbarkeit des Konzepts, ist eine Kalibrierung von einer person ohne demontage und unter 2 Stunden durchführbar ist. Die einzelnen Kalibrierungen können unabhängig voneinander gemacht werden. wenn beispielsweise ein Welt-Tag verschoben wurde, muss nur dieses erneut eingemssen werden. Damit Giubt es 3 Systeme, die nach veränderung neu kalibriert wrden müssen.  Die absolutpositionen der Worldtags müssen ausgemessen werden, wenn diese verschoben wurden. Die Erste und zweite Layer kamera muss neu Kalibriert werden, wenn diese im Fokus verändert wird, ein neues Objektiov montiert oder eine neue Kamera montiert wird AUßerdem muss die Zweite Layer Kamera Position relativ zum TCP kalibriert werden, wenn dich diese ändert.
+Die intrinsische Kalibrierung der Layer-1-Kamera erfolgt mithilfe eines
+ChArUco-Boards, das nacheinander in unterschiedlichen Posen im Sichtfeld der Kamera
+platziert wird. In jeder Pose wird ein Bild aufgenommen, bis die Aufnahmen den
+gesamten Bildbereich nahezu vollständig abdecken. Ein Optimierungsalgorithmus wertet
+die Aufnahmen anschließend aus und bestimmt die Parameter des zugrunde liegenden
+Kameramodells. Den größten Zeitaufwand verursachen dabei das manuelle Platzieren des
+Boards und die Bildaufnahme.
 
-% TODO Sven: Linealtest (~/ADP/messdaten/05_linealtest, messung_001 bis 008). Methodik, Umsetzung, Ergebnis.
-%   Offen: welche der 8 Messungen gültig sind, Soll-Abstände des Lineals.
-%   Hinweis: Alle Messungen liefen mit cam_ceiling@2026-10-28T16:54:58; auf main ist inzwischen cam_ceiling@2026-11-17 aktiv.
-[TODO Sven: Linealtest]
+Entsprechend den Anforderungen ist die Kalibrierung daher automatisiert. Voraussetzung
+ist, dass die Kamera oberhalb des Roboters montiert ist. Nach dem Start der
+Kalibrierung über das Frontend greift der Roboter das Board mit seinem Endeffektor und
+fährt es nacheinander in vordefinierte Posen. Die Software löst in jeder Pose
+automatisch eine Aufnahme aus und startet abschließend die Optimierung der
+Modellparameter. Der Nutzer entscheidet am Ende, ob die neue Kalibrierung übernommen
+wird. Während der Kalibrierung fährt der Roboter [TODO: 50?] Posen an, die eine
+Abdeckung des Bildbereichs von [TODO]\,\% erreichen. Der mittlere Reprojektionsfehler beträgt [TODO] px.
 
-\subsection{Einmessen der WorldTags}
+Um zu überprüfen, wie gut die automatische Kalibrierung die starke Verzeichnung des
+Fischaugenobjektivs korrigiert, wird ein Vergleichsversuch vor und nach der
+Kalibrierung durchgeführt. Dazu werden mehrere AprilTags mit einer Kantenlänge von
+8\,cm ausgehend von der Bildmitte entlang der x- und der y-Achse im Abstand von
+jeweils 25\,cm platziert (siehe \ref{fig:LinealTest_Aufbau}. Anschließend werden die Tag-Positionen sowohl aus dem
+Originalbild als auch aus dem entzerrten Bild bestimmt. Bei einer erfolgreichen
+Kalibrierung ergeben sich zwischen benachbarten Tags stets gleiche Abstände, während
+im unkalibrierten Fall die Verzeichnung des Fischaugenobjektivs vollständig in die
+Positionsbestimmung eingeht. Zusätzlich zeigt der Versuch, ob in bestimmten
+Bildbereichen, insbesondere am Bildrand, Restfehler der Kalibrierung verbleiben.
+Abbildung~\ref{fig:LinealTest_Plot} zeigt den gemessenen Positionsfehler der Tags
+entlang der $x$- und $y$-Achse, jeweils für die kalibrierte und die unkalibrierte
+Kamera. Im untersuchten Bereich gleicht die automatische Kalibrierung die durch das
+Fischaugenobjektiv verursachte Verzerrung zuverlässig aus: Der RMS-Fehler beträgt
+lediglich etwa \SI{2}{\milli\metre}. Mit zunehmendem Abstand zur Bildmitte steigt
+der Fehler leicht an.
+
+Besonders deutlich wird der Nutzen der Kalibrierung im Vergleich mit dem
+unkalibrierten Bild. Dort erreicht der Abstandsfehler bis zu
+\SI{-90}{\milli\metre}, da die Fischaugenverzerrung Abstände zum Bildrand hin
+zunehmend staucht. Dabei ist zu beachten, dass die Messungen nicht bis an den
+Bildrand durchgeführt wurden. Da die Verzerrung dort am stärksten ist, sind in
+diesem Bereich noch größere Abweichungen zu erwarten. Die Ergebnisse zeigen, dass
+die Kalibrierung für eine zuverlässige Lokalisierung unverzichtbar ist.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Bilder/Kapt6/bild_01.png}
+    \caption{Bild des Versuchsaufbau}
+    \label{fig:LinealTest_Aufbau}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Bilder/Kapt6/plot_lineal_test_hoehe_korrigiert.png}
+    \caption{Plot der gemessenen Fehler von Kalibrierten und unkalibrierter Kamera}
+    \label{fig:LinealTest_Plot}
+\end{figure}
+
+
+\subsection{Absolutpositionen der Welt-Tag}
 \label{subsec:Einmessen_WorldTags}
+Das Einmessen der Absolutpositionen der Welt-Tags erfolgt manuell mit einem
+Laser-Entfernungsmesser, dessen Messtoleranz vom Hersteller mit $\pm 2$\,mm angegeben
+ist. Als Ursprung $(x,y) = (0,0)$ dient der Mittelpunkt des Tags mit der ID~583 (A).
+Die Koordinatenachsen verlaufen parallel zu den Kanten dieses Tags. Entlang der x- und
+der y-Achse ist jeweils ein Hilfspunkt ($x_1$, $x_2$) im Abstand von 1\,m zum Ursprung
+platziert.
 
-% TODO Sven: Vorgehen beim Einmessen der WorldTags 583 bis 586 mit dem Lasermessgerät (Genauigkeit ±2 mm),
-%   Ergebnis = config/tagmap.json. Bezug zu Tabelle tab:systematik_decke (Reprojektionsfehler der gemeinsamen Lösung 3,3 px).
-[TODO Sven: Einmessen der WorldTags]
+Die Positionen der übrigen Tags (B, C, D) werden mittels Trilateration
+\cite{thomas2005trilateration} bestimmt. Im vorliegenden zweidimensionalen Fall sind
+dafür je Tag zwei Abstandsmessungen erforderlich. Zur Überprüfung und zur Abschätzung der
+Messunsicherheit werden je Tag vier Messungen durchgeführt. Das überbestimmte
+Gleichungssystem wird nach der Methode der kleinsten Quadrate gelöst. Die Methode der kleinsten Quadrate wählt die Tag-Positionen so, dass die Summe der quadrierten Abweichungen zwischen den daraus berechneten und den gemessenen Strecken über alle 12 Messungen minimal wird. Abbildung~\ref{fig:welttags_position} zeigt die ermittelten Positionen der Welt-Tags.
+
+Zur Bewertung der Genauigkeit werden die aus den ermittelten Positionen berechneten
+Strecken mit den gemessenen Strecken verglichen. Für die Strecken zwischen den Tags
+beträgt die Abweichung maximal 0,8\,mm, für die
+Strecken zu den Hilfspunkten maximal 1,6\,mm (Tabelle~\ref{tab:trilateration}). Die geringeren Abweichungen gegenüber der Herstellerangabe sind darauf zurückzuführen, dass diese eine Obergrenze für ungünstige Messbedingungen darstellt, während die vorliegenden Messungen über kurze Distanzen unter gleichbleibenden Bedingungen erfolgen. Systematische Gerätefehler sind in den Residuen zudem nicht erkennbar.
+
+Die Messungen sind von einer einzelnen Person ohne Demontage durchführbar. Voraussetzung
+ist eine freie Sichtlinie zwischen den jeweiligen Messpunkten. Befindet sich ein Objekt
+im Strahlengang, ist eine Einmessung mit dem Laser-Entfernungsmesser nicht möglich.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Bilder/Kapt6/tag_positionen.pdf}
+    \caption{Skizze der Absolutpositionen der vermessenen Welt-Tags}
+    \label{fig:welttags_position}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Vergleich der gemessenen und berechneten Strecken zwischen den Welt-Tags
+           und zu den Hilfspunkten}
+  \label{tab:trilateration}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}l r r r@{}}
+    \toprule
+    \textbf{Strecke} & \textbf{gemessen [mm]} & \textbf{berechnet [mm]} & \textbf{Fehler [mm]} \\
+    \midrule
+    AB & 1594,0 & 1594,4 & $+0{,}4$ \\
+    AC & 1753,5 & 1753,3 & $-0{,}2$ \\
+    AD & 2359,0 & 2359,5 & $+0{,}5$ \\
+    BC & 2373,5 & 2373,6 & $+0{,}1$ \\
+    BD & 1747,0 & 1747,8 & $+0{,}8$ \\
+    CD & 1590,0 & 1590,6 & $+0{,}6$ \\
+    \midrule
+    $x_1$B & 1887,0 & 1885,4 & $-1{,}6$ \\
+    $x_2$B &  593,5 &  594,4 & $+0{,}9$ \\
+    $x_1$C &  752,0 &  753,3 & $+1{,}3$ \\
+    $x_2$C & 2025,0 & 2023,6 & $-1{,}4$ \\
+    $x_1$D & 1757,0 & 1756,2 & $-0{,}8$ \\
+    $x_2$D & 1846,5 & 1845,7 & $-0{,}8$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \subsection{Intrinsische Kalibrierung der Handkamera}
 \label{subsec:Intrinsik_Hand}
@@ -280,9 +392,7 @@ Die Kamera stand etwa \qty{0,35}{\metre} über dem Tisch und nahm je Lage zehn B
 %TODO y-Messung neu machen.
 
 Der größere Fehler in $y$ entsteht am Bildrand. Die $x$-Reihe verläuft quer durch die Bildmitte. Dort werden alle 60 Ecken erkannt, und die Abweichung beträgt ohne erkennbaren Trend \qtyrange{0,07}{0,13}{\milli\metre} in beide Richtungen. Die $y$-Reihe verläuft zum unteren Bildrand. Bei \qty{19,9}{\milli\metre} werden noch alle 60 Ecken erkannt, die Abweichung beträgt \qty{+0,07}{\milli\metre}. Bei \qty{39,8}{} und \qty{59,7}{\milli\metre} liegt eine Eckenreihe außerhalb des Bilds, es bleiben 50 Ecken. Die übrigen Ecken reichen bis \qty{988}{px} bei \qty{1080}{px} Bildhöhe. Die Abweichung steigt auf \qty{+0,15}{} und \qty{+0,46}{\milli\metre}. Zurück am Anschlag beträgt sie wieder \qty{0,01}{\milli\metre}. Mehrere Ursachen lassen sich ausschließen: die Brennweiten (\qty{0,04}{\percent}), die Feldgröße des Bretts in $y$ (Einfluss \qty{0,01}{\milli\metre}), ein Verrutschen oder Verkippen (Neigung konstant \qtyrange{1,6}{1,8}{\degree}) und das Rauschen (etwa \qty{10}{\micro\metre}). Als Ursache bleiben das nur teilweise sichtbare Brett und ein am Bildrand schwach abgesichertes Verzeichnungsmodell. Beides lässt sich mit den vorhandenen Bildern nicht trennen.
-% TODO Meric: y-Reihe wiederholen, Brett vollständig im Bild und Verschiebung quer durch die Bildmitte (wie x),
-%   je Lage etwa 10 Bilder. Wird y dann so gut wie x, war es der Aufbau; sonst Abdeckung des unteren Bildrands in den
-%   Kalibrierbildern prüfen. Danach Auswertung im Auswerte-Repo (Kalibrierung/) neu laufen lassen.
+% TODO Meric: y-Reihe wiederholen, Brett vollständig im Bild und Verschiebung quer durch die Bildmitte (wie x)
 
 Die Intrinsik der Handkamera misst in der Bildmitte auf etwa \qty{0,1}{\milli\metre} genau, am Rand auf bis zu \qty{0,5}{\milli\metre}. Im Betrieb wird der Tag in der Bildmitte gemessen. Der Randeffekt trifft die Ablage daher kaum. Der Beitrag der Intrinsik zur Ablage ist vernachlässigbar.
 
@@ -331,6 +441,16 @@ Der vergleichsweise große Restfehler stammt vermutlich vor allem vom Roboter un
 
 Tabelle~\ref{tab:kalibrierung_kennwerte} stellt neben den Reprojektionsfehler jeder Kalibrierung einen Kennwert in Millimetern oder Prozent. Die Intrinsik der Handkamera erreicht einen Maßstabsfehler von \qty{0,04}{\percent}, bei \qty{0,35}{\metre} etwa \qty{0,15}{\milli\metre}. Die Hand-Auge-Kalibrierung weicht in der Höhe um \qtyrange{0,4}{0,6}{\milli\metre} und seitlich um \qtyrange{0,6}{1,5}{\milli\metre} ab. Ihre Kippung beträgt \qtyrange{0,5}{0,6}{\degree}.
 % TODO Sven: Kennwerte Deckenkamera und Tagkarte ergänzen.
+
+
+1 P: Keine Kalibrierung möglich
+2 P: Kalibrierung nur mit Demontage möglich, Zeitaufwand > 8 h (eine
+Person)
+3 P: Kalibrierung ohne Demontage möglich, Zeitaufwand < 8 h (eine Person)
+4 P: Kalibrierung ohne Demontage in < 2 h möglich (eine Person)
+
+Wie lange dauert ein Kalibrier durchgang?
+Lineal test zeigt ergebnisse vor und nach Kalibrierung
 
 \begin{table}[htbp]
     \centering
