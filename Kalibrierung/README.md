@@ -22,7 +22,9 @@ Eine Abbildung, zwei Panels mit gemeinsamer y-Achse „gemessen − Soll in mm�
 
 ### Intrinsik (Panels a, b)
 
-Rohdaten `01_roboter_wiederholgenauigkeit/rohdaten/2026-11-10_143616/02_rauschen/r_001..r_087`, 1920x1080, Kamera steht ~0,34 m über dem Tisch.
+Rohdaten (alle 1920x1080, Kamera steht ~0,35 m über dem Tisch, Roboter eingeschaltet in Pose P):
+Tiefe `01_roboter_wiederholgenauigkeit/rohdaten/2026-11-10_143616/02_rauschen/r_001..r_040`,
+seitlich x `.../2026-12-04_102510/02_rauschen/r_001..r_060`, seitlich y `.../2026-12-04_113728/02_rauschen/r_001..r_070`.
 Methode wie `auswertung_bisher/distanztest_20261110.md` (dort die frühere Auswertung; hier mit dem Systemcode und der CSV-Kette reproduziert).
 
 - ChArUco 11x7, `tagloc.boards.detect_board` (Ecken), Pose wie `estimate_board_pose` (IPPE, LM-Verfeinerung, Entzerrung mit der aktiven Kalibrierung).
@@ -30,12 +32,15 @@ Methode wie `auswertung_bisher/distanztest_20261110.md` (dort die frühere Auswe
 - Distanzstücke 19,9 / 39,8 / 59,7 mm (Profile mit Messschieber gemessen, **keine kalibrierten Endmaße**): die Sollwerte tragen selbst eine Unsicherheit von einigen hundertstel Millimetern.
 - **Tiefe** `r_001..r_040`: 4 Läufe à 10 Bilder (ohne / 19,9 / 39,8 / 59,7 mm). Abstand = |n·t| (Kamera zur Brettebene). Panel (a): Abstand relativ zur Lage 19,9 mm (Bezug, Abweichung 0 per Definition), dann 39,8 und 59,7 mm; Maßstabsfehler = Gerade durch den Ursprung (Bezug 19,9 mm).
   **Lauf 0 (ohne Distanzstück) verworfen**, `verworfen = 1` in der CSV: Abstand 16,98 mm statt 19,9 mm unter dem Lauf 19,9 (konstanter Versatz 2,9 mm, also kein Maßstabsfehler), Brett 1,4° geneigt (sonst ≤ 0,14°), Abstandsstreuung 125 µm statt ~10 µm; das Brett lag nicht ruhig/plan auf.
-- **Seitlich** `r_041..r_087`: Zuordnung der Lagen aus den Abständen (Tabelle `LAGEN` in `extrahieren_kalibrierung.py`): x-Reihe 59,7 → 39,8 → 19,9 → Mutter (`r_041`, `042–051`, `052–054`, `055–064`), y-Reihe Mutter → 19,9 → 39,8 → 59,7 → Mutter (`065–068`, `069–074`, `075–076`, `077`, `078–087`).
-  Sollwert der Mutter-Lage −2,25 mm (Messschieber). Ausgewertet wird die Lage der Brettmitte entlang der mittleren Brettachse der Reihe (Kamera steht, das Brett rutschte beim Wechsel bis 19 mm quer, daher nicht Kamera-x/y).
-  Panel (b): kumulative Lage relativ zur ersten Anschlag-Lage (Mutter, −2,25 mm, Abweichung 0 per Definition) minus Soll (Soll − (−2,25) mm), x und y als zwei Serien. Die wiederholte Anschlag-Lage der y-Reihe (`r_078–087`) steht zusätzlich bei −2,25 mm (Wiederholbarkeit, +0,012 mm). Maßstabsfehler = Steigung der Geraden (Lagenmittel gegen Soll, freier Achsenabschnitt) − 1; Rest = RMS der Lagenmittel zur Geraden. Die Rückfahrt der y-Reihe zur Mutter geht in die Gerade ein.
-  `r_077` (einzelne Lage 59,7 mm der y-Reihe, 50 statt 60 Ecken, Brett teilweise außerhalb des Bildes) gilt nach Entscheidung als normaler gültiger Wert (+0,459 mm), keine Sonderkennzeichnung.
-- Das Ergebnis stimmt mit der früheren Auswertung überein (Tiefe 19,954 / 39,792 mm, md: 19,955 / 39,796; x-Schritte 20,028 / 19,833 / 22,151 mm; y-Schritte 22,216 / 19,985 / 20,208 mm; Maßstab x +0,056 %, y +0,65 %; Rest 0,043 / 0,065 mm).
-  Der Tiefenmaßstab ist +0,04 % (md: +0,05 %), weil hier das Brett mit getrenntem y-Maßstab gerechnet ist (md: ein Maßstab).
+- **Seitlich** (Stand 04.12.2026, ersetzt die Seitenreihen vom 10.11. in `2026-11-10_143616/r_041..r_087`): je Reihe Anschlag → 19,9 → 39,8 → 59,7 → 79,6 mm → zurück an den Anschlag, je Lage 10 Bilder (Tabelle `LAGEN` in `extrahieren_kalibrierung.py`, Zuordnung laut Nutzer).
+  x-Reihe `2026-12-04_102510`: Brett bei 0°, Verschiebung entlang Brett-x (im Bild waagrecht). y-Reihe `2026-12-04_113728`: Brett bei 0°, Verschiebung entlang Brett-y (im Bild senkrecht durch die Mitte, Brett immer ganz im Bild, alle 60 Ecken); `r_051–060` = Lage 39,8 wiederholt.
+  Ausgewertet wird die Lage der Brettmitte entlang der Brettachse der Reihe (Mittel der Brettachse im Kamerarahmen).
+  Panel (b): Lage relativ zur Lage 19,9 mm (Bezug, Abweichung 0 per Definition) minus Soll. Die Lage am Anschlag hat keinen Sollwert (nicht nachgemessen, lag an beiden Tagen verschieden) und geht nur als Rückkehr ein (Panel `anschlag` in der CSV: letzte minus erste Anschlag-Lage; x +0,075 mm, y −0,118 mm).
+  Maßstabsfehler = Steigung der Geraden (Lagenmittel gegen Soll, freier Achsenabschnitt) − 1 über die Distanzstück-Lagen mit `im_massstab = 1`; Rest = RMS der Lagenmittel zur Geraden.
+  **x bei 79,6 mm nicht im Maßstab** (`im_massstab = 0`, in der Abbildung hohler Marker): Das Brett ist dort um 0,70 Grad gegen die erste Lage verdreht (übrige Lagen ≤ 0,16 Grad) und liegt damit nur über eine Ecke an; Abweichung +0,905 mm. Eine Korrektur über den Eckkontakt (halbe Brettkante · sin Drehwinkel) würde die x-Werte auf ≤ 0,09 mm bringen, verschlechtert aber die y-Reihe (bis 0,36 mm) und wird deshalb nicht angewendet.
+  Spalte `drehung_rel_grad` = Drehung des Bretts um die Kameraachse relativ zur ersten Anschlag-Lage.
+- Ergebnis (04.12.2026): x Abweichungen 0 / +0,292 / +0,039 mm (+0,905 verdreht), Maßstab +0,10 %, Rest 0,129 mm; y 0 / +0,013 / −0,002 / −0,014 mm, 39,8 wiederholt −0,081 mm, Maßstab ±0,00 %, Rest 0,033 mm. Tiefe unverändert (19,954 / 39,792 mm, +0,04 %).
+- Verworfen: y-Reihe `2026-12-04_110058` (Brett zwischen den Lagen bis 0,53 Grad verdreht, Sprung −0,5 mm zwischen 39,8 und 59,7; wiederholt als `2026-12-04_113728`). Frühere Seitenreihen 10.11.: y lief zum unteren Bildrand (bei 39,8/59,7 nur 50 Ecken, +0,46 mm), daher wiederholt.
 
 **Nicht umgesetzt: Vergleich mit der Werks-Intrinsik der D415.** Im Datenbestand steht für 1920x1080 nur `fx 1369,8, Verzeichnung 0` in der Auswertung (md); die vollständige Werks-Matrix (fy, cx, cy) liegt nicht in den Rohdaten (nur die Werks-Matrix für 640x480 in `04_.../intrinsik_ergebnis.md`). Ohne die vollständige Matrix wird nichts erfunden; der Vergleich entfällt.
 

@@ -45,12 +45,17 @@ def rechnen_tiefe(d):
 
 def rechnen_seitlich(d, serie):
     """Seitlich: Maßstabsfehler in % = Steigung der Geraden (relative Lage gegen Soll, freier Achsenabschnitt) - 1;
-    Rest = RMS der Abweichungen zur Geraden (mm). Alle Lagen der Serie, auch die wiederholte Anschlag-Lage."""
-    z = _zeilen(d, "seitlich", serie)
+    Rest = RMS der Abweichungen zur Geraden (mm). Nur Distanzstück-Lagen mit im_massstab = 1 (Anschlag ohne Sollwert)."""
+    z = [r for r in _zeilen(d, "seitlich", serie) if r["im_massstab"] == "1"]
     soll = np.array([float(r["soll_mm"]) for r in z])
     gem = np.array([float(r["gemessen_mm"]) for r in z])
     a, b = np.polyfit(soll, gem, 1)
     return (a - 1) * 100, float(np.sqrt(np.mean((gem - (a * soll + b)) ** 2)))
+
+
+def rechnen_anschlag(d, serie):
+    """Rückkehr an den Anschlag in mm (letzte minus erste Anschlag-Lage entlang der Verschiebeachse)."""
+    return float(_zeilen(d, "anschlag", serie)[0]["gemessen_mm"])
 
 
 def kreis(p):
@@ -109,8 +114,14 @@ def abb_distanzstuecke(d):
                               (axs[1], "seitlich", (("x", "o", "x"), ("y", "s", "y")))):
         for serie, marker, label in serien:
             z = _zeilen(d, panel, serie)
-            ax.scatter([float(r["lage_soll_mm"]) for r in z], [float(r["abweichung_mm"]) for r in z], marker=marker, label=label,
+            ja = [r for r in z if r.get("im_massstab", "1") == "1"]
+            nein = [r for r in z if r.get("im_massstab", "1") != "1"]
+            ax.scatter([float(r["lage_soll_mm"]) for r in ja], [float(r["abweichung_mm"]) for r in ja], marker=marker, label=label,
                        s=30, color=farben[serie][0], edgecolor=farben[serie][1], linewidth=0.7, zorder=3)
+            if nein:
+                ax.scatter([float(r["lage_soll_mm"]) for r in nein], [float(r["abweichung_mm"]) for r in nein], marker=marker,
+                           label=f"{label}, Brett verdreht", s=30, facecolor="white", edgecolor=farben[serie][1],
+                           linewidth=0.9, zorder=3)
         xs = sorted({float(r["lage_soll_mm"]) for r in _zeilen(d, panel)})
         ax.set_xticks(xs)
         ax.tick_params(labelsize=9)

@@ -5,7 +5,7 @@ from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER))
-from plot_kalibrierung import lesen, rechnen_drehtest, rechnen_seitlich, rechnen_tiefe  # noqa: E402
+from plot_kalibrierung import lesen, rechnen_anschlag, rechnen_drehtest, rechnen_seitlich, rechnen_tiefe  # noqa: E402
 
 OUT = HIER / "tabellen"
 MINUS = "$-$"
@@ -34,6 +34,7 @@ def main():
         ["", "", "", "Seitenmaßstab $x$", k(ms_x, 2, True) + " \\%"],
         ["", "", "", "Seitenmaßstab $y$", k(ms_y, 2, True) + " \\%"],
         ["", "", "", "Restabweichung seitlich $x$ / $y$ (RMS)", f"{k(rest_x, 3)} / {k(rest_y, 3)} mm"],
+        ["", "", "", "Rückkehr an den Anschlag $x$ / $y$", f"{k(rechnen_anschlag(dst, 'x'), 3, True)} / {k(rechnen_anschlag(dst, 'y'), 3, True)} mm"],
         None,
         ["Extrinsik Handkamera (Hand-Auge)", k(erg[("hand_auge", "reprojektion_verfeinert_px")]), str(n_h),
          "Position / Rotation der Kalibrierung (RMS)",
