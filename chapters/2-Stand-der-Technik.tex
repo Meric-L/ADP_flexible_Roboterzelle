@@ -711,6 +711,69 @@ Bei Verwendung eines Permanentmagneten benötigt das zu lokalisierende Objekt ke
 
 Hall-Sensor-Arrays stellen somit eine Möglichkeit zur kontaktlosen Lokalisierung magnetisch markierter Objekte dar. Die untersuchten Verfahren zeigen, dass sowohl die Positionsbestimmung als auch unter geeigneten Bedingungen die Erfassung der Orientierung möglich ist. Bei einer Übertragung auf die Lokalisierung modularer Komponenten innerhalb einer Roboterzelle wären insbesondere die Anordnung der Sensoren, die Positionierung der Magnete sowie mögliche magnetische Störeinflüsse zu berücksichtigen. Die in den Untersuchungen erzielten Genauigkeiten sind dabei an die jeweiligen experimentellen Bedingungen gebunden und können nicht ohne Weiteres auf eine andere Systemkonfiguration übertragen werden.
 
+
 \subsection{Gegenüberstellung der Lokalisierungstechnologien}
-%REVIEW Meric: Was ist hier geplant eine Tabelle oder so was? Die wir dann im nächsten Kapitel aufgreifen? Würde es definitiv kompakt machen. MIt Tabelle 1 Seite maximal
+
+Die vorgestellten Lokalisierungstechnologien unterscheiden sich insbesondere hinsichtlich ihrer erreichbaren Positionsgenauigkeit und des abdeckbaren Bereichs. Tabelle~\ref{tab:lokalisierung_vergleich} stellt die in den betrachteten Untersuchungen berichteten Genauigkeitswerte sowie die jeweiligen räumlichen Einsatzbereiche gegenüber.
+
+\begin{table}[H]
+    \centering
+    \caption{Vergleich der Lokalisierungstechnologien hinsichtlich Positionsgenauigkeit und abdeckbarem Bereich.}
+    \label{tab:lokalisierung_vergleich}
+    \small
+    \begin{tabular}{p{0.21\textwidth} p{0.33\textwidth} p{0.35\textwidth}}
+        \hline
+        \textbf{Technologie} &
+        \textbf{Positionsgenauigkeit} &
+        \textbf{Abdeckbarer Bereich} \\
+        \hline
+
+        Visuell (AprilTag) &
+        \SI{1,5}{\milli\metre} (x);
+        \SI{1,7}{\milli\metre} (y),
+        mittlere Fehler
+        \cite{Guan2025} &
+        Kameraabhängig; untersucht bei
+        \SIrange{1}{2}{\metre}
+        Kamera-Marker-Abstand
+        \cite{Guan2025} \\
+        \hline
+
+        UWB &
+        \SIrange{5}{30}{\centi\metre}
+        \cite{Elsanhoury2022} &
+        Größere Innenräume;
+        abhängig von Anzahl und
+        Anordnung der Referenzstationen
+        \cite{Elsanhoury2022} \\
+        \hline
+
+        RFID-Grid &
+        \SI{4,7}{\milli\metre} (x);
+        \SI{22,8}{\milli\metre} (y)
+        bei 100 Tags/m$^2$
+        \cite{MiTakahashi2016} &
+        Durch die Ausdehnung des
+        installierten Tag-Rasters
+        begrenzt
+        \cite{MiTakahashi2016} \\
+        \hline
+
+        Hall-Sensor-Array &
+        Stark aufbauabhängig;
+        in untersuchten Systemen
+        Fehler im Mikrometer- bis
+        Millimeterbereich
+        \cite{KawatoKim2005,Nemeth2025Hall} &
+        Lokaler Nahbereich;
+        abhängig von Sensoranordnung
+        und Magnetabstand
+        \cite{KawatoKim2005,Nemeth2025Hall} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Die dargestellten Genauigkeitswerte wurden unter unterschiedlichen experimentellen Bedingungen und anhand verschiedener Fehlermaße ermittelt. Sie sind daher nur eingeschränkt miteinander vergleichbar. Während UWB insbesondere zur Lokalisierung innerhalb größerer räumlicher Bereiche eingesetzt wird, ermöglichen visuelle und magnetfeldbasierte Verfahren unter geeigneten Bedingungen Positionsbestimmungen im Millimeterbereich. Die räumliche Abdeckung von RFID-Grid-Systemen wird durch die Ausdehnung des installierten Tag-Rasters bestimmt. Bei visuellen Verfahren ist der erfassbare Bereich insbesondere vom Sichtfeld der Kamera und dem Abstand zu den Markern abhängig, während magnetfeldbasierte Sensorarrays vor allem für die Lokalisierung im Nahbereich geeignet sind.
+
+
 
