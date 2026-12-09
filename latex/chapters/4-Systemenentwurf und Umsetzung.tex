@@ -17,12 +17,12 @@ Die Gesamtarchitektur baut auf zwei Grundlagen auf. Die erste ist das in Kapitel
     \item \textbf{Dezentrale Bildverarbeitung.} Jede Kamera hat einen eigenen Rechner, der die Bilder direkt vor Ort auswertet. Über das Netzwerk gehen nur die Ergebnisse, also wenige Zahlenwerte statt ganzer Bilder. Das hält die Netzlast gering und die Schnittstellen kompakt \cite{Shi2016}.
     \item \textbf{Einheitliche Schnittstellen.} Alle Geräte sprechen OPC UA. Ein neues Gerät mit derselben Schnittstelle lässt sich ohne Änderungen am übrigen System einbinden.
     \item \textbf{Human-in-the-loop.} Gemessene Posen sind zunächst nur Vorschläge. Der Bediener prüft sie, bevor sie in den digitalen Zwilling übernommen werden. Vor jeder Roboterbewegung stellt er außerdem sicher, dass weder Personen noch Gegenstände im Weg sind.
-    \item \textbf{Gemeinsame Referenz.} Einige fest montierte und eingemessene Tags, die WorldTags, legen das Weltkoordinatensystem fest. Jede Kamera bestimmt ihre eigene Lage an diesen Tagsn. So lassen sich weitere Kameras, Roboter und damit ein größerer Arbeitsbereich ergänzen, ohne das Bezugssystem neu festzulegen.
+    \item \textbf{Gemeinsame Referenz.} Einige fest montierte und eingemessene Tags, die WorldTags, legen das Weltkoordinatensystem fest. Jede Kamera bestimmt ihre eigene Lage an diesen Tags. So lassen sich weitere Kameras, Roboter und damit ein größerer Arbeitsbereich ergänzen, ohne das Bezugssystem neu festzulegen.
 \end{itemize}
 
-Aus diesen Prinzipien leiten sich die in Abbildung~\ref{fig:komponentendiagramm} gezeigten Komponenten ab. Die AprilTags teilen sich in WorldTags und ModulTags. WorldTags sind ortsfest und eingemessen, während ModulTags an den Modulen sitzen und sich mit ihnen bewegen. Ein Modul kann dabei mehrere ModulTags tragen, sodass wenn Tags verdeckt ist oder der Roboter ihn mit der Handkamera nicht erreichen kann, das Modul über einen anderen Tag bestimmt wird. Da die relative Lage jedes Tags am Modul bekannt ist, führt jeder von ihnen zur selben Modulpose. Diese werden von der Deckenkamera sowie der am Roboterflansch montierten Handkamera erfasst. Beide Kameras sind jeweils mit einem eigenen Raspberry Pi verbunden und laufen mit demselben Programm. Das Programm detektiert die Tags, berechnet deren Pose und stellt die Ergebnisse über einen OPC-UA-Server zur Verfügung. Welche Rolle ein Pi übernimmt, legt allein seine Konfiguration fest. Die Wahl der Hardware wird in Abschnitt~\ref{sec:hardwareauslegung} begründet.
+Aus diesen Prinzipien leiten sich die in Abbildung~\ref{fig:komponentendiagramm} gezeigten Komponenten ab. Die AprilTags teilen sich in WorldTags und ModulTags. WorldTags sind ortsfest und eingemessen, während ModulTags an den Modulen sitzen und sich mit ihnen bewegen. Ein Modul kann mehrere ModulTags tragen. Ist ein Tag verdeckt oder für die Handkamera nicht erreichbar, wird das Modul über einen anderen Tag bestimmt. Da die relative Lage jedes Tags am Modul bekannt ist, führt jeder von ihnen zur selben Modulpose. Die Tags werden von der Deckenkamera und von der Handkamera am Roboterflansch erfasst. Beide Kameras sind jeweils mit einem eigenen Raspberry Pi verbunden und laufen mit demselben Programm. Das Programm detektiert die Tags, berechnet deren Pose und stellt die Ergebnisse über einen OPC-UA-Server zur Verfügung. Welche Rolle ein Pi übernimmt, legt allein seine Konfiguration fest. Die Wahl der Hardware wird in Abschnitt~\ref{sec:hardwareauslegung} begründet.
 
-Das bestehende Backend dient als Gateway. Es verbindet sich als OPC-UA-Client mit beiden Pis und mit dem Roboter und und leitet die Messergebnisse und Statusmeldungen an den digitalen Zwilling im Browser weiter. Dort liegen die 3D-Szene, der Modulkatalog und die Posenplanung. Der Modulkatalog beschreibt jedes Modul, das das System kennt. Dort werden die Abmessungen, das 3D-Modell und die Position der Tags am Modul hinterlegt. Ein Tag trägt also nur eine ID, seine Bedeutung ergibt sich erst aus dem Katalog (siehe Abschnitt~\ref{sec:digitaler_zwilling}). Kurz gesagt messen die Pis, plant der digitale Zwilling und das Backend vermittelt. Der gestrichelt dargestellte Videostream dient lediglich der Anzeige und ist nicht Teil des Messablaufs (siehe Abschnitt~\ref{sec:communikation_intergration}).
+Das bestehende Backend dient als Gateway. Es verbindet sich als OPC-UA-Client mit beiden Pis und mit dem Roboter und leitet die Messergebnisse und Statusmeldungen an den digitalen Zwilling im Browser weiter. Dort liegen die 3D-Szene, der Modulkatalog und die Posenplanung. Der Modulkatalog beschreibt jedes Modul, das das System kennt. Dort werden die Abmessungen, das 3D-Modell und die Position der Tags am Modul hinterlegt. Ein Tag trägt also nur eine ID, seine Bedeutung ergibt sich erst aus dem Katalog (siehe Abschnitt~\ref{sec:digitaler_zwilling}). Kurz gesagt messen die Pis, plant der digitale Zwilling und das Backend vermittelt. Der gestrichelt dargestellte Videostream dient lediglich der Anzeige und ist nicht Teil des Messablaufs (siehe Abschnitt~\ref{sec:communikation_intergration}).
 % SVEN (Notiz zu "leitet die empfangenen Daten"): Hier nur die Bilder nicht alle daten das ist im Schaubild gut gezeigt
 
 
@@ -35,15 +35,15 @@ Das bestehende Backend dient als Gateway. Es verbindet sich als OPC-UA-Client mi
 
 Wie die Komponenten zusammenarbeiten, zeigt der Gesamtablauf in Abbildung~\ref{fig:gesamtablauf}. Jede Spalte steht für eine Komponente. Alle Nachrichten zwischen den Spalten laufen über das Backend. Die verwendeten Symbole erklärt Abbildung~\ref{fig:legende}.
 
-Zu Beginn legt der Bediener im Frontend die Zellkarte an. Diese enthält die WorldTags sowie den Katalog der Module inklusive ihrer Tags. Parallel dazu erkennt das Backend die gestarteten Raspberry Pis selbstständig im Netzwerk. Danach prüft jeder Pi, ob für seine Kamera eine passende Kalibrierung vorliegt. Fehlt sie oder passt sie nicht zur eingestellten Auflösung, wird die Kamera mithilfe des Roboters neu kalibriert (Abschnitt~\ref{sec:bildverarbeitung}).
+Zu Beginn legt der Bediener im Frontend die Zellkarte an. Diese enthält die WorldTags sowie den Katalog der Module inklusive ihrer Tags. Parallel dazu erkennt das Backend die gestarteten Raspberry Pis selbstständig im Netzwerk. Jeder Pi prüft, ob für seine Kamera eine passende Kalibrierung vorliegt, und lehnt Messungen sonst ab. Kalibriert wird mithilfe des Roboters (Abschnitt~\ref{subsec:bv-kalibrierung}).
 
 Anschließend startet der Bediener den Layer-1-Scan. Der Decken-Pi nimmt den Arbeitsbereich auf und schickt die Posen der erkannten Tags zurück. Das Frontend lädt damit die Module in die 3D-Szene. Diese groben Posen sind der Ausgangspunkt für alle weiteren Schritte.
 
-Auf Grundlage der Szene plant das Frontend die Messfahrt für Layer~2. Gleichzeitig übernimmt es über die Funktionen Take Control und Sync die Kontrolle über den Roboter. Bei der Messfahrt fährt der Roboter nacheinander Sichtpunkte, startenden bei einem WorldTag vor den Modulen an. An jedem Sichtpunkt misst der Hand-Pi die Tags und gibt die Messwerte zurück. Wie sich der Roboter dabei auf den Tags ausrichtet, beschreibt Abschnitt~\ref{sec:servoing}.
+Auf Grundlage der Szene plant das Frontend die Messfahrt für Layer~2. Gleichzeitig übernimmt es über die Funktionen Take Control und Sync die Kontrolle über den Roboter. Bei der Messfahrt fährt der Roboter nacheinander Sichtpunkte an, zuerst über einem WorldTag, danach über den Modulen. An jedem Sichtpunkt misst der Hand-Pi die Tags und gibt die Messwerte zurück. Wie sich der Roboter dabei auf den Tags ausrichtet, beschreibt Abschnitt~\ref{sec:servoing}.
 
 Aus den Messwerten entsteht ein Vorschlag mit präzisen Posen. Der Bediener entscheidet, ob er ihn übernimmt. Lehnt er ab, bleiben die Posen aus Layer~1 erhalten. Der digitale Zwilling bleibt also in jedem Fall in einem gültigen Zustand.
 
-Zum Schluss startet die Zellüberwachung auf dem Decken-Pi. Sie vergleicht laufend die erkannten Posen mit dem Stand im digitalen Zwilling. Wird ein Modul um \SI{15}{\centi\metre} oder mehr verschoben, beginnt der Ablauf mit einem neuen Scan von vorn. Kleinere Abweichungen lösen keinen neuen Scan aus.
+Zum Schluss startet die Zellüberwachung auf dem Decken-Pi. Sie vergleicht laufend die erkannten Posen mit dem Stand im digitalen Zwilling. Meldet sie ein um \SI{15}{\centi\metre} oder mehr verschobenes Modul, wird es nach Bestätigung durch den Bediener für eine neue Layer-2-Messung vorgemerkt. Kleinere Abweichungen werden nicht gemeldet.
 
 % Kompakte Legende der Ablaufdiagramme, nachgezeichnet nach 00_Legende_v3 (draw.io).
 % Erstellt mit Claude Opus 5.5, siehe KI-Hilfsmittel-Verzeichnis.
@@ -69,65 +69,35 @@ Zum Schluss startet die Zellüberwachung auf dem Decken-Pi. Sie vergleicht laufe
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{02_Gesamtablauf_v3.pdf}
-    \caption{Gesamtablauf der Lokalisierung, aufgeteilt auf Frontend, Decken-Pi, Hand-Pi und Roboter. Alle Nachrichten zwischen den Komponenten laufen über das Backend. Überarbeite ich nochmal final. Mit Querverweisen auf die anderen Diagrammen und Pseudocode aus dem Kapitel}
+    \caption{Gesamtablauf der Lokalisierung, aufgeteilt auf Frontend, Decken-Pi, Hand-Pi und Roboter. Alle Nachrichten zwischen den Komponenten laufen über das Backend.}
+    % TODO (Notiz aus Caption): Diagramm final überarbeiten, Querverweise auf die anderen Ablaufdiagramme.
     \label{fig:gesamtablauf}
 \end{figure}
 
-% -----------------------------------------------------------------------------
-
-% Die ganze Methodik muss kürzer 
------------------------------------------------------------------------------
 \section{Hardwareauslegung}
 \label{sec:hardwareauslegung}
-%REVIEW MERIC: Find ich gut
 Die Hardware muss das Konzept aus Kapitel~\ref{ch:Kapt3} tragen. Die Deckenkamera soll den Arbeitsbereich von \qtyproduct{2 x 2}{\metre} vollständig sehen (A1). Die Handkamera soll die Module so genau messen, dass die Positioniergenauigkeit von \SI{\pm 3}{\milli\metre} erreichbar ist (A3). Die Kosten dürfen \SI{1000}{\euro} nicht überschreiten, vorhandenes Material ist zu bevorzugen (A2), und kein Aufbau darf Personen gefährden (A6). Dieser Abschnitt legt nacheinander die Deckenkamera, die Handkamera, die Recheneinheiten, die Halterung der Deckenkamera und die Tags aus.
 
 \subsection{Deckenkamera}
 \label{subsec:hw-deckenkamera}
-Bei der Deckenkamera stehen zwei Ziele gegeneinander. Eine kurze Brennweite vergrößert das Bildfeld, bildet einen Tag aber kleiner ab. Eine lange Brennweite bewirkt das Gegenteil. Gesucht ist deshalb ein Bereich von Abständen, in dem beide Ziele erfüllt sind. Ausgelegt wurde auf Tags mit \SI{75}{\milli\metre} Kantenlänge, die mit mindestens 80~Pixeln je Kante abgebildet werden sollen. \Add{[OFFEN: Herkunft der 80 Pixel]}
+Bei der Deckenkamera stehen zwei Ziele gegeneinander. Eine kurze Brennweite vergrößert das Bildfeld, bildet einen Tag aber kleiner ab. Eine lange Brennweite bewirkt das Gegenteil. Gesucht ist deshalb ein Bereich von Abständen, in dem beide Ziele erfüllt sind. Ausgelegt wurde auf Tags mit \SI{75}{\milli\metre} Kantenlänge, die mit mindestens 80~Pixeln je Kante abgebildet werden sollen \tocite{Quelle für mindestens 80 Pixel je Tag-Kante}.
 
-
-%REVIEW MERIC: Woher kommen die Formel, Quelle, kenne auch eine andere Formel die nicht mit Pixelabstand rechnet.
-
-Damit der Arbeitsbereich mit der Breite $b$ auf die kurze Sensorseite passt, muss die Kamera mindestens den Abstand
+Beide Grenzen folgen aus dem Abbildungsmaßstab der Lochkamera. Ein Gegenstand der Größe $S$ im Abstand $d$ erscheint auf dem Sensor mit der Größe $f S / d$ \cite{Hartley2004}. Der Arbeitsbereich der Breite $b$ muss auf die kurze Sensorseite passen, und ein Tag der Kantenlänge $s$ muss noch $n_{\mathrm{Tag}}$ Pixel breit sein. Daraus folgt für den Abstand $d$ zwischen Kamera und Tag-Ebene
 \begin{equation}
     d_{\min} = \frac{f \cdot b}{n_{\mathrm{kurz}} \cdot p}
-    \label{eq:hw-dmin}
+    \;\le\; d \;\le\;
+    \frac{f \cdot s}{n_{\mathrm{Tag}} \cdot p} = d_{\max} .
+    \label{eq:hw-abstand}
 \end{equation}
-haben. Dabei ist $f$ die Brennweite, $n_{\mathrm{kurz}}$ die Pixelzahl der kurzen Sensorseite und $p$ der Pixelabstand. Damit ein Tag der Kantenlänge $s$ noch mit $n_{\mathrm{Tag}}$ Pixeln abgebildet wird, darf die Kamera höchstens
-\begin{equation}
-    d_{\max} = \frac{f \cdot s}{n_{\mathrm{Tag}} \cdot p}
-    \label{eq:hw-dmax}
-\end{equation}
-vom Tag entfernt sein. Eine Kombination aus Kamera und Objektiv ist geeignet, wenn der Abstand zwischen Kamera und Tag-Ebene in diesem Bereich liegt und die Kamera dort auch montiert werden kann.
+Dabei ist $f$ die Brennweite, $n_{\mathrm{kurz}}$ die Pixelzahl der kurzen Sensorseite und $p$ der Pixelabstand. Das Produkt $n_{\mathrm{kurz}} \cdot p$ ist die Sensorbreite, $d_{\min}$ lässt sich also ebenso über den Bildwinkel ausdrücken. Eine Kombination aus Kamera und Objektiv ist geeignet, wenn dieser Bereich mit einer möglichen Montagehöhe überlappt.
 
-%REVIEW MERIC: Quelle, kannst nicht so nen Begriff droppen ohne Quelle
-Außerdem muss das Bild im ganzen Bereich scharf sein. Die Schärfentiefe folgt aus der hyperfokalen Distanz $H$:
-\begin{equation}
-    H = f + \frac{f^2}{N \cdot c},
-    \qquad
-    d_{\mathrm{nah}} = \frac{H \cdot d}{H + (d - f)},
-    \qquad
-    d_{\mathrm{fern}} = \frac{H \cdot d}{H - (d - f)} .
-    \label{eq:hw-schaerfe}
-\end{equation}
-
-%REVIEW MERIC: Das Abtasttheroem ist die untere Grenze die benötigt wird, würde ich aber komplett streichen und die Quelle finden die sagt, dass wir 80px pro Modul haben sollten. Da wir uns daran richten.
-Dabei ist $N$ die Blendenzahl, $d$ der Fokusabstand und $c$ der zulässige Zerstreuungskreis. Für $c$ wurde der doppelte Pixelabstand angesetzt. An einer Kante zwischen Schwarz und Weiß darf ein Pixel damit in den Nachbarn übergehen, aber nicht weiter. Schließlich muss jede Zelle des Tag-Musters nach dem Abtasttheorem mindestens ein Pixel breit abgebildet werden:
-\begin{equation}
-    \frac{1}{2\,g_{\mathrm{Sensor}}} \le \frac{1}{2\,p}
-    \quad\Longleftrightarrow\quad
-    g_{\mathrm{Sensor}} = \frac{g \cdot f}{d} \ge p ,
-    \label{eq:hw-nyquist}
-\end{equation}
-mit der Zellgröße $g$ auf dem Tag und $g_{\mathrm{Sensor}}$ auf dem Sensor. Bei 80~Pixeln je Kante und acht Zellen über das schwarze Quadrat entfallen etwa zehn Pixel auf eine Zelle. Diese Bedingung ist damit weit erfüllt, maßgebend bleibt Gleichung~\eqref{eq:hw-dmax}.
-
-%REVIEW MERIC: Super Absatz, schön knapp prägnant, net drumherum gesprochen. Industriekammera Basler ace 2 R a2A3536-31umBAS 	3536 px × 3536 px 	2 μm × 2 μm f 6mm müssten passen nach rechnen un d dann auch entsprechend anchrechnen Preis Stand 28.11 380€ + 130€ Objektiv In der Tabelle noch klar machen, dass objektiv Preise mit einberechnet sind.
-Tabelle~\ref{tab:hw-kamerawahl} vergleicht die betrachteten Kameras. Unter der Hallendecke liegen in \SI{3,70}{\metre} Höhe Deckenpaneele und in \SI{3,00}{\metre} Höhe Lampen. Bei Tags in \SI{1,0}{\metre} Höhe bleibt damit ein Abstand von höchstens etwa \SI{2}{\metre}. Die Camera Module~3 mit fester Brennweite und die HQ Camera mit \SI{6}{\milli\metre}-Objektiv müssten über den Lampen hängen. Die Industriekamera wäre geeignet, kostet aber etwa das Achtfache der HQ Camera. Ihr größerer Pixelabstand verbessert zwar das Signal-Rausch-Verhältnis, bei den großen, kontrastreichen Flächen eines AprilTags bringt das jedoch wenig.
+Tabelle~\ref{tab:hw-kamerawahl} vergleicht die betrachteten Kameras. Unter der Hallendecke liegen in \SI{3,70}{\metre} Höhe Deckenpaneele und in \SI{3,00}{\metre} Höhe Lampen. Bei Tags in \SI{1,0}{\metre} Höhe bleibt damit ein Abstand von höchstens etwa \SI{2}{\metre}. Die Camera Module~3 mit fester Brennweite und die HQ Camera mit \SI{6}{\milli\metre}-Objektiv müssten über den Lampen hängen. Die Industriekamera von Basler wäre geeignet, kostet aber ein Vielfaches der HQ Camera. Ihr größerer Pixelabstand verbessert zwar das Signal-Rausch-Verhältnis, bei den großen, kontrastreichen Flächen eines AprilTags bringt das jedoch wenig.
+% Werte Tabelle: d_min/d_max nach Gl. eq:hw-abstand mit b = 2 m, s = 75 mm, n_Tag = 80 (eigene Rechnung).
+% Basler a2A3536-31umBAS: Sensor/Pixel/Preis aus Review Meric (Stand 28.11.2026: 380 EUR Kamera + 130 EUR Objektiv f = 6 mm).
 
 \begin{table}[htbp]
     \centering
-    \caption{Betrachtete Deckenkameras (Arbeitsbereich \SI{2}{\metre}, Tag \SI{75}{\milli\metre}, 80~Pixel)}
+    \caption{Betrachtete Deckenkameras (Arbeitsbereich \SI{2}{\metre}, Tag \SI{75}{\milli\metre}, 80~Pixel). Die Preise schließen das Objektiv ein.}
     \label{tab:hw-kamerawahl}
     \small
     \begin{tabular}{lrrrrr}
@@ -135,40 +105,38 @@ Tabelle~\ref{tab:hw-kamerawahl} vergleicht die betrachteten Kameras. Unter der H
         \textbf{Kamera} & \textbf{Preis} & \textbf{Sensor (Pixel)} & \textbf{$p$} & \textbf{$f$} & \textbf{$d_{\min}$ bis $d_{\max}$} \\
         \midrule
         RPi Camera Module~3 & \SI{29,90}{\euro} & \numproduct{4608 x 2592} & \SI{1,40}{\micro\metre} & \SI{4,75}{\milli\metre} & \SIrange{2,62}{3,17}{\metre} \\
-        RPi HQ Camera, M12  & \SI{55,45}{\euro} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{6}{\milli\metre}    & \SIrange{2,54}{3,62}{\metre} \\
-        RPi HQ Camera, M12  & \SI{55,45}{\euro} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{2,7}{\milli\metre}  & \SIrange{1,14}{1,63}{\metre} \\
-        Industriekamera \Add{[OFFEN: Modell]} & \SI{679}{\euro} & \numproduct{5472 x 3648} & \SI{2,40}{\micro\metre} & \SI{6}{\milli\metre} & \SIrange{1,37}{2,34}{\metre} \\
+        RPi HQ Camera, M12  & \SI{55,45}{\euro}\Add{[+Obj.]} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{6}{\milli\metre}    & \SIrange{2,54}{3,62}{\metre} \\
+        RPi HQ Camera, M12  & \SI{82,85}{\euro} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{2,7}{\milli\metre}  & \SIrange{1,14}{1,63}{\metre} \\
+        Basler ace~2 a2A3536-31umBAS & \SI{510}{\euro} & \numproduct{3536 x 3536} & \SI{2,00}{\micro\metre} & \SI{6}{\milli\metre} & \SIrange{1,70}{2,81}{\metre} \\
         \bottomrule
     \end{tabular}
 \end{table}
+% HQ Camera 2,7 mm: 55,45 EUR Kamera + 27,40 EUR M12-Objektiv (Preise aus der alten Abbildung 20_Kamera_Auslegung.png).
+% [OFFEN] Preis des 6-mm-M12-Objektivs für die zweite Zeile ergänzen.
 
-Gewählt wurde die Raspberry Pi HQ Camera (Sensor IMX477) mit einem M12-Weitwinkelobjektiv von \SI{2,7}{\milli\metre} Brennweite und einem Bildwinkel von etwa \qtyproduct{99 x 82}{\degree}. Abbildung~\ref{fig:hw-kamera-auslegung} zeigt die Auslegung. In \SI{2,63}{\metre} Höhe und mit Fokus auf \SI{1,5}{\metre} ist das Bild bei Blende~1,0 von \SIrange{0,91}{4,12}{\metre} scharf ($H = \SI{2,35}{\metre}$). Tische und Boden liegen damit vollständig im scharfen Bereich. Am Boden deckt die kurze Bildseite \SI{4,60}{\metre} ab.
+Gewählt wurde die Raspberry Pi HQ Camera (Sensor IMX477) mit einem M12-Weitwinkelobjektiv von \SI{2,7}{\milli\metre} Brennweite und einem Bildwinkel von etwa \qtyproduct{99 x 82}{\degree}. Sie hängt \SI{2,5}{\metre} über dem Boden (Abbildung~\ref{fig:hw-kamera-auslegung}). Am Boden deckt die kurze Bildseite dann etwa \SI{4,3}{\metre} ab. Ein ModulTag mit \SI{80}{\milli\metre} Kantenlänge auf einem Tisch erscheint mit etwa 90~Pixeln, ein WorldTag mit \SI{200}{\milli\metre} auf dem Boden mit etwa 140~Pixeln. Beide liegen damit über dem Auslegungsziel.
+% Rechnung: Bodenbreite 2*2,5 m*tan(41 Grad) = 4,35 m; ModulTag 2,7 mm*80 mm/(1,5 m*1,55 um) = 93 px;
+% WorldTag 2,7 mm*200 mm/(2,5 m*1,55 um) = 139 px. Montagehöhe 2,5 m: Review Meric 09.12.2026.
 
-%REVIEW MERIC: Bild als pdf, nochmal in clean un übersichtlicher hier steht soviel mist drin, weniger Text im Bild. Eher im Text erklären oder in der BIldunterschrift
+Das M12-Objektiv hat eine feste Blende. Einstellbar ist nur der Fokus, indem das Objektiv im Gewinde gedreht wird. Er ist so eingestellt, dass Tische und Boden scharf genug für die Erkennung abgebildet werden (Abschnitt~\ref{subsec:bv-layer1}). \Add{[OFFEN: Blendenzahl des Objektivs; daraus Schärfentiefe über die hyperfokale Distanz, mit Quelle]}
+
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.75\textwidth]{20_Kamera_Auslegung.png}
-    \caption{Auslegung der Deckenkamera mit Arbeitsabstand und Schärfentiefe (Konzeptwerte: Tags \SI{75}{\milli\metre}, Boden-Tag \SI{125}{\milli\metre})}
+    \input{Bilder/Kap4/20_Kamera_Auslegung.tex}
+    \caption{Seitenansicht der Deckenkamera. Der Sichtkegel zeigt die kurze Bildseite mit \SI{82}{\degree} Bildwinkel.}
     \label{fig:hw-kamera-auslegung}
 \end{figure}
 
-%REVIEW MERIC: Auf 2.5m ist die Kamera angebracht, dabei wir der maximale Arbeitsbereich abgedeckt und ein Tag 8x8cm ist erkennbar. Wie wirkt sich die Tiefenschärfe dann auf drauf aus, wenn es keine Blende gibt? Objektiv öffnung herausfinden... D415 Intel RealSense
-Das M12-Objektiv hat keine Blende. Einstellbar ist nur der Fokus, indem das Objektiv im Gewinde gedreht wird. Er ist auf die Bodenebene eingestellt (Abschnitt~\ref{subsec:bv-layer1}). Ein ModulTag wird damit mit etwa 85~Pixeln Kantenlänge abgebildet, also über dem Auslegungsziel. \Add{[OFFEN: tatsächliche Montagehöhe der Kamera]}
-
 \subsection{Handkamera}
 \label{subsec:hw-handkamera}
-%REVIEW MERIC: Das stimmt nicht wir nutzen die volle Auflösung von 1080p die 640x480 sind ein alter Stand und ein Fehler. Tiefenbild ist sehr ungenau. Konzept entscheidung ist, die Tiefe aus dem modulkatalog zu nehmen
-Die Handkamera misst einzelne Tags aus etwa \SIrange{14}{35}{\centi\metre} Entfernung (Abschnitt~\ref{sec:servoing}). Ein Tag füllt dort einen großen Teil des Bildes, sodass eine geringe Auflösung genügt. Eingesetzt wird eine Intel RealSense, von der nur das Farbbild mit \numproduct{640 x 480} Pixeln genutzt wird. \Add{[OFFEN: Modell der RealSense; Grund der Wahl, z.\,B. bereits vorhanden (A2); warum das Tiefenbild nicht genutzt wird]}
+Die Handkamera misst einzelne Tags aus etwa \SI{35}{\centi\metre} Entfernung (Abschnitt~\ref{sec:servoing}). Eingesetzt wird eine Intel RealSense D415 \cite{RealSense2026Datenblatt}, von der nur das Farbbild mit \numproduct{1920 x 1080} Pixeln genutzt wird. Über die vorhandene USB-2-Verbindung liefert sie bei dieser Auflösung acht Bilder je Sekunde. Das Tiefenbild ist für die geforderte Genauigkeit zu ungenau. Die Höhe eines Tags stammt deshalb wie bei der Deckenkamera aus dem Modulkatalog. \Add{[OFFEN: Grund der Wahl, z.\,B. bereits vorhanden (A2)]}
+% 1920x1080 @ 8 Hz: ADP-Repo profiles.py (realsense_resolution/realsense_fps), Standard seit 10.11.2026.
 
-Die Kamera sitzt über einen Halter am Werkzeugflansch des Roboters. Gegenüber einer zweiten fest montierten Kamera hat diese Anordnung den Vorteil, dass die Kamera jedes Modul aus kurzer Entfernung sehen kann. 
-Als Halter dient die 3D-druckbare Kamerahalterung von Franka Robotics für die D435, die auch kompatible mit der D415 ist. \cite{Franka2026Kamerahalter, RealSense2026Datenblatt}. Aus CAD-Modell und Datenblatt folgt eine Soll-Lage der Kamera am Flansch. Die genaue Lage wird einmal kalibriert (Abschnitt~\ref{subsec:bv-kalibrierung}), die Soll-Lage dient zur Prüfung dieser Kalibrierung (Abschnitt~\ref{subsec:Extrinsik_Hand}). Die Kalibrierung bleibt nur gültig, solange der Halter steif ist und nicht kriecht. \Add{[OFFEN: Werkstoff des gedruckten Halters, Foto]}
-
-%REVIEW Meric: Kurzz als neben Satz, würde hier net so tief ins Kriechverhalten gehen. Müsste PLA sein
-Kunststoffe aus dem 3D-Drucker kriechen unter Dauerlast, wobei die Spannung stärker wirkt als die Temperatur. PLA verformt sich bei \SI{25}{\degreeCelsius} und \SI{20}{\mega\pascal} in drei Stunden um etwa \SI{290}{\micro\metre}, bei \SI{40}{\degreeCelsius} um etwa \SI{1850}{\micro\metre}. Für dauerhaft belastete Teile eignen sich PC, CPE und ABS deutlich besser \tocite{Dogan 2022, Kriechverhalten 3D-gedruckter Kunststoffe}. Die Rangfolge steht in Anhang~\ref{app:Mechanik}. \Add{[OFFEN: welche Teile gedruckt wurden und aus welchem Werkstoff]}
+Die Kamera sitzt über einen Halter am Werkzeugflansch des Roboters. So kann sie jedes erreichbare Modul aus kurzer Entfernung sehen. Als Halter dient die 3D-druckbare Kamerahalterung von Franka Robotics für die D435, die auch zur D415 passt \cite{Franka2026Kamerahalter, RealSense2026Datenblatt}. Aus CAD-Modell und Datenblatt folgt eine Soll-Lage der Kamera am Flansch. Die genaue Lage wird kalibriert (Abschnitt~\ref{subsec:bv-kalibrierung}), die Soll-Lage dient zur Prüfung dieser Kalibrierung (Abschnitt~\ref{subsec:Extrinsik_Hand}). Der Halter ist aus PLA gedruckt. Weil PLA unter Dauerlast kriecht, bleibt die Kalibrierung nur gültig, solange sich der Halter nicht verformt (Anhang~\ref{app:mech-kriechen}). \Add{[OFFEN: Foto des Halters]}
 
 \subsection{Recheneinheiten}
 \label{subsec:hw-rechner}
-Die Recheneinheit wurde über eine Nutzwertanalyse ausgewählt (Tabelle~\ref{tab:hw-nwa-rechner}). Dabei stellt sich heraus, dass ein Raspberry ausreichend erscheint. Er verarbeitet AprilTags schnell genug, ist günstig und lässt sich direkt an der Kamera montieren. Ein Jetson Orin Nano wäre nur dann im Vorteil, wenn KI-Verfahren wie YOLO hinzukommen, die mit einer niedrigen Latenz arbeiten sollen.
+Die Recheneinheit wurde über eine Nutzwertanalyse ausgewählt (Tabelle~\ref{tab:hw-nwa-rechner}). Ein Raspberry Pi verarbeitet AprilTags schnell genug, ist günstig und lässt sich direkt an der Kamera montieren. Ein Jetson Orin Nano wäre nur im Vorteil, wenn KI-Verfahren wie YOLO mit geringer Latenz hinzukämen.
 
 \begin{table}[htbp]
     \centering
@@ -188,14 +156,11 @@ Die Recheneinheit wurde über eine Nutzwertanalyse ausgewählt (Tabelle~\ref{tab
     \end{tabular}
 \end{table}
 
-%REVIEW MERIC: Finde ich gut
 An der Hand arbeitet ein Raspberry Pi~5. Beim visuellen Servoing wartet der Roboter auf jede Messung, die Rechenzeit verlängert also unmittelbar die Messfahrt. Zudem lässt der Pi~5 Raum für spätere Verfahren wie YOLO (A1). An der Decke genügt ein Raspberry Pi~4. Die Deckenkamera muss Tags zuverlässig erkennen, aber nicht schnell. Da sich die Module zwischen zwei Prozessschritten nicht bewegen, ist die Latenz hier unkritisch (A4). \Add{[OFFEN: bestätigen, dass der Pi~4 aus dem Bestand stammt (A2)]}
 
-
-%REVIEW MERIC: Hier könnte man erwähnen, dass ein feste Montage ein paar Vorteile hätte wie eine einmalige Kalibrierung und dann eine feste Referenz der Decken kamera, wodurch man sich dauerhaft platzierten WorldTags hatte sparen können und eine feste Montage deshalb zu bevorzugen wäre, wir allerdings an dem Gebäude keine dauerhaften Änderungen machen dürfen und daher eine nicht inversive Halterung entwerfen mussten.
 \subsection{Halterung der Deckenkamera}
 \label{subsec:hw-halterung}
-Die Deckenkamera muss etwa über der Mitte der Zelle hängen (Abbildung~\ref{fig:hw-sichtfeld}). Daraus ergeben sich mehrere Anforderungen an die Halterung. Sie darf nichts in der Zelle auf den Boden stellen, sie muss sicher halten (A5, A6), und sie wird ohne Eingriff in die Bausubstanz an einer Säule neben der Zelle befestigt. \Add{[OFFEN: bestätigen, dass in der Säule nicht gebohrt werden durfte]}
+Am besten wäre eine feste Montage an der Decke. Die Kamera müsste dann nur einmal kalibriert werden, und ihre feste Lage könnte als Referenz dienen, sodass dauerhaft verlegte WorldTags entfallen könnten. Am Gebäude dürfen jedoch keine dauerhaften Änderungen vorgenommen werden. Die Halterung wird deshalb ohne Eingriff in die Bausubstanz an einer Säule neben der Zelle befestigt. Sie muss die Kamera etwa über der Mitte der Zelle halten (Abbildung~\ref{fig:hw-sichtfeld}), darf nichts in der Zelle auf den Boden stellen und muss sicher halten (A5, A6).
 
 \begin{figure}[htbp]
     \centering
@@ -204,8 +169,7 @@ Die Deckenkamera muss etwa über der Mitte der Zelle hängen (Abbildung~\ref{fig
     \label{fig:hw-sichtfeld}
 \end{figure}
 
-%REVIEW MERIC: Würde sgaen, eher 2 einem Galgen und einmal Kragarm mit Strebe, Material waren dann die beiden Option im raum. Holz wegen des Preise. Item profil als allen anderen Gründen
-Betrachtet wurden drei Varianten (Abbildung~\ref{fig:hw-varianten}): ein Kragarm aus Kantholz an der Säule, ein frei stehender Galgen aus Holz und ein Kragarm aus Item-Profilen, der über eine Strebe gegen einen senkrechten Mast abgestützt ist. Für das Kantholz (\qtyproduct{8 x 8}{\centi\metre}, C24) wurde abgeschätzt, wie weit es auf \SI{3}{\metre} Ausladung durchhängt. Die Spitze senkt sich um etwa \SI{7,3}{\milli\metre}, davon \SI{7,1}{\milli\metre} durch das Eigengewicht. Die Biegespannung bleibt weit unter der Festigkeit, doch das Eigengewicht bestimmt Durchbiegung und Moment an der Säule (Anhang~\ref{app:Mechanik}). Der Galgen bräuchte zwei Stützen im Arbeitsbereich.
+Betrachtet wurden zwei Bauformen, ein frei stehender Galgen und ein Kragarm mit Strebe an der Säule (Abbildung~\ref{fig:hw-varianten}). Als Werkstoff kamen Holz und Item-Profile in Frage. Für Holz spricht der Preis. Der Galgen bräuchte zwei Stützen im Arbeitsbereich und schied deshalb aus. Gewählt wurde der Kragarm aus Item-Profilen. Das Profil wiegt mit \SI[per-mode=symbol]{0,93}{\kilo\gram\per\metre} nur etwa ein Drittel eines Kantholzes (\SI[per-mode=symbol]{2,69}{\kilo\gram\per\metre}). Beim Holz-Kragarm bestimmt das Eigengewicht Durchbiegung und Moment an der Säule (Anhang~\ref{app:mech-holz}). Die Profile sind zudem maßhaltig und lassen sich über ihre Nuten stufenlos verstellen, und die Strebe entlastet die Verbindung zum Mast.
 
 \begin{figure}[htbp]
     \centering
@@ -228,33 +192,7 @@ Betrachtet wurden drei Varianten (Abbildung~\ref{fig:hw-varianten}): ein Kragarm
     \label{fig:hw-varianten}
 \end{figure}
 
-Gewählt wurde der Item-Kragarm. Das Profil wiegt mit \SI[per-mode=symbol]{0,93}{\kilo\gram\per\metre} nur etwa ein Drittel des Kantholzes (\SI[per-mode=symbol]{2,69}{\kilo\gram\per\metre}), und die Strebe entlastet die Verbindung zum Mast. Die Profile sind maßhaltig und lassen sich über ihre Nuten stufenlos verstellen. Der Arbeitsbereich bleibt frei. \Add{[OFFEN: weitere Gründe, z.\,B. Verfügbarkeit im Labor]}
-
-%REVIEW Meric: Der Stil passt gar net, der Abstand auch net einfach nicht erwähnen, es sind zwei Ratschengurte und 2 Edelstahlspanner. Gummi matte erhöht Reibung und Schütz die Säule
-Der Mast wird ohne Bohrung an der Säule gehalten. Zwei Ratschengurte im Abstand von \SI{300}{\milli\metre} umschlingen Säule und Mast und bilden ein Kräftepaar gegen das Kippmoment des Auslegers. Eine Gummimatte zwischen Mast und Säule erhöht die Reibung, ein Schlauchschellenband sichert zusätzlich. Zwei Gelenke verbinden Ausleger und Mast, sodass die Richtung des Auslegers einstellbar ist. Für diese Befestigung wurde eine Sicherheitsabschätzung erstellt. Sie betrachtet den Mast als starren Körper, den nur Gurtkraft und Reibung halten, und prüft drei Fälle:
-\begin{itemize}
-    \item \textbf{Klaffen.} Die obere Kontaktebene darf nicht abheben.
-    \item \textbf{Rutschen.} Die Reibung muss das Gewicht tragen.
-    \item \textbf{Torsion.} Steht der Ausleger schräg zur Säule, entsteht ein Moment um die Wandnormale, das nur die Reibung aufnehmen kann.
-\end{itemize}
-
-%REVIEW MERIC: Ja die Rechnung ist so am Ende nicht aufgegangen weiß net
-%TODO SVEN schau du mal
-Maßgebend ist die Reibung aus Rutschen und Torsion zusammen. Ohne Sicherheitsfaktor ist eine Gurtkraft von \SI{65,8}{\newton} nötig. Bei einer geforderten Sicherheit von~3 ist die Befestigung zu \SI{56,5}{\percent} ausgelastet, die vorhandene Sicherheit beträgt \num{5,31}. Der Nachweis hält bis zu einem Reibwert von \num{0,36}, angenommen wurde \num{0,86} für Beton auf Stahl. Rechnung und Werte stehen in Anhang~\ref{app:Mechanik}.
-
-%REVIEW MERIC: haben genug würde das weglassen
-Durch die Gelenke kann sich die Lage der Kamera ändern. Als Alternative zur Bestimmung der Kamerapose über die WorldTags wurde deshalb ein Drehgeber im Gelenk betrachtet (Abbildung~\ref{fig:hw-drehgeber}). Er misst den Winkel des Auslegers, aus dem ein Kinematikmodell mit einem Freiheitsgrad die Kamerapose berechnet. Ein Drehgeber kann nicht verdeckt werden, braucht aber zusätzliche Hardware, und das Spiel im Gelenk verfälscht die Messung. Mit den WorldTags muss die Halterung die Kamera nicht genau positionieren, sondern nur während einer Messung ruhig halten.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.5\textwidth]{25_WKS_Drehgeber.png}
-    \caption{Verworfene Alternative zum Bezug auf das Weltkoordinatensystem: Drehgeber im Gelenk der Halterung}
-    \label{fig:hw-drehgeber}
-\end{figure}
-
-
-%REVIEW Sagen, dass die REibung entlang der Wand nicht hochgenug war. Fehler war der Reibkoeffizient vom Gummi und dem Edelstahl 4 Kant
-Nach der ersten Montage zeigte sich, dass die Gurte die Drehung des Mastes um die Säule nicht halten. Nachgerüstet wurden zwei Querprofile, die an den Flächen der Säule anliegen (Abbildung~\ref{fig:hw-montage}). Sie stützen die Drehung formschlüssig ab und nicht mehr nur über Reibung. Die Abschätzung hatte die Torsion allein über Reibung mit dem vollen Reibwert betrachtet. \Add{[OFFEN: Ursache, z.\,B. Gummimatte, Vorspannung der Gurte, eckige Säule]} Am 12.10.2026 wurde die Halterung mit der Deckenkamera montiert.
+Der Mast wird mit zwei Ratschengurten und zwei Edelstahlspannern an der Säule gehalten. Eine Gummimatte zwischen Mast und Säule erhöht die Reibung und schützt die Säule. Zwei Gelenke verbinden Ausleger und Mast, sodass die Richtung des Auslegers einstellbar ist. Eine Abschätzung prüfte, ob Gurtkraft und Reibung den Mast gegen Abheben, Rutschen und Verdrehen halten (Anhang~\ref{app:Mechanik}). Nach der ersten Montage zeigte sich jedoch, dass die Reibung das Verdrehen des Mastes um die Säule nicht verhindert. Der angenommene Reibwert zwischen Gummimatte und Edelstahl-Vierkant war zu hoch. Nachgerüstet wurden deshalb zwei Querprofile, die an den Flächen der Säule anliegen und die Drehung formschlüssig abstützen (Abbildung~\ref{fig:hw-montage}). Am 12.10.2026 wurde die Halterung mit der Deckenkamera montiert.
 
 \begin{figure}[htbp]
     \centering
@@ -274,27 +212,24 @@ Nach der ersten Montage zeigte sich, dass die Gurte die Drehung des Mastes um di
 
 \subsection{AprilTags}
 \label{subsec:hw-tags}
-Verwendet werden AprilTags der Familie tag36h11. Die ModulTags haben eine Kantenlänge von \SI{80}{\milli\metre}, die vier WorldTags \SI{200}{\milli\metre}, jeweils gemessen am schwarzen Quadrat. Die Tags liegen flach auf ebenen Flächen, die ModulTags auf den Tischplatten und die WorldTags auf dem Boden. Ihre Lage lässt sich so von Bezugskanten aus messen. Die eingemessenen Lagen der WorldTags stehen in Anhang~\ref{app:Mechanik}.
+Verwendet werden AprilTags der Familie tag36h11. Die ModulTags haben eine Kantenlänge von \SI{80}{\milli\metre}, die vier WorldTags \SI{200}{\milli\metre}, jeweils gemessen am schwarzen Quadrat. Die ModulTags liegen flach auf den Tischplatten, die WorldTags auf dem Boden. Ihre Lage lässt sich so von Bezugskanten aus messen. Die eingemessenen Lagen der WorldTags stehen in Anhang~\ref{app:Mechanik}.
 
-Ein Tag muss eben sein und eine genaue Kantenlänge haben, sonst stimmen Abstand und Lage der geschätzten Pose nicht. Zunächst wurden die Tags auf Papier gedruckt. Danach wurden sie mit dem Laser auf Metall graviert (Abbildung~\ref{fig:hw-tag-gelasert}). Eine Mattlackierung veränderte die Oberfläche dieser Tags so stark, dass die Erkennung deutlich schlechter wurde. Eingesetzt werden deshalb laminierte Papiertags. \Add{[OFFEN: Gründe für die Wechsel; wie Kantenlänge und Ebenheit der laminierten Tags geprüft wurden]}
+Ein Tag muss eben sein und eine genaue Kantenlänge haben, sonst stimmen Abstand und Lage der geschätzten Pose nicht. Mit dem Laser in Aluminium gravierte Tags (Abbildung~\ref{fig:hw-tag-gelasert}) sind maßlich genauer als Ausdrucke aus dem Laserdrucker. Sie spiegelten jedoch das Licht der Deckenleuchten, und eine Mattlackierung verschlechterte die Erkennung noch deutlich. Eingesetzt werden deshalb matt laminierte Papiertags. Ihr Maßstab ist nicht exakt, was sich auf die geschätzte Pose auswirkt. Eine gelaserte oder geätzte Variante mit matter Oberfläche wäre vorzuziehen.
 
-%REVIEW MERIC: Bild austauschen mit wirklich in Alu gelasert. Bisschen noch sagen, dass das halt genauer ist als ein Laser Drucker. Alu Tags wurden wegen Reflektionen der Deckenleuchten nicht eingesetzt. Eine Mattlackierer hat es deutlich schlechter gemacht. Darum wieder mattlamierte Papiertags. Nicht optimal wegen nicht perfekten Maßstab. Eine gelaserte oder geätze Variante wäre bevor zu ziehen.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.2\textwidth]{26_Tag_gelasert.jpg}
-    \caption{Lasergravierter AprilTag aus den Versuchen vom Juli 2026}
+    \caption{In Aluminium gelaserter AprilTag \Add{[BILD OFFEN: durch Foto des Alu-Tags ersetzen]}}
     \label{fig:hw-tag-gelasert}
 \end{figure}
 
-
 \section{Bildverarbeitung}
 \label{sec:bildverarbeitung}
-% Kommentare Meric und Sven (aus den Notizen übernommen): ICH GLAUBE DIE GANZE KALIBRIERUNG GEHÖRT SCHON HIER REIN UND SPÄTER IN DER VERIFKATION ZEIGEN WIR NUR WIE WIR DIE INTRINSIC VERIFIZIEREN? (Kommentar von Meric) JA ICH DENKE VOR ALLEM WEIL WIR JA AUCH AUTOMATISCH KALIBRIEREN UND EIN BESTAND TEIL DES KONZEPT IS PASST ES HIER GUT (Kommentar von Sven)
-% -> Umgesetzt: Die Kalibrierung steht vollständig in diesem Abschnitt (Unterabschnitt Kalibrierung), die Ergebnisse in Kapitel Verifikation & Validierung.
-Die Bildverarbeitung macht aus einem Kamerabild die Pose eines Moduls. Dafür muss sie die Abbildung der Kamera kennen, die Tags im Bild finden, ihre Pose schätzen und diese über eine Kette von Transformationen auf das Modul übertragen. Dieser Abschnitt beschreibt diese Schritte zunächst allgemein, danach die Kalibrierung der Kameras und schließlich die Umsetzung für Layer~1 und Layer~2.
+Die Bildverarbeitung macht aus einem Kamerabild die Pose eines Moduls. Dafür muss sie die Abbildung der Kamera kennen, die Tags im Bild finden, ihre Pose schätzen und diese über eine Kette von Transformationen auf das Modul übertragen. Umgesetzt ist sie mit den Funktionen von OpenCV. Dieser Abschnitt beschreibt deshalb nur, welche Verfahren eingesetzt und wie sie eingestellt sind.
 
-\subsection{Kameramodell}
+\subsection{Kameramodell und Kalibrierung}
 \label{subsec:bv-kameramodell}
+\label{subsec:bv-kalibrierung}
 Die Abbildung einer Kamera wird mit dem Lochkameramodell beschrieben. Ein Punkt $\mathbf{X} = (X, Y, Z)^{\mathsf{T}}$ im Raum wird auf den Bildpunkt $(u, v)$ projiziert:
 \begin{equation}
     \lambda \begin{pmatrix} u \\ v \\ 1 \end{pmatrix}
@@ -303,101 +238,22 @@ Die Abbildung einer Kamera wird mit dem Lochkameramodell beschrieben. Ein Punkt 
     \mathbf{K} = \begin{pmatrix} f_x & 0 & c_x \\ 0 & f_y & c_y \\ 0 & 0 & 1 \end{pmatrix}
     \label{eq:bv-lochkamera}
 \end{equation}
-Die Kameramatrix $\mathbf{K}$ enthält die Brennweiten $f_x$, $f_y$ in Pixeln und den Bildhauptpunkt $(c_x, c_y)$. Zusammen mit der Verzeichnung des Objektivs bildet sie die \emph{intrinsischen} Parameter. Diese hängen nur von Kamera und Objektiv ab. Rotation $\mathbf{R}$ und Translation $\mathbf{t}$ sind die \emph{extrinsischen} Parameter. Sie beschreiben die Lage der Kamera im Raum \cite{Hartley2004}.
+Die Kameramatrix $\mathbf{K}$ enthält die Brennweiten $f_x$, $f_y$ in Pixeln und den Bildhauptpunkt $(c_x, c_y)$. Zusammen mit der Verzeichnung des Objektivs bildet sie die intrinsischen Parameter. Rotation $\mathbf{R}$ und Translation $\mathbf{t}$ sind die extrinsischen Parameter und beschreiben die Lage der Kamera im Raum \cite{Hartley2004}.
 
-%REVIEW MERIC: Würde glaube nur das Weitwinkel Modell erläutern oder nutzen die das andere Modelle in der OpenCV Funktion beim kalibieren der Hand kamera, dachte da nutzen wir nur die Matrix K von oben. Bildtest muss ich nochmal schauen, wollte hier wenige Zahlen haben. Aber eventuell brauchen wir das 
-Reale Objektive verzeichnen das Bild, sodass gerade Linien zum Bildrand hin gekrümmt erscheinen. Für Objektive mit kleinem Bildwinkel beschreibt das Modell nach Brown und Conrady die Verzeichnung mit drei radialen und zwei tangentialen Koeffizienten \cite{Brown1966}. Bei Weitwinkel- und Fischaugenobjektiven reicht dieses Modell nicht mehr aus. Das Modell nach Kannala und Brandt bildet stattdessen den Einfallswinkel $\theta$ eines Strahls über ein Polynom auf den Abstand vom Bildhauptpunkt ab \cite{Kannala2006}:
+Das Weitwinkelobjektiv der Deckenkamera verzeichnet stark. Es wird nach Kannala und Brandt beschrieben, das den Einfallswinkel $\theta$ eines Strahls über ein Polynom auf den Abstand vom Bildhauptpunkt abbildet \cite{Kannala2006}:
 \begin{equation}
     \theta_d = \theta \left(1 + k_1 \theta^2 + k_2 \theta^4 + k_3 \theta^6 + k_4 \theta^8\right).
     \label{eq:bv-kannala}
 \end{equation}
-Die Deckenkamera mit ihrem Weitwinkelobjektiv wird deshalb nach Kannala und Brandt beschrieben, die Handkamera nach Brown und Conrady. Beide Modelle erwiesen sich in Bildtests am 29.09.2026 für die jeweilige Kamera als am besten geeignet. \Add{[OFFEN: Kennzahlen der Bildtests]}
+Für die Handkamera mit kleinerem Bildwinkel genügt das Modell nach Brown und Conrady mit drei radialen und zwei tangentialen Koeffizienten \cite{Brown1966}. Kalibriert wird mit den zugehörigen OpenCV-Funktionen für Fischaugen- bzw. Standardobjektive nach dem Verfahren von Zhang \cite{Zhang2000}. Eine Kamera nimmt dazu ein Kalibrierbrett aus vielen Lagen auf. Verwendet wird ein ChArUco-Brett mit \numproduct{11 x 7} Feldern, dessen Ecken auch erkannt werden, wenn es nur teilweise im Bild liegt. Durch einen Maßstabsfehler beim Druck misst es \SI{274,8}{\milli\metre} statt \SI{275}{\milli\metre}, gerechnet wird deshalb mit der nachgemessenen Feldgröße von \SI{24,98}{\milli\metre}.
+% Brett nachgemessen am 10.11.2026 (274,8 mm über 11 Felder, Feld 24,982 mm, Marker 18,487 mm).
+% Modellwahl: ADP-Repo src/vision_server/server.py (calibration_model "fisheye" Decke, "pinhole" Hand), src/tagloc/lens.py.
 
-\subsection{Erkennung der AprilTags}
-\label{subsec:bv-erkennung}
-%REVIEW MERIC: Checken was Stand der Technik sag, glaube das könnte schon drin stehen.
-Ein AprilTag besteht aus einem schwarzen Quadrat mit einem Raster aus hellen und dunklen Zellen. Bei der Familie tag36h11 sind es \numproduct{6 x 6} Zellen, die 36~Bit tragen. Zwei Codes der Familie unterscheiden sich in mindestens elf Bit. Dadurch lassen sich einzelne Lesefehler korrigieren, ohne dass ein Tag mit einem anderen verwechselt wird \cite{Olson2011,Wang2016}.
+Die Aufnahmen übernimmt der Roboter, keine Kamera muss dafür abgebaut werden. Für die Deckenkamera hält er das Brett an eingelernten Positionen im Bildfeld. Auf dem Rückweg fährt er jede fünfte Position erneut an und dreht dabei das Handgelenk, sodass das Brett unter einem anderen Winkel erscheint. Für die Handkamera liegt das Brett fest vor dem Roboter, und der Roboter fährt die Kamera darum herum. Aus denselben Bildern entstehen Intrinsik und Hand-Auge-Kalibrierung.
+% Frontend webskillcomposition hefdi/ADP_Lokalisierung: FE/config/camera1CalibrationPositions.ts, FE/model/boardCalibrationPoses.ts (jede 5. Position, Gelenke 5-7 gedreht).
+% fullCalibration: ADP-Repo src/vision_server/handeye_session.py.
 
-%REVIEW MERIC: Ist das die Quelle die OpenCV auch nutzt? Damit das zu unserem passt. Sonst gut. Kurz noch ein Satz, dass die Implentierung über OpenCVs aruco/apriltag Funktion stattgefunden hat, an passender stelle. Aber das alles kürzen also diesen und 4.3.3 zusammenfassen und kürzer schreiben.
-Die Erkennung läuft in mehreren Schritten ab \cite{GarridoJurado2014}:
-\begin{enumerate}
-    \item \textbf{Binarisieren.} Ein adaptiver Schwellwert trennt das Graubild in Schwarz und Weiß. Er vergleicht jedes Pixel mit seiner Umgebung und bleibt damit auch bei ungleichmäßiger Beleuchtung stabil.
-    \item \textbf{Vierecke finden.} Im Binärbild werden Konturen gesucht und durch Polygone angenähert. Übrig bleiben konvexe Vierecke plausibler Größe.
-    \item \textbf{Entzerren.} Jedes Viereck wird über eine projektive Transformation auf ein Quadrat abgebildet. Jede Zelle wird dabei mit mehreren Pixeln abgetastet, der unscharfe Zellrand bleibt unberücksichtigt.
-    \item \textbf{Dekodieren.} Die gelesenen Bits werden in allen vier Drehlagen mit den Codes der Familie verglichen. Ein Tag gilt als erkannt, wenn höchstens so viele Bits abweichen, wie korrigiert werden dürfen. Die Drehlage legt fest, welche Ecke die erste ist.
-    \item \textbf{Ecken bestimmen.} Die vier Ecken werden als Schnitt der Kanten bestimmt und können optional subpixelgenau verfeinert werden.
-\end{enumerate}
-Schwächen hat das Verfahren bei unscharfen oder kontrastarmen Bildern. Verwaschene Zellgrenzen führen zu falschen Bits, und kleine Tags haben zu wenige Pixel je Zelle. Eine höhere Fehlerkorrektur findet dann zwar mehr Tags, erhöht aber das Risiko falscher IDs.
-
-\subsection{Posenschätzung}
-\label{subsec:bv-pose}
-%REVIEW Meric: Wir mitteln nur in der Layer 1 Kamer, layer 2 ist die mehrdeutige Pose nicht so wichtig, da wir den Winkel der Mehrdeutig ist nicht nutzen.
-Aus den vier Ecken und der bekannten Kantenlänge $s$ wird die Pose des Tags relativ zur Kamera geschätzt. Im Tag-Koordinatensystem liegen die Ecken bei $(\pm s/2, \pm s/2, 0)$. Gesucht sind $\mathbf{R}$ und $\mathbf{t}$, die diese Punkte nach Gleichung~\eqref{eq:bv-lochkamera} auf die gemessenen Bildpunkte abbilden. Diese Aufgabe heißt Perspective-n-Point-Problem (PnP). Für ein ebenes Quadrat löst sie das Verfahren IPPE geschlossen \cite{Collins2014}. Das Ergebnis ist die Transformation $\mathbf{T}_{\mathrm{Kamera,Tag}}$ mit sechs Freiheitsgraden, drei der Lage und drei der Orientierung.
-
-Es handelt sich um eine Schätzung. Rauschen in den Bildpunkten der Ecken überträgt sich auf die Pose, und zwar am stärksten auf den Abstand entlang der Sichtlinie und auf die Neigung. Wie gut eine Pose zu den Messungen passt, zeigt der Reprojektionsfehler, also der mittlere Abstand zwischen den gemessenen Ecken $\mathbf{u}_i$ und den mit der geschätzten Pose projizierten Ecken $\hat{\mathbf{u}}_i$:
-\begin{equation}
-    e_{\mathrm{rep}} = \sqrt{\frac{1}{4} \sum_{i=1}^{4} \left\lVert \mathbf{u}_i - \hat{\mathbf{u}}_i \right\rVert^2 } .
-    \label{eq:bv-reprojektion}
-\end{equation}
-Bei kleinen oder frontal gesehenen Tags liefert IPPE zwei fast gleich gute Lösungen, die sich in der Neigung des Tags unterscheiden. Ist der Fehler der besten Lösung größer als \SI{60}{\percent} des Fehlers der zweiten, gilt die Messung als \emph{mehrdeutig}. Ihre Position ist verwertbar, ihre Orientierung nicht. Um das Rauschen zu verringern, wird jede Pose über mehrere frische Bilder gemittelt, und Bilder mit zu großem Reprojektionsfehler werden verworfen.
-
-\subsection{Transformationskette}
-\label{subsec:bv-kette}
-Aus der Pose eines Tags folgt die Pose seines Moduls:
-\begin{equation}
-    \mathbf{T}_{\mathrm{Welt,Modul}} = \mathbf{T}_{\mathrm{Welt,Kamera}} \cdot \mathbf{T}_{\mathrm{Kamera,Tag}} \cdot \mathbf{T}_{\mathrm{Tag,Modul}} .
-    \label{eq:bv-kette}
-\end{equation}
-$\mathbf{T}_{\mathrm{Tag,Modul}}$ beschreibt, wo der Tag auf dem Modul sitzt, und stammt aus dem Modulkatalog (Abschnitt~\ref{sec:digitaler_zwilling}). Die beiden Ebenen unterscheiden sich nur darin, woher $\mathbf{T}_{\mathrm{Welt,Kamera}}$ kommt. Die Deckenkamera bestimmt ihre Pose aus den WorldTags im selben Bild. Für einen WorldTag $w$ mit eingemessener Lage gilt
-\begin{equation}
-    \mathbf{T}_{\mathrm{Welt,Kamera}} = \mathbf{T}_{\mathrm{Welt},w} \cdot \mathbf{T}_{\mathrm{Kamera},w}^{-1} .
-    \label{eq:bv-kamerapose}
-\end{equation}
-Bei der Handkamera folgt die Kamerapose aus der Stellung des Roboters (Abschnitt~\ref{sec:servoing}). Algorithmus~\ref{alg:bv-layer1} fasst die Bildverarbeitung für Layer~1 zusammen.
-
-
-%REVIEW MERIC: Der kommt raus der Algorithmus kommt nicht von uns wir nutzen einfach nur OpenCV. Lieber das Ablaufdiagramm einbinden dafür wie wir es implemtiert haben. Mit wenigen Worten
-\floatname{algorithm}{Algorithmus}
-\renewcommand{\algorithmicrequire}{\textbf{Eingabe:}}
-\renewcommand{\algorithmicensure}{\textbf{Ausgabe:}}
-\begin{algorithm}[htbp]
-    \caption{Lokalisierung der Module mit der Deckenkamera (Layer~1)}
-    \label{alg:bv-layer1}
-    \begin{algorithmic}[1]
-        \Require Kalibrierung $\mathbf{K}$, Verzeichnung; Modulkatalog mit WorldTags und ModulTags
-        \Ensure grobe Pose $\mathbf{T}_{\mathrm{Welt,Modul}}$ jedes erkannten Moduls
-        \For{jedes von drei frischen Bildern}
-            \State Tags erkennen: binarisieren, Vierecke finden, entzerren, dekodieren
-            \ForAll{erkannten Tags}
-                \State $\mathbf{T}_{\mathrm{Kamera,Tag}}$ mit IPPE schätzen
-                \State verwerfen, wenn $e_{\mathrm{rep}}$ zu groß
-            \EndFor
-            \State $\mathbf{T}_{\mathrm{Welt,Kamera}}$ aus den WorldTags nach Gl.~\eqref{eq:bv-kamerapose}
-            \ForAll{ModulTags}
-                \State Lage: Sehstrahl zur Tag-Mitte mit der Tag-Höhe aus dem Katalog schneiden
-                \State Orientierung: nur die Drehung um die Hochachse übernehmen
-            \EndFor
-        \EndFor
-        \State Lage und Drehung jedes Tags über die Bilder mitteln
-        \ForAll{Module}
-            \State $\mathbf{T}_{\mathrm{Welt,Modul}}$ nach Gl.~\eqref{eq:bv-kette}, gemittelt über alle Tags des Moduls
-        \EndFor
-    \end{algorithmic}
-\end{algorithm}
-
-
-%REVIEW MERIC: Kalibrierung in das Kameramodell rein bzw die beiden subsection müssen zusammengefasst wernde.
-\subsection{Kalibrierung}
-\label{subsec:bv-kalibrierung}
-Für eine Messung müssen drei Größen bekannt sein: die intrinsischen Parameter beider Kameras, die Lage der Handkamera am Flansch und die Lage der WorldTags. Die WorldTags werden einmal eingemessen (Anhang~\ref{app:Mechanik}). Die beiden anderen Größen bestimmt das System selbst mithilfe des Roboters, ohne dass eine Kamera abgebaut werden muss. Fehlt beim Start eine Kalibrierung oder passt sie nicht zur eingestellten Auflösung, wird sie neu erstellt (Abschnitt~\ref{sec:gesamtarchitektur}).
-
-\paragraph{Intrinsische Kalibrierung.}
-Die Kamera nimmt ein Kalibrierbrett bekannter Feldgröße aus vielen Lagen auf. Aus den erkannten Ecken werden Kameramatrix und Verzeichnung so geschätzt, dass die Ecken möglichst genau auf ihre gemessenen Bildpunkte fallen \cite{Zhang2000}. Verwendet wird ein ChArUco-Brett mit \numproduct{11 x 7} Feldern. Anders als bei einem Schachbrett trägt jedes Feld einen eindeutigen Marker. Die Ecken werden deshalb auch erkannt, wenn das Brett nur teilweise im Bild liegt. Die Felder sind nominell \SI{25}{\milli\metre} groß. Durch einen Maßstabsfehler beim Druck misst das Brett in der Breite aber nur \SI{274,8}{\milli\metre} statt \SI{275}{\milli\metre}. Gerechnet wird deshalb mit der nachgemessenen Feldgröße von \SI{24,98}{\milli\metre}. Die Aufnahmen übernimmt der Roboter. Für die Deckenkamera hält er das Brett an 16~Positionen, die der Bediener einmal einlernt. Werden mehr Bilder als Positionen gebraucht, fährt er die Positionen erneut ab und dreht dabei das Handgelenk jeweils etwas anders, sodass das Brett unter einem anderen Winkel erscheint. Für die Handkamera ist das Brett vor dem Roboter befestigt, und der Roboter fährt die Kamera um das Brett.
-
-
-%REVIEW MERIC: Kürzer
-\paragraph{Hand-Auge-Kalibrierung.}
-Die Lage der Handkamera am Flansch, $\mathbf{X} = \mathbf{T}_{\mathrm{Flansch,Kamera}}$, ist konstant, aber unbekannt. Zu ihrer Bestimmung sieht die Handkamera ein fest stehendes Kalibrierbrett aus vielen Roboterposen. In jeder Pose $i$ ist die Lage des Flansches $\mathbf{T}_{\mathrm{Basis,Flansch},i}$ aus den Gelenkwinkeln bekannt, die Lage des Bretts $\mathbf{T}_{\mathrm{Kamera,Brett},i}$ wird gemessen. Weil das Brett stillsteht, gilt für je zwei Posen $i$ und $j$
+Die Lage der Handkamera am Flansch, $\mathbf{X} = \mathbf{T}_{\mathrm{Flansch,Kamera}}$, ist konstant, aber unbekannt. In jeder Aufnahme $i$ ist die Flanschpose $\mathbf{T}_{\mathrm{Basis,Flansch},i}$ aus den Gelenkwinkeln bekannt, und die Lage des Bretts $\mathbf{T}_{\mathrm{Kamera,Brett},i}$ wird gemessen. Weil das Brett stillsteht, gilt für je zwei Aufnahmen
 \begin{equation}
     \mathbf{A}\mathbf{X} = \mathbf{X}\mathbf{B}
     \quad\text{mit}\quad
@@ -406,21 +262,48 @@ Die Lage der Handkamera am Flansch, $\mathbf{X} = \mathbf{T}_{\mathrm{Flansch,Ka
     \mathbf{B} = \mathbf{T}_{\mathrm{Kamera,Brett},j}\, \mathbf{T}_{\mathrm{Kamera,Brett},i}^{-1} .
     \label{eq:bv-axxb}
 \end{equation}
-$\mathbf{A}$ ist die Bewegung des Flansches zwischen beiden Posen, $\mathbf{B}$ die dabei gemessene Bewegung der Kamera. Eine geschlossene Lösung liefert das Verfahren nach Park und Martin \cite{ParkMartin1994}. Sie dient als Startwert für eine Verfeinerung, die $\mathbf{X}$ und die Lage des Bretts gemeinsam so anpasst, dass der Reprojektionsfehler aller Brettecken minimal wird. Die Verfeinerung gewichtet große Fehler nach Huber schwächer, und Aufnahmen mit auffällig großem Fehler werden verworfen. Optional wird ein Maßstab mitgeschätzt, der Fehler in der Feldgröße oder in der Intrinsik auffängt. Als Gütemaß dient der Vorhersagefehler, wenn jeweils eine Aufnahme ausgelassen und aus den übrigen vorhergesagt wird.
+Eine geschlossene Lösung nach Park und Martin \cite{ParkMartin1994} dient als Startwert. Eine Verfeinerung passt danach $\mathbf{X}$ und die Brettlage gemeinsam so an, dass der Reprojektionsfehler aller Brettecken minimal wird. Große Fehler werden dabei nach Huber schwächer gewichtet, und auffällige Aufnahmen werden verworfen.
+% ADP-Repo src/tagloc/handeye.py: Park & Martin, Huber (delta 1 px), Ausreißer per Leave-one-out mit MAD.
 
-Genau wird die Lösung nur, wenn die Drehungen zwischen den Posen groß sind und um Achsen in alle Richtungen erfolgen \cite{Tsai1989}. Liegen zudem alle Aufnahmen im selben Abstand, lässt sich der Abstand der Linse vom Flansch kaum vom Maßstab des Bretts unterscheiden. Der digitale Zwilling plant die Aufnahmeposen deshalb selbst in drei Gruppen. Die erste blickt senkrecht auf das Brett, um die Sichtlinie um bis zu \SI{90}{\degree} gedreht und aus zwei Abständen. Die zweite ist ein Ring mit \SI{25}{\degree} Neigung, alle \SI{60}{\degree} um das Brett. Die dritte ist ein Ring mit \SI{40}{\degree} Neigung im 1,3-fachen Abstand, versetzt dazwischen. Die Drehungen um die Sichtlinie wechseln dabei ihr Vorzeichen. Jeder Ring wird einmal umrundet, damit der Roboter nicht hin und her fährt, und unerreichbare Posen entfallen. Nach jeder Aufnahme liest der Zwilling die Gelenkwinkel erneut. Hat sich der Arm währenddessen bewegt, wird die Aufnahme wiederholt.
+Genau wird die Lösung nur, wenn sich die Aufnahmen in großen Drehungen um verschiedene Achsen unterscheiden \cite{Tsai1989}. Der digitale Zwilling plant die Aufnahmeposen deshalb selbst. Er erzeugt Kandidaten in sechs Gruppen: senkrecht auf das Brett, geneigt aus mehreren Richtungen, aus zwei Abständen und mit dem Brett am Bildrand für die Intrinsik. Eine Quote wählt daraus bis zu 76 erreichbare Posen. Nach jeder Aufnahme liest der Zwilling die Gelenkwinkel erneut. Hat sich der Arm währenddessen bewegt, wird die Aufnahme wiederholt.
+% FE/model/handEyeAutoPoses.ts (116 Kandidaten, Gruppen A-F, Quote A8/B16/C16/D12/E8/F16, max. 76), FE/components/HandEyeAutoPanel.tsx.
 
+Die WorldTags werden einmal von Hand eingemessen (Anhang~\ref{app:Mechanik}). Passt eine gespeicherte Kalibrierung nicht zur eingestellten Auflösung, lehnt der Pi Messungen ab, bis neu kalibriert ist. Wie genau die Kalibrierungen sind und wie lange sie dauern, zeigt Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation}.
+% ADP-Repo src/tagloc/calibration.py check_resolution (je Bild geprüft). Ausnahme Decke: allow_resolution_mismatch, Skalierung.
 
+\subsection{Erkennung und Posenschätzung}
+\label{subsec:bv-erkennung}
+\label{subsec:bv-pose}
+Die Tags werden mit dem ArUco-Modul von OpenCV erkannt, das die Familie tag36h11 als Wörterbuch enthält. Das Bild wird adaptiv binarisiert, darin werden Vierecke gesucht, projektiv entzerrt und ihre Zellen mit den Codes der Familie verglichen \cite{GarridoJurado2014}. Zwei Codes der Familie unterscheiden sich in mindestens elf Bit, einzelne Lesefehler führen also nicht zu einer falschen ID \cite{Olson2011,Wang2016}.
+% ADP-Repo src/vision/detector.py: cv2.aruco.ArucoDetector, DICT_APRILTAG_36h11.
 
-%REVIEW MERIC: Raus, wenn schon in verifikation nicht hier. Wir haben auch keine Daten soweit ich weiß. Gerne in Verifikation erwähnen. Dann vielleicht statt dem Drehtest.
-%REVIEW MERIC: Ich habe keine Daten dazu un das was du beschreibst haben wir auch nicht umgesetzt, wenn du noch Daten zu der 9-Punkt Prüfung hast, können wir die Aufnehmen.
-\paragraph{9-Punkte-Prüfung.}
-Ein fester Versatz, der alle Aufnahmen gleich verschiebt, ist in der Streuung der Kalibrierung nicht zu sehen. Deshalb wird $\mathbf{X}$ zusätzlich mit dem Werkzeug des Roboters geprüft. Auf dem Tisch liegt ein Blatt mit vier ArUco-Markern und neun Kreuzen im Abstand von \SI{30}{\milli\metre}. Die Handkamera vermisst das Blatt. Die Lage jedes Kreuzes folgt dabei aus dem Sehstrahl durch das Kreuz, geschnitten mit der Tischebene, weil die Tischhöhe genauer bekannt ist als der Abstand aus der Kamera. Danach fährt der Roboter einen im Greifer gehaltenen Stift nacheinander über jedes Kreuz. Zwischen zwei Kreuzen hebt er ihn an, sodass der Stift nie über das Blatt schleift. Der Bediener trägt ein, wie weit die Stiftspitze neben dem Kreuz steht. Aus den neun Versätzen werden Verschiebung, Drehung und Maßstab geschätzt und als Korrektur in $\mathbf{X}$ übernommen. Eine Drehung entspricht dabei einer Drehung der Kamera um ihre Blickachse, ein Maßstab einem Fehler in der Kamerahöhe. Korrekturen über \SI{2}{\centi\metre} oder \SI{2}{\degree} lehnt der Hand-Pi ab, weil sie auf einen Fehler bei der Eingabe hindeuten. Wie gut die Kalibrierung ist und wie lange sie dauert, zeigt Kapitel~\ref{ch:Verifikation}.
+Aus den vier Ecken und der bekannten Kantenlänge $s$ wird die Pose des Tags relativ zur Kamera geschätzt. Im Tag-Koordinatensystem liegen die Ecken bei $(\pm s/2, \pm s/2, 0)$. Gesucht sind $\mathbf{R}$ und $\mathbf{t}$, die diese Punkte nach Gleichung~\eqref{eq:bv-lochkamera} auf die gemessenen Bildpunkte abbilden. Für ein ebenes Quadrat löst dieses Perspective-n-Point-Problem das Verfahren IPPE geschlossen \cite{Collins2014}. Das Ergebnis ist $\mathbf{T}_{\mathrm{Kamera,Tag}}$ mit drei Freiheitsgraden der Lage und drei der Orientierung. Rauschen in den Ecken wirkt am stärksten auf den Abstand entlang der Sichtlinie und auf die Neigung. Wie gut eine Pose passt, zeigt der Reprojektionsfehler zwischen gemessenen Ecken $\mathbf{u}_i$ und projizierten Ecken $\hat{\mathbf{u}}_i$:
+\begin{equation}
+    e_{\mathrm{rep}} = \sqrt{\frac{1}{4} \sum_{i=1}^{4} \left\lVert \mathbf{u}_i - \hat{\mathbf{u}}_i \right\rVert^2 } .
+    \label{eq:bv-reprojektion}
+\end{equation}
+Bei kleinen oder frontal gesehenen Tags liefert IPPE zwei fast gleich gute Lösungen, die sich in der Neigung des Tags unterscheiden. Ist der Fehler der besten Lösung größer als \SI{60}{\percent} des Fehlers der zweiten, gilt die Messung als mehrdeutig. Ihre Lage ist verwertbar, ihre Neigung nicht. Jede Pose wird über mehrere frische Bilder gemittelt, Bilder mit zu großem Reprojektionsfehler werden verworfen.
+% ADP-Repo src/tagloc/pose.py (SOLVEPNP_IPPE_SQUARE + solvePnPRefineLM), observations.py AMBIGUITY_THRESHOLD = 0.6.
+
+\subsection{Transformationskette}
+\label{subsec:bv-kette}
+Aus der Pose eines Tags folgt die Pose seines Moduls:
+\begin{equation}
+    \mathbf{T}_{\mathrm{Welt,Modul}} = \mathbf{T}_{\mathrm{Welt,Kamera}} \cdot \mathbf{T}_{\mathrm{Kamera,Tag}} \cdot \mathbf{T}_{\mathrm{Tag,Modul}} .
+    \label{eq:bv-kette}
+\end{equation}
+$\mathbf{T}_{\mathrm{Tag,Modul}}$ beschreibt, wo der Tag auf dem Modul sitzt, und stammt aus dem Modulkatalog (Abschnitt~\ref{sec:digitaler_zwilling}). Die beiden Ebenen unterscheiden sich darin, woher $\mathbf{T}_{\mathrm{Welt,Kamera}}$ kommt. Die Deckenkamera bestimmt ihre Pose aus den WorldTags im selben Bild. Für einen einzelnen WorldTag $w$ mit eingemessener Lage gilt
+\begin{equation}
+    \mathbf{T}_{\mathrm{Welt,Kamera}} = \mathbf{T}_{\mathrm{Welt},w} \cdot \mathbf{T}_{\mathrm{Kamera},w}^{-1} .
+    \label{eq:bv-kamerapose}
+\end{equation}
+Sind mehrere WorldTags zu sehen, wird die Kamerapose in einem gemeinsamen PnP über alle ihre Ecken geschätzt. Bei der Handkamera folgt die Kamerapose aus der Stellung des Roboters (Abschnitt~\ref{sec:servoing}).
+% ADP-Repo src/tagloc/localize.py (solver "joint" ab zwei WorldTags, sonst single/average).
 
 \subsection{Umsetzung für Layer~1}
 \label{subsec:bv-layer1}
-%REVIEW MERIC: 10fps haben wir ziemlich sicher net ich glaube nur so 2 FPS haben wir.
-Abbildung~\ref{fig:bv-layer1} zeigt den Ablauf eines Layer-1-Scans. Die Deckenkamera nimmt mit voller Sensorauflösung von \numproduct{4056 x 3040} Pixeln bei höchstens zehn Bildern je Sekunde auf. 
+Abbildung~\ref{fig:bv-layer1} zeigt den Ablauf eines Layer-1-Scans. Die Deckenkamera nimmt mit voller Sensorauflösung von \numproduct{4056 x 3040} Pixeln auf. Ausgewertet wird nur der Bildausschnitt, in dem die Zelle liegt. Die Erkennung auf dem Raspberry Pi~4 dauert je Bild deutlich länger als die Aufnahme, ein Scan ist dennoch in wenigen Sekunden fertig. \Add{[OFFEN: gemessene Dauer je Bild bzw. Scan]}
+% server.py: Auflösung 4056x3040, capture_fps 10 (Aufnahme), Detection-ROI (917, 568, 2114, 2079).
 
 \begin{figure}[htbp]
     \centering
@@ -429,45 +312,35 @@ Abbildung~\ref{fig:bv-layer1} zeigt den Ablauf eines Layer-1-Scans. Die Deckenka
     \label{fig:bv-layer1}
 \end{figure}
 
-Bei der Inbetriebnahme fand der Detektor nicht alle Tags. Die Kanten im Bild waren \SIrange{4}{8}{Pixel} breit, bei nur \SIrange{6}{13}{Pixel} je Zelle. Weil die Unschärfe keine Vorzugsrichtung hatte, schied Bewegungsunschärfe aus. Die Ursache war ein Fokusfehler. Nach dem Nachstellen des Fokus findet der Detektor mit den Standardeinstellungen von OpenCV alle Tags. Zusätzlich wird jede Zelle beim Entzerren mit acht statt vier Pixeln abgetastet. Das gibt Reserve bei schlechterem Bild, ohne Fehlerkennungen zu erzeugen. Verworfen wurden drei Alternativen:
-\begin{itemize}
-    \item \textbf{Höhere Fehlerkorrektur.} Sie findet mehr Tags, liefert bei Bildrauschen aber falsche IDs. Für die Zellüberwachung, die auf fehlende und neue Tags reagiert, ist das der falsche Tausch.
-    \item \textbf{Kontrastverstärkung (CLAHE).} Sie erzeugt aus verstärktem Rauschen Tags, die es nicht gibt.
-    \item \textbf{Subpixelgenaue Eckenverfeinerung.} Das Verfahren aus AprilTag ist etwa zwanzigmal langsamer und verliert Tags. Das einfachere Verfahren verschiebt die Ecken nur um \numrange{0,1}{0,3}~Pixel.
-\end{itemize}
+Bei der Inbetriebnahme fand der Detektor nicht alle Tags. Ursache war ein falsch eingestellter Fokus. Seit er nachgestellt ist, findet der Detektor mit den Standardeinstellungen von OpenCV alle Tags. Zusätzlich wird jede Zelle beim Entzerren mit acht statt vier Pixeln abgetastet, was Reserve bei schlechterem Bild gibt. Eine höhere Fehlerkorrektur und eine Kontrastverstärkung fanden zwar mehr Tags, erzeugten aber falsche IDs. Für die Zellüberwachung, die auf neue und fehlende Tags reagiert, wäre das der falsche Tausch. Die subpixelgenaue Eckenverfeinerung ist abgeschaltet, da sie die Ecken hier nur um \numrange{0,1}{0,3}~Pixel verschiebt.
+% server.py: perspectiveRemovePixelPerCell 8, subpixel_corner_refinement False (Decke, seit 28.11.2026), errorCorrectionRate OpenCV-Standard.
 
-Der Abstand eines Tags aus seiner Bildgröße streut bei mehreren Metern Entfernung um Zentimeter. Bei schrägem Blick wird dieser Tiefenfehler zu einem Fehler in der Ebene, bei \SI{45}{\degree} etwa im Verhältnis 1:1. Weil die Module auf dem Boden stehen, ist die Höhe jedes Tags aus dem Katalog bekannt. Die Lage wird deshalb als Schnitt des Sehstrahls von der Kamera zur Tag-Mitte mit dieser Höhe bestimmt, und der geschätzte Abstand fließt nicht ein. Aus der Orientierung wird nur die Drehung um die Hochachse übernommen. Die Neigung eines kleinen Tags aus Metern Entfernung ist Rauschen und würde über den Hebel zum Modulursprung große Fehler erzeugen. Gemittelt wird über drei Bilder, Bilder mit einem Reprojektionsfehler über \SI{3}{Pixel} werden verworfen.
+Der Abstand eines Tags aus seiner Bildgröße streut bei mehreren Metern Entfernung um Zentimeter. Bei schrägem Blick wird dieser Tiefenfehler zu einem Fehler in der Ebene. Weil die Module auf dem Boden stehen, ist die Höhe jedes Tags aus dem Katalog bekannt. Der Decken-Pi liefert deshalb neben den Tagposen die Lage der Kamera in der Welt. Die Lage eines Tags entsteht im digitalen Zwilling als Schnitt des Sehstrahls zur Tag-Mitte mit dieser Höhe, aus der Orientierung wird nur die Drehung um die Hochachse übernommen. Die Neigung eines kleinen Tags aus Metern Entfernung ist Rauschen und würde über den Hebel zum Modulursprung große Fehler erzeugen. Gemittelt wird über drei Bilder, Bilder mit einem Reprojektionsfehler über \SI{3}{Pixel} werden verworfen.
+% server.py: samples_per_job 3, Grenze 3,0 px (Decke); job.py cameraPositionInWorld.
 
-
-%Review Meric: Werte sind nicht aktuell, schaue auf ADP Lokalisierung branch auf dem hefdi webskill repo
 \subsection{Zellüberwachung auf dem Decken-Pi}
 \label{subsec:bv-zellueberwachung}
-Die Zellüberwachung aus Abschnitt~\ref{sec:gesamtarchitektur} läuft auf dem Decken-Pi. Etwa alle zwei Sekunden vergleicht er die erkannten Tags mit einer Referenz, dem zuletzt übernommenen Layer-1-Scan. Er unterscheidet drei Änderungen: Ein Modul wurde verschoben, ist hinzugekommen oder ist verschwunden. Als verschoben gilt ein Modul ab einer Abweichung von \SI{5}{\centi\metre} oder \SI{10}{\degree}. Gemeldet wird eine Änderung erst, wenn sie mindestens \SI{5}{\second} ohne Unterbrechung besteht, sodass eine einzelne Fehlmessung keinen Alarm auslöst. \Add{[OFFEN: Schwelle mit Abschnitt~\ref{sec:gesamtarchitektur} und Abbildung~\ref{fig:dz-ergebnis} abgleichen, dort \SI{15}{\centi\metre}]}
+Die Zellüberwachung läuft auf dem Decken-Pi. Etwa alle zwei Sekunden vergleicht sie die erkannten Tags mit dem zuletzt übernommenen Layer-1-Scan. Sie meldet, ob ein Modul verschoben wurde, hinzugekommen oder verschwunden ist. Als verschoben gilt ein Modul ab \SI{5}{\centi\metre} oder \SI{10}{\degree} Abweichung im Gierwinkel, also der Drehung um die Hochachse. Gemeldet wird eine Änderung erst, wenn sie mindestens \SI{5}{\second} ohne Unterbrechung besteht, sodass eine einzelne Fehlmessung keinen Alarm auslöst. Bei flach liegenden Tags unterscheiden sich die beiden Lösungen einer mehrdeutigen Pose nur in der Neigung, der Gierwinkel ist also auch dann verlässlich. Das Frontend zeigt erst Verschiebungen ab \SI{15}{\centi\metre} an (Abschnitt~\ref{subsec:dz-szene}).
+% ADP-Repo src/vision_server/cellwatch.py: interval_s 2,0; moved 0,05 m / 10 Grad; persist_s 5,0; Frontend-Filter 15 cm: FE/model/cellWatch.ts.
 
-%REview Meric was ist kurs
-Für die Drehung genügt der Kurs eines Moduls. Liegt ein Tag flach, unterscheiden sich die beiden Lösungen einer mehrdeutigen Pose (Abschnitt~\ref{subsec:bv-pose}) nur in der Neigung, sodass ihr Kurs trotzdem verlässlich ist. 
-In einer Simulation mit Draufsicht aus \SI{2,5}{\metre} waren 225 von 300 Posen mehrdeutig, der Kursfehler beider Lösungen betrug dabei höchstens \SI{6}{\degree}. %Review Meric: Würde net die Simulation erwähnen, dann müssen wir das Skript dazu auch mitabgeben. Einfach weglassen.
-
-%review meric: Ist die Erkennungsrate wirklich so, ich meine die werden dauerhaft erkannt
-Schwieriger ist die Frage, wann ein Tag verschwunden ist. Nicht jeder Tag wird in jedem Bild erkannt. Am Decken-Pi wurde für einzelne Tags eine Erkennungsrate von nur \SI{40}{\percent} gemessen. Würde die Überwachung eine feste Zahl von Fehlbildern abwarten, meldete sie solche Tags laufend als verschwunden. Die Zahl $n$ der geforderten Fehlbilder hängt deshalb von der Erkennungsrate $r$ des Tags ab. Sie wird so gewählt, dass ein vorhandener Tag die Bilder nur mit einer Wahrscheinlichkeit unter $10^{-5}$ zufällig hintereinander verpasst:
+Schwieriger ist die Frage, wann ein Tag verschwunden ist, denn nicht jeder Tag wird in jedem Bild erkannt. Eine feste Zahl von Fehlbildern würde schlecht erkannte Tags laufend als verschwunden melden. Die Zahl $n$ der geforderten Fehlbilder hängt deshalb von der Erkennungsrate $r$ des Tags ab. Sie wird so gewählt, dass ein vorhandener Tag nur mit einer Wahrscheinlichkeit unter $10^{-5}$ zufällig $n$-mal hintereinander fehlt:
 \begin{equation}
     (1 - r)^n < 10^{-5}
     \quad\Rightarrow\quad
     n = \left\lceil \frac{\ln 10^{-5}}{\ln(1 - r)} \right\rceil, \qquad 3 \le n \le 60 .
     \label{eq:bv-fehlbilder}
 \end{equation}
-%review meric: kein plan streut es so stark? Die Ergebnisse in 5 streuen nicht so stark. Wieder simulation...
-Die obere Grenze sorgt dafür, dass auch ein schlecht erkannter Tag nach spätestens zwei Minuten als fehlend gemeldet wird. Weil die Rate aus wenigen Bildern geschätzt wird und stark streut, geht die untere Grenze ihres 95-\%-Konfidenzintervalls nach Wilson ein \cite{Wilson1927}. Eine zu hoch geschätzte Rate würde zu wenige Fehlbilder fordern. In einer Simulation ergab eine Schranke von $10^{-4}$ noch einen Fehlalarm in zehn Stunden, mit $10^{-5}$ gab es in 20~Stunden keinen. Tags mit einer Erkennungsrate unter \SI{50}{\percent} werden als unsicher erkannt gekennzeichnet.
+Die obere Grenze sorgt dafür, dass auch ein schlecht erkannter Tag nach spätestens zwei Minuten als fehlend gemeldet wird. Für $r$ wird vorsichtig die untere Grenze des 95-\%-Konfidenzintervalls nach Wilson eingesetzt \cite{Wilson1927}, da eine zu hoch geschätzte Rate zu wenige Fehlbilder fordern würde. Tags mit einer Erkennungsrate unter \SI{50}{\percent} werden als unsicher gekennzeichnet. Während einer Roboterbewegung und auf Wunsch des Bedieners pausiert die Überwachung. Eine Pause endet ohne Angabe nach zehn Minuten, spätestens aber nach einer Stunde, sodass die Überwachung auch nach einem Absturz des Frontends wieder anläuft.
+% cellwatch.py: n = ceil(ln(1e-5)/ln(1-r)), 3..60; Wilson 95 %; unsicher < 0,5 (ab 5 Bildern); Pause 600 s / max. 3600 s.
+% Pause bei Roboterbewegung: FE/model/useRobotMotionWatch.ts.
 
-Die Überwachung lässt sich pausieren. Nennt der Aufrufer keine Dauer, endet die Pause nach zehn Minuten, spätestens aber nach einer Stunde, auch wenn niemand sie aufhebt. So läuft die Überwachung selbst dann weiter, wenn das Frontend abstürzt.
-
-
-%REview Meric: 640x480 war ein alter Fehler, es ist auf fullhd
 \subsection{Umsetzung für Layer~2}
 \label{subsec:bv-layer2}
-Die Handkamera misst Tags aus der Nähe. Jede Abweichung der Ecken wirkt dort als fester Versatz der Pose. Deshalb ist die subpixelgenaue Eckenverfeinerung hier eingeschaltet, die Rechenzeit spielt bei \numproduct{640 x 480} Pixeln keine Rolle. Bilder mit einem Reprojektionsfehler über \SI{1,5}{Pixel} werden verworfen.
+Die Handkamera misst Tags aus der Nähe. Jede Abweichung der Ecken wirkt dort als fester Versatz der Pose. Deshalb ist die subpixelgenaue Eckenverfeinerung hier eingeschaltet, bei \numproduct{1920 x 1080} Pixeln kostet sie kaum Rechenzeit. Bilder mit einem Reprojektionsfehler über \SI{1,5}{Pixel} werden verworfen.
+% server.py: Hand corner refinement "subpix" (CORNER_REFINE_SUBPIX), Grenze 1,5 px.
 
-Gemessen wird nur auf Abruf über die Methode \texttt{MeasureTags}. Sie wertet ausschließlich Bilder aus, die nach dem Aufruf eintreffen, also nie ein Bild aus der Fahrt. Je Tag liefert sie die über drei Bilder gemittelte Pose $\mathbf{T}_{\mathrm{Kamera,Tag}}$, die Angabe, ob die Messung mehrdeutig ist, die Zahl der Bilder mit dem Tag, den Reprojektionsfehler und die Bildränder, denen der Tag nahekommt. Mit diesen Angaben führt die Steuerung die Kamera nach (Abschnitt~\ref{sec:servoing}).
+Gemessen wird nur auf Abruf über die Methode \texttt{MeasureTags}. Sie wertet ausschließlich Bilder aus, die nach dem Aufruf eintreffen, also nie ein Bild aus der Fahrt. Je Tag liefert sie die über mehrere Bilder gemittelte Pose $\mathbf{T}_{\mathrm{Kamera,Tag}}$, ob die Messung mehrdeutig ist, die Zahl der Bilder mit dem Tag, den Reprojektionsfehler und die Bildränder, denen der Tag nahekommt. Mit diesen Angaben führt die Steuerung die Kamera nach (Abschnitt~\ref{sec:servoing}).
+% measuretag.py: frames Standard 3, max. 10; nearEdge innerhalb 5 % des Bildrands.
 
 \begin{figure}[htbp]
     \centering
@@ -476,34 +349,29 @@ Gemessen wird nur auf Abruf über die Methode \texttt{MeasureTags}. Sie wertet a
     \label{fig:bv-tagbild}
 \end{figure}
 
-
 \section{Visual Servoing}
 \label{sec:servoing}
-Beim Visual Servoing wird die Bewegung eines Roboters über Informationen aus Kamerabildern geregelt \cite{Hutchinson1996}. Hier dient es dazu, die Handkamera an jeden Tag heranzuführen. Layer~1 kennt die Lage der Module nur auf einige Zentimeter genau. Fährt der Roboter allein nach dieser Lage vor einen Tag, liegt der Tag im nahen Bild schief, am Rand oder gar nicht im Bild. Die Kamera wird deshalb so lange nachgeführt, bis sie den Tag mittig und aus einem festen Abstand sieht. Das hat zwei Gründe. Erstens ist die Kalibrierung in der Bildmitte am genauesten, weil die Verzeichnung zum Rand hin zunimmt. Zweitens wurden Intrinsik und Hand-Auge-Kalibrierung der Handkamera weitgehend für einen festen Arbeitsabstand optimiert.
+Beim Visual Servoing wird die Bewegung eines Roboters über Informationen aus Kamerabildern geregelt \cite{Hutchinson1996}. Hier dient es dazu, die Handkamera an jeden Tag heranzuführen. Layer~1 kennt die Lage der Module nur auf einige Zentimeter genau. Fährt der Roboter allein danach vor einen Tag, liegt der Tag am Rand oder gar nicht im Bild. Die Kamera wird deshalb nachgeführt, bis sie den Tag mittig und aus festem Abstand sieht. In der Bildmitte ist die Verzeichnung am kleinsten, und die Hand-Auge-Kalibrierung ist für einen Arbeitsabstand von etwa \SI{35}{\centi\metre} am besten abgesichert (Abschnitt~\ref{subsec:Extrinsik_Hand}).
 
-\subsection{Grundlagen}
-\label{subsec:vs-grundlagen}
-Beim Visual Servoing gibt es zwei Grundformen \cite{Chaumette2006}. Das bildbasierte Verfahren (IBVS) regelt direkt auf Merkmale im Bild, etwa die Ecken eines Tags. Das positionsbasierte Verfahren (PBVS) schätzt aus dem Bild zuerst eine Pose und regelt auf diese. Gewählt wurde PBVS, weil die Pose des Tags ohnehin vorliegt (Abschnitt~\ref{subsec:bv-pose}) und das Ziel einer Messung eine Pose ist und kein Bild.
-
-Jede Messung wird über die Stellung des Roboters in sein Basiskoordinatensystem übertragen:
+Es gibt zwei Grundformen \cite{Chaumette2006}. Das bildbasierte Verfahren (IBVS) regelt direkt auf Merkmale im Bild. Das positionsbasierte Verfahren (PBVS) schätzt zuerst eine Pose und regelt auf diese. Gewählt wurde PBVS, weil die Pose des Tags ohnehin vorliegt und das Ziel der Messung eine Pose ist. Jede Messung wird über die Stellung des Roboters in sein Basiskoordinatensystem übertragen:
 \begin{equation}
     \mathbf{T}_{\mathrm{Basis,Tag}} = \mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q}) \cdot \mathbf{T}_{\mathrm{Flansch,Kamera}} \cdot \mathbf{T}_{\mathrm{Kamera,Tag}} .
     \label{eq:vs-kette}
 \end{equation}
-$\mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q})$ folgt aus der Vorwärtskinematik der gelesenen Gelenkwinkel $\mathbf{q}$, und $\mathbf{T}_{\mathrm{Kamera,Tag}}$ ist die Messung der Handkamera. Die Hand-Auge-Transformation $\mathbf{X} = \mathbf{T}_{\mathrm{Flansch,Kamera}}$ stammt aus der Kalibrierung (Abschnitt~\ref{subsec:bv-kalibrierung}).
+$\mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q})$ folgt aus der Vorwärtskinematik der gelesenen Gelenkwinkel $\mathbf{q}$, $\mathbf{X} = \mathbf{T}_{\mathrm{Flansch,Kamera}}$ aus der Kalibrierung (Abschnitt~\ref{subsec:bv-kalibrierung}).
 
-\subsection{Regelung im Stop-and-go}
+\subsection{Zentrieren im Stop-and-go}
 \label{subsec:vs-regelung}
-Der Roboter fährt im Wechsel: Er fährt, steht still, misst und korrigiert. Eine kontinuierliche Regelung scheidet aus zwei Gründen aus. Die Schnittstelle des Roboters nimmt Zielwerte für die Gelenkwinkel an, aber keine Geschwindigkeiten. Und ein Bild aus der Fahrt passt nicht sicher zu den gleichzeitig gelesenen Gelenkwinkeln, sodass schon wenige Millisekunden Versatz die Messung um Millimeter verschieben. Stop-and-go ist langsamer, doch für die Lokalisierung zählt die Genauigkeit und nicht die Taktzeit (A4).
-
-Nach jedem Fahrbefehl gilt der Roboter erst als angekommen, wenn sich seine Gelenke in drei aufeinanderfolgenden Abfragen um weniger als \SI{0,0005}{\radian} bewegen. Erst dann wird gemessen. $\mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q})$ wird aus den dann gelesenen Gelenkwinkeln berechnet und nicht aus dem Fahrziel. Eine Abweichung zwischen Ziel und erreichter Stellung geht so nicht in die Messung ein.
+Der Roboter fährt im Wechsel: Er fährt, steht still, misst und korrigiert. Eine kontinuierliche Regelung scheidet aus. Die Schnittstelle des Roboters nimmt nur Zielwerte für die Gelenkwinkel an, und ein Bild aus der Fahrt passt nicht sicher zu den gleichzeitig gelesenen Gelenkwinkeln. Stop-and-go ist langsamer, doch für die Lokalisierung zählt die Genauigkeit und nicht die Taktzeit (A4). Nach jedem Fahrbefehl gilt der Roboter als angekommen, wenn sich seine Gelenke in drei aufeinanderfolgenden Abfragen um weniger als \SI{0,0005}{\radian} bewegen. $\mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q})$ wird aus den dann gelesenen Gelenkwinkeln berechnet und nicht aus dem Fahrziel. Eine Abweichung zwischen Ziel und erreichter Stellung geht so nicht in die Messung ein.
+% FE/model/robotDrive.ts: STILL_RAD 0,0005, ARRIVAL_STILL_READS 3 (Abfrage alle 250 ms).
 
 Aus der gemessenen Tag-Mitte $\mathbf{p}_{\mathrm{Tag}}$, der Blickrichtung $\mathbf{a}$ der Kamera und dem Sollabstand $s$ ergibt sich das Ziel der Kamera:
 \begin{equation}
     \mathbf{p}^{*}_{\mathrm{Kamera}} = \mathbf{p}_{\mathrm{Tag}} - s \cdot \mathbf{a} .
     \label{eq:vs-ziel}
 \end{equation}
-Die Kamera behält dabei ihre Blickrichtung und wird nur verschoben. Je Schritt fährt sie höchstens \SI{5}{\centi\metre}, damit eine Fehlmessung den Arm nicht weit schicken kann. Als zentriert gilt der Tag bei einer seitlichen Abweichung unter \SI{5}{\milli\metre} und einer Abstandsabweichung unter \SI{10}{\milli\metre}. Ein Schritt wird nur ausgeführt, wenn der Tag in mindestens zwei Bildern gefunden wurde. Ist der Tag nicht oder nur am Bildrand zu sehen, schwenkt die Kamera in Richtung des gemeldeten Bildrands. Fehlt er ganz, fährt sie eine Folge von Blickrichtungen ab. Abbildung~\ref{fig:vs-zentrieren} zeigt diesen Regelkreis.
+Die Kamera behält ihre Blickrichtung und wird nur verschoben, je Schritt höchstens \SI{5}{\centi\metre}, damit eine Fehlmessung den Arm nicht weit schicken kann. Als zentriert gilt der Tag bei einer seitlichen Abweichung unter \SI{5}{\milli\metre} und einer Abstandsabweichung unter \SI{10}{\milli\metre}, nach höchstens drei Korrekturen. Wird der Tag in weniger als zwei Bildern gefunden, misst die Kamera mit mehr Bildern erneut und schwenkt dann zur zuletzt gesehenen Lage. Fehlt er ganz, sucht sie eine Folge von 17 Blickrichtungen auf zwei Ringen ab. Abbildung~\ref{fig:vs-zentrieren} zeigt diesen Regelkreis.
+% FE/model/tagServo.ts (MAX_STEP_M 0,05; 5 mm / 10 mm), FE/model/centreOnTag.ts (3 Runden, Wiederholung mit 8 Bildern, Suche: Mitte + 2 Ringe à 8 Ansichten bei 15/30 Grad).
 
 \begin{figure}[htbp]
     \centering
@@ -512,44 +380,14 @@ Die Kamera behält dabei ihre Blickrichtung und wird nur verschoben. Je Schritt 
     \label{fig:vs-zentrieren}
 \end{figure}
 
-Ist der Tag zentriert, fährt die Kamera entlang der Sichtlinie näher heran. Je näher sie ist, desto mehr Pixel hat der Tag und desto genauer wird die Pose. Der Nahabstand ist erreicht, wenn das schwarze Quadrat mit der Kantenlänge $t$ einen Anteil $k$ der kurzen Bildseite füllt. Bei einem halben Bildwinkel $\varphi$ gilt
-\begin{equation}
-    d_{\mathrm{nah}} = \frac{t/2}{k \cdot \tan\varphi} .
-    \label{eq:vs-nahabstand}
-\end{equation}
-Mit $\varphi = \SI{21}{\degree}$, $k = \num{0,75}$ und $t = \SI{80}{\milli\metre}$ liegt der Nahabstand bei etwa \SI{14}{\centi\metre}. Vorrang haben ein Mindestabstand von \SI{12}{\centi\metre} und ein Abstand von \SI{5}{\centi\metre} zwischen Werkzeugspitze und Tag-Ebene.
+Der Sollabstand beträgt \SI{35}{\centi\metre}. Dort ist ein ModulTag groß genug im Bild, und die Abweichung aus Layer~1 bleibt im Bildfeld. Die letzte Messung des Zentrierens ist zugleich das Ergebnis, der Tag wird also aus genau einer Ansicht gemessen. Das hält die Messfahrt kurz. Ein fester Messfehler dieser Blickrichtung mittelt sich allerdings nicht heraus.
+% FE/model/approachPlan.ts:33 (0,35 m), FE/components/ApproachPlanPanel.tsx (ein Foto = letzte Zentriermessung).
 
-Aus der Nahposition wird der Tag aus genau einer Ansicht gemessen. Lage und Drehung des Moduls folgen aus dieser Messung, gemittelt über mehrere frische Bilder (Abschnitt~\ref{subsec:bv-pose}). Eine Ansicht hält die Messfahrt kurz. Ein fester Messfehler dieser Blickrichtung mittelt sich dabei allerdings nicht heraus. Er geht vollständig in die gemessene Lage ein.
-
-Aus der Messung übernimmt das System nur die Lage in der Ebene und den Gierwinkel des Moduls. Höhe und Neigung stammen aus dem Modulkatalog und der Bodenebene. Die Mehrdeutigkeit von IPPE betrifft vor allem die Neigung des Tags (Abschnitt~\ref{subsec:bv-pose}). Bei einem flach liegenden Tag ändert sie den Gierwinkel nur geringfügig. Eine mehrdeutige Messung wird deshalb nur als Hinweis gemeldet, der Gierwinkel wird trotzdem übernommen. Für Tags an einer Seitenfläche gilt das nicht. Dort fällt die Drehung des Moduls in die mehrdeutige Richtung. Im Anwendungsfall liegen alle Tags flach.
-Algorithmus~\ref{alg:vs-tag} fasst die Messung eines Tags zusammen.
-
-\begin{algorithm}[htbp]
-    \caption{Zentrieren und Messen eines Tags (Layer~2)}
-    \label{alg:vs-tag}
-    \begin{algorithmic}[1]
-        \Require grobe Pose $\hat{\mathbf{T}}_{\mathrm{Basis,Tag}}$ aus Layer~1, Sollabstand $s$
-        \Ensure gemessene Pose $\mathbf{T}_{\mathrm{Basis,Tag}}$ oder Abbruch
-        \State Kamerapose $s$ vor dem Tag planen, prüfen und anfahren
-        \Repeat
-            \State Stillstand abwarten, Gelenkwinkel $\mathbf{q}$ lesen
-            \State $\mathbf{T}_{\mathrm{Kamera,Tag}} \gets$ \texttt{MeasureTags} (nur frische Bilder)
-            \If{Tag nicht oder am Rand gefunden}
-                \State in Richtung des Bildrands schwenken bzw. Suchfolge fortsetzen
-            \Else
-                \State $\mathbf{T}_{\mathrm{Basis,Tag}} \gets \mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q})\,\mathbf{X}\,\mathbf{T}_{\mathrm{Kamera,Tag}}$
-                \State Ziel $\mathbf{p}^{*}_{\mathrm{Kamera}}$ nach Gl.~\eqref{eq:vs-ziel}, Schritt auf \SI{5}{\centi\metre} begrenzen
-                \State Schritt auf Erreichbarkeit und Kollision prüfen und fahren
-            \EndIf
-        \Until{zentriert oder Höchstzahl an Schritten erreicht}
-        \State auf $d_{\mathrm{nah}}$ nach Gl.~\eqref{eq:vs-nahabstand} heranfahren
-        \State Stillstand abwarten, Tag aus dieser Ansicht messen
-    \end{algorithmic}
-\end{algorithm}
+Übernommen werden nur die Lage in der Ebene und der Gierwinkel des Moduls. Höhe und Neigung stammen aus dem Modulkatalog und der Bodenebene. Die Mehrdeutigkeit von IPPE betrifft vor allem die Neigung, bei einem flach liegenden Tag ändert sie den Gierwinkel kaum. Eine mehrdeutige Messung wird deshalb nur als Hinweis gemeldet. Bei Tags an Seitenflächen gälte das nicht, im Anwendungsfall liegen aber alle Tags flach.
 
 \subsection{Messfahrt}
 \label{subsec:vs-messfahrt}
-Abbildung~\ref{fig:vs-messfahrt} zeigt die gesamte Messfahrt. Die Steuerung im digitalen Zwilling plant und fährt, der Hand-Pi misst nur auf Abruf. In einer früheren Variante plante der Hand-Pi den ganzen Lauf, und der Zwilling gab nur die Fahrbefehle weiter. Diese Variante wurde verworfen, weil der Pi weder die Kinematik noch die Kollisionsräume des Roboters kennt und ein unerreichbares Ziel nicht selbst umplanen kann.
+Abbildung~\ref{fig:vs-messfahrt} zeigt die gesamte Messfahrt. Die Steuerung im digitalen Zwilling plant und fährt, der Hand-Pi misst nur auf Abruf. Eine frühere Variante, in der der Hand-Pi den Lauf plante, wurde verworfen. Der Pi kennt weder die Kinematik noch die Kollisionsräume des Roboters und kann ein unerreichbares Ziel nicht umplanen.
 
 \begin{figure}[htbp]
     \centering
@@ -558,52 +396,49 @@ Abbildung~\ref{fig:vs-messfahrt} zeigt die gesamte Messfahrt. Die Steuerung im d
     \label{fig:vs-messfahrt}
 \end{figure}
 
-Die Messfahrt beginnt an einem WorldTag in Reichweite des Roboters, dem Anker. Auch die Lage der Roboterbasis im Weltkoordinatensystem stammt zunächst aus Layer~1 und ist damit nur grob bekannt. Die Lage des Ankers im Weltkoordinatensystem ist eingemessen, seine Lage in der Basis liefert Gleichung~\eqref{eq:vs-kette}. Daraus folgt die korrigierte Lage der Basis:
+Die Messfahrt beginnt an einem WorldTag in Reichweite des Roboters, dem Anker. Die Lage der Roboterbasis in der Welt stammt zunächst aus Layer~1 und ist nur grob bekannt. Die Lage des Ankers in der Welt ist eingemessen, seine Lage in der Basis liefert Gleichung~\eqref{eq:vs-kette}. Daraus folgt die korrigierte Basis
 \begin{equation}
-    \mathbf{T}_{\mathrm{Welt,Basis}} = \mathbf{T}_{\mathrm{Welt,Anker}} \cdot \mathbf{T}_{\mathrm{Basis,Anker}}^{-1} .
+    \mathbf{T}_{\mathrm{Welt,Basis}} = \mathbf{T}_{\mathrm{Welt,Anker}} \cdot \mathbf{T}_{\mathrm{Basis,Anker}}^{-1} ,
     \label{eq:vs-anker}
 \end{equation}
-Mit dieser Basis werden die Sichtpunkte der Module neu geplant. Die Module werden danach im selben Bezug gemessen wie die Welt.
+von der nur Lage in der Ebene und Gierwinkel übernommen werden. Mit dieser Basis werden die Sichtpunkte der Module neu geplant, sodass sie im selben Bezug gemessen werden wie die Welt. Jeder Sichtpunkt wird von der Grundstellung aus angefahren, und der Roboter kehrt danach dorthin zurück.
+% FE/model/tagServo.ts (Basis-Korrektur x/y + Gier), ApproachPlanPanel.tsx (Anker zuerst, Grundstellung).
 
-Der Sichtpunkt eines ModulTags liegt \SI{35}{\centi\metre} vor dem Tag. In diesem Abstand ist der Tag groß genug im Bild, und die wenigen Zentimeter Abweichung aus Layer~1 bleiben im Bildfeld. Den Anker sieht die Kamera aus etwa \SI{1}{\metre}. Die WorldTags liegen auf dem Boden und die Roboterbasis etwa \SI{1}{\metre} darüber, und mit \SI{200}{\milli\metre} Kantenlänge sind sie aus dieser Entfernung gut zu erkennen. Ist der senkrechte Blick auf einen Tag nicht erreichbar, wird die Ansicht schrittweise zum Roboter hin geneigt und weiter entfernt geplant, mit dem Tag weiterhin in der Bildmitte. Die Drehung der Kamera um ihre Sichtlinie ist frei, genommen wird die erste, die der Arm erreicht.
+Ein Sichtpunkt liegt \SI{35}{\centi\metre} senkrecht über dem Tag. Ist er nicht erreichbar, wird die Ansicht in Schritten von \SI{5}{\degree} bis \SI{75}{\degree} zum Roboter hin geneigt, mit dem Tag weiterhin in der Bildmitte. Erst wenn keine Neigung erreichbar ist, wird der Abstand verändert. Die Drehung der Kamera um ihre Sichtlinie ist frei. Jede Ansicht wird mit einer numerischen inversen Kinematik auf dem URDF-Modell gelöst, die das Ziel auf \SI{2}{\milli\metre} und \SI{1}{\degree} genau treffen muss. Startwert ist die aktuelle Stellung, damit der Arm seine Konfiguration behält. Vor dem Fahren werden Zielstellung und Weg auf Kollision mit dem Wagen und dem Boden geprüft. Der Arm wird dafür als Kette von Kugeln modelliert, mit \SI{2}{\centi\metre} Abstand zum Wagen und \SI{10}{\centi\metre} zum Boden. Andere Module werden dabei nicht berücksichtigt, der Bediener prüft den Weg in der Vorschau (Abschnitt~\ref{subsec:dz-fahren}).
+% FE/model/approachPlan.ts (Neigung 0-75 Grad in 5-Grad-Schritten, Abstand 2,5/5/10 cm, Rollwinkel 0/90/-90/180 Grad),
+% robot-control/model/flangeKinematics.ts (2 mm / 1 Grad), FE/model/cellClearance.ts (Kugeln 6/8 cm, Wagen +2 cm, Boden 10 cm, Weg <= 0,05 rad je Schritt).
 
-Jeder Sichtpunkt wird mit einer numerischen inversen Kinematik auf dem URDF-Modell des Roboters gelöst. Eine Lösung gilt, wenn sie das Ziel auf \SI{2}{\milli\metre} und \SI{1}{\degree} genau trifft. Startwert ist die aktuelle Stellung, damit der Arm seine Konfiguration behält. Jede Ansicht wird mit mehreren Drehungen der Kamera um ihre Blickachse und mehreren Startwerten geplant. Vor dem Fahren wird jede Stellung und der Weg dorthin auf Kollision mit dem Wagen und dem Boden geprüft. Der Arm wird dafür als Kette von Kugeln modelliert, die Glieder mit \SI{6}{\centi\metre} und die Hand mit \SI{8}{\centi\metre} Radius, zuzüglich \SI{2}{\centi\metre} Sicherheitsabstand. Der Weg zwischen zwei Stellungen wird so fein abgetastet, dass kein Gelenk mehr als \SI{0,05}{\radian} je Prüfschritt fährt. \Add{[OFFEN: Kollision mit anderen Modulen geprüft?]}
+Aus den Messungen entsteht ein Vorschlag. Erst wenn der Bediener ihn bestätigt, werden die Module im Zwilling verschoben. Die erreichte Genauigkeit zeigt Kapitel~\ref{ch:Verifikation}. \Add{[OFFEN: Dauer einer Messfahrt je Tag]}
 
-Für jede Modulpose speichert der Zwilling zusätzlich die gemessene Pose des Tags im Basiskoordinatensystem. Anwendungen wie das Ablegen eines Würfels greifen direkt auf diese Messung zu und umgehen damit den Weg über das Weltkoordinatensystem. Die erreichte Genauigkeit zeigt Kapitel~\ref{ch:Verifikation}. \Add{[OFFEN: Dauer einer Messfahrt je Tag]}
+\section{Kommunikation und Integration}
+\label{sec:communikation_intergration}
+Die Grundlagen von OPC UA und der Companion Specifications stehen in Abschnitt~\ref{sec:Kommunikationstechnologien}. Für Bildverarbeitungssysteme gibt es OPC UA for Machine Vision. Teil~1 beschreibt, wie ein Bildverarbeitungssystem über eine feste Zustandsmaschine gesteuert wird und seine Ergebnisse bereitstellt \cite{OPC40100-1}. Teil~2 ergänzt Angaben zum Gerät und zu seinem Zustand \cite{OPC40100-2}. Unabhängig vom Gerätetyp definiert OPC UA in Part~10 Programme, also Abläufe mit festen Zuständen, die ein Client starten, anhalten und zurücksetzen kann und deren Ergebnis er an fester Stelle ausliest \cite{OPC10000-10}. Damit Geräte ohne feste Adresse gefunden werden, sieht OPC UA einen Local Discovery Server (LDS) vor, bei dem sich Server anmelden. Über Multicast DNS (mDNS) kündigen sie sich zusätzlich im lokalen Netz an \cite{OPC10000-12}. Ein Aggregation Server fasst mehrere Server zu einem zusammen \cite{Sain2026}.
 
- \section{Kommunikation und Integration}
- \label{sec:communikation_intergration}
- Die grundlegende Funktionsweise von OPC UA wurde bereits in Abschnitt~\ref{sec:Kommunikationstechnologien} beschrieben. Für dieses Projekt sind vor allem die Companion Specifications wichtig. Sie legen fest, wie ein bestimmter Gerätetyp seine Daten und Funktionen beschreibt. Für Bildverarbeitungssysteme gibt es OPC UA for Machine Vision. Teil~1 beschreibt, wie ein Bildverarbeitungssystem über eine feste Zustandsmaschine gesteuert wird und wie es seine Ergebnisse bereitstellt \cite{OPC40100-1}. Teil~2 ergänzt Angaben zum Gerät selbst und zu seinem Zustand, zum Beispiel ob es fehlerfrei arbeitet \cite{OPC40100-2}. Unabhängig vom Gerätetyp definiert OPC UA in Part~10 sogenannte Programme. Ein Programm ist ein Ablauf mit festen Zuständen, den ein Client starten, anhalten und zurücksetzen kann. Das Ergebnis liest er danach an einer festen Stelle aus \cite{OPC10000-10}.
+Das Backend dient als Gateway und verbindet sich mit allen OPC-UA-Servern, das Frontend spricht nur mit dem Backend. So muss der Browser kein OPC UA implementieren, und ein Gerät lässt sich austauschen, ohne dass sich am Frontend etwas ändert. Über OPC UA laufen nur kleine, strukturierte Werte: Posen, Zustände, Befehle und Fehlercodes. Bilder gehören nicht dazu.
 
-Bei der Zusammenarbeit mehrerer Geräte muss die Kommunikationsbeziehung klar geregelt sein. Dafür dient das Backend als Gateway, dieses verbindet sich mit allen OPC-UA-Servern. Das Frontend spricht nur mit dem Backend. So muss der Browser kein OPC UA implementieren und ein Gerät lässt sich austauschen, ohne dass sich am Frontend etwas ändert. Nach einem ähnlichen Prinzip arbeitet ein Aggregation Server. Er fasst mehrere OPC-UA-Server zu einem zusammen, sodass ein Client nur noch eine Adresse kennen muss \cite{Sain2026}. Damit Geräte auch ohne feste Adresse gefunden werden, sieht OPC UA einen Local Discovery Server (LDS) vor. Server melden sich dort an, Clients fragen dort nach. Über die Erweiterung mit Multicast DNS (mDNS) kündigen sich Server zusätzlich selbst im lokalen Netz an \cite{OPC10000-12}.
+Jeder Pi betreibt einen eigenen OPC-UA-Server auf Basis der Python-Bibliothek asyncua. Intern bildet er das Bildverarbeitungssystem nach Teil~1 der Machine-Vision-Spezifikation ab und meldet seinen Gerätezustand nach Teil~2. Das Backend spricht ausschließlich über ein Programm nach Part~10 mit dem Pi, das als Hülle um das Bildverarbeitungssystem dient. Darüber startet es Messaufträge, liest Ergebnisse aus und ruft die übrigen Funktionen auf. So muss das Backend keinen Pi im Detail kennen. Ein Ergebnis enthält je erkanntem Tag die Position in Metern, die Orientierung als Quaternion, das Bezugssystem und eine Konfidenz. Quaternionen haben anders als Euler-Winkel keine Singularitäten und lassen sich einfach verketten \cite{Diebel2006}. Übertragen wird das Ergebnis als JSON-Text. Fehler meldet der Pi als feste Codes mit deutschem Klartext, den das Frontend direkt anzeigt.
+% ADP-Repo src/vision_server: state_machine.py, result_management.py (Teil 1), asset_model.py (Teil 2), vision_program.py (Part 10), payload.py, errors.py.
 
- abschließend ist festzulegen, welche Daten über die Schnittstelle laufen. OPC UA eignet sich gut für kleine, strukturierte Werte wie Zustände, Befehle und Messergebnisse. Für große Datenmengen wie Bilder oder einen fortlaufenden Videostream ist es nicht gedacht. Über OPC UA werden daher ausschließlich Posen, Statuswerte und Fehlercodes ausgetauscht.
+LDS und Aggregation Server der Zelle sowie die mDNS-Suche des Backends waren bereits vorhanden. Jeder Pi meldet sich beim Start beim LDS an und erneuert die Anmeldung jede Minute \cite{OPC10000-4}. Dadurch nimmt ihn der Aggregation Server automatisch auf. Zusätzlich kündigt er sich per mDNS an, sodass ihn das Backend findet. Nach dem Verbinden sucht das Backend auf jedem Server nach Part-10-Programmen und bindet diese als Gerät ein. Ob es sich um den Decken- oder den Hand-Pi handelt, erkennt das Frontend an der Seriennummer. So wird jedes Gerät mit einem Part-10-Programm ohne Änderung am Frontend erkannt. Der Roboter bringt einen eigenen OPC-UA-Server nach der Companion Specification für Robotik mit \cite{OPC40010-1}. Seine Ansteuerung über das Backend sowie Take Control und Sync waren vorhanden und werden unverändert genutzt.
+% discovery/lds.py (RegisterServer alle 60 s), discovery/mdns.py (_opcua-tcp._tcp.local.).
 
- Jeder Pi betreibt einen eigenen OPC-UA-Server auf Basis der Python-Bibliothek asyncua. Intern bildet der Server das Bildverarbeitungssystem nach Teil~1 der Machine-Vision-Spezifikation ab, mit Zustandsmaschine und Ergebnisverwaltung. Den Gerätezustand meldet er nach Teil~2. Das Backend greift auf diese Struktur aber nicht direkt zu. Als einheitlicher Einstieg dient das Programm nach Part 10. Dieses Programm dient als Wrapper um das Bildverarbeitungssystem und das Backend spricht ausschließlich darüber mit dem Pi. Einen Messauftrag startet es über die Zustandsmaschine des Programms und liest danach das Ergebnis aus. Auch die übrigen Funktionen sind darüber implementiert. So muss das Backend keinen Pi im Detail kennen.
+Zusätzlich bietet jeder Pi einen Livestream seiner Kamera an (gestrichelte Linie in Abbildung~\ref{fig:komponentendiagramm}). Er gehört nicht zum Messsystem und dient nur der Anschauung bei Vorführungen. Übertragen wird er als HTTP-Stream im MJPEG-Format mit höchstens 960~Pixeln Breite, den der Browser direkt vom Pi lädt. Die Messung arbeitet immer mit dem vollen Kamerabild.
+% profiles.py: /stream.mjpg Port 8080, 15 fps, JPEG-Qualität 70, max_stream_width 960.
 
- Ein Ergebnis enthält für jedes erkannte Modul eine Pose. Dazu gehören die Position in Metern, die Orientierung als Quaternion, das Bezugssystem und ein Wert für die Konfidenz. Ein Quaternion beschreibt eine Drehung im Raum mit vier Zahlen, in denen die Drehachse und der Drehwinkel stecken. Es ist mathematisch elegant und numerisch stabil. Im Gegensatz zu Euler-Winkeln hat es keine Sonderstellungen, in denen eine Drehachse verloren geht, und mehrere Drehungen lassen sich einfach miteinander verketten. Neben Rotationsmatrix und Euler-Winkeln ist es deshalb eine der gängigen Formen, Orientierungen zu speichern und auszutauschen \cite{Diebel2006}. Die Ergebnisse werden als JSON-Text übertragen. Fehler meldet der Pi als feste Fehlercodes. Zu jedem Code ist ein deutscher Klartext hinterlegt, den das Frontend dem Bediener direkt anzeigen kann.
-
- Für das Auffinden der Pis wird die vorhandene Infrastruktur der Zelle genutzen. Beim Start meldet sich jeder Pi beim LDS der Zelle an und erneuert diese Anmeldung regelmäßig, wie es die Spezifikation verlangt \cite{OPC10000-4}. Dadurch nimmt ihn der Aggregation Server der Zelle automatisch auf. Zusätzlich kündigt sich der Pi per mDNS an, sodass ihn das Backend über seine bereits vorhandene mDNS-Suche findet. Nach dem Verbinden sucht das Backend auf jedem Server nach Part-10-Programmen und bindet diese als Gerät ein. Ob es sich um den Decken- oder den Hand-Pi handelt, erkennt das Frontend an der Seriennummer. Neue Geräte lassen sich so nach dem Prinzip Plug and Play einbinden. Nicht nur ein weiterer Pi, sondern jedes Gerät mit einem Part-10-Programm wird ohne Änderung am Frontend erkannt.
-
- Der Roboter bringt einen eigenen OPC-UA-Server nach der Companion Specification für Robotik mit \cite{OPC40010-1}. Seine Ansteuerung über das Backend sowie Take Control und Sync waren bereits vorhanden und werden unverändert genutzt.
-
-Zusätzlich bietet jeder Pi einen Livestream seiner Kamera an (gestrichelte Linie in Abbildung 4.1). Der Stream gehört nicht zum Messsystem. Er dient nur dazu, das System bei Vorführungen anschaulich zu machen, und läuft unabhängig vom übrigen Ablauf. Weil OPC UA nicht für fortlaufende Bilddaten gedacht ist, wird dafür einen einfachen HTTP-Stream im MJPEG-Format genutzt. Der Browser lädt ihn direkt vom Pi. Damit die Vorschau weder das Netz noch die Pis unnötig belastet, wird sie in geringerer Auflösung übertragen. Die Messung ist davon nicht betroffen, denn sie arbeitet immer mit dem vollen Kamerabild.
-
- \section{Frontend-Integration in den digitalen Zwilling}
- \label{sec:digitaler_zwilling}
-% Notiz aus dem Team (übernommen): Kein Plan was hier rein soll, haben wir bis jetzt kein Digitalen Zwilling erklärt? Dann muss das alles hier gemacht werden. Hier haben wir gefühlt nichts gemacht das gab es schon. Hier gehört die  Erklärung des Modulkatalogs hin (in 4.1 nur kurz eingeführt): Aufbau eines Eintrags (ID, Art, Abmessungen, 3D-Modell, Tags mit Lage am Modul), Welt-Tags mit fester Pose, Roboter mit OPC-UA-Adresse, neues Modul nur per Katalogeintrag ohne Code-Änderung, Bearbeitung im Frontend und Speicherung im Backend. Auch Tag einmessen würde ich als subsection einbauen, würde Meric aber übernehmen
+\section{Frontend-Integration in den digitalen Zwilling}
+\label{sec:digitaler_zwilling}
+% Notiz aus dem Team (übernommen): Hier gehört die Erklärung des Modulkatalogs hin.
 % Abschnitt 4.6: Entwurf erstellt mit Claude Opus 5.5 (Anthropic), siehe KI-Hilfsmittel-Verzeichnis.
-Die Messergebnisse werden erst nutzbar, wenn sie im digitalen Zwilling ankommen. Dort wird die Zelle angezeigt, die Messfahrt geplant und der Roboter gesteuert. Dieser Abschnitt beschreibt zunächst den vorhandenen Zwilling und danach, was für die Lokalisierung hinzugekommen ist: der Modulkatalog, das Einmessen der Tags, die Darstellung der Messergebnisse, die Vorschau vor jeder Fahrt und die Bedienung.
+Die Messergebnisse werden erst nutzbar, wenn sie im digitalen Zwilling ankommen. Dieser Abschnitt beschreibt den vorhandenen Zwilling und was für die Lokalisierung hinzugekommen ist.
 
 \subsection{Ausgangsbasis}
 \label{subsec:dz-basis}
-Der digitale Zwilling baut auf der Webanwendung WebSkillComposition auf. Sie dient der fähigkeitsbasierten Steuerung von Industrierobotern und besteht aus einem Python-Backend und einem Frontend im Browser. Die Roboter werden als URDF-Modelle in einer 3D-Szene dargestellt, unterstützt sind der FR3, der EVA von Automata und der UR5e. Im Simulationsbetrieb wirken Bewegungen nur auf den Zwilling. Der Bediener stellt die Gelenke direkt ein oder bewegt den Werkzeugpunkt über die inverse Kinematik. Mit Sync übernimmt der Zwilling die Bewegungen des realen Roboters und schickt eigene Bewegungen an ihn zurück. Aktionen wie \texttt{goto} ruft das Backend als Methode oder als Skill des Robotikservers auf, ohne dass das Frontend den Unterschied kennen muss.
-
-Vor diesem Projekt kannte der Zwilling damit den Roboter, aber nicht seine Umgebung. Module, Tische und ihre Lage in der Zelle kamen in der Szene nicht vor. Diese Lücke schließt die Lokalisierung. Sie ist als eigener Funktionsbereich ergänzt und lässt sich vollständig über das vorhandene Web-Frontend bedienen, wie A7 es verlangt.
+Der digitale Zwilling baut auf der Webanwendung WebSkillComposition auf. Sie dient der fähigkeitsbasierten Steuerung von Industrierobotern und besteht aus einem Python-Backend und einem Frontend im Browser. Die Roboter werden als URDF-Modelle in einer 3D-Szene dargestellt, unterstützt sind unter anderem der FR3, der EVA von Automata und der UR5e. Im Simulationsbetrieb wirken Bewegungen nur auf den Zwilling. Mit Sync übernimmt der Zwilling die Bewegungen des realen Roboters und schickt eigene Bewegungen an ihn zurück. Vor diesem Projekt kannte der Zwilling damit den Roboter, aber nicht seine Umgebung. Diese Lücke schließt die Lokalisierung. Sie ist als eigener Funktionsbereich ergänzt und vollständig über das vorhandene Web-Frontend bedienbar (A7).
 
 \subsection{Modulkatalog}
 \label{subsec:dz-katalog}
-Abschnitt~\ref{sec:gesamtarchitektur} hat den Modulkatalog kurz eingeführt. Er ist die einzige Stelle, an der beschrieben ist, welche Module das System kennt, und Kameras wie Zwilling beziehen ihre Angaben von dort. Stünden diese Angaben an mehreren Stellen, würden sie mit der Zeit auseinanderlaufen. Der Katalog liegt als JSON-Datei im Backend. Das Frontend lädt und speichert ihn über eine HTTP-Schnittstelle, und jede Änderung erhöht seine Revisionsnummer. So ist erkennbar, ob alle Beteiligten mit demselben Stand arbeiten. Tabelle~\ref{tab:dz-katalog} zeigt den Aufbau eines Eintrags.
+Der Modulkatalog ist die einzige Stelle, an der beschrieben ist, welche Module das System kennt. Kameras und Zwilling beziehen ihre Angaben von dort. Der Katalog liegt als JSON-Datei im Backend. Das Frontend lädt und speichert ihn über eine HTTP-Schnittstelle, und jede Änderung erhöht seine Revisionsnummer. Speichern zwei Bediener gleichzeitig, wird der zweite Stand abgewiesen statt überschrieben. Tabelle~\ref{tab:dz-katalog} zeigt den Aufbau eines Eintrags.
+% webskill backend/src/backend/api/module_catalog.py, services/module_catalog_store.py (Revision, 409 bei Konflikt).
 
 \begin{table}[htbp]
     \centering
@@ -624,21 +459,20 @@ Abschnitt~\ref{sec:gesamtarchitektur} hat den Modulkatalog kurz eingeführt. Er 
     \end{tabularx}
 \end{table}
 
-Die drei Arten unterscheiden sich darin, wie ihre Lage entsteht. Ein Modul wird über seine Tags gemessen und in die Szene gestellt. Ein WorldTag hat eine feste, eingemessene Pose und legt das Weltkoordinatensystem fest. Ein Roboter wird wie ein Modul über seinen Tag platziert. Über die OPC-UA-Adresse verbindet der Zwilling ihn zusätzlich mit dem realen Roboter, und das Robotermodell bestimmt, mit welchem URDF-Modell geplant wird.
-
-Ein neues Modul ist damit nur ein neuer Katalogeintrag, Programmcode muss dafür nicht geändert werden (A1). Angelegt und bearbeitet werden die Einträge samt 3D-Modell im Frontend, gespeichert werden sie im Backend. Die Pis erhalten daraus über OPC~UA die Kantenlängen der Tags und die Lage der WorldTags.
-
-Vor dem Speichern prüft der Zwilling jeden Eintrag. Fehler, die ein Modul falsch oder mehrdeutig platzieren würden, verhindern das Speichern. Dazu gehören ein Modul ohne Tag, eine Tag-ID außerhalb der 587~Codes der Familie tag36h11, ein Tag, der schon an einem anderen Modul sitzt, und die ID eines WorldTags an einem Modul. Hinweise lassen das Speichern zu, sollten aber geprüft werden. Ein Beispiel ist ein Tag, dessen Mitte mehr als \SI{1}{\centi\metre} von der Oberfläche des Moduls entfernt liegt. Ein anderes ist eine Tag-Größe, die nicht zu der Größe passt, mit der eine Kamera rechnet.
+Ein Modul wird über seine Tags gemessen und in die Szene gestellt. Ein WorldTag hat eine feste, eingemessene Pose und legt das Weltkoordinatensystem fest. Ein Roboter wird wie ein Modul über seinen Tag platziert und über die OPC-UA-Adresse zusätzlich mit dem realen Roboter verbunden. Ein neues Modul ist damit nur ein neuer Katalogeintrag, Programmcode muss dafür nicht geändert werden (A1). Die Pis erhalten aus dem Katalog die Kantenlängen der Tags und die Lage der WorldTags. Vor dem Speichern prüft der Zwilling jeden Eintrag. Fehler wie ein Modul ohne Tag, eine doppelt vergebene Tag-ID oder eine ID außerhalb der 587~Codes der Familie tag36h11 verhindern das Speichern. Auffälligkeiten wie ein Tag, der mehr als \SI{1}{\centi\metre} neben der Oberfläche des Moduls liegt, werden als Hinweis gemeldet.
+% FE/model/catalogValidation.ts.
 
 % Unterabschnitt "Einmessen der Tags" (subsec:dz-tag-einmessen) in Anhang app:Tag_einmessen verschoben (Meric, 09.12.2026).
 
 \subsection{Messergebnisse in der Szene}
 \label{subsec:dz-szene}
-Ein Layer-1-Scan wird vollständig ausgewertet, bevor er die Szene verändert. Der Bediener sieht zuerst, welche Module der Scan platzieren würde, welche WorldTags der Decken-Pi gesehen hat und wo die Kamera steht. Auch der Roboter ist dabei ein Modul mit eigenem Tag. Seine Basis folgt aus der Lage dieses Tags auf seinem URDF-Modell. Ist im Katalog sein Robotikserver hinterlegt, wird der Zwilling mit dem realen Roboter verbunden. Eine Messfahrt lässt sich erst starten, wenn ein solcher Scan übernommen wurde und der Roboter darin platziert und verbunden ist.
+Ein Layer-1-Scan wird vollständig ausgewertet, bevor er die Szene verändert. Der Bediener sieht zuerst, welche Module der Scan platzieren würde, welche WorldTags erkannt wurden und wo die Kamera steht. Auch der Roboter ist dabei ein Modul mit eigenem Tag. Eine Messfahrt lässt sich erst starten, wenn ein Scan übernommen und der Roboter darin platziert und verbunden ist. Vorwärts- und inverse Kinematik berechnet das Frontend auf demselben URDF-Modell, das auch die Szene zeigt. Was der Bediener sieht, ist also genau das, womit geplant wird.
 
-Vorwärts- und inverse Kinematik berechnet das Frontend auf demselben URDF-Modell, das auch die Szene zeigt. Was der Bediener sieht, ist damit genau das, womit die Messfahrt geplant wird. Jedes Modul trägt eine Genauigkeitsstufe, die an der Farbe seines Umrisses zu erkennen ist. Nach einem Layer-1-Scan ist es \glqq grob\grqq{}, nach einer übernommenen Layer-2-Messung \glqq genau\grqq{}. Ein Layer-2-Vorschlag zeigt alte und neue Lage nebeneinander, zusammen mit Verschiebung, Drehung und Streuung der Messungen. Wurde die Drehung aus Layer~1 behalten (Abschnitt~\ref{subsec:vs-regelung}), steht das im Vorschlag. Sieht ein neuer Layer-1-Scan ein genau vermessenes Modul mehr als \SI{10}{\centi\metre} oder \SI{10}{\degree} von seiner genauen Lage entfernt, wurde es offenbar verschoben. Seine genaue Lage gilt dann nicht mehr, und es fällt auf \glqq grob\grqq{} zurück.
+Jedes Modul trägt eine Genauigkeitsstufe, erkennbar an der Farbe seines Umrisses: \glqq grob\grqq{} nach Layer~1, \glqq genau\grqq{} nach einer übernommenen Layer-2-Messung. Ein Layer-2-Vorschlag zeigt alte und neue Lage nebeneinander, mit Verschiebung, Drehung und Streuung der Messungen. Sieht ein neuer Layer-1-Scan ein genau vermessenes Modul mehr als \SI{10}{\centi\metre} von seiner genauen Lage entfernt, fällt es auf \glqq grob\grqq{} zurück.
+% FE/components/CellModuleMarkers.tsx (Farben), FE/model/cellModules.ts (Rückfall nur über Abstand > 10 cm).
 
-Abbildung~\ref{fig:dz-ergebnis} zeigt den Weg vom Vorschlag bis zur Zellüberwachung. Das Frontend startet die Überwachung auf dem Decken-Pi und zeigt ihren Alarm an. Noch unbestätigte Änderungen erscheinen sofort, zusammen mit der Zeit bis zur Meldung. Hält der Bediener eine gemeldete Änderung für unerheblich, kann er sie ignorieren. Das aktuelle Bild wird dann zur neuen Referenz. Nach jedem übernommenen Layer-1-Scan wird die Überwachung mit diesem Scan als Referenz neu gestartet.
+Abbildung~\ref{fig:dz-ergebnis} zeigt den Weg vom Vorschlag bis zur Zellüberwachung. Nach jedem übernommenen Layer-1-Scan startet das Frontend die Überwachung mit diesem Scan als Referenz neu. Es zeigt Verschiebungen ab \SI{15}{\centi\metre} an, kleinere gelten für den Ablauf als unerheblich. Übernimmt der Bediener eine gemeldete Änderung, werden die betroffenen Module für eine neue Layer-2-Messung vorgemerkt. Hält er sie für unerheblich, wird das aktuelle Bild zur neuen Referenz.
+% FE/model/cellWatch.ts (Filter 15 cm), opcua-server/components/AutolocateActions.tsx (Layer 2 "fällig").
 
 \begin{figure}[htbp]
     \centering
@@ -649,9 +483,8 @@ Abbildung~\ref{fig:dz-ergebnis} zeigt den Weg vom Vorschlag bis zur Zellüberwac
 
 \subsection{Vorschau und Fahren}
 \label{subsec:dz-fahren}
-Bevor sich der reale Roboter bewegt, zeigt der Zwilling, was geschehen wird. Er zeichnet den geplanten Weg mit allen Haltepunkten in die Szene und stellt die Zielstellung als halbtransparenten Roboter dar. Ziele, die nicht erreichbar sind, werden markiert statt angefahren. Erst danach bestätigt der Bediener die Fahrt, und ein Haltbefehl bricht sie jederzeit ab (A6).
-
-Für eine bestätigte Fahrt schaltet der Zwilling Take Control und Sync selbst ein, in der Reihenfolge, in der es auch der Bediener täte. Jeder Schritt wird geprüft und nicht vorausgesetzt: Take Control wartet auf die Antwort des Robotikservers, Sync darauf, dass der Abgleich läuft. Scheitert ein Schritt, nennt die Meldung genau diesen. Nach der Fahrt schaltet der Zwilling nur das wieder aus, was er selbst eingeschaltet hat. Ein Roboter, den der Bediener schon von Hand übernommen hatte, bleibt so in seiner Hand. Ein Fahrbefehl ist eine Bewegung auf Zielwerte der Gelenkwinkel mit einstellbarer Geschwindigkeit. Nach jedem Befehl wartet der Zwilling den Stillstand ab (Abschnitt~\ref{subsec:vs-regelung}).
+Bevor sich der reale Roboter bewegt, zeichnet der Zwilling den geplanten Weg mit allen Haltepunkten in die Szene und stellt die Zielstellung als halbtransparenten Roboter dar. Unerreichbare Ziele werden markiert statt angefahren. Erst danach bestätigt der Bediener die Fahrt, und ein Haltbefehl bricht sie jederzeit ab (A6). Für eine bestätigte Fahrt schaltet der Zwilling Take Control und Sync selbst ein und wartet jeweils auf die Bestätigung des Robotikservers. Scheitert ein Schritt, nennt die Meldung genau diesen. Nach der Fahrt schaltet er nur das wieder aus, was er selbst eingeschaltet hat. Ein Roboter, den der Bediener schon von Hand übernommen hatte, bleibt so in seiner Hand.
+% FE/model/robotHold.ts.
 
 \subsection{Bedienung}
 \label{subsec:dz-bedienung}
@@ -669,7 +502,7 @@ Tabelle~\ref{tab:dz-funktionen} listet die Funktionsbereiche, die für die Lokal
         Tag-Werkzeuge          & Tags auf Modellflächen platzieren, Tag-Lagen mit dem Lineal prüfen \\
         Layer~1                & Scan auslösen, Ergebnis vorab ansehen und übernehmen, Zellüberwachung starten \\
         Layer~2                & Messfahrt planen und in der Vorschau zeigen, Anker und Module anfahren, Ergebnis als Vorschlag zeigen \\
-        Kalibrierung           & Brett für die Deckenkamera führen, Aufnahmeposen der Hand-Auge-Kalibrierung planen und anfahren, Kalibrierung prüfen \\
+        Kalibrierung           & Brett für die Deckenkamera führen, Aufnahmeposen der Hand-Auge-Kalibrierung planen und anfahren \\
         Pick-and-Place         & Aufnahme einlernen, Ablage und Rücknahme planen und fahren, Foto zur Auswertung \\
         \bottomrule
     \end{tabularx}
@@ -682,6 +515,8 @@ Tabelle~\ref{tab:dz-funktionen} listet die Funktionsbereiche, die für die Lokal
     \label{fig:dz-screenshot}
 \end{figure}
 
-Für den Anwendungsfall Pick-and-Place legt der Roboter einen Würfel auf einem Tisch ab, der nur über die Lokalisierung bekannt ist. Der Ablageort ist relativ zu einem Tag des Tischs festgelegt und wird direkt aus dessen Layer-2-Messung im Basiskoordinatensystem berechnet. Fehlt eine gültige Messung, startet die Ablage nicht. Nach jeder Ablage nimmt die Handkamera ein Foto senkrecht von oben auf, und der Zwilling speichert dazu einen vollständigen Datensatz des Laufs. Die Auswertung folgt in Kapitel~\ref{ch:Verifikation}.
+Für den Anwendungsfall Pick-and-Place legt der Roboter einen Würfel auf einem Tisch ab, der nur über die Lokalisierung bekannt ist. Der Ablageort ist relativ zu einem Tag des Tischs festgelegt. Er wird aus der bestätigten Modulpose und der Lage des Tags im Katalog berechnet und in die Roboterbasis übertragen. Nach jeder Ablage nimmt die Handkamera aus \SI{20}{\centi\metre} Höhe ein Foto senkrecht von oben auf, das mit einem vollständigen Datensatz des Laufs auf dem Hand-Pi gespeichert wird. Die Auswertung folgt in Kapitel~\ref{ch:Verifikation}.
+% FE/model/pickPlace.ts (tagTopCentreInBase, Foto aus 20 cm), FE/model/usePickPlaceRun.ts.
 
-Geometrie und Planung sind als reine Funktionen von der Oberfläche getrennt. Sie sind mit Unit-Tests abgesichert, die ohne Roboter und Kameras laufen. \Add{[OFFEN: Anzahl der Tests zum Abgabestand]}
+Geometrie und Planung sind als reine Funktionen von der Oberfläche getrennt. Sie sind mit Unit-Tests abgesichert, die ohne Roboter und Kameras laufen, zum Stand vom 30.11.2026 rund 940 Testfälle in 91 Dateien.
+% Zählung it(/test( im Frontend, Branch hefdi/ADP_Lokalisierung (785049f7): 91 Dateien, 939 Testfälle.

@@ -1,0 +1,31 @@
+% Seitenansicht der Deckenkamera (ersetzt 20_Kamera_Auslegung.png, Review Meric: "clean, weniger Text im Bild").
+% Maßstab: 1 m = 1,5 cm. Werte: Kamera 2,5 m über Boden (Review Meric 09.12.2026, Kap. 5: 2500 mm),
+% Tische 1,0 m, Lampen 3,00 m, Deckenpaneele 3,70 m, Bildwinkel kurze Seite 82 Grad (HQ Camera, M12 2,7 mm).
+% Bodenbreite im Bild: 2 * 2,5 m * tan(41 Grad) = 4,35 m.
+\begin{tikzpicture}[x=1.5cm, y=1.5cm, font=\footnotesize, line cap=round]
+    % Sichtkegel (halber Bildwinkel 41 Grad)
+    \fill[blue!12] (0,2.5) -- (-2.173,0) -- (2.173,0) -- cycle;
+    \draw[blue!60, dashed] (-2.173,0) -- (0,2.5) -- (2.173,0);
+    % Boden, Tisch, Lampen, Decke
+    \draw[thick] (-2.6,0) -- (2.6,0);
+    \fill[gray!60] (-1,0.96) rectangle (1,1.0);
+    \draw[gray!60, thick] (-0.9,0) -- (-0.9,0.96) (0.9,0) -- (0.9,0.96);
+    \draw[gray, line width=1.2pt] (-2.6,3.7) -- (2.6,3.7);
+    \draw[orange!80!black, line width=2pt] (-2.2,3.0) -- (-1.4,3.0) (1.4,3.0) -- (2.2,3.0);
+    \draw[gray] (0,3.7) -- (0,2.58);
+    % Kamera
+    \fill[blue!60] (-0.1,2.5) rectangle (0.1,2.62);
+    % Tags (übertrieben groß)
+    \fill (-0.75,1.0) rectangle (-0.65,1.04);
+    \fill (1.55,0) rectangle (1.75,0.04);
+    % Höhenskala links
+    \draw[gray] (-2.9,0) -- (-2.9,3.7);
+    \foreach \h/\t in {0/0, 1.0/1{,}0, 2.5/2{,}5, 3.0/3{,}0, 3.7/3{,}7}
+        \draw[gray] (-2.95,\h) -- (-2.85,\h) node[left=3pt, black] {\t};
+    \node[gray, rotate=90] at (-3.45,1.85) {Höhe in m};
+    % wenige Beschriftungen
+    \node[right] at (0.12,2.56) {Kamera};
+    \node[above] at (0,1.0) {Tisch mit ModulTags};
+    \node[below] at (1.65,0) {WorldTag};
+    \node[orange!80!black, above] at (1.8,3.0) {Lampen};
+\end{tikzpicture}
