@@ -437,7 +437,7 @@ In $y$ verläuft die Verschiebung quer durch die Bildmitte, das Brett bleibt dab
 % y: csv/distanzstuecke.csv, panel seitlich/anschlag, serie y (abweichung_mm 0,013 / -0,002 / -0,014; 39,8 wiederholt -0,081;
 %   Rückkehr -0,118); Maßstab +0,00 %, Rest 0,033 mm (tabelle_kalibrierung.py). Verworfen: 2026-12-04_110058 (Brett bis 0,53° verdreht).
 
-In $x$ weichen die Lagen um bis zu \qty{0,29}{\milli\metre} ab, der Maßstabsfehler beträgt \qty{+0,10}{\percent}. Die Abweichungen folgen keinem Trend. Bei \qty{79,6}{\milli\metre} lag das Brett um \qty{0,7}{\degree} verdreht an. Es berührt das Distanzstück dann nur mit einer Ecke, und die Brettmitte rückt weiter weg. Die Abweichung steigt dort auf \qty{0,91}{\milli\metre}. Diese Lage geht deshalb nicht in den Maßstab ein. Die größere Streuung in $x$ kommt vom Anlegen des Bretts und nicht von der Kamera. Die Kamera misst in $x$ und $y$ mit derselben Kalibrierung, und in $y$ treffen alle Lagen auf \qty{0,02}{\milli\metre}.
+In $x$ weichen die Lagen um bis zu \qty{0,29}{\milli\metre} ab, der Maßstabsfehler beträgt \qty{+0,10}{\percent}. Die Abweichungen folgen keinem Trend. Bei \qty{79,6}{\milli\metre} lag das Brett um \qty{0,7}{\degree} verdreht an. Es berührt das Distanzstück dann nur mit einer Ecke, und die Brettmitte rückt weiter weg. Die Abweichung steigt dort auf \qty{0,91}{\milli\metre}. Diese Lage geht deshalb nicht in den Maßstab ein. Die größere Streuung in $x$ kommt vom Anlegen des Bretts und nicht von der Kamera. Die Kamera misst in $x$ und $y$ mit derselben Kalibrierung, und in $y$ treffen alle Lagen auf \qty{0,02}{\milli\metre}. 
 % x: csv/distanzstuecke.csv, panel seitlich, serie x (abweichung_mm 0,292 / 0,039; 79,6: 0,905 mit drehung_rel_grad 0,696, im_massstab 0);
 %   Maßstab +0,10 %, Rest 0,129 mm, Rückkehr +0,075 mm (tabelle_kalibrierung.py).
 
@@ -454,7 +454,7 @@ Die Intrinsik der Handkamera misst Strecken in der Bildebene und in der Tiefe au
 \subsection{Extrinsische Kalibrierung der Handkamera}
 \label{subsec:Extrinsik_Hand}
 
-Die Hand-Auge-Kalibrierung $\mathbf{X}$ verbindet die Kamera mit dem Flansch des Roboters. In der Literatur wird sie meist über den Restfehler und den Reprojektionsfehler bewertet~\cite{Enebuse2022Accuracy,Koide2019HandEye}. Wir definieren beide wie Ali et al.\ über eine feste Brettlage in der Roboterbasis~\cite{Ali2019HandEye}. Aus jeder Aufnahme $i$ folgt die Lage des fest liegenden Kalibrierbretts in der Roboterbasis, $\mathbf{Z}_i = \mathbf{F}_i\,\mathbf{X}\,\mathbf{B}_i$. Dabei ist $\mathbf{F}_i$ die Flanschpose und $\mathbf{B}_i$ die Lage des Bretts im Kamerabild. Der Restfehler ist die Abweichung der $\mathbf{Z}_i$ von der gemeinsamen Brettlage $\mathbf{Z}$, getrennt nach Verschiebung und Drehwinkel und gemittelt über alle Aufnahmen (RMS). Für den Reprojektionsfehler werden die Brettecken von $\mathbf{Z}$ über $\mathbf{F}_i$ und $\mathbf{X}$ in jedes Bild projiziert und mit den erkannten Ecken verglichen. Beide Kennwerte zeigen nur, wie gut die Kalibrierung zu ihren eigenen Aufnahmen passt. Wir haben deshalb zwei zusätzliche Versuche entworfen, die die Konsistenz an einem fest liegenden Ziel prüfen: den Drehtest und den Höhentest. Zusätzlich wird das Ergebnis mit dem CAD-Modell des Halters verglichen.
+Die Hand-Auge-Kalibrierung $\mathbf{X}$ verbindet die Kamera mit dem Flansch des Roboters. In der Literatur wird sie meist über den Restfehler und den Reprojektionsfehler bewertet~\cite{Enebuse2022Accuracy,Koide2019HandEye}. Wir definieren beide wie Ali et al.\ über eine feste Brettlage in der Roboterbasis~\cite{Ali2019HandEye}. Aus jeder Aufnahme $i$ folgt die Lage des fest liegenden Kalibrierbretts in der Roboterbasis, $\mathbf{Z}_i = \mathbf{F}_i\,\mathbf{X}\,\mathbf{B}_i$. Dabei ist $\mathbf{F}_i$ die Flanschpose und $\mathbf{B}_i$ die Lage des Bretts im Kamerabild. Der Restfehler ist die Abweichung der $\mathbf{Z}_i$ von der gemeinsamen Brettlage $\mathbf{Z}$, getrennt nach Verschiebung und Drehwinkel und gemittelt über alle Aufnahmen (RMS). Für den Reprojektionsfehler werden die Brettecken von $\mathbf{Z}$ über $\mathbf{F}_i$ und $\mathbf{X}$ in jedes Bild projiziert und mit den erkannten Ecken verglichen. Beide Kennwerte zeigen nur, wie gut die Kalibrierung zu ihren eigenen Aufnahmen passt. Wir haben deshalb zwei zusätzliche Versuche entworfen, die die Konsistenz an einem fest liegenden Ziel , den Drehtest und den Höhentest. Zusätzlich wird das Ergebnis mit dem CAD-Modell des Halters verglichen.
 
 \paragraph{Kalibrierung.}
 Die Kalibrierung beruht auf 59 Aufnahmen und einer großen Vielfalt von Roboterposen. Die meisten entstanden bei einem Arbeitsabstand von etwa \qty{35}{\centi\metre}. Dort ist die Kalibrierung am besten abgesichert. Die Tags werden deshalb ebenfalls aus etwa \qty{35}{\centi\metre} gemessen. Der Restfehler beträgt \qty{1,41}{\milli\metre} und \qty{0,26}{\degree} (RMS), der Reprojektionsfehler \qty{3,6}{px}. Ali et al.\ kalibrieren einen Industrieroboter mit einer Kamera ähnlicher Auflösung ($1920 \times 1200$ Pixel)~\cite{Ali2019HandEye}. Mit derselben Definition erreichen sie an zwei realen Datensätzen \qtyrange{0,61}{1,61}{\milli\metre}, \qtyrange{0,040}{0,043}{\degree} und \qtyrange{1,6}{2,5}{px}, abgesehen von einem fehlgeschlagenen Lauf. Die Translation liegt bei uns im selben Bereich. Rotation und Reprojektionsfehler sind dagegen deutlich größer.
@@ -479,7 +479,7 @@ Beim Höhentest fährt die Kamera senkrecht über dem Zielblatt auf mehrere Höh
 %   danach Auswertung im Auswerte-Repo (Kalibrierung/) ergänzen und hier Ergebnis eintragen.
 
 \paragraph{CAD-Vergleich.}
-Laut Kalibrierung liegt die Kamera bei $(-47,3;\, -34,2;\, 60,3)$\,\unit{\milli\metre} im Flanschsystem. Aus CAD-Modell des Halters und Datenblatt der Kamera folgt $(-50,0;\, -35,0;\, 58,65)$\,\unit{\milli\metre} (Abschnitt~\ref{subsec:hw-handkamera}). Die Soll-Tiefe ergibt sich aus \qty{40}{\milli\metre} Halter und \qty{20}{\milli\metre} Gehäuse, abzüglich \qty{1,3}{\milli\metre} bis zum Farbsensor. Der Abstand vom Flansch zur Oberkante des Halters ist im CAD-Modell nicht bemaßt. Die Abweichung beträgt $(+2,7;\, +0,8;\, +1,6)$\,\unit{\milli\metre} und bleibt damit unter \qty{3}{\milli\metre}.
+Laut Kalibrierung liegt die Kamera bei $(-47,3;\, -34,2;\, 60,3)$\,\unit{\milli\metre} im Flanschsystem. Aus CAD-Modell des Halters und Datenblatt der Kamera folgt $(-50,0;\, -35,0;\, 58,65)$\,\unit{\milli\metre} (Abschnitt~\ref{subsec:hw-handkamera}). Die Soll-Tiefe ergibt sich aus \qty{40}{\milli\metre} Halter und \qty{20}{\milli\metre} Gehäuse, abzüglich \qty{1,3}{\milli\metre} bis zum Farbsensor. Der Abstand vom Flansch zur Oberkante des Halters ist im CAD-Modell nicht bemaßt. Die Abweichung beträgt $(+2,7;\, +0,8;\, +1,6)$\,\unit{\milli\metre} und bleibt damit unter \qty{3}{\milli\metre}. %review Meric: hier nochmal kurz zwei Sätze dazu, die Werte aus CAD auf die aufgenommen bilder zu nehmen, um zu zeigen, dass dies zu einem schlechteren Ergebnis führt, weshalb wir bei unserer Methode geblieben sind.
 
 \paragraph{Ursache des Restfehlers.}
 Der vergleichsweise große Restfehler stammt vermutlich vor allem vom Roboter und nicht von der Kamera. Die Kamera Intrinsik erreicht \qty{0,27}{px}, erst über die Kette mit dem Roboter werden es \qty{3,6}{px}. Ali et al.\ nutzen einen steifen Industrieroboter, dessen Positionsfehler sie mit einem Lasersensor zu etwa \qty{0,2}{\milli\metre} Standardabweichung bestimmt haben~\cite{Ali2019HandEye}. Der FR3 ist ein leichter, kollaborativer Roboter. Für ihn wird unkalibriert ein mittlerer Absolutfehler von bis zu \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}. Die Kalibrieraufnahmen decken viele Gelenkstellungen ab. Fehler der Kinematik, die sich mit der Stellung ändern, kann ein einzelnes $\mathbf{X}$ nicht ausgleichen. Sie bleiben als Restfehler stehen. Dazu passen die gestreckten Bahnen im Drehtest und die große Streuung bei der Rückkehr des Roboters aus verschiedenen Richtungen (Abschnitt~\ref{subsec:Roboter_Genauigkeit}).
@@ -488,7 +488,7 @@ Der vergleichsweise große Restfehler stammt vermutlich vor allem vom Roboter un
 \label{subsec:Kalibrierung_Zusammenfassung}
 
 Tabelle~\ref{tab:kalibrierung_kennwerte} stellt neben den Reprojektionsfehler jeder Kalibrierung einen Kennwert in Millimetern oder Prozent. Die Intrinsik der Handkamera erreicht einen Maßstabsfehler von \qty{0,04}{\percent}, bei \qty{0,35}{\metre} etwa \qty{0,15}{\milli\metre}. Die Hand-Auge-Kalibrierung weicht in der Höhe um \qtyrange{0,4}{0,6}{\milli\metre} und seitlich um \qtyrange{0,6}{1,5}{\milli\metre} ab. Ihre Kippung beträgt \qtyrange{0,5}{0,6}{\degree}.
-% TODO Sven: Kennwerte Deckenkamera und Tagkarte ergänzen.
+% Review Meric: Hier noch kurz die Bewertung, dass eine Kalibrierung in kurzer Zeit möglich ist ein. Ein Durchgang dauert 7min für layer 1 und 2 unten die tabelle ist extrem hässlich überarbeiten.
 
 
 1 P: Keine Kalibrierung möglich
@@ -499,6 +499,7 @@ Person)
 
 Wie lange dauert ein Kalibrier durchgang?
 Lineal test zeigt ergebnisse vor und nach Kalibrierung
+
 
 \begin{table}[htbp]
     \centering
@@ -613,10 +614,12 @@ Die Untersuchung folgt vier Schritten:
     \item \textbf{Ursachen:} Der gemessene Ablagefehler wird am Kontrollfoto in Lokalisierung und Ausführung zerlegt und mit den Ergebnissen der einzelnen Glieder erklärt.
 \end{enumerate}
 
+%Review Meric: Ich glaube wir nutzen in der gesamten Auswertung nicht die Verschiebung eines Winkelfehler oder?
 Die Einzelergebnisse werden nicht zu einem rechnerischen Fehlerbudget zusammengeführt. Für einige Glieder, etwa das Kinematikmodell des Roboters, liegen keine eigenen Messwerte vor. Ein solches Budget würde daher vor allem Annahmen addieren. Um die Größe eines Beitrags an der Ablage abzuschätzen, rechnen wir Winkelfehler über ihren Hebel in eine Verschiebung um. Ein Punkt im Abstand $r$ vom Drehpunkt verschiebt sich um $\delta p \approx \delta\theta \cdot r$.
 
 Die gemessene Abweichung der Ablage zerlegen wir in drei Ebenen. Die erste ist die Wiederholbarkeit je Pose, also die Streuung bei mehrfacher Ablage in derselben Tischlage. Die zweite ist ein Fehler, der je Tischlage fest ist, sich aber von Lage zu Lage ändert. Die dritte ist ein konstanter Versatz, der in allen Lagen gleich ist. Die erste Ebene beschreibt die Präzision, die beiden anderen die Richtigkeit.
 
+%Review die Messung dinet nur für eine Angabe der Absoluten Genauigkeit mit beschränkter Messgenauigkeit, für eine genaure Messungen nutzen wir den End to End versucht mit Hilfe eines Würfels und einer Kamera Auswertung mit ArucO Tags, hier nutzen wir Aruco Tags, da dies das System mit AprilTags nicht beeinflussen sollen.
 Eine unabhängige Referenz mit höherer Genauigkeit stand nicht zur Verfügung. Die absolute Lage der Module wurde mit einem Laser-Entfernungsmesser Bosch GLM 40-31 erfasst. Der Hersteller gibt eine typische Messgenauigkeit von \qty{\pm 1,5}{\milli\metre} an, zuzüglich einsatzabhängiger Abweichungen~\cite{Bosch2026GLM4031}. Diese Messung dient nur zur Plausibilitätsprüfung.
 Die Ablage selbst wird relativ gemessen, mit einem Kontrollfoto der Handkamera, das Zielscheibe und Würfel zugleich zeigt. Es liefert die Abweichung des Würfels vom Ziel in beiden Richtungen der Ebene sowie seine Verdrehung.
 
@@ -628,7 +631,7 @@ Die Transformationsketten beider Layer sind in Kapitel~\ref{ch:Systementwurf} be
 Für den Anwendungsfall ist Layer~2 maßgeblich. Die Handkamera misst den Modul-Tag aus einer Ansicht. Die Messung wird nach Gleichung~\eqref{eq:vs-kette} über die Vorwärtskinematik und die Hand-Auge-Kalibrierung $\mathbf{X}$ in die Roboterbasis übertragen. In die Ablage gehen damit das Messrauschen der Handkamera, ihre Intrinsik, die Hand-Auge-Kalibrierung und der Roboter ein. Hinzu kommen die Angaben aus dem Modulkatalog. Die Lage der Basis in der Welt kürzt sich heraus, da das Ergebnis über die Basis in die Welt und für die Ablage wieder zurück gerechnet wird. Die Verankerung der Basis wirkt bei Layer~2 also nicht auf die Ablage.
 
 Layer~1 dient im Anwendungsfall nur als Vergleich. Er zeigt, ob und wie viel Layer~2 an Genauigkeit gewinnt. Die Deckenkamera bestimmt Modul und Roboterbasis nach Gleichung~\eqref{eq:bv-kette} aus demselben Bild. Fehler in der Lage der Kamera wirken daher auf beide ähnlich und heben sich teilweise auf.
-% TODO Klären: Wie genau wird die Basis in Layer 1 bestimmt (Roboter-Tags?)
+% TODO Klären: Wie genau wird die Basis in Layer 1 bestimmt (Roboter-Tags?) Meric: Ja Robotertags mit Modulposition. Ich finde den letzten Satz nicht so verständlicher welcher Fehler kürzt sich raus? Etwas genauer bschreiben
 
 Tabelle~\ref{tab:auswertekette} ordnet jedem Glied der Kette den Versuch zu, mit dem es untersucht wird. Die Unterabschnitte folgen dieser Reihenfolge.
 
@@ -669,6 +672,7 @@ Das Messrauschen ist die Streuung wiederholter Messungen an einer unveränderten
 
 Die Kamerapose, bestimmt aus allen vier WorldTags gemeinsam, streut in $x$/$y$/$z$ um \qty{2,5}{}/\qty{1,9}{}/\qty{0,7}{\milli\metre} und in der Verkippung um \qty{0,04}{\degree}. Aus einem einzelnen WorldTag streut sie um \qtyrange{12}{56}{\milli\metre} und \qtyrange{0,6}{1,0}{\degree}. Das System nutzt deshalb die gemeinsame Lösung (Abbildung~\ref{fig:kamerapose_decke}). Das Rauschen in $x$ und $y$ geht auf eine Kopplung mit der Verkippung zurück. Eine seitliche Verschiebung der Kamera um \qty{2}{\milli\metre} lässt sich bei \qty{2,5}{\metre} Abstand durch eine Verkippung um \qty{0,04}{\degree} nahezu ausgleichen, sodass das Bild der WorldTags fast unverändert bleibt.  Beide Größen sind daher nur gemeinsam schwach bestimmt, und kleine Abweichungen der erkannten Ecken verschieben die Lösung entlang dieser Kopplung. Der Abstand $z$ folgt dagegen aus dem Abstand der weit auseinanderliegenden WorldTags im Bild, den keine Verkippung nachbilden kann, und ist dadurch gut bestimmt.
 
+%REview Meric: Passt dieses Diagramm zu dem Text, latut diagramm sieht es eher nach 2mm genauigkeit aus, woher kommen die die Zhalen im Absatz darunter mit 0.9mm und 1.2 mm das ist etwas verwirrend. 
 \begin{figure}[htbp]
     \centering
        % Quelle: Rauschen/abbildungen/kamerapose_layer1.pdf aus plot_positionsrauschen.py (csv/kamerapose_layer1.csv, nur ecken == pixel)
@@ -688,8 +692,10 @@ Die Position der Module streut mit dem im Betrieb genutzten Schnitt des Sehstrah
     \label{fig:modulposition_decke}
 \end{figure}
 
+
 Die Deckenkamera bestimmt die Position der Module damit je Einzelbild auf etwa \qty{1}{\milli\metre} reproduzierbar, mit der Mittelung über drei Bilder noch genauer. Sie erreicht damit eine hohe Präzision und eignet sich als Grundlage für die weitere Lokalisierung. Nur der Gierwinkel streut mit bis zu \qty{1,3}{\degree} merklich. Wie er sich auf die Ablage auswirkt, zeigt Abschnitt~\ref{subsec:Anwendungsfall}.
 
+%Review Meric: Sehr verwirrend und die Tabelle dazu finde ich etwas komisch, da wir da subpixel Werte zeigen ohne sie im Text zu erwähnen., die Kataloghöhe wird aus den CAD Daten genommen
 Systematisch fallen zwei Befunde auf (Tabelle~\ref{tab:systematik_decke}): Der Reprojektionsfehler der gemeinsamen Lösung beträgt \qty{3,3}{px}, je WorldTag nur \qtyrange{0,3}{1,0}{px}. Und die Höhe der ModulTags aus der vollen 3D-Lage liegt etwa \qty{40}{\milli\metre} unter dem Katalogwert, weshalb das System die Kataloghöhe übernimmt. Beides betrifft die Richtigkeit, nicht das Rauschen.
 
 \begin{table}[htbp]
@@ -724,7 +730,8 @@ Systematisch fallen zwei Befunde auf (Tabelle~\ref{tab:systematik_decke}): Der R
 %   Median-Normale: 10 von 30 Bildern um 1,3-2,8 Grad gekippt, uebrige unter 0,4 Grad.
 Das Messrauschen der Handkamera wird auf dieselbe Weise bestimmt. Bei stillstehendem Roboter nimmt sie einen ModulTag im Arbeitsabstand von \qty{0,35}{\metre} 30-mal auf, zusätzlich die WorldTags 583 bis 586 aus \qtyrange{0,9}{1,3}{\metre}. Die Ecken werden wie im Betrieb subpixelgenau bestimmt (Tabelle~\ref{tab:konfiguration_kameras}).
 
-Der ModulTag streut um \qty{11}{\micro\metre} quer und \qty{38}{\micro\metre} entlang der Blickrichtung, sein Gierwinkel um \qty{0,01}{\degree} (Abbildung~\ref{fig:tagpose_hand}). Die WorldTags streuen quer um \qtyrange{0,01}{0,3}{\milli\metre} und entlang der Blickrichtung um \qtyrange{0,06}{1,6}{\milli\metre}. Das ist deutlich weniger als bei der Deckenkamera, da die Handkamera näher am Tag ist und die Ecken subpixelgenau bestimmt. Den größten Wert zeigt Tag~585. In einzelnen Bildern ist seine Normale um \qtyrange{1,3}{2,5}{\degree} gekippt, vermutlich durch die Mehrdeutigkeit von IPPE (Abschnitt~\ref{subsec:bv-pose}). Die Streuung quer zur Blickrichtung ist bei allen Tags nicht kreisförmig, sondern elliptisch. Ihre lange Achse folgt der Neigung des Tags (Korrelation \numrange{0,64}{0,94}), da sich eine kleine seitliche Verschiebung und eine leichte Neigung des Tags im Bild der vier Ecken kaum unterscheiden. Für die Ablage werden die WorldTags bei Layer~2 ohnehin nicht benötigt, da sich die Lage der Basis herauskürzt (Abschnitt~\ref{subsec:Auswertekette}).
+%Review Meric: Ich denke die Absätze von Decken und handkamera sollten sich mehr ähneln, da wir hier zwei die Idententischen Dinge zeigen.
+Der ModulTag streut um \qty{11}{\micro\metre} quer und \qty{38}{\micro\metre} entlang der Blickrichtung, sein Gierwinkel um \qty{0,01}{\degree} (Abbildung~\ref{fig:tagpose_hand}). Die WorldTags streuen quer um \qtyrange{0,01}{0,3}{\milli\metre} und entlang der Blickrichtung um \qtyrange{0,06}{1,6}{\milli\metre}. Das ist deutlich weniger als bei der Deckenkamera, da die Handkamera näher am Tag ist und die Ecken subpixelgenau bestimmt. Den größten Wert zeigt Tag~585. In einzelnen Bildern ist seine Normale um \qtyrange{1,3}{2,5}{\degree} gekippt, vermutlich durch die Mehrdeutigkeit von IPPE (Abschnitt~\ref{subsec:bv-pose}). Die Streuung quer zur Blickrichtung ist bei allen Tags nicht kreisförmig, sondern elliptisch. Ihre lange Achse folgt der Neigung des Tags, da sich eine kleine seitliche Verschiebung und eine leichte Neigung des Tags im Bild der vier Ecken kaum unterscheiden. Für die Ablage werden die WorldTags bei Layer~2 ohnehin nicht benötigt, da sich die Lage der Basis herauskürzt (Abschnitt~\ref{subsec:Auswertekette}).
 
 \begin{figure}[htbp]
     \centering
@@ -743,7 +750,7 @@ Die Handkamera bestimmt die Lage des ModulTags damit auf wenige Hundertstel Mill
 
 Diese Glieder gehen als systematische Größen in die Kette ein. Die Kalibrierungen sind in Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation} untersucht, Katalog und Greifen wurden nachgemessen. Hier wird nur zusammengefasst, wie sie auf die Ablage wirken.
 
-% TODO Eine Tabelle der Eingangsgrößen (Größe, Wert, Typ A/B, Herkunft) statt Einzelwerten im Text.
+% TODO Eine Tabelle der Eingangsgrößen (Größe, Wert, Typ A/B, Herkunft) statt Einzelwerten im Text. Meric setze das TODO um, nur kurzer Text für Katalog und Greifen
 
 \paragraph{Intrinsik.}
 Die intrinsische Kalibrierung legt fest, wie die Kamera einen Punkt im Raum auf das Bild abbildet. Ein Fehler darin wirkt vor allem als Maßstabsfehler und ist systematisch. Er zeigt sich daher nicht im Rauschen. Zur Prüfung werden Strecken mit bekannter Länge gemessen und mit dem Sollwert verglichen.
@@ -795,6 +802,7 @@ Beide fahren die Pose über die eingelernten Gelenkwinkel an. Sie zeigen also, w
 %   Roboter/extrahieren_kinematik.py. Bisherige Versuche: 11.11., 13.11. mit einzelnem Tag; 26.11. mit ChArUco
 %   (Greifer hielt ein festgeschraubtes Item-Profil und verrutschte dabei).
 
+%Review Meric: Beide Plots in µm
 \begin{figure}[htbp]
     \centering
     \includegraphics{Bilder/Kapt6/wiederholgenauigkeit.pdf}
@@ -815,6 +823,7 @@ Beide fahren die Pose über die eingelernten Gelenkwinkel an. Sie zeigen also, w
 \label{subsec:Lokalisierung_Genauigkeit}
 \label{subsec:Gesamtkette}
 
+%review hier müssen wir es etwas anpassen, wir haben eine neue Messungen für die absolute Position mit dem Lasermessgerät gemacht, allerdings haben wir dort (um etwas Zeit zu sparen) den ablage test nicht gemacht und auch nur eine Wiederholung von layer 1 und layer 2 gemacht, da wir die Wiederholgenauigkeit aus dieser Messung nehmen. Daher haben wir einmal eine Messreihe für den Anwendungsfall und einmal eine Messreihe für die Absolut Position der Module.
 Im Anwendungsfall legt der Roboter einen Würfel auf eine Zielscheibe auf dem Modul ab. In jeder Tischlage wird je fünfmal nur mit Layer~1 und fünfmal mit Layer~2 abgelegt. So lassen sich beide Layer unter gleichen Bedingungen vergleichen. Aus denselben Versuchen werden zwei Größen ausgewertet. Die vom System gemessene Lage des Moduls und die Abweichung der Ablage vom Ziel. Der Vergleich beider zeigt, welcher Teil des Ablagefehlers schon in der Lokalisierung entsteht und welcher erst danach, beim Roboter, beim Greifen und bei der Kalibrierung.
 
 % Daten: Reihe 11 (~/ADP/messdaten/02_use_case_reihen/main_use-case/reihe_011, sieben Posen inkl. Pose 1 neu und 180°-Test),
@@ -831,13 +840,13 @@ Abbildung~\ref{fig:raumskizze} zeigt die sieben Tischlagen. Pose~2 ist Pose~1, u
 
 \paragraph{Gemessene Modullage.}
 Die Wiederholungen je Tischlage zeigen, wie stark die gemessene Lage des Tischs relativ zur Roboterbasis streut. Bei Layer~1 sind es je Pose \qtyrange{0,5}{7}{\milli\metre} in der Position und bis \qty{0,59}{\degree} im Gierwinkel, bei Layer~2 höchstens \qty{2,6}{\milli\metre} und \qty{0,10}{\degree}. Das bestätigt das Messrauschen aus Abschnitt~\ref{subsec:Messrauschen_Decke} und~\ref{subsec:Messrauschen_Hand}. Abbildung und Einzelwerte je Pose stehen in Anhang~\ref{app:Modullage}.
-%TODO Tabelle mit Sven
+%TODO Tabelle mit Sven, CSV ist im Ordner messwerte für absoulte Genauigkeit, beachte, dass ist eine andere Messung als der Anwendungsfall. Wiederholgenauigkeit muss aus den Anwendungsfallmessungen kommen. ein satz mehr warum es das Messrauschen bestätigt, evenutell eine kleine Rechnung, die die Fehler aufaddiert
 
 \paragraph{Ablagefehler.}
 % QUELLEN: Repo ADP_Lokalisierung_Messdaten-_und_Auswertungsscripte, Reihe11/plot_ablage.py -> Reihe11/tabellen/ablage.tex
 %   (= Tabellen/Kapt6/ablage.tex) und abbildungen/ablage.pdf; alle Zahlen dieses Absatzes stehen in der Tabelle
 %   (Zeilen je Pose und "gesamt", R95-Zeilen). 2,6 mm Streuung der Tischlage: Absatz "Gemessene Modullage" / Anhang app:Modullage.
-% TODO Ursache der Verdrehung prüfen (Würfel in Form/Greifer oder Ausrichtung der Zielscheibe?).
+% TODO Ursache der Verdrehung prüfen (Würfel in Form/Greifer oder Ausrichtung der Zielscheibe?). Meric: was genau ist die Verdrehung, die war systematisch immer gleich richtig? Eventuell war das vom Roboter zum boden, da der Boden leicht schief war und wie der Roboter greift, daher den Würfel immer leicht auf einer Ecke/kante abgelegt hat, verdreht der Würfel sich immer etwas
 
 Abbildung~\ref{fig:ablage} und Tabelle~\ref{tab:ablage} zeigen das Ergebnis.\footnote{In Pose~3 wurde der Tisch nach Versuch~8 angestoßen, die Versuche~9 und~10 zählen deshalb als eigene Tischlage~3b.} Mit Layer~2 liegen 12 von 35 Ablagen im \qty{3}{\milli\metre}-Kreis, mit Layer~1 nur 2 von 33. Der \qty{95}{\percent}-Radius beträgt \qty{9,7}{\milli\metre} für Layer~2 und \qty{23,2}{\milli\metre} für Layer~1. A3 wird damit von keinem Layer erfüllt.
 
@@ -868,7 +877,8 @@ Die gemessene Tischlage streut bei Layer~2 je Pose um höchstens \qty{2,6}{\mill
 Der Ablagefehler wird hier nicht aus den Einzelbeiträgen vorhergesagt, sondern direkt zerlegt. Die Anteile werden anschließend mit den Ergebnissen der einzelnen Glieder erklärt.
 
 \paragraph{Zerlegung am Kontrollfoto.}
-Das Kontrollfoto zeigt nicht nur, wo der Würfel liegt. Es zeigt auch, wo die Kamera über der Zielscheibe stand. Der Roboter meldet zugleich, wie weit die Kamera neben ihrer geplanten Stellung stand. Daraus lässt sich der Ablagefehler $\mathbf{e}$ bei Layer~2 in zwei Teile zerlegen. Der Anteil $\mathbf{L}$ entsteht vor der Fahrt, bei der Lokalisierung des Tischs einschließlich Hand-Auge-Kalibrierung und Kinematik. Der Rest $\mathbf{A} = \mathbf{e} - \mathbf{L}$ entsteht bei der Ausführung, also beim Absetzen des Würfels. Die Gelenkwinkel beim Absetzen wurden in Reihe~11 nicht gespeichert. $\mathbf{A}$ ist deshalb ein Rest und nicht direkt gemessen. Abbildung~\ref{fig:zerlegung} zeigt die Zerlegung je Pose.
+%Review meric: Ein zwei Sätze zu der Methode wie wir das bestimmen und auch Grenzen nennen. Außerdem sollen die Einzelversuche raus.
+Das Kontrollfoto zeigt nicht nur, wo der Würfel liegt. Es zeigt auch, wo die Kamera über der Zielscheibe stand. Der Roboter meldet zugleich, wie weit die Kamera neben ihrer geplanten Stellung stand. Daraus lässt sich der Ablagefehler $\mathbf{e}$ bei Layer~2 in zwei Teile zerlegen. Der Anteil $\mathbf{L}$ entsteht vor der Fahrt, bei der Lokalisierung des Tischs einschließlich Hand-Auge-Kalibrierung und Kinematik. Der Rest $\mathbf{A} = \mathbf{e} - \mathbf{L}$ entsteht bei der Ausführung, also beim Absetzen des Würfels. Die Gelenkwinkel beim Absetzen wurden in der Messreihe nicht gespeichert. $\mathbf{A}$ ist deshalb ein Rest und nicht direkt gemessen. Abbildung~\ref{fig:zerlegung} zeigt die Zerlegung je Pose.
 
 % SKIZZE Werte (Auswerte-Repo Reihe11/extrahieren_zerlegung.py, csv/reihe11_zerlegung.csv), |e| / |L| / |A| in mm:
 % Pose 1: 5,2 / 3,7 / 8,0; Pose 2: 1,2 / 1,6 / 0,8; 3a: 7,3 / 9,0 / 1,7; 3b: 7,4 / 7,3 / 1,5;
@@ -888,20 +898,25 @@ Das Kontrollfoto zeigt nicht nur, wo der Würfel liegt. Es zeigt auch, wo die Ka
 \paragraph{Ursachen.}
 Die Zerlegung führt auf drei Ursachen.
 
+%Review Meric. Auch bei der ausführung konnte man deutlich sehen, dass der Roboter in seinem Gelenkgrenzen fährt. Desweiteren ist aufgefallen, dass er in manchen Posen weiter fährt als das URDF Modell von Franka vorsieht. (Nochmal prüfen und ein konkretes Beispiel nennen, beispielweise Gelenkgrenzen im Frontend mit den Gelenkgrenzen von Franka vergleichen) Auch in anderen Posen konnten Stellungen nahe oder in den Gelenkgrenzen beobachtet werden.
 \emph{Gelenkgrenze.} In Pose~4 steht der Tisch hinter dem Roboter. Die Planung legte Gelenk~3 dort genau auf seine Grenze. Der Roboter blieb etwa \qty{2}{\degree} davor stehen und meldete die Fahrt trotzdem als beendet. Über den langen Hebel des überstreckten Arms ergibt das den größten Ausführungsfehler der Reihe mit \qty{15,7}{\milli\metre}.
 
-\emph{Stehenbleiben vor dem Ziel.} Auch fern der Grenzen erreicht der Roboter die geplanten Gelenkwinkel nicht ganz. An der Fotostellung, deren Gelenkwinkel gespeichert sind, fehlen je Gelenk \qtyrange{0,2}{0,5}{\degree}. Die Kamera steht dadurch \qtyrange{0,6}{6,5}{\milli\metre} neben ihrer geplanten Lage. Die Abweichung ist je Stellung gleich: Innerhalb einer Pose streut $\mathbf{A}$ nur um \qtyrange{0,1}{0,4}{\milli\metre}. Das passt zu einem Roboter, der jedes Mal an derselben Stelle vor dem Ziel stehen bleibt, und nicht zu einem Würfel, der beim Loslassen verrutscht. In Pose~1 ist dieser Anteil mit \qty{8}{\milli\metre} der größte.\footnote{Die Absetzhöhe musste in Reihe~11 auf etwa \qty{-16}{\milli\metre} gestellt werden. Die Planung nahm die Höhe der Würfelaufnahme beim Greifen mit null an, sie liegt aber etwa \qty{18}{\milli\metre} höher. In der Ebene wirkt das nur über die Neigung des Flanschs, um höchstens \qty{0,9}{\milli\metre}.}
+%Review Meric: Footnote anpassen stark kürzen das ganze Absetzen ist egal und den punkt mit der Neigung des Flansches verstehe ich auch nicht, wahrshcienlich sollte die ganz gelöscht werden, stehen bleiben besser begründen oder außerdem auch sagen, dass eine nicht optimale Hand Auge Kalibrierung auch dazu führt, dass die Position der Kamera nicht der geplanten entsprechen kann. 
+\emph{Stehenbleiben vor dem Ziel.} Auch fern der Grenzen erreicht der Roboter die geplanten Gelenkwinkel nicht ganz. An der Fotostellung, deren Gelenkwinkel gespeichert sind, fehlen je Gelenk \qtyrange{0,2}{0,5}{\degree}. Die Kamera steht dadurch \qtyrange{0,6}{6,5}{\milli\metre} neben ihrer geplanten Lage. Die Abweichung ist je Stellung gleich. Innerhalb einer Pose streut $\mathbf{A}$ nur um \qtyrange{0,1}{0,4}{\milli\metre}. Das passt zu einem Roboter, der jedes Mal an derselben Stelle vor dem Ziel stehen bleibt, und nicht zu einem Würfel, der beim Loslassen verrutscht. In Pose~1 ist dieser Anteil mit \qty{8}{\milli\metre} der größte.\footnote{Die Absetzhöhe musste in Reihe~11 auf etwa \qty{-16}{\milli\metre} gestellt werden. Die Planung nahm die Höhe der Würfelaufnahme beim Greifen mit null an, sie liegt aber etwa \qty{18}{\milli\metre} höher. In der Ebene wirkt das nur über die Neigung des Flanschs, um höchstens \qty{0,9}{\milli\metre}.}
 
+%Review, der Punkt der Messstellung muss mehr hervorgehoben werden, da dies auch der größte Punkte ist den wir vermutten. Die Hand Auge Kalibrierung ist unsere größte Vermutung für den Fehler sowie die schlechte absolut genauigkeit des Roboters.
 \emph{Messstellung.} Die Lokalisierung $\mathbf{L}$ beträgt je Pose \qtyrange{1,6}{9}{\milli\metre} und ist in Pose~3, 5 und~7 der größere Anteil. Sie hängt von der Stellung ab, aus der Layer~2 den Tag misst. Fehler, die mit dem Flansch mitdrehen, etwa in der Hand-Auge-Kalibrierung, heben sich nur auf, wenn der Flansch beim Messen und beim Absetzen gleich gedreht ist. In einzelnen Versuchen wählte die Planung eine um \qty{90}{\degree} oder \qty{180}{\degree} gedrehte Messstellung. $\mathbf{L}$ änderte sich dabei innerhalb derselben Pose um \qtyrange{1,8}{5,7}{\milli\metre}. Welche Größe dahinter überwiegt, lässt sich aus diesen wenigen Fällen nicht trennen.
 
+%Review Meric: Was soll da zeigen, ich glaube das können wir aus dem Anhang nehmen.
 Die Einzelablagen je Pose und der Vergleich im Koordinatensystem der Roboterbasis stehen in Anhang~\ref{app:Einzelablagen}.
 
 % TODO Nach der Stichprobe mit dem neuen Frontend-Stand (Abstand zu den Gelenkgrenzen 2,9 Grad, Nachregeln an Ablage und
-%   Foto, Ist-Gelenke beim Absetzen gespeichert, Option Messstellung wie Ablage): Ergebnis hier ergänzen oder in den Ausblick.
+%   Foto, Ist-Gelenke beim Absetzen gespeichert, Option Messstellung wie Ablage): Ergebnis hier ergänzen oder in den Ausblick. Meric: das kommt in den Ausblick. Sowie die Ursache der Hand Augen Kalibrierung finden und verbesseren. Unsere vermutung Toleranzen im Roboter die mit den gemessenen Gelenkstellungen dazu führen, dass die Lösung nicht besser konvergieren kann
 
 \subsection{Bewertung}
 \label{subsec:Bewertung_Genauigkeit}
 
+%Review Meric: Ganz knapp, sowohl Layer 1 als auch layer 2 konnten die geforderte Genauigkeit nach A3 nicht erreichen. Beide sind allerdings Präzise genug um in mit einem erweiterten Kalibrierkonzept die Genauigkeit zu erreichen. Aufpassen das wir hier nicht was aus dem Ausblick nehmen.
 % TODO Bewertung A3 nach den drei Ebenen. Arbeitshypothese (HYPOTHESE_ENDGENAUIGKEIT.md): Präzision von Layer 2 erfüllt ±3 mm,
 %   Richtigkeit nicht (konstanter Versatz und lageabhängiger Kalibrierrest, systematisch). Folgerung für Ausblick: besseres Kalibrierkonzept.
 % TODO Bewertungsstufe nach Punkteskala festlegen.
@@ -910,28 +925,32 @@ Die Einzelablagen je Pose und der Vergleich im Koordinatensystem der Roboterbasi
 \section{Aufrüstbarkeit}
 \label{sec:Aufrüstbarkeit_Verifikation}
 
-Eine Anforderung an das Konzept war dessen Aufrüstbarkeit: Eine Erweiterung sollte von einer einzelnen Person in weniger als vier Stunden durchgeführt werden können. Grundsätzlich lässt sich das System auf zwei Arten erweitern:
+Eine Anforderung an das Konzept war dessen Aufrüstbarkeit. Eine Erweiterung sollte von einer einzelnen Person in weniger als vier Stunden durchgeführt werden können. Grundsätzlich lässt sich das System auf zwei Arten erweitern:
 \begin{enumerate}
     \item durch die Vergrößerung des Arbeitsbereichs und
     \item durch die Aufnahme weiterer Module in das System.
 \end{enumerate}
 Im Folgenden werden beide Fälle betrachtet und bewertet.
 
-\subsubsection{Erweiterung des Arbeitsbereichs}
+\subsection{Erweiterung des Arbeitsbereichs}
+
+%review Meric: hier ein kleiner Satz um subsection und paragraph zu trennen.
 
 \paragraph{Mit bestehender Hardware}
 Um den Arbeitsbereich von Level~1 zu vergrößern, muss im einfachsten Fall lediglich der Bildbereich der Deckenkamera erweitert werden. Aktuell ist das Kamerabild auf den tatsächlichen Arbeitsbereich von 2\,m $\times$ 2\,m zugeschnitten. Das spart Rechenleistung und gewährleistet in diesem Bereich eine nahezu vollständige Abdeckung durch die automatische Kamerakalibrierung. Wird stattdessen das volle Kamerabild genutzt, lässt sich bereits ein Bereich von etwa 4\,m $\times$ 4\,m abdecken. Hierfür ist nur eine Einstellung im Code anzupassen.
+%review meric: Kommentar dazu, dass das jetzige Konzept der Kalibrierung mit Hilfe des Roboters, den erweiterten bereich nicht abdecken kann, wodurch bei einer vollen nutzung das automatische Kalibrierkonzept erweitert oder angepasst werden muss.
 
 \paragraph{Mit zusätzlicher Deckenkamera}
 Soll der Arbeitsbereich darüber hinaus vergrößert werden, ist eine weitere Deckenkamera über dem zusätzlichen Bereich erforderlich. Dafür sind folgende Schritte notwendig:
 \begin{enumerate}
-    \item \textbf{Montage der Kamera:} Am besten wird die Kamera über eine Bohrung in der Decke befestigt; die Montage dauert dann etwa vier Stunden. Da hierfür jedoch zahlreiche Vorschriften zu beachten sind, müsste für eine zerstörungsfreie Montage ein neues Konzept entwickelt werden. Dieser Schritt stellt damit die größte Hürde dar.
-    \item \textbf{Platzieren der Welt-Tags:} Im Sichtfeld der neuen Kamera müssen zwei Welt-Tags angebracht werden. Das ist einfach umsetzbar, da sich die Tags mit herkömmlichen Druckern ausdrucken lassen. Anschließend werden sie mit dem Lasermessgerät relativ zum Ursprungs-Tag (Tag~0) eingemessen.
+    \item \textbf{Montage der Kamera:} Am besten wird die Kamera über eine Bohrung in der Decke befestigt. Da hierfür jedoch zahlreiche Vorschriften zu beachten sind, müsste für eine zerstörungsfreie Montage ein neues Konzept entwickelt werden. Dieser Schritt stellt damit die größte Hürde dar.
+    \item \textbf{Platzieren der Welt-Tags:} Im Sichtfeld der neuen Kamera müssen mindestens zwei Welt-Tags angebracht werden. Das ist einfach umsetzbar, da sich die Tags mit herkömmlichen Druckern ausdrucken lassen. Anschließend werden sie mit dem Lasermessgerät relativ zum Ursprungs-Tag (Tag~0) eingemessen.
     \item \textbf{Kalibrierung:} Die neue Kamera muss kalibriert werden.
     \item \textbf{Software-Anbindung:} Der Großteil des bestehenden Codes lässt sich auf die neue Kamera übertragen. Der zugehörige Raspberry~Pi muss sich zusätzlich als zweite Level-1-Kamera mit dem Backend verbinden und das Frontend angepasst werden.
 \end{enumerate}
 
-\subsubsection{Einbindung neuer Module}
+%review Meric: hier ein kleiner Satz um subsection und paragraph zu trennen.
+\subsection{Einbindung neuer Module}
 
 \paragraph{Passive Module}
 Die Einbindung neuer Module ist deutlich einfacher und umfasst nur wenige Schritte:
@@ -950,7 +969,7 @@ Handelt es sich bei dem neuen Modul um einen Roboter, kommen weitere Schritte hi
     \item Die Software muss für den Betrieb mit mehreren Level-2-Kameras erweitert werden
 \end{enumerate}
 
-\subsubsection{Bewertung}
+\subsection{Bewertung}
 
 Tabelle~\ref{tab:erweiterbarkeit} fasst die betrachteten Erweiterungsfälle zusammen.
 
