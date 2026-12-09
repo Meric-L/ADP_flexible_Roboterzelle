@@ -622,16 +622,7 @@ Ein neues Modul ist damit nur ein neuer Katalogeintrag, Programmcode muss dafür
 
 Vor dem Speichern prüft der Zwilling jeden Eintrag. Fehler, die ein Modul falsch oder mehrdeutig platzieren würden, verhindern das Speichern. Dazu gehören ein Modul ohne Tag, eine Tag-ID außerhalb der 587~Codes der Familie tag36h11, ein Tag, der schon an einem anderen Modul sitzt, und die ID eines WorldTags an einem Modul. Hinweise lassen das Speichern zu, sollten aber geprüft werden. Ein Beispiel ist ein Tag, dessen Mitte mehr als \SI{1}{\centi\metre} von der Oberfläche des Moduls entfernt liegt. Ein anderes ist eine Tag-Größe, die nicht zu der Größe passt, mit der eine Kamera rechnet.
 
-\subsection{Einmessen der Tags}
-\label{subsec:dz-tag-einmessen}
-\Add{[OFFEN: Diesen Unterabschnitt schreibt Meric. Ein Entwurf zur Tag-Platzierung auf Modellflächen steht als Kommentar im Quelltext darunter.]}
-% Entwurf (Ming, mit Claude Opus 5.5) als Vorlage für Meric:
-% Die Lage eines Tags auf seinem Modul wird mit einem eigenen Werkzeug festgelegt. Der Bediener legt den Tag auf eine Fläche des 3D-Modells und gibt die Abstände zu zwei Bezugskanten ein, die er am realen Modul mit dem Lineal misst. Dafür muss der Zwilling die ebenen Flächen eines Modells und ihre Kanten kennen. Ein CAD-Modell besteht jedoch nur aus Dreiecken, oft aus Millionen. Die meisten davon beschreiben gekrümmte Teile. Die Flächen werden deshalb in zwei Schritten gefunden:
-% \begin{enumerate}
-%     \item \textbf{Ebenen sammeln.} Jedes Dreieck wird nach seiner Normalen und seinem Abstand vom Ursprung einer Ebene zugeordnet, und je Ebene wird die Fläche aufsummiert. Nur Ebenen mit nennenswerter Fläche werden weiter betrachtet.
-%     \item \textbf{Flächen und Kanten bilden.} Zusammenhängende Dreiecke einer Ebene bilden eine Fläche. Kanten, die nur zu einem Dreieck gehören, bilden ihren Rand. Der begradigte Rand liefert die Bezugskanten, und wo zwei Kanten sich schneiden, liegt eine Ecke. Bei Tischen aus Aluminiumprofilen ist die Oberfläche durch die Nuten in Streifen geteilt. Lücken bis zur Breite einer Nut werden deshalb überbrückt, sodass die ganze Tischplatte eine Fläche bildet.
-% \end{enumerate}
-% Mit demselben Werkzeug lässt sich eine Tag-Lage nachträglich prüfen. Es zeigt die Abstände der gemessenen Tag-Mitte zu den Bezugskanten neben den Werten aus dem Katalog an, gemessen in der Ebene des Tags wie mit einem aufgelegten Lineal.
+% Unterabschnitt "Einmessen der Tags" (subsec:dz-tag-einmessen) in Anhang app:Tag_einmessen verschoben (Meric, 09.12.2026).
 
 \subsection{Messergebnisse in der Szene}
 \label{subsec:dz-szene}

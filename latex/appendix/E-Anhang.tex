@@ -46,7 +46,7 @@ Bei Layer~1 macht jeder Versuch einen neuen Scan der Deckenkamera. Die Versuche 
     % Erzeugt im Auswerte-Repo: Reihe11/ -> Reihe11/tabellen/modullage.tex
     \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/modullage.tex}}
 \end{table}
-% TODO Absolute Lage: Lasermessung (Fragen an Sven in OFFENE_FRAGEN.md im Auswerte-Repo), bis dahin nicht verwendet.
+% Absolute Lage (Lasermessung 07.12.2026) steht jetzt in Kap. 6, Absatz "Absolute Modullage" (tab:absolutgenauigkeit).
 % TODO Prüfen und diskutieren: Ist das Ankern (Basis über WorldTag mit der Handkamera) nötig? Auf die Ablage wirkt es nicht
 %   (Basis kürzt sich heraus), wohl aber auf das Anfahren und Suchen der Tags in Layer 2 und auf die Ablage nur mit Layer 1.
 
@@ -61,23 +61,4 @@ Der abgelegte Würfel ist in fast allen Posen und bei beiden Layern um \qtyrange
     \includegraphics{Bilder/Kapt6/drehung.pdf}
     \caption{Verdrehung des abgelegten Würfels je Pose, Mittelwert mit 95-\%-Konfidenzintervall.}
     \label{fig:drehung}
-\end{figure}
-
-\section{Einzelablagen je Pose}
-\label{app:Einzelablagen}
-
-Abbildung~\ref{fig:ablage_posen} zeigt jede einzelne Ablage. Abbildung~\ref{fig:ablage_systematik} prüft, ob der Versatz der Posen im Koordinatensystem der Roboterbasis einheitlicher ist als auf dem Zielblatt. Das ist nicht der Fall: Der Fehler ist weder fest am Tisch noch fest an der Basis.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics{Bilder/Kapt6/ablage_posen.pdf}
-    \caption{Einzelne Ablagen je Tischlage im Koordinatensystem des Zielblatts, Layer~1 (grün) und Layer~2 (gelb). Der Strich durch jede Ablage zeigt die Verdrehung des Würfels, zehnfach überhöht. Die Linien zeigen die Richtung vom Ablagepunkt und vom Tisch-Tag zur Roboterbasis. Kreise mit \qty{3}{\milli\metre} (A3) und \qty{10}{\milli\metre} Radius.}
-    \label{fig:ablage_posen}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics{Bilder/Kapt6/ablage_systematik.pdf}
-    \caption{Ablagen mit Layer~2, (a) im Koordinatensystem des Zielblatts wie gemessen, (b) in das Koordinatensystem der Roboterbasis gedreht. Große Marker sind die Mittelwerte je Pose.}
-    \label{fig:ablage_systematik}
 \end{figure}
