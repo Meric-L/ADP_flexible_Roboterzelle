@@ -438,12 +438,17 @@ Bei der Inbetriebnahme fand der Detektor nicht alle Tags. Die Kanten im Bild war
 
 Der Abstand eines Tags aus seiner Bildgröße streut bei mehreren Metern Entfernung um Zentimeter. Bei schrägem Blick wird dieser Tiefenfehler zu einem Fehler in der Ebene, bei \SI{45}{\degree} etwa im Verhältnis 1:1. Weil die Module auf dem Boden stehen, ist die Höhe jedes Tags aus dem Katalog bekannt. Die Lage wird deshalb als Schnitt des Sehstrahls von der Kamera zur Tag-Mitte mit dieser Höhe bestimmt, und der geschätzte Abstand fließt nicht ein. Aus der Orientierung wird nur die Drehung um die Hochachse übernommen. Die Neigung eines kleinen Tags aus Metern Entfernung ist Rauschen und würde über den Hebel zum Modulursprung große Fehler erzeugen. Gemittelt wird über drei Bilder, Bilder mit einem Reprojektionsfehler über \SI{3}{Pixel} werden verworfen.
 
+
+%Review Meric: Werte sind nicht aktuell, schaue auf ADP Lokalisierung branch auf dem hefdi webskill repo
 \subsection{Zellüberwachung auf dem Decken-Pi}
 \label{subsec:bv-zellueberwachung}
 Die Zellüberwachung aus Abschnitt~\ref{sec:gesamtarchitektur} läuft auf dem Decken-Pi. Etwa alle zwei Sekunden vergleicht er die erkannten Tags mit einer Referenz, dem zuletzt übernommenen Layer-1-Scan. Er unterscheidet drei Änderungen: Ein Modul wurde verschoben, ist hinzugekommen oder ist verschwunden. Als verschoben gilt ein Modul ab einer Abweichung von \SI{5}{\centi\metre} oder \SI{10}{\degree}. Gemeldet wird eine Änderung erst, wenn sie mindestens \SI{5}{\second} ohne Unterbrechung besteht, sodass eine einzelne Fehlmessung keinen Alarm auslöst. \Add{[OFFEN: Schwelle mit Abschnitt~\ref{sec:gesamtarchitektur} und Abbildung~\ref{fig:dz-ergebnis} abgleichen, dort \SI{15}{\centi\metre}]}
 
-Für die Drehung genügt der Kurs eines Moduls. Liegt ein Tag flach, unterscheiden sich die beiden Lösungen einer mehrdeutigen Pose (Abschnitt~\ref{subsec:bv-pose}) nur in der Neigung, sodass ihr Kurs trotzdem verlässlich ist. In einer Simulation mit Draufsicht aus \SI{2,5}{\metre} waren 225 von 300 Posen mehrdeutig, der Kursfehler beider Lösungen betrug dabei höchstens \SI{6}{\degree}.
+%REview Meric was ist kurs
+Für die Drehung genügt der Kurs eines Moduls. Liegt ein Tag flach, unterscheiden sich die beiden Lösungen einer mehrdeutigen Pose (Abschnitt~\ref{subsec:bv-pose}) nur in der Neigung, sodass ihr Kurs trotzdem verlässlich ist. 
+In einer Simulation mit Draufsicht aus \SI{2,5}{\metre} waren 225 von 300 Posen mehrdeutig, der Kursfehler beider Lösungen betrug dabei höchstens \SI{6}{\degree}. %Review Meric: Würde net die Simulation erwähnen, dann müssen wir das Skript dazu auch mitabgeben. Einfach weglassen.
 
+%review meric: Ist die Erkennungsrate wirklich so, ich meine die werden dauerhaft erkannt
 Schwieriger ist die Frage, wann ein Tag verschwunden ist. Nicht jeder Tag wird in jedem Bild erkannt. Am Decken-Pi wurde für einzelne Tags eine Erkennungsrate von nur \SI{40}{\percent} gemessen. Würde die Überwachung eine feste Zahl von Fehlbildern abwarten, meldete sie solche Tags laufend als verschwunden. Die Zahl $n$ der geforderten Fehlbilder hängt deshalb von der Erkennungsrate $r$ des Tags ab. Sie wird so gewählt, dass ein vorhandener Tag die Bilder nur mit einer Wahrscheinlichkeit unter $10^{-5}$ zufällig hintereinander verpasst:
 \begin{equation}
     (1 - r)^n < 10^{-5}
@@ -451,10 +456,13 @@ Schwieriger ist die Frage, wann ein Tag verschwunden ist. Nicht jeder Tag wird i
     n = \left\lceil \frac{\ln 10^{-5}}{\ln(1 - r)} \right\rceil, \qquad 3 \le n \le 60 .
     \label{eq:bv-fehlbilder}
 \end{equation}
+%review meric: kein plan streut es so stark? Die Ergebnisse in 5 streuen nicht so stark. Wieder simulation...
 Die obere Grenze sorgt dafür, dass auch ein schlecht erkannter Tag nach spätestens zwei Minuten als fehlend gemeldet wird. Weil die Rate aus wenigen Bildern geschätzt wird und stark streut, geht die untere Grenze ihres 95-\%-Konfidenzintervalls nach Wilson ein \cite{Wilson1927}. Eine zu hoch geschätzte Rate würde zu wenige Fehlbilder fordern. In einer Simulation ergab eine Schranke von $10^{-4}$ noch einen Fehlalarm in zehn Stunden, mit $10^{-5}$ gab es in 20~Stunden keinen. Tags mit einer Erkennungsrate unter \SI{50}{\percent} werden als unsicher erkannt gekennzeichnet.
 
 Die Überwachung lässt sich pausieren. Nennt der Aufrufer keine Dauer, endet die Pause nach zehn Minuten, spätestens aber nach einer Stunde, auch wenn niemand sie aufhebt. So läuft die Überwachung selbst dann weiter, wenn das Frontend abstürzt.
 
+
+%REview Meric: 640x480 war ein alter Fehler, es ist auf fullhd
 \subsection{Umsetzung für Layer~2}
 \label{subsec:bv-layer2}
 Die Handkamera misst Tags aus der Nähe. Jede Abweichung der Ecken wirkt dort als fester Versatz der Pose. Deshalb ist die subpixelgenaue Eckenverfeinerung hier eingeschaltet, die Rechenzeit spielt bei \numproduct{640 x 480} Pixeln keine Rolle. Bilder mit einem Reprojektionsfehler über \SI{1,5}{Pixel} werden verworfen.
