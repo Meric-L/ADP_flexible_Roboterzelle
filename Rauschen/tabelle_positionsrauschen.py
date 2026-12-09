@@ -47,23 +47,19 @@ def systematik(kam, mod):
     reproj = []
     for name, v in [("gemeinsam (alle vier Welt-Tags)", "gemeinsam")] + [(f"Welt-Tag {t} allein", f"einzeln_{t}") for t in WELT]:
         zeile = [name]
-        for e in ("pixel", "subpix"):
-            r = np.array([float(x["reproj_px"]) for x in sel(kam, ecken=e, verfahren=v)])
-            zeile += [k(r.mean(), 2), k(r.max(), 2)]
+        # Nur Ecken wie im Betrieb (pixelgenau); der Subpixel-Vergleich steht in subpix_vergleich_layer1.tex
+        # (Review Meric 09.12.2026: Subpixel-Spalten ohne Erwähnung im Text verwirren).
+        r = np.array([float(x["reproj_px"]) for x in sel(kam, ecken="pixel", verfahren=v)])
+        zeile += [k(r.mean(), 2), k(r.max(), 2)]
         reproj.append(zeile)
-    # Kopf mit Unterzeile (Mittel/Max in px)
-    t1 = ("\\begin{tabular}{lrrrr}\n\\toprule\n"
-          "Lösung & \\multicolumn{2}{c}{Ecken pixel (Betrieb)} & \\multicolumn{2}{c}{Ecken subpix} \\\\\n"
-          "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\n"
-          " & Mittel in px & Max. in px & Mittel in px & Max. in px \\\\\n\\midrule\n"
-          + "\n".join(" & ".join(z) + " \\\\" for z in reproj) + "\n\\bottomrule\n\\end{tabular}")
+    t1 = tabular("lrr", ["Kamerapose aus", "Reprojektionsfehler Mittel in px", "Max. in px"], reproj)
     hoehe = []
     for t in ("1", "3"):
         z = sel(mod, ecken="pixel", tag_id=t, verfahren="voll3d")
         zm = spalten(z, "z_mm")[:, 0].mean()
         h = float(z[0]["hoehe_h_mm"])
         hoehe.append([f"Tag {t}", k(zm, 1), k(h, 1), k(zm - h, 1)])
-    t2 = tabular("lrrr", ["Modul-Tag", "mittleres $z$ (voll3d) in mm", "Katalog-$h$ in mm", "Differenz in mm"], hoehe)
+    t2 = tabular("lrrr", ["Modul-Tag", "Höhe aus 3D-Lage in mm", "Höhe aus CAD in mm", "Differenz in mm"], hoehe)
     return t1 + "\n\n\\medskip\n\n" + t2 + "\n"
 
 

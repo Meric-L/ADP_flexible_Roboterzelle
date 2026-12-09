@@ -50,12 +50,14 @@ def main():
     fl = (np.array([f[:2] for _, f in s["zyklen"]]) - s["fl"]["mean"][:2]) * UM
     with open(CSV_R, newline="", encoding="utf-8") as f:
         h = list(csv.DictReader(f))
-    hk = np.array([[float(r["kam_dx_mm"]), float(r["kam_dy_mm"])] for r in h])
-    hf = np.array([[float(r["fl_dx_mm"]), float(r["fl_dy_mm"])] for r in h])
+    # Beide Panels in µm (Wunsch Meric 09.12.2026), damit (a) und (b) direkt vergleichbar sind.
+    hk = np.array([[float(r["kam_dx_mm"]), float(r["kam_dy_mm"])] for r in h]) * UM
+    hf = np.array([[float(r["fl_dx_mm"]), float(r["fl_dy_mm"])] for r in h]) * UM
 
     fig, (a1, a2) = figur(hoehe_anteil=0.5, ncols=2)
     panel(a1, kam, fl, s["kam"]["rp"] * UM, s["fl"]["rp"] * UM, "µm", "(a) gleiche Vorpose")
-    panel(a2, hk, hf, float(h[0]["rp_kam_mm"]), float(h[0]["rp_fl_mm"]), "mm", "(b) Rückkehr aus verschiedenen Punkten")
+    panel(a2, hk, hf, float(h[0]["rp_kam_mm"]) * UM, float(h[0]["rp_fl_mm"]) * UM, "µm",
+          "(b) verschiedene Vorposen")
     a1.legend(frameon=True, loc="upper left", fontsize=9, borderpad=0.5).get_frame().set_edgecolor("#999999")
     speichern(fig, OUT, "wiederholgenauigkeit")
 
