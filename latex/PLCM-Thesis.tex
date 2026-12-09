@@ -172,12 +172,25 @@
 
 \input{macros}
 
+%%%%%%%%%%%%%%%%%%%
+% Deutsche Begriffe auf der Titelseite (Dokument bleibt sonst englisch)
+%%%%%%%%%%%%%%%%%%%
+\setupReviewName{Bewertung}% "1. Review" -> "1. Bewertung"
+\ExplSyntaxOn
+\defcaptionname{english}{\ptxcd_thesisType}{Advanced~Design~Project}
+\defcaptionname{english}{\ptxcd_submissiondatename}{Datum~der~Abgabe}
+%\defcaptionname{english}{\ptxcd_byname}{von}% optional: "by" -> "von"
+\ExplSyntaxOff
+
+% Abgabedatum zentral, für Titelseite und Seite 2
+\newcommand{\Abgabedatum}{\today}% TODO: fest eintragen, z. B. 15.12.2026
+
 \begin{document}
 
 
 \ifdocenglish
   \title{ADP - Flexible Roboterzelle Modul Lokalisierung}
-  \subtitle{Subtitle}
+  \subtitle{Visuelle Lokalisierung von Modulen und Einbindung in einen virtuellen Zwilling}
 \else
   \title{Titel der Thesis}
   \subtitle{Untertitel}
@@ -186,7 +199,8 @@
 %\title{Title of Thesis}
 %\subtitle{Subtitle}
 \author[F. Surname]{Forename Surname} % optionales Argument ist die Signatur
-\reviewer{Prof. Dr.-Ing. habil. Benjamin Schleich \and Supervisor } % Gutachter
+\reviewer{Prof. Dr.-Ing. habil. Benjamin Schleich \and M.Sc Adrian Reuther, M.Sc Justus Rein } % Gutachter
+\newcommand{\SADABetreuer}{Adrian Reuther, M.\,Sc., und Justus Rein, M.\,Sc.}
 \department{mb}
 \institute{Fachgebiet Product Life Cycle Management}
 
@@ -195,7 +209,7 @@
     title=Title,
 }
 
-\submissiondate{\today}
+\submissiondate{\Abgabedatum}
 \examdate{\today}
 
 %\title{Titel der Thesis auf Deutsch}
@@ -243,52 +257,25 @@
 \doublespacing %erhöht den Zeilenabstand auf 1.5-fach
 
 
-%	Studiengang: Maschinenbau – Mechanical and Process Engineering (MPE) %falls nicht bei allen gleich
-
-%\NameB , B.\,Sc. | 1234567
-
-%	Studiengang: Maschinenbau – Mechanical and Process Engineering (MPE) %falls nicht bei allen gleich
-
-%\NameC , B.\,Sc. | 1234567
-
-%	Studiengang: Maschinenbau – Mechanical and Process Engineering (MPE) %falls nicht bei allen gleich
-
-\ifdocenglish
-    Forename Surname, B\,Sc, 
+\begin{otherlanguage}{ngerman}
+    \NameA, B.\,Sc.  Matrikelnr.: 0000000 % TODO
     
-    Matriculation number: 1234567
+    \NameB  Matrikelnr.: 0000000 % TODO Abschluss und Matrikelnr.
     
-    Course of study: M.\,Sc. Maschinenbau – Mechanical and Process Engineering (MPE) 
+    \NameC, B.\,Sc.  Matrikelnr.: 0000000 % TODO
+    
+    \NameD, B.\,Sc.  (2817136) |  Master Mechatronik % TODO
+    
+    \NameE, B.\,Sc.  Matrikelnr.: 0000000 % TODO
+    
     \\
-    Master's thesis 
+    Advanced Design Project
     
-   Subject: Title of thesis in English
+    Thema: Visuelle Lokalisierung von Modulen und Einbindung in einen virtuellen Zwilling
     
-    Date of submission: \today %Datum auf der Titelrückseite
+    Datum der Abgabe: \Abgabedatum
     
-    Supervisor: \SADABetreuer, M.\,Sc. 
-    
-    \singlespacing %setzt den Zeilenabstand zurück auf einfach
-    Prof. Dr.-Ing. habil. Benjamin Schleich
-    \newline Institut Product Life Cycle Management
-    \newline Department Maschinenbau 
-    \newline Technische Universität Darmstadt 
-    \newline Otto-Berndt-Straße 2 
-    \newline 64287 Darmstadt
-\else
-    \NameA , B.\,Sc.
-
-    Matrikelnr.: 1234567
-    
-    Studiengang: M.\,Sc. Maschinenbau – Mechanical and Process Engineering (MPE) 
-    \\
-    Masterarbeit 
-    
-    Thema: Titel der Thesis auf Deutsch
-    
-    Tag der Einreichung: \today %Datum auf der Titelrückseite
-    
-    Betreuer: \SADABetreuer, M.\,Sc. 
+    Betreuer: \SADABetreuer
     
     \singlespacing %setzt den Zeilenabstand zurück auf einfach
     Prof. Dr.-Ing. habil. Benjamin Schleich
@@ -297,7 +284,7 @@
     \newline Technische Universität Darmstadt 
     \newline Otto-Berndt-Straße 2 
     \newline 64287 Darmstadt
-\fi 
+\end{otherlanguage}
 
 %%%%--> bis hier Titelrückseite
 

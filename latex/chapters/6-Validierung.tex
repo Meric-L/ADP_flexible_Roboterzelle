@@ -43,6 +43,7 @@ Durch die Verwendung von AprilTags wird die ID eines Moduls bei jeder Erkennung 
 
 % =====================================================================
 \subsection{Erkennungsreichweite}
+\label{subsec:Erkennungsreichweite}
 % =====================================================================
 
 Zur Bestimmung der minimal erkennbaren Taggröße wird ein DIN-A4-Blatt mit AprilTags der Familie tag36h11 und den Kantenlängen 8, 6, 4, 2 und 1\,cm ausgedruckt und an festgelegten Stellen im Arbeitsbereich platziert. Anschließend wird geprüft, bis zu welcher Kantenlänge die Tags in den jeweiligen Abständen von der Kamera auf Level~1 und Level~2 korrekt identifiziert werden.
@@ -55,6 +56,7 @@ Damit ist die Identifikation der Module für Tags ab einer Kantenlänge von 6\,c
 
 % =====================================================================
 \subsection{Einfluss der Beleuchtung}
+\label{subsec:Einfluss_der_Beleuchtung}
 % =====================================================================
 
 Zur Untersuchung des Einflusses der Beleuchtung wird die maximale Helligkeit der vier LED-Panels über dem Arbeitsbereich als Beleuchtungsstufe von 100\,\% definiert. Die Stufe von 0\,\% entspricht dem reinen Umgebungslicht, das durch die Fenster einfällt und von Tageszeit und Wetter abhängt. Da die Messungen am frühen Morgen durchgeführt werden, ist dieser Anteil im Vergleich zur Raumbeleuchtung gering. Durch manuelles Dimmen der Deckenlampen werden schrittweise geringere Beleuchtungsstufen eingestellt, während Tag und Kameraposition unverändert bleiben. Wichtig ist zu beachten, dass die Stufen nur die Reihenfolge abnehmender Helligkeit angeben und zwischen den beiden Kameras nicht direkt vergleichbar sind, da sie manuell und in getrennten Messreihen eingestellt wurden.
@@ -225,18 +227,55 @@ Die Versuche zeigen, dass die Module bei allen im Arbeitsbereich auftretenden Ab
 % TODO: Bewertungsstufe festlegen und an Nutzwertanalyse anpassen (siehe Hinweis im Chat).
 Damit erreicht das umgesetzte System in der Anforderung \emph{Identifikation der Module} die Bewertungsstufe [TODO] und bestätigt die in der Konzeptbewertung getroffene Einschätzung.
 
-
 \section{Robustheit}
 \label{sec:Robustheit_Verifikation}
-1 P: liefert bei Störungen unbemerkt falsche Positionen
-2 P: erkennt Störungen, fällt dann aber vollständig aus
-3 P: erkennt Störungen und meldet sie, Lokalisierung der nicht betroffenen
-Module läuft weiter
-4 P: wie 3 P, zusätzlich unempfindlich gegenüber teilweisen Verdeckungen
 
-Lichttest + Verdeckung klären
-Lv2 Wiederholgenauigkeit
+Die Anforderung an die Robustheit bewertet, wie sich das System bei Störungen verhält (vgl. Tabelle~\ref{tab:punkteskala}). Entscheidend ist wie stark eine Störung die Lokalisierung verhindert oder zu falschen Positionen führt und ob das System bei Auftreten dieser Störungen den Nutzer darauf hinweist oder ob die Störungen unbemerkt bleiben. Die Robustheit des Systems lässt sich aus den durchgeführten Versuchen aus Abschnitt \ref{sec:Identifikation der Module_Verifikation} und \ref{sec:Kalibrierbarkeit_Verifikation} und \ref{sec:Positionsgenauigkeit und Rotationsgenauigkeit_Verifikation} überprüfen. Tabelle~\ref{tab:robustheit} fasst die untersuchten Störgrößen zusammen.
 
+\begin{table}[htbp]
+    \centering
+    \caption{Verhalten des Systems bei den untersuchten Störgrößen}
+    \label{tab:robustheit}
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} X >{\raggedright\arraybackslash}p{3.2cm}@{}}
+        \toprule
+        \textbf{Störgröße} & \textbf{Ergebnis} & \textbf{Verhalten} \\
+        \midrule
+        Beleuchtung & Erkennungsrate auf allen Stufen \qty{100}({\percent}~\ref{fig:Licht_test_erkennungsrate}); Positionsrauschen steigt bei der Deckenkamera von \qty{0,25}{} auf knapp \qty{1}{\milli\metre} (\ref{fig:Licht_test_positionsbestimmung})& robust \\
+        Verdeckung des Rahmens & Ausfall bei weißer Verdeckung ab \qty{0,5}{\percent} der Kantenlänge (\ref{tab:verdeckung})& Ausfall, keine Ausgabe \\
+        Verdeckung der Datenfelder & bis zu drei Bitfehler korrigiert, danach verworfen; keine falsche ID (\ref{subsec:Einfluss_der_Beleuchtung})& Ausfall, keine Ausgabe \\
+        Taggröße und Abstand & Erkennung ab \qty{6}{\centi\metre} Kantenlänge im gesamten Arbeitsbereich (\ref{subsec:Erkennungsreichweite})& Ausfall, keine Ausgabe \\
+        Ausfall einzelner WorldTags & Kamerapose aus einem WorldTag streut um \qtyrange{12}{56}{\milli\metre} statt \qty{2,5}{\milli\metre} (\ref{subsec:Redundanz_WOrldtags})& Genauigkeit sinkt deutlich; Anzahl erkannter Tags wird gemeldet \\
+                Ausfall Layer~1 oder Layer~2 & Verbindung zur Decken- oder Handkamera unterbrochen; Ausfall wird gemeldet, das Frontend pausiert Überwachung und Roboterfahrt; bei Ausfall von Layer~1 ist keine Zellüberwachung möglich & sicherer Ausfall \\
+        Störungen am Roboter & Rückkehr aus anderer Richtung bis \qty{3,3}{\milli\metre}; Gelenkgrenze \qty{15,7}{\milli\metre} (\ref{subsec:Störung_am_Roboter})& unbemerkt (Roboter) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+\paragraph{Beleuchtung.}
+Über den gesamten untersuchten Beleuchtungsbereich wird der Tag von beiden Kameras in jeder Aufnahme ohne Bitfehler erkannt (Abbildung ~\ref{fig:Licht_test_erkennungsrate}). Die automatische Belichtungsregelung gleicht die geringere Lichtmenge durch eine höhere Verstärkung aus. Dadurch steigt das Positionsrauschen bei der Handkamera von \qty{0,02}{} auf \qty{0,05}{\milli\metre} und bei der Deckenkamera von \qty{0,25}{\milli\metre} auf knapp \qty{1}{\milli\metre}. Die Beleuchtung beeinflusst damit nicht die Identifikation, sondern nur geringfügig die Präzision. Diese hält sich unter den gegebenen Laborbedingungen im Rahmen der Anforderung (\ref{tab:anforderungen})
+
+\paragraph{Verdeckungen.}
+Verdeckungen führen in den simulierten Versuchen entweder zu keiner Beeinträchtigung oder zum Ausfall der Erkennung (Abschnitt~\ref{tab:verdeckung}). Eine falsche ID wird in keinem Fall ausgegeben. Bereits eine weiße Verdeckung von \qty{0,5}{\percent} der Kantenlänge in der Mitte einer Kante verhindert die Erkennung. Gegenüber teilweisen Verdeckungen ist das System somit empfindlich. Verdeckungen der Datenfelder werden bis zu drei Bitfehlern korrigiert und darüber hinaus verworfen. Darüber lässt sich auch der Einfluss von Verschmutzungen abschätzen. Kritisch ist allein eine schwarze Verdeckung entlang einer Außenkante, da der Tag dann erkannt wird, aber größer erscheint, was bei der Positionsschätzung der Level 1 Kamera Ungenauigkeiten Verursacht.
+
+\paragraph{Redundanz der WorldTags.}
+\label{subsec:Redundanz_WOrldtags}
+Die Deckenkamera bestimmt ihre Lage gemeinsam aus allen vier WorldTags. Die Kamerapose streut dabei um \qty{2,5}{}/\qty{1,9}{}/\qty{0,7}{\milli\metre}, aus einem einzelnen WorldTag dagegen um \qtyrange{12}{56}{\milli\metre} (Abschnitt~\ref{subsec:Messrauschen_Decke}). Die gemeinsame Lösung macht die Lokalisierung damit robust gegenüber Störungen einzelner WorldTags. Werden jedoch mehrere WorldTags verdeckt, sinkt die Genauigkeit deutlich. Das System kann nach dem die Kamera einmalig lokalisiert ist mit nur einem Worldtag auskommen und meldet, wenn kein Worldtag sichtbar ist. Dann ist auch das Starten der Lokalisierung gesperrt.
+
+\paragraph{Störungen am Roboter.}
+\label{subsec:Störung_am_Roboter}
+ Nach einem Verbindungsabbruch erreicht der Roboter dieselbe Pose um bis zu \qty{171}{\micro\metre} versetzt, bei einer Rückkehr aus verschiedenen Richtungen steigt die Wiederholgenauigkeit der Kamera auf \qty{3,3}{\milli\metre} (Abschnitt~\ref{subsec:Roboter_Genauigkeit}). An einer Gelenkgrenze blieb der Roboter etwa \qty{2}{\degree} vor dem Ziel stehen und meldete die Fahrt dennoch als beendet, was zu einem Ausführungsfehler von \qty{15,7}{\milli\metre} führte (Abschnitt~\ref{subsec:Fehlerfortpflanzung}). Diese Fehler bleiben unbemerkt, entstehen jedoch in der Robotersteuerung und nicht in der Lokalisierung.
+
+\paragraph{Ausfall einer Komponente.}
+Bricht die Verbindung zur Decken- oder zur Handkamera ab, wird der Ausfall im Frontend gemeldet. Das System pausiert daraufhin die Überwachung und die Roboterfahrt, sodass keine Bewegung auf Basis veralteter oder fehlender Positionsdaten erfolgt. Bei einem Ausfall von Layer~1 ist die Überwachung der Zelle nicht mehr möglich. Bricht die Verbindung zum Roboter ab, wartet das Frontend auf dessen Signal und meldet den Verbindungsverlust. Der Ausfall einer Komponente führt damit in allen Fällen zu einem sicheren Zustand.
+
+\paragraph{Unabhängigkeit der Module.}
+Jeder Tag wird unabhängig erkannt und ausgewertet. Fällt die Erkennung eines Tags aus, ist ausschließlich das zugehörige Modul betroffen, während die Lokalisierung der übrigen Module weiterläuft. Wird ein Tag erkannt, welches nicht im Modulkatalog hinterlegt ist, wird dies im Frontend gemeldet.
+
+\paragraph{Bewertung.}
+Störungen durch Beleuchtung, Verdeckung oder zu kleine Tags führen nicht zu falschen IDs, sondern zum Ausfall der Erkennung des betroffenen Moduls. Die übrigen Module werden weiterhin lokalisiert. Da die Erkennung bereits bei geringen Verdeckungen des Rahmens ausfällt, ist das System gegenüber teilweisen Verdeckungen empfindlich. Das umgesetzte System erreicht in der Anforderung \emph{Robustheit} damit die Bewertungsstufe 3. Unbemerkte Abweichungen treten vor allem auf der Seite des Roboters auf und werden im Ausblick aufgegriffen.
 
 \section{Kalibrierbarkeit}
 \label{sec:Kalibrierbarkeit_Verifikation}
@@ -320,7 +359,7 @@ die Kalibrierung für eine zuverlässige Lokalisierung unverzichtbar ist.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{Bilder/Kapt6/plot_lineal_test_hoehe_korrigiert.png}
-    \caption{Plot der gemessenen Fehler von Kalibrierten und unkalibrierter Kamera}
+    \caption{x-y-Abweichungen von Kalibrierten und unkalibrierter Kamera}
     \label{fig:LinealTest_Plot}
 \end{figure}
 
@@ -548,12 +587,13 @@ und vorhandenen Messwerkzeugs wären Gesamtkosten unter 150\,\euro{} erreichbar.
 
 \section{Entwicklungszeit}
 \label{sec:Entwicklungszeit_Verifikation}
-1 P: > 12 Wochen übersteigt den zeitlichen Rahmen des ADP
-2 P: < 10 --12 Wochen
-3 P: < 8 --10 Wochen
-4 P: < 8 Wochen
 
-Wie lange haben wir für die Umnsetzuing gebraucht + Zeitplan
+Der zeitliche Verlauf des Projekts lässt sich anhand der Commit-Historie auf GitHub gut nachvollziehen. Mit der Umsetzung wurde am 9.~September begonnen; abgeschlossen wurde sie mit dem finalen Software-Freeze am 18.~November. Die gesamte Umsetzungsphase umfasste somit etwa zehn Wochen.
+
+Parallel zur Softwareentwicklung verzögerte sich die Montage des Trägerarms aus mehreren Gründen: Zum einen  wurde ein Problem in der Auslegung festgestellt, sodass das Konzept angepasst werden musste, um eine sichere Montage zu gewährleisten zum anderen kam der Abstimmungsaufwand mit der MachBar für die Bohr- und Sägearbeiten hinzu. In den letzten beiden Wochen vor dem Software-Freeze standen vor allem die Tests im Vordergrund, auf deren Basis die Software weiter angepasst wurde.
+
+Im Vergleich zu unserer ursprünglichen Einschätzung in Tabelle~\ref{tab:punkteskala} muss die angesetzte Entwicklungszeit von unter acht Wochen daher revidiert werden. Zwar konnte ein Großteil des Codes mehrfach wiederverwendet werden, doch führten insbesondere die Probleme bei der Genauigkeit, Störungen am Roboter sowie der Aufwand für die Testdurchführung zu einer längeren Entwicklungszeit. Diese Anforderung wurde somit rückblickend nicht erfüllt.
+
 
 \section{Positionsgenauigkeit und Rotationsgenauigkeit}
 \label{sec:Positionsgenauigkeit und Rotationsgenauigkeit_Verifikation}
@@ -869,16 +909,70 @@ Die Einzelablagen je Pose und der Vergleich im Koordinatensystem der Roboterbasi
 
 \section{Aufrüstbarkeit}
 \label{sec:Aufrüstbarkeit_Verifikation}
-1 P: Nicht aufrüstbar
-2 P: Aufrüstung nur mit einem Arbeitsaufwand von > 8 h möglich (eine
-Person)
-3 P: Aufrüstung in 4 bis 8 h möglich (eine Person)
-4 P: Aufrüstung in < 4 h möglich (eine Person
 
-Der von der Fischauge abgedeckte bereich istz ja größer. ALso sehr leicht erweiterbar
+Eine Anforderung an das Konzept war dessen Aufrüstbarkeit: Eine Erweiterung sollte von einer einzelnen Person in weniger als vier Stunden durchgeführt werden können. Grundsätzlich lässt sich das System auf zwei Arten erweitern:
+\begin{enumerate}
+    \item durch die Vergrößerung des Arbeitsbereichs und
+    \item durch die Aufnahme weiterer Module in das System.
+\end{enumerate}
+Im Folgenden werden beide Fälle betrachtet und bewertet.
 
-Wie lange dauert es ein neues Modul einzubauen?
-Meric: Habs gemessen, Tag ist schon ausgedruckt. CAD Modell existiert schon, Tag aufbringen, vermessen und dann im Modulkatalog eintragen hat 3min gedauert, hätte gesagt wir sagen 5min schafft das jeder
+\subsubsection{Erweiterung des Arbeitsbereichs}
+
+\paragraph{Mit bestehender Hardware}
+Um den Arbeitsbereich von Level~1 zu vergrößern, muss im einfachsten Fall lediglich der Bildbereich der Deckenkamera erweitert werden. Aktuell ist das Kamerabild auf den tatsächlichen Arbeitsbereich von 2\,m $\times$ 2\,m zugeschnitten. Das spart Rechenleistung und gewährleistet in diesem Bereich eine nahezu vollständige Abdeckung durch die automatische Kamerakalibrierung. Wird stattdessen das volle Kamerabild genutzt, lässt sich bereits ein Bereich von etwa 4\,m $\times$ 4\,m abdecken. Hierfür ist nur eine Einstellung im Code anzupassen.
+
+\paragraph{Mit zusätzlicher Deckenkamera}
+Soll der Arbeitsbereich darüber hinaus vergrößert werden, ist eine weitere Deckenkamera über dem zusätzlichen Bereich erforderlich. Dafür sind folgende Schritte notwendig:
+\begin{enumerate}
+    \item \textbf{Montage der Kamera:} Am besten wird die Kamera über eine Bohrung in der Decke befestigt; die Montage dauert dann etwa vier Stunden. Da hierfür jedoch zahlreiche Vorschriften zu beachten sind, müsste für eine zerstörungsfreie Montage ein neues Konzept entwickelt werden. Dieser Schritt stellt damit die größte Hürde dar.
+    \item \textbf{Platzieren der Welt-Tags:} Im Sichtfeld der neuen Kamera müssen zwei Welt-Tags angebracht werden. Das ist einfach umsetzbar, da sich die Tags mit herkömmlichen Druckern ausdrucken lassen. Anschließend werden sie mit dem Lasermessgerät relativ zum Ursprungs-Tag (Tag~0) eingemessen.
+    \item \textbf{Kalibrierung:} Die neue Kamera muss kalibriert werden.
+    \item \textbf{Software-Anbindung:} Der Großteil des bestehenden Codes lässt sich auf die neue Kamera übertragen. Der zugehörige Raspberry~Pi muss sich zusätzlich als zweite Level-1-Kamera mit dem Backend verbinden und das Frontend angepasst werden.
+\end{enumerate}
+
+\subsubsection{Einbindung neuer Module}
+
+\paragraph{Passive Module}
+Die Einbindung neuer Module ist deutlich einfacher und umfasst nur wenige Schritte:
+\begin{enumerate}
+    \item Ein neues, noch unbenutztes Tag wird generiert, ausgedruckt und am Modul angebracht.
+    \item Das Modul wird als 3D-Modell zusammen mit der eingemessenen Position des Tags in den Modulkatalog eingetragen.
+\end{enumerate}
+Anschließend kann das System die Position des Moduls auf beiden Layern bestimmen.
+
+\paragraph{Roboter als neues Modul}
+Handelt es sich bei dem neuen Modul um einen Roboter, kommen weitere Schritte hinzu:
+\begin{enumerate}
+    \item Am Roboter muss eine Kamera montiert werden.
+    \item Die Kamera muss eingemessen und kalibriert werden. Hierfür stehen bereits Skripte zur Verfügung.
+    \item Der Roboter muss in das Servernetzwerk eingebunden werden.
+    \item Die Software muss für den Betrieb mit mehreren Level-2-Kameras erweitert werden
+\end{enumerate}
+
+\subsubsection{Bewertung}
+
+Tabelle~\ref{tab:erweiterbarkeit} fasst die betrachteten Erweiterungsfälle zusammen.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Übersicht der Erweiterungsfälle}
+    \label{tab:erweiterbarkeit}
+    \begin{tabular}{lll}
+        \hline
+        \textbf{Erweiterung} & \textbf{Hardware} & \textbf{Codeänderung} \\
+        \hline
+        Vergrößerung des Bildbereichs & bestehend & Einstellung \\
+        Neues passives Modul & bestehend & keine \\
+        Zusätzliche Deckenkamera & neu & Erweiterung \\
+        Zusätzlicher Roboter & neu & Erweiterung \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Erweiterungen mit bestehender Hardware, also die Vergrößerung des Bildbereichs oder das Hinzufügen neuer Module, sind sehr einfach umsetzbar und wurden innerhalb von zehn Minuten durchgeführt. Die Anforderung, dass eine Person die bestehende Hardware in weniger als vier Stunden erweitern kann, ist damit deutlich erfüllt.
+
+Das Hinzufügen neuer Hardware, also einer weiteren Deckenkamera oder eines zusätzlichen Roboters, ist hingegen deutlich aufwendiger und erfordert Anpassungen im Code. Da ein Großteil der Software wiederverwendet werden kann, ist aber auch diese Art der Erweiterung vergleichsweise schnell möglich. Die größte Einschränkung liegt in der Deckenmontage einer zusätzlichen Kamera, für die eine zerstörungsfreie Lösung erst noch entwickelt werden müsste.
 
 
 
