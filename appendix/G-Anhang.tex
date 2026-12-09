@@ -1,0 +1,23 @@
+\cleardoublepage
+% Anhang G: Einmessen der Tags. Aus Kapitel 4 (vorher subsec:dz-tag-einmessen) hierher verschoben, da außerhalb des
+% Umfangs der Arbeit (Entscheidung Meric 09.12.2026). Die Funktion ist testweise implementiert und wurde in den
+% Messreihen nicht verwendet; dort wurden die Tags mit dem Geodreieck eingemessen.
+% Code: webskillcomposition frontend/src/features/cell-modules/model/tagReferenceRun.ts (Ablauf),
+%   ADP_flexible_Roboterzelle src/vision_server/detection/apriltag/reference.py (MeasureTagReference, PlanTagReferenceView).
+\chapter{Einmessen der Tags}
+\label{app:Tag_einmessen}
+
+Die Lage eines Tags am Modul steht im Modulkatalog. Bisher wird sie von Hand gemessen, mit Geodreieck oder Lineal von den Kanten des Moduls aus. Als Erweiterung wurde testweise eine Funktion umgesetzt, die diese Lage mit der Handkamera bestimmt.
+
+Der Roboter fährt die Handkamera zunächst über den Tag, an die Stelle, die Layer~1 und der Katalog vorgeben, und richtet sie auf den Tag aus. Danach plant der Pi eine Kamerapose, aus der der Tag und die Bezugskanten der Modulfläche zugleich im Bild liegen. Die Bezugskanten sind im Katalog als Strecken im Koordinatensystem des Moduls hinterlegt. In jeder Ansicht werden die Kanten im Rohbild gemessen und daraus eine Korrektur der Tag-Lage in der Ebene des Tags berechnet. Die Korrekturen mehrerer Ansichten werden gemittelt.
+
+Der Vorteil dieses Verfahrens liegt darin, dass Tag und Bezugskanten im selben Bild liegen. Die Lage des Tags wird so direkt relativ zum realen Modul gemessen. Fehler des Roboters und der Hand-Auge-Kalibrierung gehen nicht ein, und die Handkamera misst auf wenige Hundertstel Millimeter reproduzierbar (Abschnitt~\ref{subsec:Messrauschen_Hand}). Die Genauigkeit des Verfahrens selbst wurde im Rahmen dieser Arbeit nicht untersucht.
+
+\Add{[OFFEN: Diesen Anhang schreibt Meric fertig. Der Entwurf zur Tag-Platzierung auf Modellflächen aus Kapitel~4 steht als Kommentar im Quelltext darunter.]}
+% Entwurf (Ming, mit Claude Opus 5.5) als Vorlage für Meric, aus Kapitel 4 übernommen:
+% Die Lage eines Tags auf seinem Modul wird mit einem eigenen Werkzeug festgelegt. Der Bediener legt den Tag auf eine Fläche des 3D-Modells und gibt die Abstände zu zwei Bezugskanten ein, die er am realen Modul mit dem Lineal misst. Dafür muss der Zwilling die ebenen Flächen eines Modells und ihre Kanten kennen. Ein CAD-Modell besteht jedoch nur aus Dreiecken, oft aus Millionen. Die meisten davon beschreiben gekrümmte Teile. Die Flächen werden deshalb in zwei Schritten gefunden:
+% \begin{enumerate}
+%     \item \textbf{Ebenen sammeln.} Jedes Dreieck wird nach seiner Normalen und seinem Abstand vom Ursprung einer Ebene zugeordnet, und je Ebene wird die Fläche aufsummiert. Nur Ebenen mit nennenswerter Fläche werden weiter betrachtet.
+%     \item \textbf{Flächen und Kanten bilden.} Zusammenhängende Dreiecke einer Ebene bilden eine Fläche. Kanten, die nur zu einem Dreieck gehören, bilden ihren Rand. Der begradigte Rand liefert die Bezugskanten, und wo zwei Kanten sich schneiden, liegt eine Ecke. Bei Tischen aus Aluminiumprofilen ist die Oberfläche durch die Nuten in Streifen geteilt. Lücken bis zur Breite einer Nut werden deshalb überbrückt, sodass die ganze Tischplatte eine Fläche bildet.
+% \end{enumerate}
+% Mit demselben Werkzeug lässt sich eine Tag-Lage nachträglich prüfen. Es zeigt die Abstände der gemessenen Tag-Mitte zu den Bezugskanten neben den Werten aus dem Katalog an, gemessen in der Ebene des Tags wie mit einem aufgelegten Lineal.
