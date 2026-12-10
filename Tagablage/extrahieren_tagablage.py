@@ -8,10 +8,13 @@ deshalb aus dem Kontrollfoto bestimmt:
   - Sehstrahl zur Markermitte geschnitten mit der Wuerfeloberseite (client.cubeSizeM ueber der Tagebene).
 Ergebnis: Lage der Wuerfelmitte zur Tagmitte im Tag-KS (x rechts, y unten im Tagbild), in mm, und Verdrehung (mod 90 Grad).
 
+Reihe 12 (07.12.2026): Die Pi-Auswertung misst dort selbst gegen den Tag; ihre Werte stehen als pi_* zur Gegenprobe daneben.
+
 Zum Vergleich: die Ablagen auf der Zielscheibe (place.source == "centre", Layer 2 = precise) derselben Ordner und Tage,
 Werte r/dx/dy direkt aus der Pi-Auswertung (messung.r_mm usw.).
 
-Schreibt csv/tagablage.csv und csv/tagablage_quellen.csv.
+Bewertet wird r aus der Pi-Auswertung, wo sie vorliegt (Zielscheibe, Reihe 12), sonst aus der eigenen Fotomessung
+(Spalte methode). Schreibt csv/tagablage.csv, csv/tagablage_kennwerte.csv und csv/tagablage_quellen.csv.
 """
 import argparse
 import csv
@@ -26,7 +29,8 @@ import numpy as np
 HIER = Path(__file__).resolve().parent
 KALIB_ID = "cam_flange@2026-11-10T10:41:51Z-offline"
 ORDNER = ["02_use_case_reihen/rwg_branch/reihe_005", "02_use_case_reihen/main_use-case/reihe_001",
-          "02_use_case_reihen/main_use-case/reihe_010/zusatz_v061-064_nicht_verwendet"]
+          "02_use_case_reihen/main_use-case/reihe_010/zusatz_v061-064_nicht_verwendet",
+          "02_use_case_reihen/main_use-case/reihe_012"]
 WUERFEL_MARKER = 10
 TAG = 3
 
@@ -100,12 +104,24 @@ def main():
                 quellen.append(png)
                 bild = cv2.imread(str(png), cv2.IMREAD_GRAYSCALE)
                 werte, grund = wuerfel_auf_tag(bild, d, det, K, D)
+                m = d.get("messung") or {}
+                if m.get("ok"):  # neuere Pi-Auswertung (Reihe 12) misst selbst gegen den Tag: Gegenprobe
+                    z.update(pi_dx_mm=m["dx_mm"], pi_dy_mm=m["dy_mm"], pi_r_mm=m["r_mm"], pi_dtheta_deg=m["dtheta_deg"])
             else:
                 m = d.get("messung") or {}
                 werte, grund = (dict(dx_mm=m["dx_mm"], dy_mm=m["dy_mm"], r_mm=m["r_mm"], dtheta_deg=m["dtheta_deg"],
                                      kamerahoehe_mm=m.get("camera_height_mm")), "") if m.get("ok") else (None, m.get("grund", ""))
             quellen.append(f)
             z.update(werte or {})
+            # Bewerteter Abstand: Pi-Auswertung, wo vorhanden (Zielscheibe, Reihe 12), sonst eigene Fotomessung.
+            if quelle == "centre":
+                z["methode"], z["r_bewertet_mm"] = "pi", (werte or {}).get("r_mm")
+            elif "pi_r_mm" in z:
+                z["methode"], z["r_bewertet_mm"] = "pi", z["pi_r_mm"]
+            else:
+                z["methode"], z["r_bewertet_mm"] = "foto", (werte or {}).get("r_mm")
+            if werte is None:
+                z["methode"], z["r_bewertet_mm"] = "", None
             z["gueltig"] = int(werte is not None)
             z["grund"] = grund
             zeilen.append(z)
@@ -114,12 +130,21 @@ def main():
     out = Path(a.out)
     out.mkdir(exist_ok=True)
     felder = ["ordner", "datei", "gespeichert", "tag", "ziel", "gueltig", "grund", "dx_mm", "dy_mm", "r_mm",
-              "dtheta_deg", "kamerahoehe_mm"]
+              "dtheta_deg", "kamerahoehe_mm", "pi_dx_mm", "pi_dy_mm", "pi_r_mm", "pi_dtheta_deg", "methode", "r_bewertet_mm"]
     with open(out / "tagablage.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=felder)
         w.writeheader()
         for z in zeilen:
             w.writerow({k: (f"{z[k]:.3f}" if isinstance(z.get(k), float) else z.get(k, "")) for k in felder})
+    with open(out / "tagablage_kennwerte.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["ziel", "n", "min_mm", "median_mm", "mittel_mm", "max_mm", "n_foto", "n_pi"])
+        for ziel in ("tag", "centre"):
+            r = np.array([z["r_bewertet_mm"] for z in zeilen if z["ziel"] == ziel and z["gueltig"]], float)
+            meth = [z["methode"] for z in zeilen if z["ziel"] == ziel and z["gueltig"]]
+            w.writerow([ziel, len(r), f"{r.min():.2f}", f"{np.median(r):.2f}", f"{r.mean():.2f}", f"{r.max():.2f}",
+                        meth.count("foto"), meth.count("pi")])
+            print(ziel, len(r), r.min(), np.median(r), r.max())
     with open(out / "tagablage_quellen.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["datei", "bytes", "sha256"])
