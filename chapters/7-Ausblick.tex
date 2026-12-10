@@ -11,6 +11,13 @@
 % TODO Aus Abschnitt subsec:Fehlerfortpflanzung: größte Beiträge zur Ablageabweichung und Szenarien
 %   (Versatz korrigiert, genauere Hand-Auge-Rotation, nötige Unsicherheit für ±3 mm bei 95 %).
 %   Kernaussage: Präzision reicht, mit besserem Kalibrierkonzept ist ±3 mm erreichbar.
+\paragraph{Layer~1 als eigenständige Lösung.}
+Die Präzision von Layer~1 liegt nur wenig über der von Layer~2. Ohne die systematischen Versätze beträgt der \qty{95}{\percent}-Radius allein aus der Streuung \qty{4,0}{\milli\metre}, bei Layer~2 \qty{3,0}{\milli\metre} (Abschnitt~\ref{subsec:Bewertung_Genauigkeit}). Der größte Teil dieser Streuung entsteht in beiden Layern bei der Ausführung durch den Roboter, denn die Messung von Layer~2 selbst rauscht nur im Bereich von Hundertstel Millimetern (Abschnitt~\ref{subsec:Messrauschen_Hand}). Mit einer besseren Kalibrierung der Hardware, die die systematischen Versätze behebt, und einer genaueren Ausführung durch den Roboter könnte daher auch Layer~1 allein für das Konzept ausreichen. Voraussetzung ist ein ruhigerer Gierwinkel der Module, da er über den Hebel zwischen Tag und Greifpunkt wirkt. Ansätze dafür sind zwei Tags je Modul in möglichst großem Abstand, größere Tags und subpixelgenaue Ecken.
+% Quelle: R95 nur Streuung aus Auswerte-Repo Reihe11/auswerten_r95.py -> csv/reihe11_r95.csv (r95_nur_streuung_mm).
+%   Streuung je Pose bei Layer 2 (0,3 bis 2,5 mm) trotz Messrauschen im Mikrometerbereich -> Ausführung/Roboter.
+%   Gierwinkel Layer 1 in Reihe 11 je Pose 0,07 bis 0,59 Grad (s, Hebel 378,7 mm -> 0,5 bis 3,9 mm). Aussage mit Meric 10.12.2026
+%   abgestimmt; Eignung von Layer 1 allein ist nicht gemessen, sondern abgeschätzt.
+
 % SKIZZE Gierwinkel des Tischs bei Layer 1: kommt heute aus einem 80-mm-Tag, über den Hebel zum Bezugspunkt (etwa 640 mm)
 %   werden aus einem Pixel mehrere Millimeter. Verbesserungen: zwei Tags am Tisch, möglichst weit auseinander (Gierwinkel aus
 %   der Verbindungslinie: bei 500 mm Abstand ergeben 1 mm Positionsfehler nur etwa 0,1°), größerer Tag, Subpixel-Ecken.
