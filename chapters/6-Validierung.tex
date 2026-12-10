@@ -320,10 +320,13 @@ ist, dass die Kamera oberhalb des Roboters montiert ist. Nach dem Start der
 Kalibrierung über das Frontend greift der Roboter das Board mit seinem Endeffektor und
 fährt es nacheinander in vordefinierte Posen. Die Software löst in jeder Pose automatisch eine Aufnahme aus und startet abschließend die Optimierung der
 Modellparameter. Der Nutzer entscheidet am Ende, ob die neue Kalibrierung übernommen
-wird. Die in den Messungen verwendete Kalibrierung vom 28.10.2026 beruht auf 20 Aufnahmen, ihr mittlerer Reprojektionsfehler beträgt \qty{0,57}{px}.
-automatisch eine Aufnahme%Review Meric: Ich glaube wir haben eine aktuellere Datei, mit mehr aufnahmen mit der auch der Test geamcht wurde
-% Quelle: data/calibration/cam_ceiling.json, calibrationId cam_ceiling@2026-10-28T16:54:58 (Commit 77edd5d), sampleCount 20,
-%   rmsReprojectionError 0,567. Eine Abdeckung des Bildbereichs ist in der Datei nicht gespeichert.
+wird. Die im Linealtest verwendete Kalibrierung vom 02.11.2026 beruht auf 19 Aufnahmen, ihr mittlerer Reprojektionsfehler beträgt \qty{0,26}{px}.
+% Quelle: calibrationId cam_ceiling@2026-11-02T14:47:53 in messdaten/05_linealtest/messung_*/messung.json (alle 8 Messungen)
+%   und im Helligkeitstest Layer 1 (06_sonstiges/Helligkeitstest/cam_ceiling); Datei data/calibration/cam_ceiling.json in
+%   Commit fe6b999: sampleCount 19, rmsReprojectionError 0,258. Abdeckung des Bildbereichs nicht gespeichert.
+%   Review Meric "aktuellere Datei mit mehr Aufnahmen": spätere Kalibrierungen vom 17.11.2026 (36 bzw. 44 Aufnahmen,
+%   0,24 bzw. 0,27 px, Commits d6ec12a/6b49c00) existieren, laut Messdaten wurde der Linealtest aber mit der vom 02.11. gemacht.
+%   Welche Kalibrierung in Reihe 11 aktiv war, ist in deren JSON nicht gespeichert.
 
 Um zu überprüfen, wie gut die automatische Kalibrierung die starke Verzeichnung des
 Fischaugenobjektivs korrigiert, wird ein Vergleichsversuch vor und nach der
@@ -501,7 +504,9 @@ Genauer geht es mit der Funktion Tag einmessen, die testweise umgesetzt wurde (A
 \subsection{Zusammenfassung der Kalibrierungen}
 \label{subsec:Kalibrierung_Zusammenfassung}
 
-Tabelle~\ref{tab:kalibrierung_kennwerte} stellt neben den Reprojektionsfehler jeder Kalibrierung einen Kennwert in Millimetern oder Prozent. Die Intrinsik der Handkamera erreicht einen Maßstabsfehler von \qty{0,04}{\percent}, bei \qty{0,35}{\metre} etwa \qty{0,15}{\milli\metre}. Die Hand-Auge-Kalibrierung weicht in der Höhe um \qtyrange{0,4}{0,6}{\milli\metre} und seitlich um \qtyrange{0,6}{1,5}{\milli\metre} ab. Ihre Kippung beträgt \qtyrange{0,5}{0,6}{\degree}.
+Die Intrinsik der Deckenkamera erreicht einen Reprojektionsfehler von \qty{0,26}{px}. Im Linealtest bleibt nach der Entzerrung ein Positionsfehler von etwa \qty{2}{\milli\metre} (RMS), ohne Kalibrierung wären es bis zu \qty{90}{\milli\metre} (Abschnitt~\ref{subsec:Intrinsik_Decke}). Zum Bildrand hin steigt der Fehler leicht an, der äußerste Bildbereich wurde nicht geprüft.
+
+Tabelle~\ref{tab:kalibrierung_kennwerte} stellt für die Handkamera neben den Reprojektionsfehler jeder Kalibrierung einen Kennwert in Millimetern oder Prozent. Die Intrinsik der Handkamera erreicht einen Maßstabsfehler von \qty{0,04}{\percent}, bei \qty{0,35}{\metre} etwa \qty{0,15}{\milli\metre}. Die Hand-Auge-Kalibrierung weicht in der Höhe um \qtyrange{0,4}{0,6}{\milli\metre} und seitlich um \qtyrange{0,6}{1,5}{\milli\metre} ab. Ihre Kippung beträgt \qtyrange{0,5}{0,6}{\degree}.
 
 Die Kalibrierungen der Kameras laufen automatisch, der Roboter fährt das Brett in die Aufnahmeposen. Ein Durchgang dauert je Layer etwa \qty{7}{\minute}. Nur das Einmessen der WorldTags und der Tags an den Modulen erfolgt bisher von Hand. Alle Kalibrierungen sind von einer Person ohne Demontage in deutlich unter zwei Stunden durchführbar. Die Anforderung an die Kalibrierbarkeit ist damit erfüllt, das entspricht der höchsten Stufe der Punkteskala (Tabelle~\ref{tab:punkteskala}).
 % Quelle Dauer: Angabe Meric 09.12.2026 (je Durchgang etwa 7 min für Layer 1 und Layer 2); Hand-Auge-Aufnahme
