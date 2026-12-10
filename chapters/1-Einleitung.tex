@@ -26,6 +26,7 @@ Aus diesem Grund konkretisiert die vorliegende Arbeit die Aufgabenstellung auf d
 \label{sec:Zielsetzung}
 
 %TODO John Allgemeiner halten und OPC UA offener halten
+%REVIEW Meric: Weiß net ob wir so früh schon die 3mm erwähnen, hätte gedacht hier ist es noch etwas allgemeiner. Hab das Gefühl hier ist zu viel Vorgriff in die Arbeit. Unsere Design entscheidungen stehen hier schon
 Ziel dieser Arbeit ist die Konzeption und prototypische Umsetzung eines Systems, das die Module einer rekonfigurierbaren Roboterzelle automatisch identifiziert, mit einer Genauigkeit von \SI{\pm 3}{\milli\metre} lokalisiert und in den bestehenden digitalen Zwilling überführt. Daraus ergeben sich die folgenden Teilziele:
 
 \begin{enumerate}
@@ -39,8 +40,11 @@ Ziel dieser Arbeit ist die Konzeption und prototypische Umsetzung eines Systems,
 Die Arbeit konzentriert sich auf die Lokalisierung der Module.
 Ebenso wird kein vollständiges Sicherheitskonzept für die Roboterzelle erarbeitet. Stattdessen erfolgen Roboterbewegungen ausschließlich nach Bestätigung durch einen Bediener, der den Arbeitsbereich einsehen kann (Human-in-the-Loop).
 
+%Review Meric: Brauchen wir diesen Abschnitt? Klingt bisschen überflüssig, aber weis nicht.
 \section{Aufbau der Arbeit}
 \label{sec:Aufbau}
 % TODO: Am Schluss abgleichen, da sich Kapitel 4 und 5 noch ändern.
 
-Die Arbeit folgt dem Vorgehen von der Recherche über die Konzeption bis zur Umsetzung und Überprüfung des Systems. Kapitel~\ref{ch:Stand_der_Technik} stellt die Grundlagen der modularen Fertigung vor und gibt einen Überblick über bestehende modulare Roboterzellen sowie über relevante Kommunikations- und Lokalisierungstechnologien. Darauf aufbauend erfasst Kapitel~\ref{ch:Kapt3} die Randbedingungen des Projekts, leitet die Anforderungen an das System ab und wählt mithilfe einer Nutzwertanalyse aus mehreren Konzeptvarianten das umzusetzende Konzept aus. Kapitel~\ref{ch:Systementwurf} beschreibt den Entwurf und die Umsetzung des Systems, von der Gesamtarchitektur über die Hardwareauslegung und die Bildverarbeitung bis zur Kommunikation und der Einbindung in den digitalen Zwilling. Kapitel~\ref{ch:Realisierung der modularen Roboterzelle} zeigt die Anwendung des Systems in der Roboterzelle. In Kapitel~\ref{ch:Verifikation} wird überprüft, inwieweit das umgesetzte System die gestellten Anforderungen erfüllt, unter anderem anhand eines Pick-and-Place-Versuchs. Kapitel~\ref{ch:FazitAusblick} fasst die Ergebnisse zusammen und gibt einen Ausblick auf mögliche Weiterentwicklungen.
+Die Arbeit folgt dem Vorgehen von der Recherche über die Konzeption bis zur Umsetzung und Überprüfung des Systems. Kapitel~\ref{ch:Stand_der_Technik} stellt die Grundlagen der modularen Fertigung vor und gibt einen Überblick über bestehende modulare Roboterzellen sowie über relevante Kommunikations- und Lokalisierungstechnologien. Darauf aufbauend erfasst Kapitel~\ref{ch:Kapt3} die Randbedingungen des Projekts, leitet die Anforderungen an das System ab und wählt mithilfe einer Nutzwertanalyse aus mehreren Konzeptvarianten das umzusetzende Konzept aus. Kapitel~\ref{ch:Systementwurf} beschreibt den Entwurf und die Umsetzung des Systems, von der Gesamtarchitektur über die Hardwareauslegung und die Bildverarbeitung bis zur Kommunikation und der Einbindung in den digitalen Zwilling. 
+%Kapitel~\ref{ch:Realisierung der modularen Roboterzelle} zeigt die Anwendung des Systems in der Roboterzelle. 
+In Kapitel~\ref{ch:Verifikation} wird überprüft, inwieweit das umgesetzte System die gestellten Anforderungen erfüllt, unter anderem anhand eines Pick-and-Place-Versuchs. Kapitel~\ref{ch:FazitAusblick} fasst die Ergebnisse zusammen und gibt einen Ausblick auf mögliche Weiterentwicklungen.

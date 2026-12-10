@@ -1,9 +1,6 @@
 \cleardoublepage
 \chapter{Stand der Technik und der Forschung}
 \label{ch:Stand_der_Technik}
-
-\textbf{Vorschlag:} Dieses Kapitel stellt die technischen Grundlagen vor, auf denen die Arbeit aufbaut. Zunächst wird beschrieben, was modulare Roboterzellen auszeichnet (Abschnitt~\ref{sec:Modulare Roboterzellen}). Anschließend werden gängige Technologien für die Kommunikation zwischen industriellen Komponenten betrachtet (Abschnitt~\ref{sec:Kommunikationstechnologien}) und verschiedene Verfahren zur Lokalisierung von Objekten vorgestellt (Abschnitt~\ref{sec:Lokalisierungstechnologien}).
-
 % --- Vorlagen-Anleitung (Hinweise zur Thesis-Vorlage des PLCM), nicht Teil der Ausarbeitung ---
 %\section{Art der Abschlussarbeit}
 %Je nach Art der Abschlussarbeit muss die Vorlage eigenständig angepasst werden. 
@@ -452,9 +449,13 @@
 %\end{itemize}
 %\end{sloppypar}
 %
+\textbf{Vorschlag:} Dieses Kapitel stellt die technischen Grundlagen vor, auf denen die Arbeit aufbaut. Zunächst wird beschrieben, was modulare Roboterzellen auszeichnet (Abschnitt~\ref{sec:Modulare Roboterzellen}). Anschließend werden gängige Technologien für die Kommunikation zwischen industriellen Komponenten betrachtet (Abschnitt~\ref{sec:Kommunikationstechnologien}) und verschiedene Verfahren zur Lokalisierung von Objekten vorgestellt (Abschnitt~\ref{sec:Lokalisierungstechnologien}).
+
+
 \section{Modulare Fertigung}
 \label{sec:ModulareFertigung}
-
+%Review Meric: diesen Absatz ganz knapp, weil unsere Einleitung in die Arbeit das schon beschreibt.
+%Insgesamt kann man das glaube die ganze Section halbieren. Eventuell auch Teile hiervon in die Einleitung und hier das weglassen? Wobei man hier gut sieht wo wir ansetzen.
 Produzierende Unternehmen stehen zunehmend vor der Herausforderung, ihre Fertigung an wechselnde Marktanforderungen anzupassen. Eine steigende Produktvielfalt, kürzere Produktlebenszyklen und schwankende Produktionsmengen erfordern Produktionssysteme, die sowohl effizient als auch flexibel betrieben werden können. Klassische, starr aufgebaute Fertigungsanlagen stoßen dabei an ihre Grenzen, da Änderungen häufig mit umfangreichen Umbauten und hohen Kosten verbunden sind. Einen Ansatz zur Bewältigung dieser Herausforderungen bietet die modulare Fertigung \cite{Borgmann2026,Trautner2026}.
 
 Grundlage der modularen Fertigung ist die Aufteilung eines Produktionssystems in einzelne, funktional abgegrenzte Module. Jedes Modul übernimmt dabei eine definierte Aufgabe innerhalb des Gesamtsystems und kann weitgehend unabhängig von anderen Modulen betrieben oder verändert werden. Durch die Kombination unterschiedlicher Module lassen sich verschiedene Anlagenkonfigurationen realisieren. Ziel der Modularisierung ist es, die Abhängigkeiten zwischen einzelnen Systemkomponenten zu reduzieren und dadurch die Anpassungsfähigkeit des Produktionssystems zu erhöhen \cite{Borgmann2026}.
@@ -472,13 +473,14 @@ Die Rekonfiguration eines Produktionssystems betrifft jedoch nicht ausschließli
 
 \section{PLCM: Vision und aktueller Stand}
 \label{sec:PLCM Vision}
-
+%Review Meric: Wir haben nie den Begriff Modul definiert.
 Am Fachgebiet Product Life Cycle Management (PLCM) der Technischen Universität Darmstadt wird die Entwicklung einer modularen und flexibel rekonfigurierbaren Roboterzelle verfolgt. Die Vision besteht darin, Änderungen der physischen Roboterumgebung automatisch zu erfassen und in einem digitalen Zwilling abzubilden. Dadurch soll eine flexible Anpassung an unterschiedliche Fertigungsaufgaben mit möglichst geringem manuellem Aufwand ermöglicht werden.
 
 Hierzu sollen einzelne Prozessmodule flexibel innerhalb des Arbeitsbereichs eines Roboters positioniert und bei Bedarf ausgetauscht werden können. Nach dem Hinzufügen oder Verschieben eines Moduls soll das System dessen Identität, Position und Orientierung automatisch bestimmen. Zusätzlich sollen Informationen über die jeweilige Funktion des Moduls verfügbar sein. Anhand dieser Daten soll der digitale Zwilling die aktuelle Konfiguration der Roboterzelle darstellen.
 
 Am PLCM existiert bereits Software, welche die vorhandenen Roboter erfasst und deren Steuerung ermöglicht. Diese bildet eine bestehende Grundlage für die digitale Darstellung und Steuerung der Roboterzelle. Die Positionen zusätzlicher Prozessmodule werden bislang jedoch nicht automatisch erfasst. Veränderungen an der physischen Umgebung müssen daher manuell in die Software übertragen werden. Wird beispielsweise ein Modul innerhalb des Arbeitsbereichs verschoben, ist eine erneute Anpassung der hinterlegten Position erforderlich. Die automatische Identifikation und Lokalisierung der Module stellt somit eine wesentliche noch zu lösende Herausforderung dar.
 
+%Review Meric: Alis Arbeit war ne Industriearbeit und wird nicht benutzt außerdem ist die nicht veröffentlich und kann nicht referenziert werden. Würde das glaube weglassen, da wir auch wenig damit gemacht außer dass er auch AprilTags genutzt aht. DEr letzte Satz beschreibt es gut, wir haben nicht miteinadner zu tun.
 Eine thematisch verwandte Vorarbeit entstand im Rahmen der am PLCM betreuten Masterarbeit von Ali (2026). Darin wurde eine adaptive Robotersteuerung für variable Montageprozesse auf Grundlage kamerabasierter Objekterkennung entwickelt und experimentell untersucht. Das System kombiniert eine stationäre Kamera zur Erkennung kleiner Werkstücke mit einer am Roboter montierten Kamera zur visuellen Bewegungsführung. Zur Objekterkennung wurde ein YOLOv11-Modell eingesetzt, dessen Trainingsdaten mithilfe synthetischer Bildgenerierung erstellt wurden. Während sich diese Arbeit auf die Erkennung und Handhabung von Werkstücken konzentriert, liegt der Schwerpunkt des vorliegenden Projekts auf der Identifikation und Lokalisierung der Module einer Roboterzelle \cite{Ali2026}.
 
 Dieses ADP knüpft an die bestehenden Entwicklungsarbeiten des PLCM an. Ziel ist die Konzeption und der Aufbau einer modularen Roboterzelle, in der Roboter, Sensoren, Aktoren und weitere Komponenten zu einem erweiterbaren Gesamtsystem integriert werden können. Ein wesentlicher Schwerpunkt liegt auf der automatischen Identifikation und Lokalisierung der Prozessmodule. Die ermittelten Positionsdaten sollen an die vorhandene Softwareplattform übertragen werden, sodass die Module innerhalb der Benutzeroberfläche entsprechend ihrer tatsächlichen räumlichen Anordnung dargestellt werden können.
