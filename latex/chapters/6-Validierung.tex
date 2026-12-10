@@ -321,8 +321,9 @@ Kalibrierung über das Frontend greift der Roboter das Board mit seinem Endeffek
 fährt es nacheinander in vordefinierte Posen. Die Software löst in jeder Pose
 automatisch eine Aufnahme aus und startet abschließend die Optimierung der
 Modellparameter. Der Nutzer entscheidet am Ende, ob die neue Kalibrierung übernommen
-wird. Während der Kalibrierung fährt der Roboter [TODO: 50?] Posen an, die eine
-Abdeckung des Bildbereichs von [TODO]\,\% erreichen. Der mittlere Reprojektionsfehler beträgt [TODO] px.
+wird. Die in den Messungen verwendete Kalibrierung vom 28.10.2026 beruht auf 20 Aufnahmen, ihr mittlerer Reprojektionsfehler beträgt \qty{0,57}{px}.
+% Quelle: data/calibration/cam_ceiling.json, calibrationId cam_ceiling@2026-10-28T16:54:58 (Commit 77edd5d), sampleCount 20,
+%   rmsReprojectionError 0,567. Eine Abdeckung des Bildbereichs ist in der Datei nicht gespeichert.
 
 Um zu überprüfen, wie gut die automatische Kalibrierung die starke Verzeichnung des
 Fischaugenobjektivs korrigiert, wird ein Vergleichsversuch vor und nach der
@@ -474,9 +475,10 @@ Die Bahnen sind keine Kreise, sondern gestreckte Schleifen. Ein reiner Fehler vo
 \end{figure}
 
 \paragraph{Höhentest.}
-Beim Höhentest fährt die Kamera senkrecht über dem Zielblatt auf mehrere Höhen, bisher \qtylist{350;300;250;200;150}{\milli\metre}. Verglichen wird die Höhe laut Roboter mit der im Bild gemessenen Höhe. Ein konstanter Unterschied zeigt einen Fehler von $\mathbf{X}$ entlang der Blickrichtung, ein mit der Höhe wachsender Unterschied einen Maßstabsfehler. Ein früherer Höhentest mit einer älteren Kalibrierung deckte so einen Fehler von \qty{9,8}{\milli\metre} auf. Dieser entstand durch nicht aussreichende Vielfalt der Roboterposen.
-% TODO Meric: Höhentest mit der aktiven Kalibrierung (cam_flange@2026-11-10T10:41:51Z-offline) neu messen,
-%   danach Auswertung im Auswerte-Repo (Kalibrierung/) ergänzen und hier Ergebnis eintragen.
+Beim Höhentest fährt die Kamera senkrecht über dem Zielblatt auf die Höhen \qtylist{350;300;250;200;150}{\milli\metre}. Verglichen wird die Höhe laut Roboter mit der im Bild gemessenen Höhe. Ein konstanter Unterschied zeigt einen Fehler von $\mathbf{X}$ entlang der Blickrichtung, ein mit der Höhe wachsender Unterschied einen Maßstabsfehler. Ein früherer Höhentest mit einer älteren Kalibrierung deckte so einen Fehler von \qty{9,8}{\milli\metre} auf. Dieser entstand durch nicht aussreichende Vielfalt der Roboterposen. Nach der Neukalibrierung unterschieden sich beide Höhen nur noch um \qty{1,1 \pm 0,7}{\milli\metre}, der konstante Anteil betrug \qty{0,3}{\milli\metre}. Dieser Test lief noch mit $640 \times 480$ Pixeln. Mit der aktiven Kalibrierung in höherer Auflösung wurde er nicht wiederholt, der Unterschied im Ergebnis dürfte gering sein.
+% Quelle: messdaten/03_messkette/hoehentest/lauf_006 (03.11.2026, 640x480, Hand-Auge vom 03.11.), Ergebnis aus
+%   messdaten/03_messkette/messkette-auswertung.md, Abschnitt 2.2 (Lauf 6). Kein Skript im Auswerte-Repo.
+%   Entscheidung Meric 10.12.2026: nicht neu messen, Ergebnis mit niedrigerer Auflösung verwenden.
 
 \paragraph{CAD-Vergleich.}
 Laut Kalibrierung liegt die Kamera bei $(-47,3;\, -34,2;\, 60,3)$\,\unit{\milli\metre} im Flanschsystem. Aus CAD-Modell des Halters und Datenblatt der Kamera folgt $(-50,0;\, -35,0;\, 58,65)$\,\unit{\milli\metre} (Abschnitt~\ref{subsec:hw-handkamera}). Die Soll-Tiefe ergibt sich aus \qty{40}{\milli\metre} Halter und \qty{20}{\milli\metre} Gehäuse, abzüglich \qty{1,3}{\milli\metre} bis zum Farbsensor. Der Abstand vom Flansch zur Oberkante des Halters ist im CAD-Modell nicht bemaßt. Die Abweichung beträgt $(+2,7;\, +0,8;\, +1,6)$\,\unit{\milli\metre} und bleibt damit unter \qty{3}{\milli\metre}. Setzt man statt der Kalibrierung die Werte aus dem CAD-Modell auf dieselben Kalibrieraufnahmen an, steigt der Restfehler von \qty{1,4}{} auf \qty{3,1}{\milli\metre} und der Reprojektionsfehler von \qty{3,6}{} auf \qty{7,4}{px}. Die CAD-Werte dienen deshalb nur zur Plausibilitätsprüfung, im Betrieb wird die Kalibrierung verwendet.
@@ -858,7 +860,8 @@ Die Wiederholungen je Tischlage zeigen, wie stark die gemessene Lage des Tischs 
 % Hebel 378,7 mm und Umrechnung 0,07-0,59 Grad -> 0,5-3,9 mm: Anhang app:Modullage (Auswerte-Repo Reihe11/, tabellen/modullage.tex).
 
 \paragraph{Absolute Modullage.}
-In der zweiten Messreihe wurde der Tisch in fünf Lagen gestellt und die Position von Tag~3 mit dem Lasermessgerät bestimmt. Tabelle~\ref{tab:absolutgenauigkeit} vergleicht sie mit der Messung des Systems. Layer~1 weicht im Mittel (RMS) um \qty{8,4}{\milli\metre} ab, Layer~2 um \qty{19,1}{\milli\metre}. Wie genau die Referenz selbst ist, zeigt die Diagonale des Tischs. Sie wurde in jeder Lage mit dem Laser mitgemessen und schwankt bei demselben Tisch zwischen \qty{772,4}{} und \qty{781,8}{\milli\metre}. Abweichungen von einigen Millimetern lassen sich mit dieser Referenz also nicht auflösen. Die großen Abweichungen von Layer~2 gehen aber deutlich darüber hinaus. Bei Layer~2 geht die Lage der Roboterbasis in der Welt mit ein, bei der Ablage kürzt sie sich dagegen heraus (Abschnitt~\ref{subsec:Auswertekette}). \Add{[OFFEN: Ursache der großen absoluten Abweichung von Layer~2 klären, vermutlich Verankerung der Basis in der Welt.]}
+In der zweiten Messreihe wurde der Tisch in fünf Lagen gestellt und die Position von Tag~3 mit dem Lasermessgerät bestimmt. Tabelle~\ref{tab:absolutgenauigkeit} vergleicht sie mit der Messung des Systems. Layer~1 weicht im Mittel (RMS) um \qty{8,4}{\milli\metre} ab, Layer~2 um \qty{19,1}{\milli\metre}. Wie genau die Referenz selbst ist, zeigt die Diagonale des Tischs. Sie wurde in jeder Lage mit dem Laser mitgemessen und schwankt bei demselben Tisch zwischen \qty{772,4}{} und \qty{781,8}{\milli\metre}. Abweichungen von einigen Millimetern lassen sich mit dieser Referenz also nicht auflösen. Die großen Abweichungen von Layer~2 gehen aber deutlich darüber hinaus. Wir führen sie vor allem auf die Verankerung der Roboterbasis in der Welt zurück. Bei Layer~2 folgt die Lage der Basis aus einem einzelnen WorldTag, dem Anker (Gleichung~\eqref{eq:vs-anker}). Ein Fehler dieser Verankerung verschiebt alle Messungen von Layer~2 in der Welt. Ein Fehler im Gierwinkel dreht sie zusätzlich um die Basis, bei \qty{1}{\metre} Abstand ergibt schon \qty{1}{\degree} etwa \qty{17}{\milli\metre}. Auf die Ablage wirkt das nicht, denn dort kürzt sich die Lage der Basis heraus (Abschnitt~\ref{subsec:Auswertekette}).
+% Ursache Verankerung: Einschätzung Meric und Claude 10.12.2026, nicht getrennt gemessen.
 % QUELLE: Auswerte-Repo Absolutgenauigkeit/extrahieren_absolutgenauigkeit.py (liest messdaten/Absolutgenauigkeit_Tag3.csv,
 %   erstellt von Sven aus Lasermessung und tag-positionen_*.json vom 07.12.2026) -> csv/absolutgenauigkeit.csv ->
 %   tabelle_absolutgenauigkeit.py -> tabellen/absolutgenauigkeit.tex (= Tabellen/Kapt6/absolutgenauigkeit.tex).
@@ -932,14 +935,13 @@ Die Zerlegung führt auf drei Ursachen. Die wichtigste vermuten wir in der Messs
 
 \emph{Messstellung.} Die Lokalisierung $\mathbf{L}$ beträgt je Pose \qtyrange{1,6}{9}{\milli\metre} und ist in Pose~3, 5 und~7 der größere Anteil. Sie hängt von der Stellung ab, aus der Layer~2 den Tag misst. Als Quellen kommen vor allem die Hand-Auge-Kalibrierung und die geringe Absolutgenauigkeit des Roboters in Frage. Ein Fehler in $\mathbf{X}$ dreht mit dem Flansch mit. Er hebt sich nur auf, wenn der Flansch beim Messen und beim Absetzen gleich gedreht ist. Ein Fehler der Kinematik hängt von der Gelenkstellung ab. Er hebt sich nur auf, wenn Mess- und Ablagestellung ähnlich sind. Beides ist nicht gegeben, da Tag und Zielscheibe an verschiedenen Stellen des Tischs liegen. Dass die Messstellung wirkt, zeigen einzelne Versuche, in denen die Planung eine um \qty{90}{\degree} oder \qty{180}{\degree} gedrehte Messstellung wählte. $\mathbf{L}$ änderte sich dabei innerhalb derselben Pose um \qtyrange{1,8}{5,7}{\milli\metre}, obwohl Tisch und Ziel gleich blieben. Dazu passen der große Restfehler der Hand-Auge-Kalibrierung (Abschnitt~\ref{subsec:Extrinsik_Hand}) und die Rückkehr des Roboters aus verschiedenen Vorposen mit einem RP von \qty{3,3}{\milli\metre} (Abschnitt~\ref{subsec:Roboter_Genauigkeit}). Welche der beiden Quellen überwiegt, lässt sich aus diesen wenigen Fällen nicht trennen.
 
-%Review Meric [offen, siehe Diskussion]: "in manchen Posen weiter fährt als das URDF Modell von Franka vorsieht" -- in den
-%   gespeicherten Ist-Gelenken von Reihe 11 (client/actual/joints) überschreitet kein Gelenk die FR3-Grenzen aus dem URDF
-%   des Frontends (frontend/public/urdf/fr3_description/urdf/fr3.urdf, entspricht Franka-Datenblatt).
-\emph{Gelenkgrenzen.} In Pose~4 steht der Tisch hinter dem Roboter. Die Planung legte Gelenk~3 dort genau auf seine Grenze. Der Roboter blieb etwa \qty{2}{\degree} davor stehen und meldete die Fahrt trotzdem als beendet. Über den langen Hebel des überstreckten Arms ergibt das den größten Ausführungsfehler der Reihe mit \qty{15,7}{\milli\metre}. Auch in anderen Posen fuhr der Roboter nahe an seine Gelenkgrenzen. In Pose~2 lag Gelenk~3 in allen Versuchen nur \qtyrange{1,9}{3,2}{\degree} vor der Grenze, in Pose~5 Gelenk~7 nur \qty{0,5}{\degree}. Dort blieb der Ausführungsfehler aber klein.
+% Geklärt mit Meric 10.12.2026: Der Roboter überschreitet die URDF-Grenzen nicht (Ist-Gelenke Reihe 11 gegen fr3.urdf des
+%   Frontends = Franka-Datenblatt). Problem in Pose 4: Lösung genau auf der Grenze, nicht erreicht, trotzdem als erreicht gemeldet.
+\emph{Gelenkgrenzen.} In Pose~4 steht der Tisch hinter dem Roboter. Die Planung legte Gelenk~3 dort genau auf seine Grenze. Diese Stellung ist formal erlaubt, wird vom Roboter aber nicht erreicht. Er blieb etwa \qty{2}{\degree} davor stehen und meldete die Fahrt trotzdem als beendet, das Frontend übernahm diese Meldung. Über den langen Hebel des überstreckten Arms ergibt das den größten Ausführungsfehler der Reihe mit \qty{15,7}{\milli\metre}. Auch in anderen Posen fuhr der Roboter nahe an seine Gelenkgrenzen. In Pose~2 lag Gelenk~3 in allen Versuchen nur \qtyrange{1,9}{3,2}{\degree} vor der Grenze, in Pose~5 Gelenk~7 nur \qty{0,5}{\degree}. Dort blieb der Ausführungsfehler aber klein.
 % Quelle Abstände zu den Gelenkgrenzen: Ist-Gelenke der Fotostellung (client/actual/joints) in
 %   messdaten/02_use_case_reihen/main_use-case/reihe_011/*/versuch_*.json gegen die Grenzen aus fr3.urdf (webskillcomposition,
-%   Branch handauge-schachbrett-offline). Nachrechnung 09.12.2026, Skript nur im Job-Temp: Herkunft offen, ggf. ins
-%   Auswerte-Repo Reihe11/ übernehmen.
+%   Branch handauge-schachbrett-offline). Nachrechnung 09.12.2026 ohne Skript im Auswerte-Repo (laut Meric nur
+%   ergänzend, geringe Bedeutung).
 
 \emph{Stehenbleiben vor dem Ziel.} Auch fern der Grenzen erreicht der Roboter die geplanten Gelenkwinkel nicht ganz. An der Fotostellung, deren Gelenkwinkel gespeichert sind, fehlen je Gelenk \qtyrange{0,2}{0,5}{\degree}. Die Steuerung des Roboters meldet die Fahrt trotzdem als beendet, und das Frontend übernimmt diese Meldung. Die Kamera steht dadurch \qtyrange{0,6}{6,5}{\milli\metre} neben ihrer geplanten Lage. Die Abweichung ist je Stellung gleich, innerhalb einer Pose streut $\mathbf{A}$ nur um \qtyrange{0,1}{0,4}{\milli\metre}. Das passt zu einem Roboter, der jedes Mal an derselben Stelle vor dem Ziel stehen bleibt, und nicht zu einem Würfel, der beim Loslassen verrutscht. In Pose~1 ist dieser Anteil mit \qty{8}{\milli\metre} der größte. Hinzu kommt die Hand-Auge-Kalibrierung. Die geplante Lage der Kamera wird über $\mathbf{X}$ berechnet. Ist $\mathbf{X}$ ungenau, steht die Kamera auch bei genau erreichten Gelenkwinkeln nicht dort, wo sie geplant war.
 
@@ -949,10 +951,11 @@ Die Zerlegung führt auf drei Ursachen. Die wichtigste vermuten wir in der Messs
 \subsection{Bewertung}
 \label{subsec:Bewertung_Genauigkeit}
 
-%Review Meric: Ganz knapp, sowohl Layer 1 als auch layer 2 konnten die geforderte Genauigkeit nach A3 nicht erreichen. Beide sind allerdings Präzise genug um in mit einem erweiterten Kalibrierkonzept die Genauigkeit zu erreichen. Aufpassen das wir hier nicht was aus dem Ausblick nehmen.
-% TODO Bewertung A3 nach den drei Ebenen. Arbeitshypothese (HYPOTHESE_ENDGENAUIGKEIT.md): Präzision von Layer 2 erfüllt ±3 mm,
-%   Richtigkeit nicht (konstanter Versatz und lageabhängiger Kalibrierrest, systematisch). Folgerung für Ausblick: besseres Kalibrierkonzept.
-% TODO Bewertungsstufe nach Punkteskala festlegen.
+Weder Layer~1 noch Layer~2 erreichen die geforderte Genauigkeit nach A3. Der \qty{95}{\percent}-Radius beträgt \qty{9,7}{\milli\metre} für Layer~2 und \qty{23,2}{\milli\metre} für Layer~1. Nach der Punkteskala (Tabelle~\ref{tab:punkteskala}) entspricht Layer~2 damit der Stufe 3~P ($<\qty{\pm 10}{\milli\metre}$), Layer~1 der Stufe 2~P.
+
+Bei Layer~2 liegt die Ursache vor allem in der Richtigkeit. Rechnet man die systematischen Versätze der Posen heraus, ergibt die Streuung allein einen \qty{95}{\percent}-Radius von \qty{3,0}{\milli\metre}. Layer~2 ist damit gerade präzise genug, um A3 nach Beheben der Versätze zu erreichen. Bei Layer~1 liegt schon die Streuung allein mit \qty{4,0}{\milli\metre} über der Grenze.
+% Quelle R95: Auswerte-Repo Reihe11/auswerten_r95.py -> csv/reihe11_r95.csv (r95_empirisch_mm; r95_nur_streuung_mm =
+%   Modell mit jeder Pose um ihr Mittel zentriert). Punkteskala: Kap. 3, tab:punkteskala (Positionsgenauigkeit).
 
 
 \section{Aufrüstbarkeit}
