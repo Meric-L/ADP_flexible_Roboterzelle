@@ -306,7 +306,7 @@ Im Folgenden werden die einzelnen Kalibrierungen erläutert.
 
 \subsection{Intrinsische Kalibrierung der Deckenkamera}
 \label{subsec:Intrinsik_Decke}
-
+%REVIEW Meric: Das ist schon in Kapitel 4 beschrieben redundanz! Nur beschreiben wie der Test für die Güte funktioniert. Den nächsten Absatz auch
 Die intrinsische Kalibrierung der Layer-1-Kamera erfolgt mithilfe eines
 ChArUco-Boards, das nacheinander in unterschiedlichen Posen im Sichtfeld der Kamera
 platziert wird. In jeder Pose wird ein Bild aufgenommen, bis die Aufnahmen den
@@ -318,10 +318,10 @@ Boards und die Bildaufnahme.
 Entsprechend den Anforderungen ist die Kalibrierung daher automatisiert. Voraussetzung
 ist, dass die Kamera oberhalb des Roboters montiert ist. Nach dem Start der
 Kalibrierung über das Frontend greift der Roboter das Board mit seinem Endeffektor und
-fährt es nacheinander in vordefinierte Posen. Die Software löst in jeder Pose
-automatisch eine Aufnahme aus und startet abschließend die Optimierung der
+fährt es nacheinander in vordefinierte Posen. Die Software löst in jeder Pose automatisch eine Aufnahme aus und startet abschließend die Optimierung der
 Modellparameter. Der Nutzer entscheidet am Ende, ob die neue Kalibrierung übernommen
 wird. Die in den Messungen verwendete Kalibrierung vom 28.10.2026 beruht auf 20 Aufnahmen, ihr mittlerer Reprojektionsfehler beträgt \qty{0,57}{px}.
+automatisch eine Aufnahme%Review Meric: Ich glaube wir haben eine aktuellere Datei, mit mehr aufnahmen mit der auch der Test geamcht wurde
 % Quelle: data/calibration/cam_ceiling.json, calibrationId cam_ceiling@2026-10-28T16:54:58 (Commit 77edd5d), sampleCount 20,
 %   rmsReprojectionError 0,567. Eine Abdeckung des Bildbereichs ist in der Datei nicht gespeichert.
 
@@ -329,7 +329,7 @@ Um zu überprüfen, wie gut die automatische Kalibrierung die starke Verzeichnun
 Fischaugenobjektivs korrigiert, wird ein Vergleichsversuch vor und nach der
 Kalibrierung durchgeführt. Dazu werden mehrere AprilTags mit einer Kantenlänge von
 8\,cm ausgehend von der Bildmitte entlang der x- und der y-Achse im Abstand von
-jeweils 25\,cm platziert (siehe \ref{fig:LinealTest_Aufbau}. Anschließend werden die Tag-Positionen sowohl aus dem
+jeweils 25\,cm platziert (siehe \ref{fig:LinealTest_Aufbau}). Anschließend werden die Tag-Positionen sowohl aus dem
 Originalbild als auch aus dem entzerrten Bild bestimmt. Bei einer erfolgreichen
 Kalibrierung ergeben sich zwischen benachbarten Tags stets gleiche Abstände, während
 im unkalibrierten Fall die Verzeichnung des Fischaugenobjektivs vollständig in die
@@ -364,7 +364,7 @@ die Kalibrierung für eine zuverlässige Lokalisierung unverzichtbar ist.
     \label{fig:LinealTest_Plot}
 \end{figure}
 
-
+%Review meric: müssen mal schauen, finde hier ist der einmessvorgang legitim. Aber vielleicht kommt das auch in die Umsetzung, da wir hier wirklich nur Verifizieren
 \subsection{Absolutpositionen der Welt-Tag}
 \label{subsec:Einmessen_WorldTags}
 Das Einmessen der Absolutpositionen der Welt-Tags erfolgt manuell mit einem
