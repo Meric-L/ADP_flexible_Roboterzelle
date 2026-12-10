@@ -804,7 +804,6 @@ Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt da
 
 % Daten/Skripte: Auswerte-Repo Roboter/ (DATENQUELLEN.md).
 Laut Datenblatt erreicht der FR3 eine Wiederholgenauigkeit von \qty{\pm 0,1}{\milli\metre}~\cite{Franka2025Datenblatt}. Eine Absolutgenauigkeit ist nicht angegeben. Für den unkalibrierten Roboter wird ein mittlerer Absolutfehler von bis zu \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}. Bei Layer~2 wirkt dieser Fehler nicht voll auf die Ablage, sondern nur der Unterschied zwischen Mess- und Ablagestellung.
-
 Die eigenen Messungen zeigen die Größenordnung. Dazu beobachtet die Handkamera ein fest liegendes ChArUco-Brett, während der Roboter fährt. Je Stellung werden zwei Größen erfasst, die unterschiedlich entstehen. Die Flanschpose meldet der Roboter selbst, er berechnet sie aus seinen Gelenkgebern über sein Kinematikmodell. Sie ist daher keine unabhängige Messung, und Fehler der Kinematik sieht sie nicht. Die Lage der Kamera bestimmt die Handkamera dagegen eigenständig aus der Homographie des Bretts, ohne Angaben des Roboters. Sie zeigt, wo die Kamera tatsächlich steht. Kennwert ist die Wiederholgenauigkeit RP in Anlehnung an ISO~9283~\cite{ISO9283}. Abweichend von der Norm wird nur eine Pose statt fünf angefahren, und die Handkamera misst statt eines externen Messsystems am Werkzeugpunkt. Steht der Roboter still, streuen Kamera und Flansch um \qty{9}{\micro\metre} und \qty{7}{\micro\metre} (27 Bilder). Das ist die Auflösungsgrenze der Messung.
 
 Für die Wiederholgenauigkeit fährt der Roboter dieselbe Pose 34-mal aus derselben Vorpose an (Abbildung~\ref{fig:wiederholgenauigkeit}a, Tabelle~\ref{tab:roboter_kennwerte}). Das RP beträgt \qty{250}{\micro\metre} für die Kamera in der Brettebene und \qty{160}{\micro\metre} für den Flansch im Raum. Beides liegt in der Größenordnung des Datenblatts. 
@@ -845,7 +844,7 @@ Beide fahren die Pose über die eingelernten Gelenkwinkel an. Sie zeigen also, w
 \label{subsec:Lokalisierung_Genauigkeit}
 \label{subsec:Gesamtkette}
 
-Für die Gesamtkette gibt es zwei getrennte Messreihen. Die erste ist der Anwendungsfall mit Ablage. Aus ihr stammen die Wiederholgenauigkeit der Lokalisierung und der Ablagefehler. Die zweite erfasst nur die absolute Lage der Module mit dem Lasermessgerät. Um Zeit zu sparen, wurde dort nicht abgelegt und je Tischlage nur einmal mit Layer~1 und einmal mit Layer~2 gemessen. Die Wiederholgenauigkeit kommt deshalb allein aus dem Anwendungsfall.
+Für die Gesamtkette gibt es zwei getrennte Messreihen. Die erste ist der Anwendungsfall mit Ablage. Aus ihr stammen die Wiederholgenauigkeit der Lokalisierung und der Ablagefehler. Die zweite erfasst nur die absolute Lage der Module mit dem Lasermessgerät. In dieser zweiten Messreihe wurde nicht abgelegt und je Tischlage nur einmal mit Layer~1 und einmal mit Layer~2 gemessen. Die Wiederholgenauigkeit kommt deshalb allein aus dem Anwendungsfall.
 
 Im Anwendungsfall legt der Roboter einen Würfel auf eine Zielscheibe auf dem Modul ab. In jeder Tischlage wird je fünfmal nur mit Layer~1 und fünfmal mit Layer~2 abgelegt. So lassen sich beide Layer unter gleichen Bedingungen vergleichen. Aus denselben Versuchen werden zwei Größen ausgewertet. Die vom System gemessene Lage des Moduls und die Abweichung der Ablage vom Ziel. Der Vergleich beider zeigt, welcher Teil des Ablagefehlers schon in der Lokalisierung entsteht und welcher erst danach, beim Roboter, beim Greifen und bei der Kalibrierung.
 
@@ -875,7 +874,7 @@ In der zweiten Messreihe wurde der Tisch in fünf Lagen gestellt und die Positio
 
 \begin{table}[htbp]
     \centering
-    \caption{Absolute Lage von Tag~3 in fünf Tischlagen: Sollposition aus der Lasermessung und Abweichung der Messung mit Layer~1 und Layer~2, je eine Messung, alle Werte in mm. $^{*}$Lage~1: Eckpunkt nur aus zwei Abständen bestimmt.}
+    \caption{Absolute Lage von Tag~3 in fünf Tischlagen: Sollposition aus der Lasermessung und Abweichung der Messung mit Layer~1 und Layer~2, je eine Messung, alle Werte in mm.}
     \label{tab:absolutgenauigkeit}
     % Erzeugt im Auswerte-Repo: Absolutgenauigkeit/tabelle_absolutgenauigkeit.py -> Absolutgenauigkeit/tabellen/absolutgenauigkeit.tex
     \input{Tabellen/Kapt6/absolutgenauigkeit.tex}
