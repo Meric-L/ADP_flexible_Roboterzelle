@@ -106,6 +106,9 @@ Tabelle~\ref{tab:erweiterbarkeit} fasst die betrachteten Erweiterungsfälle zusa
 
 Erweiterungen mit bestehender Hardware, also die Vergrößerung des Bildbereichs oder das Hinzufügen neuer Module, sind sehr einfach umsetzbar und wurden innerhalb von zehn Minuten durchgeführt. Die Anforderung, dass eine Person die bestehende Hardware in weniger als vier Stunden erweitern kann, ist damit deutlich erfüllt.
 
+% REDUNDANZ (R20, gering): "größte Einschränkung Deckenmontage, zerstörungsfreie Lösung muss erst entwickelt werden" steht
+%   schon in der Aufzählung "Mit zusätzlicher Deckenkamera" (Punkt Montage der Kamera: "größte Hürde"). Ebenso wird die
+%   Anforderung "eine Person, unter vier Stunden" am Anfang und hier genannt.
 Das Hinzufügen neuer Hardware, also einer weiteren Deckenkamera oder eines zusätzlichen Roboters, ist hingegen deutlich aufwendiger und erfordert Anpassungen im Code. Da ein Großteil der Software wiederverwendet werden kann, ist aber auch diese Art der Erweiterung vergleichsweise schnell möglich. Die größte Einschränkung liegt in der Deckenmontage einer zusätzlichen Kamera, für die eine zerstörungsfreie Lösung erst noch entwickelt werden müsste.
 
 \section{Kosteneffizienz}
@@ -328,6 +331,11 @@ Die Handkamera bestimmt die Lage des ModulTags damit je Einzelbild auf wenige Hu
 \label{subsec:Intrinsik}
 \label{subsec:HandAuge}
 \label{subsec:Katalog_Greifen}
+% REDUNDANZ (R16): Die Paragraphen Intrinsik und Hand-Auge-Kalibrierung erklären erneut, was in sec:Kalibrierbarkeit_Verifikation
+%   steht (Hand-Auge "verbindet die Kamera mit dem Flansch" wortgleich wie in subsec:Extrinsik_Hand; Drehfehler wirkt über
+%   Hebel als Verschiebung steht auch in subsec:Roboter_Genauigkeit). "Katalog" wiederholt subsec:Tagposition_Modul.
+%   Neu sind nur Greifen/Würfelform und Kontrollfoto. Vorschlag: Unterabschnitt auf diese beiden Punkte + tab:eingangsgroessen
+%   reduzieren; die Tabelle selbst ist als Übersicht sinnvoll.
 
 Diese Glieder gehen als systematische Größen in die Kette ein. Die Kalibrierungen sind in Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation} untersucht, Katalog und Greifen wurden nachgemessen. Hier wird nur zusammengefasst, wie sie auf die Ablage wirken.
 
@@ -377,6 +385,10 @@ Tabelle~\ref{tab:eingangsgroessen} fasst alle Glieder der Kette mit ihren Werten
 Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt daher nicht der volle Absolutfehler des Roboters, sondern nur der Unterschied zwischen der Stellung bei der Messung und der Stellung bei der Ablage. Untersucht werden die Wiederholgenauigkeit, die Rückkehr aus verschiedenen Stellungen und die Abweichung bei verschiedenen Gelenkstellungen.
 
 % Daten/Skripte: Auswerte-Repo Roboter/ (DATENQUELLEN.md).
+% REDUNDANZ (R8): Datenblattsatz (±0,1 mm, keine Absolutgenauigkeit angegeben) steht fast wortgleich in Kap. 3,
+%   Bestehende Hard- und Software, Paragraph Roboter. Die 8,51 mm (Franzese2026Calibration) werden in diesem Kapitel zweimal
+%   eingeführt (hier und subsec:Extrinsik_Hand, Ursache des Restfehlers), dazu Kap. 3 (WF3, Konzept A) und Kap. 7.
+%   Vorschlag: hier auf Kap. 3 verweisen; 8,51 mm in Kap. 6 nur an einer Stelle einführen.
 Laut Datenblatt erreicht der FR3 eine Wiederholgenauigkeit von \qty{\pm 0,1}{\milli\metre}~\cite{Franka2025Datenblatt}. Eine Absolutgenauigkeit ist nicht angegeben. Für den unkalibrierten Roboter wird ein mittlerer Absolutfehler von bis zu \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}. Bei Layer~2 wirkt dieser Fehler nicht voll auf die Ablage, sondern nur der Unterschied zwischen Mess- und Ablagestellung.
 Die eigenen Messungen zeigen die Größenordnung. Dazu beobachtet die Handkamera ein fest liegendes ChArUco-Brett, während der Roboter fährt. Je Stellung werden zwei Größen erfasst, die unterschiedlich entstehen. Die Flanschpose meldet der Roboter selbst, er berechnet sie aus seinen Gelenkgebern über sein Kinematikmodell. Sie ist daher keine unabhängige Messung, und Fehler der Kinematik sieht sie nicht. Die Lage der Kamera bestimmt die Handkamera dagegen eigenständig aus der Homographie des Bretts, ohne Angaben des Roboters. Sie zeigt, wo die Kamera tatsächlich steht. Kennwert ist die Wiederholgenauigkeit RP in Anlehnung an ISO~9283~\cite{ISO9283}. Abweichend von der Norm wird nur eine Pose statt fünf angefahren, und die Handkamera misst statt eines externen Messsystems am Werkzeugpunkt. Steht der Roboter still, streuen Kamera und Flansch um \qty{9}{\micro\metre} und \qty{7}{\micro\metre} (27 Bilder). Das ist die Auflösungsgrenze der Messung.
 
@@ -539,6 +551,9 @@ Die Zerlegung führt auf drei Ursachen. Die wichtigste vermuten wir in der Messs
 \subsection{Bewertung}
 \label{subsec:Bewertung_Genauigkeit}
 
+% REDUNDANZ (R19): Erster Satz/R95-Werte (9,7 und 23,2 mm, WF3 nicht erfüllt) stehen schon im Paragraph Ablagefehler
+%   (subsec:Anwendungsfall); R95 nur aus Streuung (3,0/4,0 mm) wird in Kap. 7 (Layer 1 als eigenständige Lösung) wiederholt.
+%   Für eine Bewertung ist eine Wiederholung vertretbar, dann aber im Ablagefehler-Paragraph nur verweisen.
 Weder Layer~1 noch Layer~2 erreichen die geforderte Genauigkeit nach WF3. Der \qty{95}{\percent}-Radius beträgt \qty{9,7}{\milli\metre} für Layer~2 und \qty{23,2}{\milli\metre} für Layer~1. Nach der Punkteskala (Tabelle~\ref{tab:punkteskala}) entspricht Layer~2 damit der Stufe 1~P ($<\qty{\pm 10}{\milli\metre}$), die Annahme der Nutzwertanalyse wird dadurch nicht eingehalten. Die Festforderung einer Positionsgenauigkeit von $<\qty{\pm 10}{\milli\metre}$ hingegen schon.
 
 Bei Layer~2 liegt die Ursache vor allem in der Richtigkeit. Rechnet man die systematischen Versätze der Posen heraus, ergibt die Streuung allein einen \qty{95}{\percent}-Radius von \qty{3,0}{\milli\metre}. Layer~2 ist damit gerade präzise genug, um WF3 nach Beheben der Versätze zu erreichen. Bei Layer~1 liegt schon die Streuung allein mit \qty{4,0}{\milli\metre} über der Grenze.
@@ -750,6 +765,9 @@ Jeder Tag wird unabhängig erkannt und ausgewertet. Fällt die Erkennung eines T
 \label{subsec:Störung_am_Roboter}
 % =====================================================================
 
+% REDUNDANZ (R17): Alle drei Werte stehen mit Erklärung nochmals in subsec:Roboter_Genauigkeit (171 µm und 3,3 mm) und
+%   subsec:Fehlerfortpflanzung (Gelenkgrenze, 2 Grad, 15,7 mm), zusätzlich in tab:robustheit und tab:eingangsgroessen.
+%   Vorschlag: hier nur ein Satz "Störungen am Roboter bleiben unbemerkt, siehe ..." ohne Zahlen.
 Nach einem Verbindungsabbruch erreicht der Roboter dieselbe Pose um bis zu \qty{171}{\micro\metre} versetzt. Bei einer Rückkehr aus verschiedenen Richtungen steigt die Wiederholgenauigkeit der Kamera auf \qty{3,3}{\milli\metre} (Abschnitt~\ref{subsec:Roboter_Genauigkeit}). An einer Gelenkgrenze blieb der Roboter etwa \qty{2}{\degree} vor dem Ziel stehen und meldete die Fahrt dennoch als beendet, was zu einem Ausführungsfehler von \qty{15,7}{\milli\metre} führte (Abschnitt~\ref{subsec:Fehlerfortpflanzung}). Diese Fehler bleiben unbemerkt, entstehen jedoch in der Robotersteuerung und nicht in der Lokalisierung.
 
 % =====================================================================
@@ -781,6 +799,9 @@ Tabelle~\ref{tab:robustheit} fasst das Verhalten des Systems bei den untersuchte
 
 Die Module werden bei allen im Arbeitsbereich auftretenden Abständen sowie über den gesamten untersuchten Beleuchtungsbereich automatisiert identifiziert. Eine falsche ID wird in keinem der Versuche ausgegeben. Die Festforderung FF10 ist damit erfüllt.
 
+% REDUNDANZ (R18): Dieser Absatz wiederholt tab:robustheit direkt darüber (keine falsche ID, Ausfall statt Fehl-ID,
+%   0,5 % weiße Verdeckung, Komponentenausfall gemeldet). "Keine falsche ID" steht im Abschnitt Robustheit insgesamt 4x
+%   (Verdeckung, Tabelle, Absatz davor, hier). Vorschlag: nur die Bewertung (Stufe 2, warum Beleuchtung nicht zählt) behalten.
 Störungen durch Beleuchtung, Verdeckung oder zu kleine Tags führen nicht zu falschen IDs, sondern zum Ausfall der Erkennung des betroffenen Moduls. Die übrigen Module werden weiterhin lokalisiert und identifiziert, und der Ausfall von Komponenten wird gemeldet. Gegenüber teilweisen Verdeckungen ist das System jedoch empfindlich, da bereits eine weiße Verdeckung von \qty{0,5}{\percent} der Kantenlänge die Erkennung verhindert. Die Unempfindlichkeit gegenüber Beleuchtungsänderungen ist zwar nachgewiesen, kann aber nicht angerechnet werden, da die Bewertungsstufen aufeinander aufbauen. Verschmutzung und mechanische Belastbarkeit wurden nicht gesondert untersucht.
 
 Das umgesetzte System erreicht in der Wunschforderung \emph{Robustheit} (WF4) damit die Bewertungsstufe~2 und bestätigt die Einschätzung der Nutzwertanalyse (Tabelle~\ref{tab:nutzwertanalyse}). Unbemerkte Abweichungen treten vor allem auf der Seite des Roboters auf und werden im Ausblick aufgegriffen.
@@ -822,6 +843,9 @@ Im Folgenden werden die einzelnen Kalibrierungen erläutert.
 \subsection{Intrinsische Kalibrierung der Deckenkamera}
 \label{subsec:Intrinsik_Decke}
 %REVIEW Meric: Das ist schon in Kapitel 4 beschrieben redundanz! Nur beschreiben wie der Test für die Güte funktioniert. Den nächsten Absatz auch
+% REDUNDANZ (R14): Bestätigt. Gegenstück ist Kap. 4, subsec:bv-kalibrierung ("Die Aufnahmen übernimmt der Roboter ... Für die
+%   Deckenkamera hält er das Brett an eingelernten Positionen im Bildfeld"). Neu sind hier nur: Anwender entscheidet über
+%   Übernahme, Kalibrierung vom 02.11.2026 mit 19 Aufnahmen und 0,26 px. Vorschlag: beide Absätze auf diese Angaben kürzen.
 Die intrinsische Kalibrierung der Layer-1-Kamera erfolgt mithilfe eines
 ChArUco-Boards, das nacheinander in unterschiedlichen Posen im Sichtfeld der Kamera platziert wird. In jeder Pose wird ein Bild aufgenommen, bis die Aufnahmen den gesamten Bildbereich nahezu vollständig abdecken. Ein Optimierungsalgorithmus wertet die Aufnahmen anschließend aus und bestimmt die Parameter des zugrunde liegenden Kameramodells. Den größten Zeitaufwand verursachen dabei das manuelle Platzieren des Boards und die Bildaufnahme.
 
@@ -985,6 +1009,10 @@ Genauer geht es mit der Funktion Tag einmessen, die testweise umgesetzt wurde (A
 
 \subsection{Zusammenfassung der Kalibrierungen}
 \label{subsec:Kalibrierung_Zusammenfassung}
+% REDUNDANZ (R15): Die ersten beiden Absätze wiederholen nur Werte aus den Unterabschnitten davor (0,26 px; 2 mm/90 mm
+%   Linealtest; 0,04 %/0,15 mm), die für die Handkamera zudem in tab:kalibrierung_kennwerte stehen. Neu ist nur der dritte
+%   Absatz (Dauer 7 min, Bewertung WF6). Vorschlag: Tabelle + dritter Absatz genügen. Siehe auch R16: dieselben Werte
+%   nochmals in tab:eingangsgroessen.
 
 Die Intrinsik der Deckenkamera erreicht einen Reprojektionsfehler von \qty{0,26}{px}. Im Linealtest bleibt nach der Entzerrung ein Positionsfehler von etwa \qty{2}{\milli\metre} (RMS), ohne Kalibrierung wären es bis zu \qty{90}{\milli\metre} (Abschnitt~\ref{subsec:Intrinsik_Decke}). Zum Bildrand hin steigt der Fehler leicht an, der äußerste Bildbereich wurde nicht geprüft.
 
