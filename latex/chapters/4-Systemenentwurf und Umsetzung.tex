@@ -488,8 +488,9 @@ Der digitale Zwilling baut auf der Webanwendung WebSkillComposition auf. Sie die
 
 \subsection{Modulkatalog}
 \label{subsec:dz-katalog}
-Der Modulkatalog ist die einzige Stelle, an der beschrieben ist, welche Module das System kennt. Kameras und Zwilling beziehen ihre Angaben von dort. Der Katalog liegt als JSON-Datei im Backend. Das Frontend lädt und speichert ihn über eine HTTP-Schnittstelle, und jede Änderung erhöht seine Revisionsnummer. Speichern zwei Bediener gleichzeitig, wird der zweite Stand abgewiesen statt überschrieben. Tabelle~\ref{tab:dz-katalog} zeigt den Aufbau eines Eintrags.
-% webskill backend/src/backend/api/module_catalog.py, services/module_catalog_store.py (Revision, 409 bei Konflikt).
+Der Modulkatalog ist die einzige Stelle, an der beschrieben ist, welche Module das System kennt. Kameras und Zwilling beziehen ihre Angaben von dort. Der Katalog liegt als JSON-Datei im Backend. Das Frontend lädt und speichert ihn über dieselbe WebSocket-Verbindung, über die es auch alle anderen Daten vom Backend erhält. Jede Änderung erhöht die Revisionsnummer des Katalogs und wird sofort an alle geöffneten Seiten verteilt. Speichern zwei Bediener gleichzeitig, wird der zweite Stand abgewiesen statt überschrieben. Tabelle~\ref{tab:dz-katalog} zeigt den Aufbau eines Eintrags.
+% webskill c79a783: backend/src/backend/websocket/module_catalog.py (getModuleCatalog/saveModuleCatalog, Verteilung an alle Seiten,
+%   moduleCatalogConflict bei veralteter Revision), services/module_catalog_store.py (Revision). Vorher REST /api/module-catalog + 15-s-Polling.
 
 \begin{table}[htbp]
     \centering
