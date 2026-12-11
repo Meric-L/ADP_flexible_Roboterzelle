@@ -400,43 +400,44 @@ Gemessen wird nur auf Abruf über die Methode \texttt{MeasureTags}. Sie wertet a
 
 \section{Visual Servoing}
 \label{sec:servoing}
-Beim Visual Servoing wird die Bewegung eines Roboters über Informationen aus Kamerabildern geregelt \cite{Hutchinson1996}. Hier dient es dazu, die Handkamera an jeden Tag heranzuführen. Layer~1 kennt die Lage der Module nur auf einige Zentimeter genau. Fährt der Roboter allein danach vor einen Tag, liegt der Tag möglicherweise am Rand oder gar nicht im Bild. Die Kamera wird deshalb nachgeführt, bis sie den Tag mittig und aus festem Abstand sieht. In der Bildmitte ist die Verzeichnung am kleinsten, und die Hand-Auge-Kalibrierung ist für einen Arbeitsabstand von etwa \SI{35}{\centi\metre} am besten abgesichert (Abschnitt~\ref{subsec:Extrinsik_Hand}).
+Layer~1 kennt die Lage der Module nur auf einige Zentimeter genau. Fährt der Roboter allein danach vor einen Tag, liegt dieser womöglich am Bildrand oder gar nicht im Bild. Die Handkamera wird deshalb anhand ihrer eigenen Bilder nachgeführt, bis sie den Tag mittig aus \SI{35}{\centi\metre} Abstand sieht~\cite{Hutchinson1996}. Dort ist die Verzeichnung am kleinsten, ein ModulTag groß genug im Bild, und für diesen Abstand ist die Hand-Auge-Kalibrierung am besten abgesichert (Abschnitt~\ref{subsec:Extrinsik_Hand}).
 
-Es gibt zwei Grundformen \cite{Chaumette2006}. Das bildbasierte Verfahren (IBVS) regelt direkt auf Merkmale im Bild. Das positionsbasierte Verfahren (PBVS) schätzt zuerst eine Pose und regelt auf diese. Gewählt wurde PBVS, weil die Pose des Tags ohnehin vorliegt und das Ziel der Messung eine Pose ist. Jede Messung wird über die Stellung des Roboters in sein Basiskoordinatensystem übertragen:
+Geregelt wird auf die Pose des Tags und nicht direkt auf seine Ecken im Bild~\cite{Chaumette2006}. Die Pose wird ohnehin geschätzt, und sie ist auch das gesuchte Ergebnis. Jede Messung wird über die Stellung des Roboters in sein Basissystem übertragen:
 \begin{equation}
-    \mathbf{T}_{\mathrm{Basis,Tag}} = \mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q}) \cdot \mathbf{T}_{\mathrm{Flansch,Kamera}} \cdot \mathbf{T}_{\mathrm{Kamera,Tag}} .
+    \mathbf{T}_{\mathrm{Basis,Tag}} = \mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q}) \cdot \mathbf{X} \cdot \mathbf{T}_{\mathrm{Kamera,Tag}} ,
     \label{eq:vs-kette}
 \end{equation}
-$\mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q})$ folgt aus der Vorwärtskinematik der gelesenen Gelenkwinkel $\mathbf{q}$, $\mathbf{X} = \mathbf{T}_{\mathrm{Flansch,Kamera}}$ aus der Kalibrierung (Abschnitt~\ref{subsec:bv-kalibrierung}).
+mit den gelesenen Gelenkwinkeln $\mathbf{q}$ und der Hand-Auge-Kalibrierung $\mathbf{X}$ (Abschnitt~\ref{subsec:bv-kalibrierung}).
 
 \subsection{Zentrieren im Stop-and-go}
 \label{subsec:vs-regelung}
-Der Roboter fährt im Wechsel: Er fährt, steht still, misst und korrigiert. Eine kontinuierliche Regelung scheidet aus. Die Schnittstelle des Roboters nimmt nur Zielwerte für die Gelenkwinkel an, und ein Bild aus der Fahrt passt nicht sicher zu den gleichzeitig gelesenen Gelenkwinkeln. Stop-and-go ist langsamer, doch für die Lokalisierung zählt die Genauigkeit und nicht die Taktzeit. Nach jedem Fahrbefehl gilt der Roboter als angekommen, wenn sich seine Gelenke in drei aufeinanderfolgenden Abfragen um weniger als \SI{0,0005}{\radian} bewegen. $\mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q})$ wird aus den dann gelesenen Gelenkwinkeln berechnet und nicht aus dem Fahrziel. Eine Abweichung zwischen Ziel und erreichter Stellung geht so nicht in die Messung ein.
+Der Roboter fährt, hält an, misst und korrigiert (Abbildung~\ref{fig:vs-zentrieren}). Während der Fahrt zu messen ist nicht möglich. Die Schnittstelle des Roboters nimmt nur Zielstellungen an, und ein Bild aus der Fahrt passt nicht sicher zu den gleichzeitig gelesenen Gelenkwinkeln. Der Roboter gilt als angekommen, wenn sich seine Gelenke in drei Abfragen nacheinander um weniger als \SI{0,0005}{\radian} bewegen. Gleichung~\eqref{eq:vs-kette} wird dann mit den tatsächlich erreichten Gelenkwinkeln ausgewertet, nicht mit dem Fahrziel.
 % FE/model/robotDrive.ts: STILL_RAD 0,0005, ARRIVAL_STILL_READS 3 (Abfrage alle 250 ms).
-
-Aus der gemessenen Tag-Mitte $\mathbf{p}_{\mathrm{Tag}}$, der Blickrichtung $\mathbf{a}$ der Kamera und dem Sollabstand $s$ ergibt sich das Ziel der Kamera:
-\begin{equation}
-    \mathbf{p}^{*}_{\mathrm{Kamera}} = \mathbf{p}_{\mathrm{Tag}} - s \cdot \mathbf{a} .
-    \label{eq:vs-ziel}
-\end{equation}
-Die Kamera behält ihre Blickrichtung und wird nur verschoben, je Schritt höchstens \SI{5}{\centi\metre}, damit eine Fehlmessung den Arm nicht weit schicken kann. Als zentriert gilt der Tag bei einer seitlichen Abweichung unter \SI{5}{\milli\metre} und einer Abstandsabweichung unter \SI{10}{\milli\metre}, nach höchstens drei Korrekturen. Wird der Tag in weniger als zwei Bildern gefunden, misst die Kamera mit mehr Bildern erneut und schwenkt dann zur zuletzt gesehenen Lage. Fehlt er ganz, sucht sie eine Folge von 17 Blickrichtungen auf zwei Ringen ab. Abbildung~\ref{fig:vs-zentrieren} zeigt diesen Regelkreis.
-% FE/model/tagServo.ts (MAX_STEP_M 0,05; 5 mm / 10 mm), FE/model/centreOnTag.ts (3 Runden, Wiederholung mit 8 Bildern, Suche: Mitte + 2 Ringe à 8 Ansichten bei 15/30 Grad).
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{05b_Zentrieren_v3.pdf}
-    \caption{Regelkreis beim Zentrieren eines Tags}
+    \caption{Zentrieren eines Tags im Stop-and-go}
     \label{fig:vs-zentrieren}
 \end{figure}
 
-Der Sollabstand beträgt \SI{35}{\centi\metre}. Dort ist ein ModulTag groß genug im Bild, und die Abweichung aus Layer~1 bleibt im Bildfeld. Die letzte Messung des Zentrierens ist zugleich das Ergebnis, der Tag wird also aus genau einer Ansicht gemessen. Das hält die Messfahrt kurz. Ein fester Messfehler dieser Blickrichtung mittelt sich allerdings nicht heraus.
-% FE/model/approachPlan.ts:33 (0,35 m), FE/components/ApproachPlanPanel.tsx (ein Foto = letzte Zentriermessung).
+Nach jeder Messung rückt die Kamera von ihrer Position $\mathbf{c}_k$ auf den Punkt im Sollabstand $s$ vor dem Tag zu. Ihre Blickrichtung $\mathbf{a}$ behält sie dabei bei:
+\begin{equation}
+    \mathbf{c}_{k+1} = \mathbf{c}_k + \mathbf{d}_k \cdot \min\!\left(1, \frac{\Delta_{\max}}{\lVert \mathbf{d}_k \rVert}\right),
+    \qquad
+    \mathbf{d}_k = \mathbf{p}_{\mathrm{Tag}} - s\,\mathbf{a} - \mathbf{c}_k .
+    \label{eq:vs-schritt}
+\end{equation}
+Ein Schritt ist auf $\Delta_{\max} = \SI{5}{\centi\metre}$ begrenzt, damit eine Fehlmessung den Arm nicht weit schicken kann. Der Tag gilt als zentriert, wenn er seitlich um weniger als \SI{5}{\milli\metre} und im Abstand um weniger als \SI{10}{\milli\metre} abweicht. Nach drei Korrekturen wird in jedem Fall abgebrochen. Ist der Tag nur in einem Bild zu sehen, misst die Kamera mit acht Bildern erneut und schwenkt notfalls zur zuletzt gesehenen Lage. Fehlt er ganz, sucht sie bis zu 17 Blickrichtungen um die erwartete Lage ab.
+% FE/model/tagServo.ts servoStep (Ziel = Tag - s*a, MAX_STEP_M 0,05; zentriert 5 mm / 10 mm), FE/model/centreOnTag.ts
+%   (MAX_CENTRING_ROUNDS 3, MIN_FRAMES 2, RETRY_FRAMES 8; Suche: Mitte + 2 Ringe à 8 Ansichten bei 15/30 Grad, zählt nicht als Korrektur).
 
-Übernommen werden nur die Lage in der Ebene und der Gierwinkel des Moduls. Höhe und Neigung stammen aus dem Modulkatalog und der Bodenebene. Die Mehrdeutigkeit von IPPE betrifft vor allem die Neigung, bei einem flach liegenden Tag ändert sie den Gierwinkel kaum. Eine mehrdeutige Messung wird deshalb nur als Hinweis gemeldet. Bei Tags an Seitenflächen gälte das nicht, im Anwendungsfall liegen aber alle Tags flach.
+Die letzte Messung ist zugleich das Ergebnis, jeder Tag wird also aus genau einer Ansicht gemessen. Das hält die Messfahrt kurz, ein fester Fehler dieser Ansicht mittelt sich aber nicht heraus. Übernommen werden nur die Lage in der Ebene und der Gierwinkel. Höhe und Neigung stammen aus dem Modulkatalog.
+% FE/model/approachPlan.ts:33 (0,35 m), FE/components/ApproachPlanPanel.tsx (ein Foto = letzte Zentriermessung).
 
 \subsection{Messfahrt}
 \label{subsec:vs-messfahrt}
-Abbildung~\ref{fig:vs-messfahrt} zeigt die gesamte Messfahrt. Die Steuerung im digitalen Zwilling plant und fährt, der Hand-Pi misst nur auf Abruf. Eine frühere Variante, in der der Hand-Pi den Lauf plante, wurde verworfen. Der Pi kennt weder die Kinematik noch die Kollisionsräume des Roboters und kann ein unerreichbares Ziel nicht umplanen.
+Die Messfahrt plant und fährt der digitale Zwilling, der Hand-Pi misst nur auf Abruf (Abbildung~\ref{fig:vs-messfahrt}). Der Pi kennt weder die Kinematik noch die Kollisionsräume des Roboters und könnte ein unerreichbares Ziel nicht umplanen.
 
 \begin{figure}[htbp]
     \centering
@@ -445,24 +446,21 @@ Abbildung~\ref{fig:vs-messfahrt} zeigt die gesamte Messfahrt. Die Steuerung im d
     \label{fig:vs-messfahrt}
 \end{figure}
 
-Die Messfahrt beginnt an einem WorldTag in Reichweite des Roboters, dem Anker. Die Lage der Roboterbasis in der Welt stammt zunächst aus Layer~1 und ist nur grob bekannt. Die Lage des Ankers in der Welt ist eingemessen, seine Lage in der Basis liefert Gleichung~\eqref{eq:vs-kette}. Daraus folgt die korrigierte Basis
+Die Fahrt beginnt an einem WorldTag in Reichweite, dem Anker. Seine Lage in der Welt ist eingemessen, seine Lage zur Roboterbasis liefert Gleichung~\eqref{eq:vs-kette}. Daraus folgt, wo die Basis in der Welt steht:
 \begin{equation}
-    \mathbf{T}_{\mathrm{Welt,Basis}} = \mathbf{T}_{\mathrm{Welt,Anker}} \cdot \mathbf{T}_{\mathrm{Basis,Anker}}^{-1} ,
+    \mathbf{T}_{\mathrm{Welt,Basis}} = \mathbf{T}_{\mathrm{Welt,Anker}} \cdot \mathbf{T}_{\mathrm{Basis,Anker}}^{-1} .
     \label{eq:vs-anker}
 \end{equation}
-von der nur Lage in der Ebene und Gierwinkel übernommen werden. Mit dieser Basis werden die Sichtpunkte der Module neu geplant, sodass sie im selben Bezug gemessen werden wie die Welt. Jeder Sichtpunkt wird von der Grundstellung aus angefahren, und der Roboter kehrt danach dorthin zurück.
+Übernommen werden davon nur Lage in der Ebene und Gierwinkel. Mit dieser Basis werden die Sichtpunkte der Module neu geplant. Jeder wird von der Grundstellung aus angefahren, danach kehrt der Roboter dorthin zurück.
 % FE/model/tagServo.ts (Basis-Korrektur x/y + Gier), ApproachPlanPanel.tsx (Anker zuerst, Grundstellung).
 
-
 %Kollisionsprüfung ist im Text erwähnzt aber nicht wie diese umgesetzt ist
-Ein Sichtpunkt liegt \SI{35}{\centi\metre} senkrecht über dem Tag. Ist er nicht erreichbar, wird die Ansicht in Schritten von \SI{5}{\degree} bis \SI{75}{\degree} zum Roboter hin geneigt, mit dem Tag weiterhin in der Bildmitte. Erst wenn keine Neigung erreichbar ist, wird der Abstand verändert. Die Drehung der Kamera um ihre Sichtlinie ist frei. Jede Ansicht wird mit einer numerischen inversen Kinematik auf dem URDF-Modell gelöst, die das Ziel auf \SI{2}{\milli\metre} und \SI{1}{\degree} genau treffen muss. Startwert ist die aktuelle Stellung, damit der Arm seine Konfiguration behält. Vor dem Fahren werden Zielstellung und Weg auf Kollision mit dem Wagen und dem Boden geprüft. Der Arm wird dafür als Kette von Kugeln modelliert, mit \SI{2}{\centi\metre} Abstand zum Wagen und \SI{10}{\centi\metre} zum Boden. Andere Module werden dabei nicht berücksichtigt, der Bediener prüft den Weg in der Vorschau (Abschnitt~\ref{subsec:dz-fahren}).
+Ein Sichtpunkt liegt \SI{35}{\centi\metre} senkrecht über dem Tag. Ist er nicht erreichbar, wird die Kamera in Schritten von \SI{5}{\degree} bis \SI{75}{\degree} zum Roboter hin geneigt, erst danach der Abstand verändert. Die Gelenkwinkel jeder Ansicht werden numerisch auf \SI{2}{\milli\metre} und \SI{1}{\degree} genau bestimmt. Vor dem Fahren wird geprüft, ob Zielstellung oder Weg mit dem Wagen oder dem Boden kollidieren. Der Arm wird dafür als Kette von Kugeln nachgebildet. Andere Module berücksichtigt die Prüfung nicht, den Weg prüft der Bediener in der Vorschau (Abschnitt~\ref{subsec:dz-fahren}). Aus den Messungen entsteht ein Vorschlag. Erst wenn der Bediener ihn bestätigt, werden die Module im Zwilling verschoben.
 % FE/model/approachPlan.ts (Neigung 0-75 Grad in 5-Grad-Schritten, Abstand 2,5/5/10 cm, Rollwinkel 0/90/-90/180 Grad),
 % robot-control/model/flangeKinematics.ts (2 mm / 1 Grad), FE/model/cellClearance.ts (Kugeln 6/8 cm, Wagen +2 cm, Boden 10 cm, Weg <= 0,05 rad je Schritt).
 
-Aus den Messungen entsteht ein Vorschlag. Erst wenn der Bediener ihn bestätigt, werden die Module im Zwilling verschoben. Die erreichte Genauigkeit zeigt Kapitel~\ref{ch:Verifikation}. \Add{[OFFEN: Dauer einer Messfahrt je Tag]}
-
-
 %Hier kann man nochmal das Plug-and-Play Prinzp ansprechen, das durch die Selbstanmeldung eingebaut ist. Adian war da scharf drauf
+
 \section{Kommunikation und Integration}
 \label{sec:communikation_intergration}
 Die Grundlagen von OPC UA und der Companion Specifications stehen in Abschnitt~\ref{sec:Kommunikationstechnologien}. Für Bildverarbeitungssysteme gibt es OPC UA for Machine Vision. Teil~1 beschreibt, wie ein Bildverarbeitungssystem über eine feste Zustandsmaschine gesteuert wird und seine Ergebnisse bereitstellt \cite{OPC40100-1}. Teil~2 ergänzt Angaben zum Gerät und zu seinem Zustand \cite{OPC40100-2}. Unabhängig vom Gerätetyp definiert OPC UA in Part~10 Programme, also Abläufe mit festen Zuständen, die ein Client starten, anhalten und zurücksetzen kann und deren Ergebnis er an fester Stelle ausliest \cite{OPC10000-10}. Damit Geräte ohne feste Adresse gefunden werden, sieht OPC UA einen Local Discovery Server (LDS) vor, bei dem sich Server anmelden. Über Multicast DNS (mDNS) kündigen sie sich zusätzlich im lokalen Netz an \cite{OPC10000-12}. Ein Aggregation Server fasst mehrere Server zu einem zusammen \cite{Sain2026}.
