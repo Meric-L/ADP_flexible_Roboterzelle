@@ -79,7 +79,7 @@ Die Lokalisierung und Einbindung neuer Module in den digitalen Zwilling ist Teil
 \paragraph{Positioniergenauigkeit}
 \label{par:Positioniergenauigkeit}
 In der modularen Fertigung interagiert der Roboter mit flexibel angeordneten Modulen. Eine typische und industriell erprobte Aufgabe ist dabei Pick-and-Place. Der Roboter nimmt ein Objekt an einer vorgegebenen Position auf und legt es an einer anderen Stelle ab. Die Lokalisierung liefert hierfür die Positionen der Module und entscheidet damit über das Gelingen der Aufgabe. 
-
+ %John: Wir haben die Positioniergenauikgeit etwas anders definiert, ich meine es ging darum, dass der Greifer noch um das Objekt kommt mit der Abweichung. 
 Als Referenzobjekt dient ein Würfel mit einer Kantenlänge von \qty{20}{\milli\metre}, der mit dem vormontierten Parallelgreifer (Backenbreite \qty{17,7}{\milli\metre}) gegriffen wird. Ein quadratisches Bauteil wird auch in vergleichbaren Arbeiten verwendet, da sich die Abweichung zur Zielposition einfach messen lässt~\cite{Kreis2023PlacementCorrection,Li2020SquarePickPlace}. Ein Griff gilt als sicher, solange mindestens die Hälfte der Backenfläche am Würfel anliegt, die Mitte der Greifbacke also innerhalb der Würfelkante liegt. Daraus folgt eine maximal zulässige Gesamtabweichung von \qty{\pm 10}{\milli\metre}.
 
 % =====================================================================
@@ -110,6 +110,7 @@ Festforderungen muss jedes Konzept erfüllen. Sie dienen als Ausschlusskriterien
         FF7 & Nachvollziehbare Dokumentation & Einbettung in das Gesamtprojekt \\
         FF8 & Umsetzbarkeit im Rahmen eines ADP & Entwicklungszeit \\
         FF9 & Positionsgenauigkeit \qty{\pm 10}{\milli\metre} & Pick-and-Place Aufgaben \\
+        
         FF10 & Identifikation der Module & Digitaler Zwilling, modulare Fertigung \\
         \hline
     \end{tabular}
@@ -268,6 +269,7 @@ Die in Abschnitt~\ref{sub:UWB} betrachtete UWB-Technologie wird in den erarbeite
 \paragraph{Vorteile}
 Layer 1 und Layer 2 bauen auf derselben Codebasis und denselben Markern auf. Das verkürzt die Entwicklung, da nur ein Verfahren implementiert und getestet werden muss, und vereinfacht die Erweiterung um neue Module, Kameras oder Roboter. Da die Kameras bereits vorhanden sind und die Marker als passive Elemente weder Stromversorgung noch Datenverbindung benötigen, ist das Konzept zudem kostengünstig. Es liefert sowohl die Position als auch die Rotation der Module.
 
+%John:Referenz zu dem Beleg machen wo wir das spaeter haben
 Ein weiterer Vorteil ergibt sich aus der Messung über den Roboterarm. Der FR3 weist unkalibriert Abweichungen von bis zu \qty{8,51}{\milli\metre} auf~\cite{Franzese2026Calibration}. Da die Kamera auf Layer 2 am Roboterarm montiert ist, wird die Markerposition über dieselbe kinematische Kette bestimmt, die auch den Greifvorgang ausführt. Systematische Fehler der Kinematik wirken auf Messung und Griff gleichermaßen und heben sich weitgehend auf. Bei einer externen Messung gingen sie dagegen vollständig in den Greifvorgang ein.
 
 
