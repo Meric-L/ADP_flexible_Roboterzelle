@@ -385,11 +385,7 @@ Tabelle~\ref{tab:eingangsgroessen} fasst alle Glieder der Kette mit ihren Werten
 Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt daher nicht der volle Absolutfehler des Roboters, sondern nur der Unterschied zwischen der Stellung bei der Messung und der Stellung bei der Ablage. Untersucht werden die Wiederholgenauigkeit, die Rückkehr aus verschiedenen Stellungen und die Abweichung bei verschiedenen Gelenkstellungen.
 
 % Daten/Skripte: Auswerte-Repo Roboter/ (DATENQUELLEN.md).
-% REDUNDANZ (R8): Datenblattsatz (±0,1 mm, keine Absolutgenauigkeit angegeben) steht fast wortgleich in Kap. 3,
-%   Bestehende Hard- und Software, Paragraph Roboter. Die 8,51 mm (Franzese2026Calibration) werden in diesem Kapitel zweimal
-%   eingeführt (hier und subsec:Extrinsik_Hand, Ursache des Restfehlers), dazu Kap. 3 (WF3, Konzept A) und Kap. 7.
-%   Vorschlag: hier auf Kap. 3 verweisen; 8,51 mm in Kap. 6 nur an einer Stelle einführen.
-Laut Datenblatt erreicht der FR3 eine Wiederholgenauigkeit von \qty{\pm 0,1}{\milli\metre}~\cite{Franka2025Datenblatt}. Eine Absolutgenauigkeit ist nicht angegeben. Für den unkalibrierten Roboter wird ein mittlerer Absolutfehler von bis zu \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}. Bei Layer~2 wirkt dieser Fehler nicht voll auf die Ablage, sondern nur der Unterschied zwischen Mess- und Ablagestellung.
+Das Datenblatt nennt für den FR3 nur eine Wiederholgenauigkeit von \qty{\pm 0,1}{\milli\metre}~\cite{Franka2025Datenblatt}, eine Absolutgenauigkeit ist nicht angegeben (Kapitel~\ref{ch:Kapt3}). Für den unkalibrierten Roboter wird ein mittlerer Absolutfehler von bis zu \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}. Bei Layer~2 wirkt dieser Fehler nicht voll auf die Ablage, sondern nur der Unterschied zwischen Mess- und Ablagestellung.
 Die eigenen Messungen zeigen die Größenordnung. Dazu beobachtet die Handkamera ein fest liegendes ChArUco-Brett, während der Roboter fährt. Je Stellung werden zwei Größen erfasst, die unterschiedlich entstehen. Die Flanschpose meldet der Roboter selbst, er berechnet sie aus seinen Gelenkgebern über sein Kinematikmodell. Sie ist daher keine unabhängige Messung, und Fehler der Kinematik sieht sie nicht. Die Lage der Kamera bestimmt die Handkamera dagegen eigenständig aus der Homographie des Bretts, ohne Angaben des Roboters. Sie zeigt, wo die Kamera tatsächlich steht. Kennwert ist die Wiederholgenauigkeit RP in Anlehnung an ISO~9283~\cite{ISO9283}. Abweichend von der Norm wird nur eine Pose statt fünf angefahren, und die Handkamera misst statt eines externen Messsystems am Werkzeugpunkt. Steht der Roboter still, streuen Kamera und Flansch um \qty{9}{\micro\metre} und \qty{7}{\micro\metre} (27 Bilder). Das ist die Auflösungsgrenze der Messung.
 
 Für die Wiederholgenauigkeit fährt der Roboter dieselbe Pose 34-mal aus derselben Vorpose an (Abbildung~\ref{fig:wiederholgenauigkeit}a, Tabelle~\ref{tab:roboter_kennwerte}). Das RP beträgt \qty{250}{\micro\metre} für die Kamera in der Brettebene und \qty{160}{\micro\metre} für den Flansch im Raum. Beides liegt in der Größenordnung des Datenblatts. 
@@ -765,10 +761,7 @@ Jeder Tag wird unabhängig erkannt und ausgewertet. Fällt die Erkennung eines T
 \label{subsec:Störung_am_Roboter}
 % =====================================================================
 
-% REDUNDANZ (R17): Alle drei Werte stehen mit Erklärung nochmals in subsec:Roboter_Genauigkeit (171 µm und 3,3 mm) und
-%   subsec:Fehlerfortpflanzung (Gelenkgrenze, 2 Grad, 15,7 mm), zusätzlich in tab:robustheit und tab:eingangsgroessen.
-%   Vorschlag: hier nur ein Satz "Störungen am Roboter bleiben unbemerkt, siehe ..." ohne Zahlen.
-Nach einem Verbindungsabbruch erreicht der Roboter dieselbe Pose um bis zu \qty{171}{\micro\metre} versetzt. Bei einer Rückkehr aus verschiedenen Richtungen steigt die Wiederholgenauigkeit der Kamera auf \qty{3,3}{\milli\metre} (Abschnitt~\ref{subsec:Roboter_Genauigkeit}). An einer Gelenkgrenze blieb der Roboter etwa \qty{2}{\degree} vor dem Ziel stehen und meldete die Fahrt dennoch als beendet, was zu einem Ausführungsfehler von \qty{15,7}{\milli\metre} führte (Abschnitt~\ref{subsec:Fehlerfortpflanzung}). Diese Fehler bleiben unbemerkt, entstehen jedoch in der Robotersteuerung und nicht in der Lokalisierung.
+Fehler auf der Seite des Roboters erkennt das System nicht. Dazu gehören der Versatz nach einem Verbindungsabbruch, die größere Streuung bei einer Rückkehr aus verschiedenen Richtungen (Abschnitt~\ref{subsec:Roboter_Genauigkeit}) und Fahrten, die der Roboter als beendet meldet, obwohl er vor dem Ziel stehen geblieben ist (Abschnitt~\ref{subsec:Fehlerfortpflanzung}). Sie entstehen in der Robotersteuerung und nicht in der Lokalisierung.
 
 % =====================================================================
 \subsection{Bewertung}
@@ -799,10 +792,7 @@ Tabelle~\ref{tab:robustheit} fasst das Verhalten des Systems bei den untersuchte
 
 Die Module werden bei allen im Arbeitsbereich auftretenden Abständen sowie über den gesamten untersuchten Beleuchtungsbereich automatisiert identifiziert. Eine falsche ID wird in keinem der Versuche ausgegeben. Die Festforderung FF10 ist damit erfüllt.
 
-% REDUNDANZ (R18): Dieser Absatz wiederholt tab:robustheit direkt darüber (keine falsche ID, Ausfall statt Fehl-ID,
-%   0,5 % weiße Verdeckung, Komponentenausfall gemeldet). "Keine falsche ID" steht im Abschnitt Robustheit insgesamt 4x
-%   (Verdeckung, Tabelle, Absatz davor, hier). Vorschlag: nur die Bewertung (Stufe 2, warum Beleuchtung nicht zählt) behalten.
-Störungen durch Beleuchtung, Verdeckung oder zu kleine Tags führen nicht zu falschen IDs, sondern zum Ausfall der Erkennung des betroffenen Moduls. Die übrigen Module werden weiterhin lokalisiert und identifiziert, und der Ausfall von Komponenten wird gemeldet. Gegenüber teilweisen Verdeckungen ist das System jedoch empfindlich, da bereits eine weiße Verdeckung von \qty{0,5}{\percent} der Kantenlänge die Erkennung verhindert. Die Unempfindlichkeit gegenüber Beleuchtungsänderungen ist zwar nachgewiesen, kann aber nicht angerechnet werden, da die Bewertungsstufen aufeinander aufbauen. Verschmutzung und mechanische Belastbarkeit wurden nicht gesondert untersucht.
+Gegenüber teilweisen Verdeckungen ist das System jedoch empfindlich (Tabelle~\ref{tab:verdeckung}). Die Unempfindlichkeit gegenüber Beleuchtungsänderungen ist zwar nachgewiesen, kann aber nicht angerechnet werden, da die Bewertungsstufen aufeinander aufbauen. Verschmutzung und mechanische Belastbarkeit wurden nicht gesondert untersucht.
 
 Das umgesetzte System erreicht in der Wunschforderung \emph{Robustheit} (WF4) damit die Bewertungsstufe~2 und bestätigt die Einschätzung der Nutzwertanalyse (Tabelle~\ref{tab:nutzwertanalyse}). Unbemerkte Abweichungen treten vor allem auf der Seite des Roboters auf und werden im Ausblick aufgegriffen.
 
@@ -842,17 +832,7 @@ Im Folgenden werden die einzelnen Kalibrierungen erläutert.
 
 \subsection{Intrinsische Kalibrierung der Deckenkamera}
 \label{subsec:Intrinsik_Decke}
-%REVIEW Meric: Das ist schon in Kapitel 4 beschrieben redundanz! Nur beschreiben wie der Test für die Güte funktioniert. Den nächsten Absatz auch
-% REDUNDANZ (R14): Bestätigt. Gegenstück ist Kap. 4, subsec:bv-kalibrierung ("Die Aufnahmen übernimmt der Roboter ... Für die
-%   Deckenkamera hält er das Brett an eingelernten Positionen im Bildfeld"). Neu sind hier nur: Anwender entscheidet über
-%   Übernahme, Kalibrierung vom 02.11.2026 mit 19 Aufnahmen und 0,26 px. Vorschlag: beide Absätze auf diese Angaben kürzen.
-Die intrinsische Kalibrierung der Layer-1-Kamera erfolgt mithilfe eines
-ChArUco-Boards, das nacheinander in unterschiedlichen Posen im Sichtfeld der Kamera platziert wird. In jeder Pose wird ein Bild aufgenommen, bis die Aufnahmen den gesamten Bildbereich nahezu vollständig abdecken. Ein Optimierungsalgorithmus wertet die Aufnahmen anschließend aus und bestimmt die Parameter des zugrunde liegenden Kameramodells. Den größten Zeitaufwand verursachen dabei das manuelle Platzieren des Boards und die Bildaufnahme.
-
-Entsprechend den Anforderungen ist die Kalibrierung daher automatisiert. Voraussetzung ist, dass die Kamera oberhalb des Roboters montiert ist. Nach dem Start der Kalibrierung über das Frontend greift der Roboter das Board mit seinem Endeffektor und
-fährt es nacheinander in vordefinierte Posen. Die Software löst in jeder Pose automatisch eine Aufnahme aus und startet abschließend die Optimierung der
-Modellparameter. Der Nutzer entscheidet am Ende, ob die neue Kalibrierung übernommen
-wird. Die im Linealtest verwendete Kalibrierung vom 02.11.2026 beruht auf 19 Aufnahmen, ihr mittlerer Reprojektionsfehler beträgt \qty{0,26}{px}.
+Die intrinsische Kalibrierung der Layer-1-Kamera läuft automatisiert ab (Abschnitt~\ref{subsec:bv-kalibrierung}). Der Roboter fährt das ChArUco-Brett in vordefinierte Posen im Bildfeld, die Software nimmt in jeder Pose ein Bild auf und optimiert anschließend die Modellparameter. Der Bediener entscheidet am Ende, ob die neue Kalibrierung übernommen wird. Die im Linealtest verwendete Kalibrierung vom 02.11.2026 beruht auf 19 Aufnahmen, ihr mittlerer Reprojektionsfehler beträgt \qty{0,26}{px}.
 % Quelle: calibrationId cam_ceiling@2026-11-02T14:47:53 in messdaten/05_linealtest/messung_*/messung.json (alle 8 Messungen)
 %   und im Helligkeitstest Layer 1 (06_sonstiges/Helligkeitstest/cam_ceiling); Datei data/calibration/cam_ceiling.json in
 %   Commit fe6b999: sampleCount 19, rmsReprojectionError 0,258. Abdeckung des Bildbereichs nicht gespeichert.
@@ -997,7 +977,7 @@ Laut Kalibrierung liegt die Kamera bei $(-47,3;\, -34,2;\, 60,3)$\,\unit{\milli\
 %   nicht im Auswerte-Repo: Herkunft offen, bei Bedarf in Kalibrierung/ nachziehen.
 
 \paragraph{Ursache des Restfehlers.}
-Der vergleichsweise große Restfehler stammt vermutlich vor allem vom Roboter und nicht von der Kamera. Die Kamera Intrinsik erreicht \qty{0,27}{px}, erst über die Kette mit dem Roboter werden es \qty{3,6}{px}. Ali et al.\ nutzen einen steifen Industrieroboter, dessen Positionsfehler sie mit einem Lasersensor zu etwa \qty{0,2}{\milli\metre} Standardabweichung bestimmt haben~\cite{Ali2019HandEye}. Der FR3 ist ein leichter, kollaborativer Roboter. Für ihn wird unkalibriert ein mittlerer Absolutfehler von bis zu \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}. Die Kalibrieraufnahmen decken viele Gelenkstellungen ab. Fehler der Kinematik, die sich mit der Stellung ändern, kann ein einzelnes $\mathbf{X}$ nicht ausgleichen. Sie bleiben als Restfehler stehen. Dazu passen die gestreckten Bahnen im Drehtest und die große Streuung bei der Rückkehr des Roboters aus verschiedenen Richtungen (Abschnitt~\ref{subsec:Roboter_Genauigkeit}).
+Der vergleichsweise große Restfehler stammt vermutlich vor allem vom Roboter und nicht von der Kamera. Die Kamera Intrinsik erreicht \qty{0,27}{px}, erst über die Kette mit dem Roboter werden es \qty{3,6}{px}. Ali et al.\ nutzen einen steifen Industrieroboter, dessen Positionsfehler sie mit einem Lasersensor zu etwa \qty{0,2}{\milli\metre} Standardabweichung bestimmt haben~\cite{Ali2019HandEye}. Der FR3 ist ein leichter, kollaborativer Roboter, dessen Absolutgenauigkeit unkalibriert deutlich geringer ist (Abschnitt~\ref{subsec:Roboter_Genauigkeit}). Die Kalibrieraufnahmen decken viele Gelenkstellungen ab. Fehler der Kinematik, die sich mit der Stellung ändern, kann ein einzelnes $\mathbf{X}$ nicht ausgleichen. Sie bleiben als Restfehler stehen. Dazu passen die gestreckten Bahnen im Drehtest und die große Streuung bei der Rückkehr des Roboters aus verschiedenen Richtungen (Abschnitt~\ref{subsec:Roboter_Genauigkeit}).
 
 \subsection{Lage der Tags am Modul}
 \label{subsec:Tagposition_Modul}
