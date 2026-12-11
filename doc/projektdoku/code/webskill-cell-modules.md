@@ -45,9 +45,9 @@ Overview: the model folder holds pure TypeScript logic (geometry, planning, vali
 
 ### `model/catalogStore.ts`
 
-- Module catalog as the operator edits it: parse/serialize the file, revision-based sync with the backend.
+- Module catalog as the operator edits it: parse/serialize the file, revision-based sync with the backend over the `/ws` WebSocket. Reloads on connect and on window focus; saves from other pages arrive as `moduleCatalog` broadcasts (no polling).
 - Entry points: `parseCatalog`, `serializeCatalog`, `upsertModule`, `refreshModuleCatalog`, `saveModuleCatalog`, `resetModuleCatalog`, `useModuleCatalog`, `useModuleCatalogSync`, `CatalogConflictError`.
-- Backend API: `GET`/`PUT /api/module-catalog` (see vision-workflows "Module catalog and tag map").
+- Backend messages: `getModuleCatalog` / `saveModuleCatalog`, answers `moduleCatalog` / `moduleCatalogConflict` (see webskillcomposition `docs/data-and-interface-model.md`, "Module catalog").
 
 ### `model/catalogStore.test.ts`, `model/catalogSync.test.ts`, `model/catalogValidation.test.ts`
 

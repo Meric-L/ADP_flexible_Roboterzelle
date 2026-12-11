@@ -13,16 +13,10 @@ Scope: `backend/main.py`, `backend/src/backend/**`, `backend/catalog/`, `backend
 
 ### `backend/src/backend/app.py`
 
-- FastAPI application factory. `create_app(module_catalog_store=None)` builds the app, stores a `RuntimeRegistry` and a `ModuleCatalogStore` on `app.state`, and registers the catalog router and the two WebSocket routes.
+- FastAPI application factory. `create_app(module_catalog_store=None)` builds the app, stores a `RuntimeRegistry` and a `ModuleCatalogStore` on `app.state`, and registers the two WebSocket routes.
 - Entry points: `create_app()`, the module-level `app`, and `main()`.
-- Routes: `/api/module-catalog` (REST), `/ws` (JSON API), `/ws/surface` (point-cloud upload and surface jobs).
+- Routes: `/ws` (JSON API, including the module catalog), `/ws/surface` (point-cloud upload and surface jobs). There is no REST API.
 - Serves `./www` at `/` only when the `HOST` environment variable is set.
-
-### `backend/src/backend/api/`
-
-- HTTP API. Currently only `module_catalog.py`.
-- `GET /api/module-catalog` returns the stored catalog. `PUT /api/module-catalog` takes `{baseRevision, catalog}`.
-- Invalid catalog returns 422. A revision conflict returns 409 with the current catalog in the body.
 
 ### `backend/src/backend/services/`
 
@@ -48,6 +42,7 @@ Scope: `backend/main.py`, `backend/src/backend/**`, `backend/catalog/`, `backend
 ### `backend/src/backend/websocket/`
 
 - `router.py`: `websocket_endpoint` for `/ws`. Parses each text frame with `parse_client_message_json`, calls `handle_client_message`, and sends the resulting events.
+- `module_catalog.py`: `handle_module_catalog_command` answers `getModuleCatalog` and `saveModuleCatalog` (`{baseRevision, catalog}`) with `moduleCatalog`. A successful save is also broadcast to every connected page with `requestId: null`. A revision conflict returns `moduleCatalogConflict` with the current catalog; an invalid catalog returns `error` with `code: "invalidCatalog"`.
 - `client_hub.py`: `ClientHub` tracks the pages connected now. `LiveEmitter` sends live values from long-running subscriptions to the current pages, not to the page that started them.
 - `surface_router.py`: `websocket_surface_endpoint` for `/ws/surface`. Handles begin and finish upload, abort, and job processing, then streams results.
 
@@ -83,7 +78,7 @@ Scope: `backend/main.py`, `backend/src/backend/**`, `backend/catalog/`, `backend
 - `test_client_hub.py`: `ClientHub` delivery of events.
 - `test_messages.py`: message and surface-message parsing and camelCase JSON.
 - `test_method_calls.py`: argument validation and coercion for OPC UA methods.
-- `test_module_catalog_api.py`: `/api/module-catalog` (save, read, revision conflict, file location).
+- `test_module_catalog_websocket.py`: catalog over `/ws` (read, save, broadcast to other pages, revision conflict, invalid catalog, file location, old REST route gone).
 - `test_robot_log.py`: `describe_inputs` and `setup_robot_log`.
 - `test_robot_models.py`: robot IDs, robot session binding, and action normalization.
 - `test_runtime_registry.py`: `RuntimeRegistry` indexing of robots and surface jobs.
