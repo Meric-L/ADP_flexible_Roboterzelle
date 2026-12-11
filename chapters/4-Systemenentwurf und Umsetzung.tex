@@ -374,12 +374,12 @@ Der Abstand eines Tags aus seiner Bildgröße streut bei mehreren Metern Entfern
 \label{subsec:bv-zellueberwachung}
 Die Zellüberwachung läuft auf dem Decken-Pi. Alle drei Sekunden vergleicht sie die erkannten Tags mit dem zuletzt übernommenen Layer-1-Scan. Sie meldet, ob ein Modul verschoben wurde, hinzugekommen oder verschwunden ist. Als verschoben gilt ein Modul ab \SI{5}{\centi\metre} oder \SI{10}{\degree} Abweichung im Gierwinkel, also der Drehung um die Hochachse. Bewertet wird dabei der Median der Messungen, sodass eine einzelne Fehlmessung keinen Alarm auslöst. Gemeldet wird eine Änderung erst, wenn sie mindestens \SI{10}{\second} besteht. Ein Tag gilt erst als verschwunden, wenn er zusätzlich in mehreren Bildern nacheinander fehlt. Die geforderte Zahl richtet sich nach seiner bisherigen Erkennungsrate. Sie wird so gewählt, dass ein vorhandener Tag nur mit einer Wahrscheinlichkeit unter $10^{-5}$ zufällig so oft fehlt, und liegt zwischen 3 und 60 Bildern. 
 
-\begin{equation*}
+\begin{equation}
     (1 - r)^n < 10^{-5}
     \quad\Rightarrow\quad
     n = \left\lceil \frac{\ln 10^{-5}}{\ln(1 - r)} \right\rceil, \qquad 3 \le n \le 60 .
     \label{eq:bv-fehlbilder}
-\end{equation*}
+\end{equation}
 Diese Regel stammt aus einem früheren Stand, in dem die Deckenkamera wegen eines falsch eingestellten Fokus manche Tags nur in etwa \qty{40}{\percent} der Bilder erkannte. Ohne sie wären solche Tags laufend als verschwunden gemeldet worden. Seit der Fokus korrigiert ist, werden die ModulTags nahezu in jedem Bild erkannt. Im Betrieb gilt ein entfernter Tag deshalb schon nach etwa vier Fehlbildern, also rund \SI{12}{\second}, als verschwunden. Die Regel wirkt damit nur noch als Absicherung für schlecht erkennbare Tags und könnte gegenfalls entfernt werden. Bilder, in denen die Lage der Kamera nicht bestimmt werden konnte, zählen dabei nicht. Ist die Pose eines Tags mehrdeutig, wird nur seine Position überwacht, nicht sein Gierwinkel. Das Frontend zeigt jede Meldung an. Übernimmt der Bediener sie, werden verschobene und neue Module an ihre neue Lage gesetzt und für eine Layer-2-Messung vorgemerkt. Die Überwachung wird während einer Roboterbewegung pausiert.
 % ADP-Repo src/vision_server/cellwatch.py: interval_s 2,0; moved 0,05 m / 10 Grad; persist_s 5,0; Frontend-Filter 15 cm: FE/model/cellWatch.ts.
 
@@ -400,11 +400,11 @@ Gemessen wird nur auf Abruf über die Methode \texttt{MeasureTags}. Sie wertet a
 
 \section{Visual Servoing}
 \label{sec:servoing}
-Layer~1 liefert die Lage der Module auf etwa einen Zentimeter genau. Fährt der Roboter danach vor einen Tag, hat die Handkamera ihn bereits im Bild, nur nicht ganz mittig und nicht ganz im Sollabstand. Das Nachführen der Kamera anhand ihrer eigenen Bilder~\cite{Hutchinson1996} dient deshalb nicht dazu, den Tag zu finden. Es sorgt dafür, dass jeder Tag unter denselben Bedingungen gemessen wird: mittig und aus \SI{35}{\centi\metre} Abstand. Dort ist die Verzeichnung am kleinsten und die Hand-Auge-Kalibrierung am besten abgesichert (Abschnitt~\ref{subsec:Extrinsik_Hand}).
+Layer~1 liefert die Lage der Module auf etwa einen Zentimeter genau. Fährt der Roboter danach vor einen Tag, hat die Handkamera ihn bereits im Bild, nur nicht ganz mittig und nicht ganz im Sollabstand. Das Visual Servoing dient deshalb dazu, dass jeder Tag unter denselben Bedingungen gemessen wird, mittig und aus \SI{35}{\centi\metre} Abstand~\cite{Hutchinson1996}. Dort ist die Verzeichnung am kleinsten und die Hand-Auge-Kalibrierung am besten abgesichert (Abschnitt~\ref{subsec:Extrinsik_Hand}).
 
 \subsection{Zentrieren}
 \label{subsec:vs-regelung}
-Geregelt wird auf die Pose des Tags, die ohnehin geschätzt wird~\cite{Chaumette2006}. Jede Messung wird über die Stellung des Roboters in sein Basissystem übertragen:
+Geregelt wird auf die Pose des Tags~\cite{Chaumette2006}. Jede Messung wird über die Stellung des Roboters in sein Basissystem übertragen:
 \begin{equation}
     \mathbf{T}_{\mathrm{Basis,Tag}} = \mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q}) \cdot \mathbf{X} \cdot \mathbf{T}_{\mathrm{Kamera,Tag}} ,
     \label{eq:vs-kette}
