@@ -453,9 +453,14 @@ Die Fahrt beginnt an einem WorldTag in Reichweite, dem Anker. Seine Lage in der 
 % FE/model/tagServo.ts (Basis-Korrektur x/y + Gier), ApproachPlanPanel.tsx (Anker zuerst, Grundstellung).
 
 %Kollisionsprüfung ist im Text erwähnzt aber nicht wie diese umgesetzt ist
-Ein Sichtpunkt liegt \SI{35}{\centi\metre} senkrecht über dem Tag. Ist er nicht erreichbar, wird die Kamera in Schritten von \SI{5}{\degree} bis \SI{75}{\degree} zum Roboter hin geneigt, erst danach der Abstand verändert. Die Gelenkwinkel jeder Ansicht werden numerisch auf \SI{2}{\milli\metre} und \SI{1}{\degree} genau bestimmt. Vor dem Fahren wird geprüft, ob Zielstellung oder Weg mit dem Wagen oder dem Boden kollidieren. Der Arm wird dafür als Kette von Kugeln nachgebildet. Andere Module berücksichtigt die Prüfung nicht, den Weg prüft der Bediener in der Vorschau (Abschnitt~\ref{subsec:dz-fahren}). Aus den Messungen entsteht ein Vorschlag. Erst wenn der Bediener ihn bestätigt, werden die Module im Zwilling verschoben.
+Ein Sichtpunkt liegt \SI{35}{\centi\metre} senkrecht über dem Tag. Ist er nicht erreichbar, wird die Kamera in Schritten von \SI{5}{\degree} bis \SI{75}{\degree} zum Roboter hin geneigt, erst danach der Abstand verändert. Für jede Ansicht werden die Gelenkwinkel gesucht, mit denen die Kamera in der gewünschten Lage steht. Das übernimmt der vorhandene Löser des Zwillings für die inverse Kinematik. Er nähert die Winkel ausgehend von der aktuellen Stellung schrittweise an, sodass der Roboter seine Konfiguration behält. Die Ansicht gilt als erreichbar, wenn der Flansch mit den gefundenen Winkeln höchstens \SI{2}{\milli\metre} und \SI{1}{\degree} von seiner Sollpose abweicht.
+
+Eine Kollisionsprüfung war nicht Teil des Projekts. Der Roboter stieß bei den Messfahrten aber zu häufig gegen seinen eigenen Tisch. Als einfache Lösung wird deshalb vor jeder Fahrt geprüft, ob er dem Tisch zu nahe kommt. Der Arm wird dafür als Kette von Kugeln nachgebildet. Weder in der Zielstellung noch auf dem Weg dorthin darf eine Kugel dem Tisch näher als \SI{2}{\centi\metre} kommen. Andere Module berücksichtigt die Prüfung nicht, den Weg prüft der Bediener in der Vorschau (Abschnitt~\ref{subsec:dz-fahren}).
+
+Aus den Messungen entsteht ein Vorschlag. Erst wenn der Bediener ihn bestätigt, werden die Module im Zwilling verschoben.
 % FE/model/approachPlan.ts (Neigung 0-75 Grad in 5-Grad-Schritten, Abstand 2,5/5/10 cm, Rollwinkel 0/90/-90/180 Grad),
-% robot-control/model/flangeKinematics.ts (2 mm / 1 Grad), FE/model/cellClearance.ts (Kugeln 6/8 cm, Wagen +2 cm, Boden 10 cm, Weg <= 0,05 rad je Schritt).
+% robot-control/model/flangeKinematics.ts (closed-chain-ik des Viewports, Start = aktuelle Winkel, bis 20x50 Iterationen, Prüfung per Vorwärtskinematik 2 mm / 1 Grad),
+% FE/model/cellClearance.ts (Kugeln 6/8 cm, Tisch = Wagen +2 cm; Weg = Gerade im Gelenkraum, abgetastet <= 0,05 rad; Bodenprüfung 10 cm existiert, im Text weggelassen, da unerreichbar).
 
 %Hier kann man nochmal das Plug-and-Play Prinzp ansprechen, das durch die Selbstanmeldung eingebaut ist. Adian war da scharf drauf
 
