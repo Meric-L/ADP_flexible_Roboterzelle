@@ -366,7 +366,7 @@ Getestet wurden außerdem eine höhere Fehlerkorrektur, die mehr fehlerhafte Bit
 
 %Wie viele Zentimeter streut es? 
 % Hier querverweis auf die Verifkation
-Der Abstand eines Tags aus seiner Bildgröße streut bei mehreren Metern Entfernung um Zentimeter. Bei schrägem Blick wird dieser Tiefenfehler zu einem Fehler in der Ebene. Weil die Module auf dem Boden stehen, ist die Höhe jedes Tags aus dem Katalog bekannt. Der Decken-Pi liefert deshalb neben den Tagposen die Lage der Kamera in der Welt. Die Lage eines Tags entsteht im digitalen Zwilling als Schnitt des Sehstrahls zur Tag-Mitte mit dieser Höhe, aus der Orientierung wird nur die Drehung um die Hochachse übernommen. Die Neigung eines kleinen Tags aus Metern Entfernung ist Rauschen und würde über den Hebel zum Modulursprung große Fehler erzeugen. Gemittelt wird über drei Bilder, Bilder mit einem Reprojektionsfehler über \SI{3}{Pixel} werden verworfen.
+Der Abstand eines Tags aus seiner Bildgröße streut bei mehreren Metern Entfernung um Zentimeter. Bei schrägem Blick wird dieser Tiefenfehler zu einem Fehler in der Ebene. Weil die Module auf dem Boden stehen, ist die Höhe jedes Tags aus dem Katalog bekannt. Der Decken-Pi liefert deshalb neben den Tagposen die Lage der Kamera in der Welt. Die Lage eines Tags entsteht im digitalen Zwilling als Schnitt des Sehstrahls zur Tag-Mitte mit dieser Höhe, aus der Orientierung wird nur die Drehung um die Hochachse übernommen. Die Neigung eines kleinen Tags aus Metern Entfernung ist Rauschen und würde über den Hebel zum Modulursprung große Fehler erzeugen. Gemittelt wird über drei Bilder. Bilder mit einem Reprojektionsfehler über \SI{3}{Pixel} werden verworfen.
 % server.py: samples_per_job 3, Grenze 3,0 px (Decke); job.py cameraPositionInWorld.
 
 
@@ -419,7 +419,7 @@ Der Roboter fährt, hält an, misst und korrigiert (Abbildung~\ref{fig:vs-zentri
     \mathbf{d}_k = \mathbf{p}_{\mathrm{Tag}} - s\,\mathbf{a} - \mathbf{c}_k .
     \label{eq:vs-schritt}
 \end{equation}
-Ein Schritt ist auf $\Delta_{\max} = \SI{5}{\centi\metre}$ begrenzt, damit eine Fehlmessung den Arm nicht weit schickt. Zentriert ist der Tag, wenn er seitlich um weniger als \SI{5}{\milli\metre} und im Abstand um weniger als \SI{10}{\milli\metre} abweicht, spätestens nach drei Korrekturen wird abgebrochen. Für einen Tag außerhalb des Bildes gibt es eine Suche über mehrere Blickrichtungen. Seit Layer~1 so genau misst, wird sie praktisch nicht mehr gebraucht.
+Ein Schritt ist auf $\Delta_{\max} = \SI{5}{\centi\metre}$ begrenzt, damit eine Fehlmessung den Arm nicht weit schickt. Zentriert ist der Tag, wenn er seitlich um weniger als \SI{5}{\milli\metre} und im Abstand um weniger als \SI{10}{\milli\metre} abweicht, spätestens nach drei Korrekturen wird abgebrochen. Für einen Tag außerhalb des Bildes gibt es eine Suche über mehrere Blickrichtungen. Seit Layer~1 durch die Schätzung mit Hilfe des Sehstrahls genauer misst, wird sie praktisch nicht mehr gebraucht.
 % FE/model/tagServo.ts servoStep (Ziel = Tag - s*a, MAX_STEP_M 0,05; zentriert 5 mm / 10 mm), FE/model/centreOnTag.ts
 %   (MAX_CENTRING_ROUNDS 3, MIN_FRAMES 2, RETRY_FRAMES 8; Suche: Mitte + 2 Ringe à 8 Ansichten bei 15/30 Grad, max. 17, zählt nicht als Korrektur).
 
