@@ -43,6 +43,10 @@ Auf Grundlage der Szene plant das Frontend die Messfahrt für Layer~2. Gleichzei
 
 Aus den Messwerten entsteht ein Vorschlag mit präzisen Posen. Der Bediener entscheidet, ob er ihn übernimmt. Lehnt er ab, bleiben die Posen aus Layer~1 erhalten. Der digitale Zwilling bleibt also in jedem Fall in einem gültigen Zustand.
 
+% REDUNDANZ (R12): "ab 15 cm verschoben -> nach Bestätigung für neue Layer-2-Messung vorgemerkt" steht nochmals in
+%   subsec:dz-szene ("Es zeigt Verschiebungen ab 15 cm an ... vorgemerkt") und in subsec:bv-zellueberwachung ("Übernimmt der
+%   Bediener sie, ... für eine Layer-2-Messung vorgemerkt"). Achtung: bv-zellueberwachung sagt "Das Frontend zeigt jede
+%   Meldung an" -> Widerspruch zum 15-cm-Filter hier und in dz-szene. Eine Stelle wählen.
 Zum Schluss startet die Zellüberwachung auf dem Decken-Pi. Sie vergleicht laufend die erkannten Posen mit dem Stand im digitalen Zwilling. Meldet sie ein um \SI{15}{\centi\metre} oder mehr verschobenes Modul, wird es nach Bestätigung durch den Bediener für eine neue Layer-2-Messung vorgemerkt. Kleinere Abweichungen werden nicht gemeldet.
 
 % Kompakte Legende der Ablaufdiagramme, nachgezeichnet nach 00_Legende_v4 (draw.io).
@@ -306,6 +310,9 @@ Der digitale Zwilling plant die Aufnahmeposen deshalb selbst. Er erzeugt Kandida
 %     \end{algorithmic}
 % \end{algorithm}
 
+% REDUNDANZ (R10): "Pi lehnt Messungen ohne passende Kalibrierung ab" steht schon in sec:gesamtarchitektur (Z. 38: "Jeder Pi
+%   prüft, ob für seine Kamera eine passende Kalibrierung vorliegt, und lehnt Messungen sonst ab"). Eine Stelle genügt,
+%   hier ist sie mit dem Grund (Auflösung) besser aufgehoben.
 Die WorldTags werden einmal von Hand eingemessen. Passt eine gespeicherte Kalibrierung nicht zur eingestellten Auflösung, lehnt der Pi Messungen ab, bis neu kalibriert ist. Wie genau die Kalibrierungen sind und wie lange sie dauern, zeigt Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation}.
 % ADP-Repo src/tagloc/calibration.py check_resolution (je Bild geprüft). Ausnahme Decke: allow_resolution_mismatch, Skalierung.
 
@@ -459,6 +466,10 @@ Aus den Messungen entsteht ein Vorschlag. Erst wenn der Bediener ihn bestätigt,
 \label{sec:communikation_intergration}
 Die Grundlagen von OPC UA und der Companion Specifications stehen in Abschnitt~\ref{sec:Kommunikationstechnologien}. Für Bildverarbeitungssysteme gibt es OPC UA for Machine Vision. Teil~1 beschreibt, wie ein Bildverarbeitungssystem über eine feste Zustandsmaschine gesteuert wird und seine Ergebnisse bereitstellt \cite{OPC40100-1}. Teil~2 ergänzt Angaben zum Gerät und zu seinem Zustand \cite{OPC40100-2}. Unabhängig vom Gerätetyp definiert OPC UA in Part~10 Programme, also Abläufe mit festen Zuständen, die ein Client starten, anhalten und zurücksetzen kann und deren Ergebnis er an fester Stelle ausliest \cite{OPC10000-10}. Damit Geräte ohne feste Adresse gefunden werden, sieht OPC UA einen Local Discovery Server (LDS) vor, bei dem sich Server anmelden. Über Multicast DNS (mDNS) kündigen sie sich zusätzlich im lokalen Netz an \cite{OPC10000-12}. Ein Aggregation Server fasst mehrere Server zu einem zusammen \cite{Sain2026}.
 
+% REDUNDANZ (R11): Backend als Gateway (Client zu allen Servern, leitet an das Frontend weiter) ist schon in
+%   sec:gesamtarchitektur Z. 25 beschrieben ("Das bestehende Backend dient als Gateway ..."), ebenso der Videostream
+%   (Z. 25 vs. letzter Absatz dieser Section). Vorschlag: in Z. 25 nur die Rolle nennen, Details (kein OPC UA im Browser, nur
+%   kleine Werte, keine Bilder) hier lassen.
 Das Backend dient als Gateway und verbindet sich mit allen OPC-UA-Servern, das Frontend spricht nur mit dem Backend. So muss der Browser kein OPC UA implementieren, und ein Gerät lässt sich austauschen, ohne dass sich am Frontend etwas ändert. Über OPC UA laufen nur kleine, strukturierte Werte: Posen, Zustände, Befehle und Fehlercodes. Bilder gehören nicht dazu.
 
 Jeder Pi betreibt einen eigenen OPC-UA-Server auf Basis der Python-Bibliothek asyncua. Intern bildet er das Bildverarbeitungssystem nach Teil~1 der Machine-Vision-Spezifikation ab und meldet seinen Gerätezustand nach Teil~2. Das Backend spricht ausschließlich über ein Programm nach Part~10 mit dem Pi, das als Hülle um das Bildverarbeitungssystem dient. Darüber startet es Messaufträge, liest Ergebnisse aus und ruft die übrigen Funktionen auf. So muss das Backend keinen Pi im Detail kennen. Ein Ergebnis enthält je erkanntem Tag die Position in Metern, die Orientierung als Quaternion, das Bezugssystem und eine Konfidenz. Übertragen wird das Ergebnis als JSON-Text. Fehler meldet der Pi als feste Codes mit deutschem Klartext, den das Frontend direkt anzeigt.
@@ -481,6 +492,8 @@ Der digitale Zwilling baut auf der Webanwendung WebSkillComposition auf. Sie die
 
 \subsection{Modulkatalog}
 \label{subsec:dz-katalog}
+% REDUNDANZ (R7): Gegenstück zu Kap. 3, sec:Modulkatalog (dort fast derselbe Inhalt, siehe Kommentar dort). Vorschlag: hier
+%   behalten und die dortigen Absätze zu Modellformaten/Ursprung und Tag-Lage hierher übernehmen.
 Der Modulkatalog ist die einzige Stelle, an der beschrieben ist, welche Module das System kennt. Kameras und Zwilling beziehen ihre Angaben von dort. Der Katalog liegt als JSON-Datei im Backend. Das Frontend lädt und speichert ihn über dieselbe WebSocket-Verbindung, über die es auch alle anderen Daten vom Backend erhält. Jede Änderung erhöht die Revisionsnummer des Katalogs und wird sofort an alle geöffneten Seiten verteilt. Speichern zwei Bediener gleichzeitig, wird der zweite Stand abgewiesen statt überschrieben. Tabelle~\ref{tab:dz-katalog} zeigt den Aufbau eines Eintrags.
 % webskill c79a783: backend/src/backend/websocket/module_catalog.py (getModuleCatalog/saveModuleCatalog, Verteilung an alle Seiten,
 %   moduleCatalogConflict bei veralteter Revision), services/module_catalog_store.py (Revision). Vorher REST /api/module-catalog + 15-s-Polling.

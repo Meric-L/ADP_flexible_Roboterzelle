@@ -7,6 +7,9 @@
 \section{Motivation}
 \label{sec:Motivation}
 
+% REDUNDANZ (R1): Absatz Z. 10 und Z. 14 stehen fast wortgleich in Kap. 2, sec:ModulareFertigung (Absatz "Produzierende
+%   Unternehmen stehen zunehmend ..." und "Die Rekonfiguration eines Produktionssystems betrifft jedoch nicht ausschließlich ...",
+%   gleiche Quellen Borgmann2026/Trautner2026/Bennulf2025). Vorschlag: hier behalten, in Kap. 2 streichen bzw. nur verweisen.
 Produzierende Unternehmen sehen sich zunehmend mit einer steigenden Produktvielfalt, kürzeren Produktlebenszyklen und schwankenden Stückzahlen konfrontiert. Klassische, starr verkettete Fertigungsanlagen sind auf diese Bedingungen nur begrenzt ausgelegt, da jede Anpassung mit aufwendigen Umbauten und hohen Kosten verbunden ist. Gefragt sind daher wandlungsfähige Produktionssysteme, die sich mit geringem Aufwand an neue Anforderungen anpassen lassen \cite{Borgmann2026,Trautner2026}.
 
 Einen Ansatz hierfür bieten modulare und rekonfigurierbare Roboterzellen. Anstatt eine Zelle für einen einzelnen Prozess auszulegen, wird sie aus funktional abgegrenzten Modulen aufgebaut, die je nach Aufgabe ergänzt, ausgetauscht oder neu angeordnet werden können. Auf diese Weise lassen sich unterschiedliche Fertigungs- und Montageaufgaben, etwa Pick-and-Place-Vorgänge, in derselben Zelle umsetzen.
@@ -20,6 +23,11 @@ Die Aufgabenstellung dieser Arbeit sieht den Aufbau einer modularen Roboterzelle
 
 Zu diesem Projekt bestehen bereits Bausteine einer modularen Zelle mit einem kollaborierenden Roboter, dessen digitalem Zwilling in einer webbasierten Bedienoberfläche sowie OPC~UA als einheitlichem Kommunikationsstandard zwischen den Komponenten. Offen ist hingegen, wie die Zelle Kenntnis über ihren eigenen Aufbau erlangt. Solange Module nach einem Umbau manuell eingemessen und im digitalen Zwilling nachgetragen werden müssen, bleibt jede Rekonfiguration eine zeitaufwendige und fehleranfällige Handarbeit. Der eigentliche Vorteil der Modularität, die schnelle Anpassung an neue Aufgaben, kommt so nicht zum Tragen.
 
+% REDUNDANZ (R2): Z. 19 ("Roboter, Sensoren, Aktoren und weitere Geräte ... erweiterbaren Gesamtsystem") und der Schwerpunkt
+%   "Identifikation und Lokalisierung ... Einbindung in den digitalen Zwilling" stehen nochmals in Kap. 2, sec:PLCM Vision
+%   (Absatz "Dieses ADP knüpft an ..."), ebenso der Pick-and-Place-Anwendungsfall (Kap. 2 "verifiziert ... validiert").
+% REDUNDANZ (R3): Die Aufzählung der Arbeitsschritte im folgenden Satz (Recherche, Konzeption, Sensorik, Aufbau, Verifikation)
+%   wiederholt sich direkt danach als Teilziele 1-5 in sec:Zielsetzung. Vorschlag: Satz hier kürzen.
 Aus diesem Grund konkretisiert die vorliegende Arbeit die Aufgabenstellung auf die automatische Identifikation und Lokalisierung der Module sowie deren Einbindung in den digitalen Zwilling. Die in der Aufgabenstellung geforderten Arbeitsschritte, von der Recherche über die Konzeption, die Integration geeigneter Sensorik und den Aufbau mit vorhandenen Komponenten bis hin zu Funktionsprüfung und Verifikation, werden auf diesen Schwerpunkt angewendet.
 
 \section{Zielsetzung}

@@ -1,6 +1,11 @@
 \cleardoublepage
 \chapter{Fazit \& Ausblick}
 \label{ch:FazitAusblick}
+% REDUNDANZ (R21): Die Ideen-Notiz unten (wird gedruckt!) überschneidet sich mit dem Paragraph "Layer 1 als eigenständige
+%   Lösung": Layer 2 einsparen <-> "Layer 1 allein ausreichen", besseres Kalibrierkonzept <-> "bessere Kalibrierung der
+%   Hardware", Robotersteuerung/Roboter vermessen <-> "genauere Ausführung durch den Roboter", mehrere WorldTags <-> zwei Tags
+%   je Modul. Die 19,1 mm RMS und die Verankerung der Basis stehen ausführlich in Kap. 6 (Absolute Modullage).
+%   Beim Ausformulieren je Idee nur einmal aufnehmen.
 Ideen Meric: Ein verbessertes Kalibierkonzept für die verschiedenen Lagen, möglichweiser eine besseres Konzept bzw eine aufschlüsselung des genauen Grundes warum Hand Auge nicht so gut funktioniert. Layer1 streut schon sehr wenig, eventuell könnte man mit einem verbesserten Auswertung von Layer 1 auch sich Layer 2 schon sparen. Auch eine nachregelung mit visuell servoing könnte möglichst sein, als erweitertes Konzept, nachteil mehr Tags im System. Die Befestigung der Kamera sollte in zukunft festgemacht werden, wenn an diesem Konzept festgehalten wird. Das Visuell Servoing was wir nutzen, hat so gut wie kein Nutzen, der Tag ist durch Layer 1 schon immer so gut lokalisiert, dass komm nachgereglt werden muss und die Kalibirerung der intrisic ist im Bildbereich auch gut genug um nicht zwingend die Mitte zu nehmen. Ein besseres Konzept zur Messung der Positionen und des Roboters, unsere größten Vermutungen im zusammenhang mit dem Roboter konnten nicht bestätigt werden, da wir keine Möglichkeit hatten diesen genau zu vermessen. Die Quelle mit den 8.51mm schlägt ein Konzept zur Kalibrierung des Roboters vor, die Modelle dafür wurden schon gedruckt, allerdings wurde die Kalibrierung nicht durchgeführt. Verankerung der Basis: Sie ist vermutlich die Hauptursache des großen absoluten Fehlers von Layer 2 (19,1 mm RMS). Abhilfe wäre, mehrere WorldTags statt eines einzelnen Ankers zu nutzen. Eventuell auch gar nicht mehr ankern und aus layer 1 nutzen. Objektkollision und Bahnplanung wurden nur innerhalb dieses Projektes nur grob eingesetzt, damit der Roboter nicht ständig mit seinem eigenen Tisch kollidiert, andere gegenstände sind nicht eingeschlossen. Robotersteuerung verbesseren bzw genauere Prüfung des Ziel erreicht, obwohl noch einige Grad fehlen. Tag einmessen verbesseren.
 
 Für die Absolutgenauigkeit muss ein beseres Messverfahren entwuckelt werden denkbar wäre laserbasiert. 
@@ -14,6 +19,8 @@ Für die Absolutgenauigkeit muss ein beseres Messverfahren entwuckelt werden den
 %   (Versatz korrigiert, genauere Hand-Auge-Rotation, nötige Unsicherheit für ±3 mm bei 95 %).
 %   Kernaussage: Präzision reicht, mit besserem Kalibrierkonzept ist ±3 mm erreichbar.
 \paragraph{Layer~1 als eigenständige Lösung.}
+% REDUNDANZ (R19): Die R95-Werte 4,0/3,0 mm stehen schon in Kap. 6, subsec:Bewertung_Genauigkeit. Für den Ausblick reicht
+%   der Verweis, die Zahlen müssen hier nicht erneut stehen.
 Die Präzision von Layer~1 liegt nur wenig über der von Layer~2. Ohne die systematischen Versätze beträgt der \qty{95}{\percent}-Radius allein aus der Streuung \qty{4,0}{\milli\metre}, bei Layer~2 \qty{3,0}{\milli\metre} (Abschnitt~\ref{subsec:Bewertung_Genauigkeit}). Der größte Teil dieser Streuung entsteht in beiden Layern bei der Ausführung durch den Roboter, denn die Messung von Layer~2 selbst rauscht nur im Bereich von Hundertstel Millimetern (Abschnitt~\ref{subsec:Messrauschen_Hand}). Mit einer besseren Kalibrierung der Hardware, die die systematischen Versätze behebt, und einer genaueren Ausführung durch den Roboter könnte daher auch Layer~1 allein für das Konzept ausreichen. Voraussetzung ist ein ruhigerer Gierwinkel der Module, da er über den Hebel zwischen Tag und Greifpunkt wirkt. Ansätze dafür sind zwei Tags je Modul in möglichst großem Abstand, größere Tags und subpixelgenaue Ecken. 
 
 //Idee sven: Einbinden der Lokalisierung in eine Produktionsanlage. Prüfen ob ein Produktionsprozess mit der aktuelölen Konfiguration möglich ist und Kollisions Planung implementieren
