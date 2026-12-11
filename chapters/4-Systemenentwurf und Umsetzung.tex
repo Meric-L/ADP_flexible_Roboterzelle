@@ -23,7 +23,7 @@ Die Gesamtarchitektur baut auf zwei Grundlagen auf. Die erste ist das in Kapitel
 Aus diesen Prinzipien leiten sich die in Abbildung~\ref{fig:komponentendiagramm} gezeigten Komponenten ab. Die AprilTags teilen sich in WorldTags und ModulTags. WorldTags sind ortsfest und eingemessen, während ModulTags an den Modulen sitzen und sich mit ihnen bewegen. Ein Modul kann mehrere ModulTags tragen. Ist ein Tag verdeckt oder für die Handkamera nicht erreichbar, wird das Modul über einen anderen Tag bestimmt. Da die relative Lage jedes Tags am Modul bekannt ist, führt jeder von ihnen zur selben Modulpose. Die Tags werden von der Deckenkamera und von der Handkamera am Roboterflansch erfasst. Beide Kameras sind jeweils mit einem eigenen Raspberry Pi verbunden und laufen mit demselben Programm. Das Programm detektiert die Tags, berechnet deren Pose und stellt die Ergebnisse über einen OPC-UA-Server zur Verfügung. Welche Rolle ein Pi übernimmt, legt allein seine Konfiguration fest. Die Wahl der Hardware wird in Abschnitt~\ref{sec:hardwareauslegung} begründet.
 
 Das bestehende Backend dient als Gateway. Es verbindet sich als OPC-UA-Client mit beiden Pis und mit dem Roboter und leitet die Messergebnisse und Statusmeldungen an den digitalen Zwilling im Browser weiter. Dort liegen die 3D-Szene, der Modulkatalog und die Posenplanung. Der Modulkatalog beschreibt jedes Modul, das das System kennt. Dort werden die Abmessungen, das 3D-Modell und die Position der Tags am Modul hinterlegt. Ein Tag trägt also nur eine ID, seine Bedeutung ergibt sich erst aus dem Katalog (siehe Abschnitt~\ref{sec:digitaler_zwilling}). Kurz gesagt messen die Pis, plant der digitale Zwilling und das Backend vermittelt. Der gestrichelt dargestellte Videostream dient lediglich der Anzeige und ist nicht Teil des Messablaufs (siehe Abschnitt~\ref{sec:communikation_intergration}).
-% SVEN (Notiz zu "leitet die empfangenen Daten"): Hier nur die Bilder nicht alle daten das ist im Schaubild gut gezeigt
+% SVEN (Notiz zu "leitet die empfangenen Daten"): Hier nur die Bilder nicht alle daten das ist im Schaubild gut gezeigt Erledigt
 
 
 \begin{figure}[htbp]
@@ -78,11 +78,11 @@ Zum Schluss startet die Zellüberwachung auf dem Decken-Pi. Sie vergleicht laufe
 \label{sec:hardwareauslegung}
 Die Hardware muss das Konzept aus Kapitel~\ref{ch:Kapt3} tragen. Die Deckenkamera soll den Arbeitsbereich von \qtyproduct{2 x 2}{\metre} vollständig sehen (FF2). Die Handkamera soll die Module so genau messen, dass die angestrebte Positioniergenauigkeit erreichbar ist (FF9). Die Kosten dürfen \SI{1000}{\euro} nicht überschreiten (FF1), vorhandenes Material ist zu bevorzugen (FF3), und kein Aufbau darf Personen gefährden (FF6). Dieser Abschnitt legt nacheinander die Deckenkamera, die Handkamera, die Recheneinheiten, die Halterung der Deckenkamera und die Tags aus.
 
-%Sven: Die Modultags haben 80mm Kantenlänge
-\subsection{Deckenkamera}
+%Sven: Die Modultags haben 80mm Kantenlänge\subsection{Deckenkamera}
 \label{subsec:hw-deckenkamera}
-Bei der Deckenkamera stehen zwei Ziele gegeneinander. Eine kurze Brennweite vergrößert das Bildfeld, bildet einen Tag aber kleiner ab. Eine lange Brennweite bewirkt das Gegenteil. Gesucht ist deshalb ein Bereich von Abständen, in dem beide Ziele erfüllt sind. Ausgelegt wurde auf Tags mit \SI{75}{\milli\metre} Kantenlänge, die mit mindestens 80~Pixeln je Kante abgebildet werden sollen \tocite{Quelle für mindestens 80 Pixel je Tag-Kante}.
+Bei der Deckenkamera stehen zwei Ziele gegeneinander. Eine kurze Brennweite vergrößert das Bildfeld, bildet einen Tag aber kleiner ab. Eine lange Brennweite bewirkt das Gegenteil. Gesucht ist deshalb ein Bereich von Abständen, in dem beide Ziele erfüllt sind. Ausgelegt wurde auf Tags mit \SI{80}{\milli\metre} Kantenlänge, die mit mindestens 80~Pixeln je Kante abgebildet werden sollen \tocite{Quelle für mindestens 80 Pixel je Tag-Kante}.
 
+%Meric kürz diesen Absatz, es ist in Ordnung zu sagen, dass die Formel gilt, wenn diese in der Literatur zu finden ist, da es standart Formeln sind
 Beide Grenzen folgen aus dem Abbildungsmaßstab der Lochkamera. Ein Gegenstand der Größe $S$ im Abstand $d$ erscheint auf dem Sensor mit der Größe $f S / d$ \cite{Hartley2004}. Der Arbeitsbereich der Breite $b$ muss auf die kurze Sensorseite passen, und ein Tag der Kantenlänge $s$ muss noch $n_{\mathrm{Tag}}$ Pixel breit sein. Daraus folgt für den Abstand $d$ zwischen Kamera und Tag-Ebene
 \begin{equation}
     d_{\min} = \frac{f \cdot b}{n_{\mathrm{kurz}} \cdot p}
@@ -92,6 +92,7 @@ Beide Grenzen folgen aus dem Abbildungsmaßstab der Lochkamera. Ein Gegenstand d
 \end{equation}
 Dabei ist $f$ die Brennweite, $n_{\mathrm{kurz}}$ die Pixelzahl der kurzen Sensorseite und $p$ der Pixelabstand. Das Produkt $n_{\mathrm{kurz}} \cdot p$ ist die Sensorbreite, $d_{\min}$ lässt sich also ebenso über den Bildwinkel ausdrücken. Eine Kombination aus Kamera und Objektiv ist geeignet, wenn dieser Bereich mit einer möglichen Montagehöhe überlappt.
 
+%review Meric: das Modul Tisch ist das tiefeste was wir haben mit einer Höhe von 70cm, schau nochmal im Modulkatalog nach. aber die 2x2m sollen auf der Höhe des Roboter tisches sein also 1m. Prüfe alle Rechnungen ob 80mm eingesetzt sind.
 Tabelle~\ref{tab:hw-kamerawahl} vergleicht die betrachteten Kameras. Unter der Hallendecke liegen in \SI{3,70}{\metre} Höhe Deckenpaneele und in \SI{3,00}{\metre} Höhe Lampen. Bei Tags in \SI{1,0}{\metre} Höhe bleibt damit ein Abstand von höchstens etwa \SI{2}{\metre}. Die Camera Module~3 mit fester Brennweite und die HQ Camera mit \SI{6}{\milli\metre}-Objektiv müssten über den Lampen hängen. Die Industriekamera von Basler wäre geeignet, kostet aber ein Vielfaches der HQ Camera. Ihr größerer Pixelabstand verbessert zwar das Signal-Rausch-Verhältnis, bei den großen, kontrastreichen Flächen eines AprilTags bringt das jedoch wenig.
 % Werte Tabelle: d_min/d_max nach Gl. eq:hw-abstand mit b = 2 m, s = 75 mm, n_Tag = 80 (eigene Rechnung).
 % Basler a2A3536-31umBAS: Sensor/Pixel/Preis aus Review Meric (Stand 28.11.2026: 380 EUR Kamera + 130 EUR Objektiv f = 6 mm).
@@ -113,14 +114,15 @@ Tabelle~\ref{tab:hw-kamerawahl} vergleicht die betrachteten Kameras. Unter der H
     \end{tabular}
 \end{table}
 % HQ Camera 2,7 mm: 55,45 EUR Kamera + 27,40 EUR M12-Objektiv (Preise aus der alten Abbildung 20_Kamera_Auslegung.png).
-% [OFFEN] Preis des 6-mm-M12-Objektivs für die zweite Zeile ergänzen.
+% [OFFEN] Preis des 6-mm-M12-Objektivs für die zweite Zeile ergänzen. Preis: 27,40 EUR
 
 Gewählt wurde die Raspberry Pi HQ Camera (Sensor IMX477) mit einem M12-Weitwinkelobjektiv von \SI{2,7}{\milli\metre} Brennweite und einem Bildwinkel von etwa \qtyproduct{99 x 82}{\degree}. Sie hängt \SI{2,5}{\metre} über dem Boden (Abbildung~\ref{fig:hw-kamera-auslegung}). Am Boden deckt die kurze Bildseite dann etwa \SI{4,3}{\metre} ab. Ein ModulTag mit \SI{80}{\milli\metre} Kantenlänge auf einem Tisch erscheint mit etwa 90~Pixeln, ein WorldTag mit \SI{200}{\milli\metre} auf dem Boden mit etwa 140~Pixeln. Beide liegen damit über dem Auslegungsziel.
 % Rechnung: Bodenbreite 2*2,5 m*tan(41 Grad) = 4,35 m; ModulTag 2,7 mm*80 mm/(1,5 m*1,55 um) = 93 px;
 % WorldTag 2,7 mm*200 mm/(2,5 m*1,55 um) = 139 px. Montagehöhe 2,5 m: Review Meric 09.12.2026.
 
-Das M12-Objektiv hat eine feste Blende. Einstellbar ist nur der Fokus, indem das Objektiv im Gewinde gedreht wird. Er ist so eingestellt, dass Tische und Boden scharf genug für die Erkennung abgebildet werden (Abschnitt~\ref{subsec:bv-layer1}). \Add{[OFFEN: Blendenzahl des Objektivs; daraus Schärfentiefe über die hyperfokale Distanz, mit Quelle]}
+Das M12-Objektiv hat eine feste Blende. Einstellbar ist nur der Fokus, indem das Objektiv im Gewinde gedreht wird. Er ist so eingestellt, dass Tische und Boden scharf genug für die Erkennung abgebildet werden (Abschnitt~\ref{subsec:bv-layer1}). \Add{[OFFEN: Blendenzahl des Objektivs; daraus Schärfentiefe über die hyperfokale Distanz, mit Quelle]} %https://www.berrybase.de/waveshare-ws1132712-objektiv-2.7mm-12mp-blende-f2.8-fuer-raspberry-pi-hq-kamera-m12-1130-fov Blende ist 2.8 ganz kurze Rechnung für die DoF
 
+%Review Meric: Neue Darstellung, Layer 1 muss grün sein nach usnerer Farbtabelle, markiere die 2m breite auf 1m höhe
 \begin{figure}[htbp]
     \centering
     \input{Bilder/Kap4/20_Kamera_Auslegung.tex}
@@ -130,12 +132,12 @@ Das M12-Objektiv hat eine feste Blende. Einstellbar ist nur der Fokus, indem das
 
 \subsection{Handkamera}
 \label{subsec:hw-handkamera}
-Die Handkamera misst einzelne Tags aus etwa \SI{35}{\centi\metre} Entfernung (Abschnitt~\ref{sec:servoing}). Eingesetzt wird eine Intel RealSense D415 \cite{RealSense2026Datenblatt}, von der nur das Farbbild mit \numproduct{1920 x 1080} Pixeln genutzt wird. Über die vorhandene USB-2-Verbindung liefert sie bei dieser Auflösung acht Bilder je Sekunde. Das Tiefenbild ist für die geforderte Genauigkeit zu ungenau. Die Höhe eines Tags stammt deshalb wie bei der Deckenkamera aus dem Modulkatalog. \Add{[OFFEN: Grund der Wahl, z.\,B. bereits vorhanden (A2)]}
+Die Handkamera misst einzelne Tags aus etwa \SI{35}{\centi\metre} Entfernung (Abschnitt~\ref{sec:servoing}). Eingesetzt wird eine vorhandene Intel RealSense D415 \cite{RealSense2026Datenblatt}, von der nur das Farbbild mit \numproduct{1920 x 1080} Pixeln genutzt wird. Über die vorhandene USB-2-Verbindung liefert sie bei dieser Auflösung acht Bilder je Sekunde. Das Tiefenbild ist für die geforderte Genauigkeit zu ungenau und wir daher nicht genutzt.
+% DEn Punkt mit die Höhe wird aus dem Katalog genommen, da diese die schwächste Schätzung ist, kann glaube wo anders eingebaut werden
 % 1920x1080 @ 8 Hz: ADP-Repo profiles.py (realsense_resolution/realsense_fps), Standard seit 10.11.2026.
-
 %Die Sollposition müssten wir hinschreiben wenn wir sie erwähnen
-%Krihcne ist ein guter Grund für rekalibrierung ich denke es kommt häufiger for, das etwas an die Kamera stößt und sie leicht verschiebt
-Die Kamera sitzt über einen Halter am Werkzeugflansch des Roboters. So kann sie jedes erreichbare Modul aus kurzer Entfernung sehen. Als Halter dient die 3D-druckbare Kamerahalterung von Franka Robotics für die D435, die auch zur D415 passt \cite{Franka2026Kamerahalter, RealSense2026Datenblatt}. Aus CAD-Modell und Datenblatt folgt eine Soll-Lage der Kamera am Flansch. Die genaue Lage wird kalibriert (Abschnitt~\ref{subsec:bv-kalibrierung}), die Soll-Lage dient zur Prüfung dieser Kalibrierung (Abschnitt~\ref{subsec:Extrinsik_Hand}). Der Halter ist aus PLA gedruckt. Weil PLA unter Dauerlast kriecht, bleibt die Kalibrierung nur gültig, solange sich der Halter nicht verformt (Anhang~\ref{app:mech-kriechen}). \Add{[OFFEN: Foto des Halters]}
+%Krihcne ist ein guter Grund für rekalibrierung ich denke es kommt häufiger for, das etwas an die Kamera stößt und sie leicht verschiebt. Diesen Punkt in einem Satz kurz erwähnen.
+Die Kamera sitzt über einen Halter am Werkzeugflansch des Roboters. So kann sie jedes erreichbare Modul aus kurzer Entfernung sehen. Als Halter dient die 3D-druckbare Kamerahalterung von Franka Robotics für die D435, die auch zur D415 passt \cite{Franka2026Kamerahalter, RealSense2026Datenblatt}. Aus CAD-Modell und Datenblatt folgt eine Soll-Lage der Kamera am Flansch. Die genaue Lage wird kalibriert (Abschnitt~\ref{subsec:bv-kalibrierung}), die Soll-Lage dient zur Prüfung dieser Kalibrierung (Abschnitt~\ref{subsec:Extrinsik_Hand}). Der Halter ist aus PLA gedruckt. Da PLA unter Dauerlast kriecht, bleibt die Kalibrierung nur gültig, solange sich der Halter nicht verformt (Anhang~\ref{app:mech-kriechen}).
 
 \subsection{Recheneinheiten}
 \label{subsec:hw-rechner}
