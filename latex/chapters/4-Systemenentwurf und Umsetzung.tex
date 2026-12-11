@@ -78,9 +78,13 @@ Zum Schluss startet die Zellüberwachung auf dem Decken-Pi. Sie vergleicht laufe
 \label{sec:hardwareauslegung}
 Die Hardware muss das Konzept aus Kapitel~\ref{ch:Kapt3} tragen. Die Deckenkamera soll den Arbeitsbereich von \qtyproduct{2 x 2}{\metre} vollständig sehen (FF2). Die Handkamera soll die Module so genau messen, dass die angestrebte Positioniergenauigkeit erreichbar ist (FF9). Die Kosten dürfen \SI{1000}{\euro} nicht überschreiten (FF1), vorhandenes Material ist zu bevorzugen (FF3), und kein Aufbau darf Personen gefährden (FF6). Dieser Abschnitt legt nacheinander die Deckenkamera, die Handkamera, die Recheneinheiten, die Halterung der Deckenkamera und die Tags aus.
 
-%Sven: Die Modultags haben 80mm Kantenlänge\subsection{Deckenkamera}
+%Sven: Die Modultags haben 80mm Kantenlänge
+\subsection{Deckenkamera}
 \label{subsec:hw-deckenkamera}
-Bei der Deckenkamera stehen zwei Ziele gegeneinander. Eine kurze Brennweite vergrößert das Bildfeld, bildet einen Tag aber kleiner ab. Eine lange Brennweite bewirkt das Gegenteil. Gesucht ist deshalb ein Bereich von Abständen, in dem beide Ziele erfüllt sind. Ausgelegt wurde auf Tags mit \SI{80}{\milli\metre} Kantenlänge, die mit mindestens 80~Pixeln je Kante abgebildet werden sollen \tocite{Quelle für mindestens 80 Pixel je Tag-Kante}.
+Bei der Deckenkamera stehen zwei Ziele gegeneinander. Eine kurze Brennweite vergrößert das Bildfeld, bildet einen Tag aber kleiner ab. Eine lange Brennweite bewirkt das Gegenteil. Gesucht ist deshalb ein Bereich von Abständen, in dem beide Ziele erfüllt sind. Ausgelegt wurde auf Tags mit \SI{80}{\milli\metre} Kantenlänge, die mit mindestens 80~Pixeln je Kante abgebildet werden sollen. Für eine robuste Erkennung eines AprilTags werden etwa $p = 5$~Pixel je Modul benötigt~\cite{Roboception2026TagDetect}. Das schwarze Quadrat eines tag36h11 umfasst $r = 8$ Module, die $6 \times 6$ Datenbits und den schwarzen Rand. Ein Tag muss also mit mindestens $r \cdot p = 40$~Pixeln je Kante abgebildet werden. Da $p$ mit Blickwinkel und Beleuchtung schwankt~\cite{Roboception2026TagDetect}, wird mit einem Sicherheitsfaktor von 2 auf 80~Pixel ausgelegt.
+% Quelle: rc_visard 26.10.3, TagDetect, Abschnitt "Tag reading": z = f*s/p, s = t/r, p ~ 5 px/Modul (AprilTag),
+% 36h11: r = 8 (ohne weißen Rand). Gegenprobe HQ Camera: f = 2,7 mm/1,55 um = 1742 px, t = 80 mm
+% -> z_max = 1742*0,08/40 = 3,5 m; Betrieb ca. 1,6 m -> ca. 87 px = Faktor ~2,2 Reserve.
 
 %Meric kürz diesen Absatz, es ist in Ordnung zu sagen, dass die Formel gilt, wenn diese in der Literatur zu finden ist, da es standart Formeln sind
 Beide Grenzen folgen aus dem Abbildungsmaßstab der Lochkamera. Ein Gegenstand der Größe $S$ im Abstand $d$ erscheint auf dem Sensor mit der Größe $f S / d$ \cite{Hartley2004}. Der Arbeitsbereich der Breite $b$ muss auf die kurze Sensorseite passen, und ein Tag der Kantenlänge $s$ muss noch $n_{\mathrm{Tag}}$ Pixel breit sein. Daraus folgt für den Abstand $d$ zwischen Kamera und Tag-Ebene
