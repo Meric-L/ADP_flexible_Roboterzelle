@@ -113,7 +113,7 @@ Der Arbeitsbereich von \qtyproduct{2 x 2}{\metre} liegt auf der Höhe des Robote
 % HQ Camera 2,7 mm: 55,45 EUR Kamera + 27,40 EUR M12-Objektiv (Preise aus der alten Abbildung 20_Kamera_Auslegung.png).
 % [OFFEN] Preis des 6-mm-M12-Objektivs für die zweite Zeile ergänzen. Preis: 27,40 EUR
 
-Gewählt wurde die Raspberry Pi HQ Camera (Sensor IMX477) mit einem M12-Weitwinkelobjektiv von \SI{2,7}{\milli\metre} Brennweite und einem Bildwinkel von etwa \qtyproduct{99 x 82}{\degree}. Sie hängt \SI{2,5}{\metre} über dem Boden (Abbildung~\ref{fig:hw-kamera-auslegung}), also \SI{1,5}{\metre} über der Ebene des Arbeitsbereichs. Dort deckt die kurze Bildseite etwa \SI{2,6}{\metre} ab, am Boden etwa \SI{4,3}{\metre}.
+Gewählt wurde die Raspberry Pi HQ Camera (Sensor IMX477) mit einem M12-Weitwinkelobjektiv von \SI{2,7}{\milli\metre} Brennweite. Sie hängt \SI{2,5}{\metre} über dem Boden (Abbildung~\ref{fig:hw-kamera-auslegung}), also \SI{1,5}{\metre} über der Ebene des Arbeitsbereichs. Dort deckt die kurze Bildseite etwa \SI{2,6}{\metre} ab, am Boden etwa \SI{4,3}{\metre}.
 % Rechnung: kurze Bildseite 2*1,5 m*tan(41 Grad) = 2,61 m (Ebene 1 m), 2*2,5 m*tan(41 Grad) = 4,35 m (Boden).
 % Montagehöhe 2,5 m: Review Meric 09.12.2026.
 
@@ -128,7 +128,7 @@ Die ModulTags liegen auf den Tischplatten in \qtyrange{0,72}{1,0}{\metre} Höhe,
 % Rechnung (f = 2,7 mm, p = 1,55 um): s_min = 80*1,55um*1,5m/2,7mm = 68,9 mm; *1,783 m = 81,9 mm; *2,5 m = 114,8 mm.
 % Pixel 80-mm-Tag: 2,7mm*80mm/(1,5m*1,55um) = 92,9 px; /(1,783 m) = 78,2 px. WorldTag 200 mm bei 2,5 m: 139,4 px.
 
-Das M12-Objektiv hat eine feste Blende. Einstellbar ist nur der Fokus, indem das Objektiv im Gewinde gedreht wird. Er ist so eingestellt, dass Tische und Boden scharf genug für die Erkennung abgebildet werden (Abschnitt~\ref{subsec:bv-layer1}). \Add{[OFFEN: Blendenzahl des Objektivs; daraus Schärfentiefe über die hyperfokale Distanz, mit Quelle]} %https://www.berrybase.de/waveshare-ws1132712-objektiv-2.7mm-12mp-blende-f2.8-fuer-raspberry-pi-hq-kamera-m12-1130-fov Blende ist 2.8 ganz kurze Rechnung für die DoF
+Das M12-Objektiv hat eine feste Blende. Einstellbar ist nur der Fokus, indem das Objektiv im Gewinde gedreht wird. Er ist so eingestellt, dass Tische und Boden scharf genug für die Erkennung abgebildet werden (Abschnitt~\ref{subsec:bv-layer1}). \Add{[OFFEN: Blendenzahl des Objektivs; daraus Schärfentiefe über die hyperfokale Distanz, mit Quelle]} %Meric. https://www.berrybase.de/waveshare-ws1132712-objektiv-2.7mm-12mp-blende-f2.8-fuer-raspberry-pi-hq-kamera-m12-1130-fov Blende ist 2.8 ganz kurze Rechnung für die DoF
 
 %Review Meric: Neue Darstellung, Layer 1 muss grün sein nach usnerer Farbtabelle, markiere die 2m breite auf 1m höhe
 \begin{figure}[htbp]
@@ -169,12 +169,16 @@ Die Recheneinheit wurde über eine Nutzwertanalyse ausgewählt (Tabelle~\ref{tab
     \end{tabular}
 \end{table}
 
-An der Hand arbeitet ein Raspberry Pi~5. Beim visuellen Servoing wartet der Roboter auf jede Messung, die Rechenzeit verlängert also unmittelbar die Messfahrt. Zudem lässt der Pi~5 Raum für spätere Verfahren wie YOLO (WF1). An der Decke genügt ein Raspberry Pi~4. Die Deckenkamera muss Tags zuverlässig erkennen, aber nicht schnell. Da sich die Module zwischen zwei Prozessschritten nicht bewegen, ist die Latenz hier unkritisch. \Add{[OFFEN: bestätigen, dass der Pi~4 aus dem Bestand stammt (FF1)]}
+%rewvie meric: verweiss auf lantenz Forderung
+An der Hand arbeitet ein Raspberry Pi~5. Beim visuellen Servoing wartet der Roboter auf jede Messung, die Rechenzeit verlängert also unmittelbar die Messfahrt. insbesondere lässt der Pi~5 Raum für spätere Verfahren wie YOLO (WF1). An der Decke genügt der vorhandene Raspberry Pi~4. Die Deckenkamera muss Tags zuverlässig erkennen, aber nicht schnell. Da sich die Module zwischen zwei Prozessschritten nicht bewegen, ist die Latenz hier unkritisch. 
+
 
 \subsection{Halterung der Deckenkamera}
 \label{subsec:hw-halterung}
 Am besten wäre eine feste Montage an der Decke. Die Kamera müsste dann nur einmal kalibriert werden, und ihre feste Lage könnte als Referenz dienen, sodass dauerhaft verlegte WorldTags entfallen könnten. Am Gebäude dürfen jedoch keine dauerhaften Änderungen vorgenommen werden. Die Halterung wird deshalb ohne Eingriff in die Bausubstanz an einer Säule neben der Zelle befestigt. Sie muss die Kamera etwa über der Mitte der Zelle halten (Abbildung~\ref{fig:hw-sichtfeld}), darf nichts in der Zelle auf den Boden stellen und muss sicher halten (FF6).
 
+
+%rewvie meric: das Bild soll raus
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.55\textwidth]{21_Zelle_Sichtfeld_CAD.png}
@@ -182,6 +186,7 @@ Am besten wäre eine feste Montage an der Decke. Die Kamera müsste dann nur ein
     \label{fig:hw-sichtfeld}
 \end{figure}
 
+%review Meric: Lösch den Hol Kragarm behalte nur Item Kragarm und den Holz Galgen. Der Anhang kann komplett gestrichen werden
 Betrachtet wurden zwei Bauformen, ein frei stehender Galgen und ein Kragarm mit Strebe an der Säule (Abbildung~\ref{fig:hw-varianten}). Als Werkstoff kamen Holz und Item-Profile in Frage. Für Holz spricht der Preis. Der Galgen bräuchte zwei Stützen im Arbeitsbereich und schied deshalb aus. Gewählt wurde der Kragarm aus Item-Profilen. Das Profil wiegt mit \SI[per-mode=symbol]{0,93}{\kilo\gram\per\metre} nur etwa ein Drittel eines Kantholzes (\SI[per-mode=symbol]{2,69}{\kilo\gram\per\metre}). Beim Holz-Kragarm bestimmt das Eigengewicht Durchbiegung und Moment an der Säule (Anhang~\ref{app:mech-holz}). Die Profile sind zudem maßhaltig und lassen sich über ihre Nuten stufenlos verstellen, und die Strebe entlastet die Verbindung zum Mast.
 
 \begin{figure}[htbp]
@@ -205,7 +210,7 @@ Betrachtet wurden zwei Bauformen, ein frei stehender Galgen und ein Kragarm mit 
     \label{fig:hw-varianten}
 \end{figure}
 
-Der Mast wird mit zwei Ratschengurten und zwei Edelstahlspannern an der Säule gehalten. Eine Gummimatte zwischen Mast und Säule erhöht die Reibung und schützt die Säule. Zwei Gelenke verbinden Ausleger und Mast, sodass die Richtung des Auslegers einstellbar ist. Eine Abschätzung prüfte, ob Gurtkraft und Reibung den Mast gegen Abheben, Rutschen und Verdrehen halten (Anhang~\ref{app:Mechanik}). Nach der ersten Montage zeigte sich jedoch, dass die Reibung das Verdrehen des Mastes um die Säule nicht verhindert. Der angenommene Reibwert zwischen Gummimatte und Edelstahl-Vierkant war zu hoch. Nachgerüstet wurden deshalb zwei Querprofile, die an den Flächen der Säule anliegen und die Drehung formschlüssig abstützen (Abbildung~\ref{fig:hw-montage}). Am 12.10.2026 wurde die Halterung mit der Deckenkamera montiert.
+Der Mast wird mit zwei Ratschengurten und zwei Edelstahlspannern an der Säule gehalten. Eine Gummimatte zwischen Mast und Säule soll die Reibung erhöhen und schützt die Säule. Zwei Gelenke verbinden Ausleger und Mast, sodass die Richtung des Auslegers einstellbar ist. Eine Abschätzung prüfte, ob Gurtkraft und Reibung den Mast gegen Abheben, Rutschen und Verdrehen halten (Anhang~\ref{app:Mechanik}). Nach der ersten Montage zeigte sich jedoch, dass die Reibung das Verdrehen des Mastes um die Säule nicht verhindert. Der angenommene Reibwert zwischen Gummimatte und Edelstahl-Vierkant war zu hoch. Nachgerüstet wurden deshalb zwei Querprofile, die an den Flächen der Säule anliegen und die Drehung formschlüssig abstützen (Abbildung~\ref{fig:hw-montage}). %Rewvie meric: Im Laufe der Umsetzung über 2.5 MOnate wurde immer wieder geprüft, ob die Spannung noch vorhanden ist und ob der Aufbau noch stabil ist. Diese Überprüfung sollte auch weiterhin gegeben sein, sodass die Sicherheit gegeben sein kann. Mindestens einmal im Monat und gegenfalls die nachziehen. Falls dies nicht gemacht wird, sollte der Aufbau sicherheitshalber wieder demontiert werden. Knapp beschreiben 
 
 \begin{figure}[htbp]
     \centering
@@ -225,14 +230,17 @@ Der Mast wird mit zwei Ratschengurten und zwei Edelstahlspannern an der Säule g
 
 \subsection{AprilTags}
 \label{subsec:hw-tags}
+%Review eingemesse Lage wird in einem später in der Kalibrierung erwähnt. 
 Verwendet werden AprilTags der Familie tag36h11. Die ModulTags haben eine Kantenlänge von \SI{80}{\milli\metre}, die vier WorldTags \SI{200}{\milli\metre}, jeweils gemessen am schwarzen Quadrat. Die ModulTags liegen flach auf den Tischplatten, die WorldTags auf dem Boden. Ihre Lage lässt sich so von Bezugskanten aus messen. Die eingemessenen Lagen der WorldTags stehen in Anhang~\ref{app:Mechanik}.
+
 
 Ein Tag muss eben sein und eine genaue Kantenlänge haben, sonst stimmen Abstand und Lage der geschätzten Pose nicht. Mit dem Laser in Aluminium gravierte Tags (Abbildung~\ref{fig:hw-tag-gelasert}) sind maßlich genauer als Ausdrucke aus dem Laserdrucker. Sie spiegelten jedoch das Licht der Deckenleuchten, und eine Mattlackierung verschlechterte die Erkennung noch deutlich. Eingesetzt werden deshalb matt laminierte Papiertags. Ihr Maßstab ist nicht exakt, was sich auf die geschätzte Pose auswirkt. Eine gelaserte oder geätzte Variante mit matter Oberfläche wäre vorzuziehen.
 
+%review mit Spiegelung im Aluminimum zu sehen, weshalb auf lamierte Tags zurückgegriffen wurde. TODO aktuellen Tag daneben legen und fotografieren
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.2\textwidth]{Bilder/Kap4/TagAlu.jpeg}
-    \caption{In Aluminium gelaserter AprilTag}
+    \caption{In Aluminium gelaserter AprilTag.}
     \label{fig:hw-tag-gelasert}
 \end{figure}
 
@@ -258,14 +266,18 @@ Das Weitwinkelobjektiv der Deckenkamera verzeichnet stark. Es wird nach Kannala 
     \theta_d = \theta \left(1 + k_1 \theta^2 + k_2 \theta^4 + k_3 \theta^6 + k_4 \theta^8\right).
     \label{eq:bv-kannala}
 \end{equation}
+
+%Review kurz noch das Modell mathematisch aufschreiben bzw auf 4.3 verweisen, wenne s das Modell ist
 Für die Handkamera mit kleinerem Bildwinkel genügt das Modell nach Brown und Conrady mit drei radialen und zwei tangentialen Koeffizienten \cite{Brown1966}. Kalibriert wird mit den zugehörigen OpenCV-Funktionen für Fischaugen- bzw. Standardobjektive nach dem Verfahren von Zhang \cite{Zhang2000}. Eine Kamera nimmt dazu ein Kalibrierbrett aus vielen Lagen auf. Verwendet wird ein ChArUco-Brett mit \numproduct{11 x 7} Feldern, dessen Ecken auch erkannt werden, wenn es nur teilweise im Bild liegt. Durch einen Maßstabsfehler beim Druck misst es \SI{274,8}{\milli\metre} statt \SI{275}{\milli\metre}, gerechnet wird deshalb mit der nachgemessenen Feldgröße von \SI{24,98}{\milli\metre}.
 % Brett nachgemessen am 10.11.2026 (274,8 mm über 11 Felder, Feld 24,982 mm, Marker 18,487 mm).
 % Modellwahl: ADP-Repo src/vision_server/server.py (calibration_model "fisheye" Decke, "pinhole" Hand), src/tagloc/lens.py.
 
-Die Aufnahmen übernimmt der Roboter, keine Kamera muss dafür abgebaut werden. Für die Deckenkamera hält er das Brett an eingelernten Positionen im Bildfeld. Auf dem Rückweg fährt er jede fünfte Position erneut an und dreht dabei das Handgelenk, sodass das Brett unter einem anderen Winkel erscheint. Für die Handkamera liegt das Brett fest vor dem Roboter, und der Roboter fährt die Kamera darum herum. Aus denselben Bildern entstehen Intrinsik und Hand-Auge-Kalibrierung.
+Die Aufnahmen übernimmt der Roboter, keine Kamera muss dafür abgebaut werden. Für die Deckenkamera hält er das Brett an eingelernten Positionen im Bildfeld. Auf dem Rückweg fährt er jede fünfte Position erneut an und dreht dabei das Handgelenk, sodass das Brett unter einem anderen Winkel erscheint. %Review meric: Um eine höhere Winkelvielfalt zu haben und somit eine bessere Kalibrierung zu erhalten.
+ Für die Handkamera liegt das Brett fest vor dem Roboter, und der Roboter fährt die Kamera darum herum. Aus denselben Bildern entstehen Intrinsik und Hand-Auge-Kalibrierung. %review Meric: Hier nochmal ein bis zwei Sätze warum das ok und warum es nicht eventuell schädlich ist, die gleichen Bilder für zwei Schätzung zu nutzen. Bspw bei machine learning ist das ein no go.
 % Frontend webskillcomposition hefdi/ADP_Lokalisierung: FE/config/camera1CalibrationPositions.ts, FE/model/boardCalibrationPoses.ts (jede 5. Position, Gelenke 5-7 gedreht).
 % fullCalibration: ADP-Repo src/vision_server/handeye_session.py.
 
+%Meric: Die Lage des Brettes wird aus der Homographi bestimmt.
 Die Lage der Handkamera am Flansch, $\mathbf{X} = \mathbf{T}_{\mathrm{Flansch,Kamera}}$, ist konstant, aber unbekannt. In jeder Aufnahme $i$ ist die Flanschpose $\mathbf{T}_{\mathrm{Basis,Flansch},i}$ aus den Gelenkwinkeln bekannt, und die Lage des Bretts $\mathbf{T}_{\mathrm{Kamera,Brett},i}$ wird gemessen. Weil das Brett stillsteht, gilt für je zwei Aufnahmen
 \begin{equation}
     \mathbf{A}\mathbf{X} = \mathbf{X}\mathbf{B}
@@ -276,12 +288,32 @@ Die Lage der Handkamera am Flansch, $\mathbf{X} = \mathbf{T}_{\mathrm{Flansch,Ka
     \label{eq:bv-axxb}
 \end{equation}
 Eine geschlossene Lösung nach Park und Martin \cite{ParkMartin1994} dient als Startwert. Eine Verfeinerung passt danach $\mathbf{X}$ und die Brettlage gemeinsam so an, dass der Reprojektionsfehler aller Brettecken minimal wird. Große Fehler werden dabei nach Huber schwächer gewichtet, und auffällige Aufnahmen werden verworfen.
+%Review Quelle Huber, was macht Huber?
 % ADP-Repo src/tagloc/handeye.py: Park & Martin, Huber (delta 1 px), Ausreißer per Leave-one-out mit MAD.
 
-Genau wird die Lösung nur, wenn sich die Aufnahmen in großen Drehungen um verschiedene Achsen unterscheiden \cite{Tsai1989}. Der digitale Zwilling plant die Aufnahmeposen deshalb selbst. Er erzeugt Kandidaten in sechs Gruppen: senkrecht auf das Brett, geneigt aus mehreren Richtungen, aus zwei Abständen und mit dem Brett am Bildrand für die Intrinsik. Eine Quote wählt daraus bis zu 76 erreichbare Posen. Nach jeder Aufnahme liest der Zwilling die Gelenkwinkel erneut. Hat sich der Arm währenddessen bewegt, wird die Aufnahme wiederholt.
+Genau wird die Lösung nur, wenn sich die Aufnahmen in großen Drehungen um verschiedene Achsen unterscheiden \cite{Tsai1989}. (KOMMENTAR MERIC: WELCHE VERSION FINDET IHR BESSER, DIE AUSFÜHRLICHE MIT DEN VERRÜCKTEN Algorithmus VON CLAUDE ODER SKIPPEN WIR DEN)
+Der digitale Zwilling plant die Aufnahmeposen deshalb selbst. Er erzeugt Kandidaten in sechs Gruppen: senkrecht auf das Brett, geneigt aus mehreren Richtungen, aus zwei Abständen und mit dem Brett am Bildrand für die Intrinsik. Eine Quote wählt daraus bis zu 76 erreichbare Posen. Nach jeder Aufnahme liest der Zwilling die Gelenkwinkel erneut. Hat sich der Arm währenddessen bewegt, wird die Aufnahme wiederholt.
+
+Der digitale Zwilling plant die Aufnahmeposen deshalb selbst. Er erzeugt 116 Kandidaten in sechs Gruppen: senkrecht auf das Brett, seitlich, radial und diagonal geneigt, um die Sichtlinie gedreht sowie mit dem Brett am Bildrand für die Intrinsik. Die Ansichten liegen dabei in zwei Abständen. Kandidaten, die der Roboter nicht kollisionsfrei innerhalb seiner Gelenkgrenzen erreicht, werden verworfen. Aus den übrigen wählt Algorithmus~\ref{alg:posenauswahl} schrittweise jeweils die Pose, welche die Drehinformation der bisherigen Auswahl am stärksten erhöht. Gemessen wird diese über $\log\det H$ mit $H = \sum_{i<j} (\mathbf{R}_{ij} - \mathbf{I})^\top (\mathbf{R}_{ij} - \mathbf{I})$, wobei $\mathbf{R}_{ij}$ die relative Drehung des Flanschs zwischen zwei Posen ist. Da $(\mathbf{R}_{ij} - \mathbf{I})$ entlang der Drehachse verschwindet, wird $H$ singulär, wenn alle Drehungen um dieselbe Achse erfolgen. Ein großes $\det H$ bedeutet also Drehungen um verschiedene Achsen. Eine Quote begrenzt die Zahl der Posen je Gruppe. Ohne sie würden fast nur stark geneigte Posen gewählt, und die senkrechten Ansichten und die Ansichten am Bildrand für die Intrinsik fehlten. Insgesamt werden bis zu 76 Posen gewählt
 % FE/model/handEyeAutoPoses.ts (116 Kandidaten, Gruppen A-F, Quote A8/B16/C16/D12/E8/F16, max. 76), FE/components/HandEyeAutoPanel.tsx.
 
-Die WorldTags werden einmal von Hand eingemessen (Anhang~\ref{app:Mechanik}). Passt eine gespeicherte Kalibrierung nicht zur eingestellten Auflösung, lehnt der Pi Messungen ab, bis neu kalibriert ist. Wie genau die Kalibrierungen sind und wie lange sie dauern, zeigt Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation}.
+\begin{algorithm}[htbp]
+    \caption{Auswahl der Aufnahmeposen für die Hand-Auge-Kalibrierung}
+    \label{alg:posenauswahl}
+    \begin{algorithmic}[1]
+        \Require erreichbare Kandidaten $K$, Quote $q_g$ je Gruppe $g$, Höchstzahl $N$
+        \State $S \gets \emptyset$
+        \While{$K \neq \emptyset$ \textbf{und} $|S| < N$}
+            \State $P \gets \{k \in K \mid$ Gruppe von $k$ hat in $S$ weniger als $q_g$ Posen$\}$
+            \If{$P = \emptyset$} \State $P \gets K$ \EndIf
+            \State $k^* \gets \arg\max_{k \in P} \bigl[\log\det H(S \cup \{k\}) + \min(d_{\min}(k, S),\, \SI{0,1}{\metre})\bigr]$
+            \State $S \gets S \cup \{k^*\}$, \quad $K \gets K \setminus \{k^*\}$
+        \EndWhile
+        \State \Return $S$
+    \end{algorithmic}
+\end{algorithm}
+
+Die WorldTags werden einmal von Hand eingemessen. Passt eine gespeicherte Kalibrierung nicht zur eingestellten Auflösung, lehnt der Pi Messungen ab, bis neu kalibriert ist. Wie genau die Kalibrierungen sind und wie lange sie dauern, zeigt Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation}.
 % ADP-Repo src/tagloc/calibration.py check_resolution (je Bild geprüft). Ausnahme Decke: allow_resolution_mismatch, Skalierung.
 
 \subsection{Erkennung und Posenschätzung}
