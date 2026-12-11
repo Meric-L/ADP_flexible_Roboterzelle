@@ -62,11 +62,11 @@ Source: branch `ADP_Lokalisierung`, working tree. Paths are relative to `fronten
 - `entities/robot/model/maxSpeed.ts` is the only file in `entities/` that uses `shared/storage.ts`. The two stores import message types from `shared/api/messages.ts`.
 
 ### `shared/api/messages.ts`
-- Wire protocol types: `ClientMessage` (union of all outgoing commands: connect/discover, subscribe/unsubscribe, joints, modes, method calls, address-space browse, write) and `ServerMessage` (union of incoming updates and results).
+- Wire protocol types: `ClientMessage` (union of all outgoing commands: connect/discover, subscribe/unsubscribe, joints, modes, method calls, address-space browse, write, module catalog get/save) and `ServerMessage` (union of incoming updates and results, including `moduleCatalog` and `moduleCatalogConflict`).
 - Protocol reference: `docs/data-and-interface-model.md`.
 
 ### `shared/api/websocketClient.ts`
-- `WscWebSocketClient`: the transport. Methods `connect`, `disconnect`, `send`, `onMessage`, `onStatus`, `onMessageLog`, plus one request-builder per command (returns a request id). Outgoing messages are queued until the socket is open.
+- `WscWebSocketClient`: the transport. Methods `connect`, `disconnect`, `send`, `onMessage`, `onStatus`, `onMessageLog`, plus one request-builder per command (returns a request id), e.g. `getModuleCatalog()` and `saveModuleCatalog(baseRevision, catalog)`. Outgoing messages are queued until the socket is open.
 - Types: `WebSocketClientStatus`, `WebSocketLike`, `WebSocketFactory` (injectable for tests), `WebSocketMessageLogEntry`.
 - Test: `websocketClient.test.ts`.
 
