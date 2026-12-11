@@ -48,7 +48,7 @@ Die Wunschforderung WF4 bewertet, wie zuverlässig Position und ID der Module un
 
 Zur Bestimmung der minimal erkennbaren Taggröße wird ein DIN-A4-Blatt mit AprilTags der Familie tag36h11 und den Kantenlängen 8, 6, 4, 2 und \qty{1}{\centi\metre} ausgedruckt und an festgelegten Stellen im Arbeitsbereich platziert. Anschließend wird geprüft, bis zu welcher Kantenlänge die Tags in den jeweiligen Abständen von der Kamera auf Layer~1 und Layer~2 korrekt identifiziert werden.
 
-Für die Deckenkamera tritt der größte Abstand in den Ecken des Arbeitsbereichs auf. Das Testblatt wird daher in alle vier Ecken gelegt. In allen Ecken werden die Tags bis zu einer Kantenlänge von \qty{6}{\centi\metre} einschließlich ihrer ID korrekt erkannt. Senkrecht unter der Kamera, in einem Abstand von \qty{2,7}{\metre}, gilt dies ebenfalls für Tags bis \qty{6}{\centi\metre} Kantenlänge. Bei einem Abstand von \qty{1,7}{\metre}, der dem Abstand zwischen Robotertisch und Deckenkamera entspricht, werden zusätzlich Tags mit \qty{4}{\centi\metre} Kantenlänge erkannt. Tags mit einer Kantenlänge von \qty{2}{\centi\metre} und kleiner werden in keinem der getesteten Abstände erkannt.
+Für die Deckenkamera tritt der größte Abstand in den Ecken des Arbeitsbereichs auf. Das Testblatt wird daher in alle vier Ecken gelegt. In allen Ecken werden die Tags bis zu einer Kantenlänge von \qty{6}{\centi\metre} einschließlich ihrer ID korrekt erkannt. Senkrecht unter der Kamera, in einem Abstand von \qty{2,5}{\metre}, gilt dies ebenfalls für Tags bis \qty{6}{\centi\metre} Kantenlänge. Bei einem Abstand von \qty{1,7}{\metre}, der dem Abstand zwischen Robotertisch und Deckenkamera entspricht, werden zusätzlich Tags mit \qty{4}{\centi\metre} Kantenlänge erkannt. Tags mit einer Kantenlänge von \qty{2}{\centi\metre} und kleiner werden in keinem der getesteten Abstände erkannt.
 
 Für die Handkamera lässt sich kein eindeutiger maximaler Abstand angeben, da das Robotermodul an beliebiger Stelle in der Zelle platziert werden kann. Als ungünstigster Fall wird angenommen, dass das Robotermodul in einer Ecke des Arbeitsbereichs steht und Tags am Boden der diagonal gegenüberliegenden Ecke erfasst werden sollen. Neben dem großen Abstand verringert hier der flache Blickwinkel die im Bild abgebildete Tagfläche zusätzlich. Unter diesen Bedingungen werden Tags bis zu einer Kantenlänge von [TODO]\,cm korrekt identifiziert.
 
@@ -276,136 +276,6 @@ Störungen durch Beleuchtung, Verdeckung oder zu kleine Tags führen nicht zu fa
 
 Das umgesetzte System erreicht in der Wunschforderung \emph{Robustheit} (WF4) damit die Bewertungsstufe~2 und bestätigt die Einschätzung der Nutzwertanalyse (Tabelle~\ref{tab:nutzwertanalyse}). Unbemerkte Abweichungen treten vor allem auf der Seite des Roboters auf und werden im Ausblick aufgegriffen.
 
-\section{Identifikation der Module}
-\label{sec:Identifikation der Module_Verifikation}
-
-Durch die Verwendung von AprilTags wird die ID eines Moduls bei jeder Erkennung zusammen mit dessen Position bestimmt. Die Identifikation erfordert somit keinen zusätzlichen Verarbeitungsschritt. Für die höchste Bewertungsstufe muss das System alle Module unter realen Produktionsbedingungen automatisiert, eindeutig und zuverlässig identifizieren (vgl. Tabelle~\ref{tab:punkteskala}). Zur Verifikation werden daher drei Einflussfaktoren untersucht: der Abstand zwischen Kamera und Tag, die Beleuchtung sowie Verdeckungen des Tags.
-
-% =====================================================================
-\subsection{Erkennungsreichweite}
-\label{subsec:Erkennungsreichweite}
-% =====================================================================
-
-Zur Bestimmung der minimal erkennbaren Taggröße wird ein DIN-A4-Blatt mit AprilTags der Familie tag36h11 und den Kantenlängen 8, 6, 4, 2 und 1\,cm ausgedruckt und an festgelegten Stellen im Arbeitsbereich platziert. Anschließend wird geprüft, bis zu welcher Kantenlänge die Tags in den jeweiligen Abständen von der Kamera auf Level~1 und Level~2 korrekt identifiziert werden.
-
-Für die Deckenkamera tritt der größte Abstand in den Ecken des Arbeitsbereichs auf. Das Testblatt wird daher in alle vier Ecken gelegt. In allen Ecken werden die Tags bis zu einer Kantenlänge von 6\,cm einschließlich ihrer ID korrekt erkannt. Senkrecht unter der Kamera, in einem Abstand von 2,7\,m, gilt dies ebenfalls für Tags bis 6\,cm Kantenlänge. Bei einem Abstand von 1,7\,m, was dem ABstand zwischen dem Robotertisch und der Deckenkamera entspricht, werden zusätzlich Tags mit 4\,cm Kantenlänge erkannt. Tags mit einer Kantenlänge von 2\,cm und kleiner werden in keinem der getesteten Abstände erkannt.
-
-Für die Handkamera lässt sich kein eindeutiger maximaler Abstand angeben, da das Robotermodul an beliebiger Stelle in der Zelle platziert werden kann. Als ungünstigster Fall wird angenommen, dass das Robotermodul in einer Ecke des Arbeitsbereichs steht und Tags am Boden der diagonal gegenüberliegenden Ecke erfasst werden sollen. Neben dem großen Abstand verringert hier der flache Blickwinkel die im Bild abgebildete Tagfläche zusätzlich. Unter diesen Bedingungen werden Tags bis zu einer Kantenlänge von [TODO]\,cm korrekt identifiziert.
-
-Damit ist die Identifikation der Module für Tags ab einer Kantenlänge von 6\,cm im gesamten Arbeitsbereich möglich.
-
-% =====================================================================
-\subsection{Einfluss der Beleuchtung}
-\label{subsec:Einfluss_der_Beleuchtung}
-% =====================================================================
-
-Zur Untersuchung des Einflusses der Beleuchtung wird die maximale Helligkeit der vier LED-Panels über dem Arbeitsbereich als Beleuchtungsstufe von 100\,\% definiert. Die Stufe von 0\,\% entspricht dem reinen Umgebungslicht, das durch die Fenster einfällt und von Tageszeit und Wetter abhängt. Da die Messungen am frühen Morgen durchgeführt werden, ist dieser Anteil im Vergleich zur Raumbeleuchtung gering. Durch manuelles Dimmen der Deckenlampen werden schrittweise geringere Beleuchtungsstufen eingestellt, während Tag und Kameraposition unverändert bleiben. Wichtig ist zu beachten, dass die Stufen nur die Reihenfolge abnehmender Helligkeit angeben und zwischen den beiden Kameras nicht direkt vergleichbar sind, da sie manuell und in getrennten Messreihen eingestellt wurden.
-
-Beide Kameras verfügen über eine automatische Belichtungsregelung, die auch im laufenden Betrieb verwendet wird. Um den realen Betrieb abzubilden, werden die Versuche mit aktivierter Belichtungsregelung durchgeführt. Abbildung~\ref{fig:lichttest_belichtung} zeigt den Einfluss dieser Regelung auf die Bildhelligkeit bei 0\,\% Beleuchtung. Pro Beleuchtungsstufe werden 25 Bilder aufgenommen und jeweils mit dem ArUco-Modul von OpenCV sowie mit der Bibliothek \textit{pupil-apriltags} ausgewertet. Als Maß für die Zuverlässigkeit dient die Erkennungsrate, also der Anteil der Bilder, in denen der Tag erkannt wird.
-
-
-
-Zur Beschreibung der Bildqualität wird zusätzlich der Michelson-Kontrast zwischen den weißen und schwarzen Bereichen des Tags bestimmt:
-\begin{equation}
-    C_M = \frac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}}
-    \label{eq:michelson}
-\end{equation}
-Dabei bezeichnet $C_M$ den Michelson-Kontrast, $I_{\max}$ den mittleren Grauwert der weißen und $I_{\min}$ den mittleren Grauwert der schwarzen Bereiche des Tags. Der Kontrast liegt zwischen 0 und 1, wobei 0 keinem und 1 dem maximal möglichen Kontrast entspricht. Abbildung~\ref{fig:Tags_Lichttest} zeigt die Aufnahmen beider Kameras bei voller und ausgeschalteter Beleuchtung.
-
-
-
-Wie Abbildung~\ref{fig:Licht_test_kontrast} zeigt, steigt der Kontrast mit abnehmender Beleuchtung an. Physikalisch sinkt die Leuchtdichte der weißen und schwarzen Bereiche proportional zur Beleuchtung, sodass der Kontrast des gedruckten Tags konstant bleibt. Die Veränderung entsteht daher durch die nichtlineare Bildverarbeitung der Kameras. Die Grauwerte sind auf den Bereich von 0 bis 255 begrenzt. Bei der Handkamera liegen die weißen Bereiche bereits bei voller Beleuchtung im Sättigungsbereich, obwohl sie physikalisch kein reines Weiß darstellen. Sinkt die Beleuchtung, bleibt ihr Grauwert daher nahezu unverändert, während die schwarzen Bereiche deutlich dunkler abgebildet werden. Bei der Handkamera sinkt der Grauwert der weißen Bereiche zwischen voller und ausgeschalteter Beleuchtung lediglich um 0,1\,\%, der der schwarzen Bereiche hingegen um 37,5\,\%. Bei der Deckenkamera sinken die Grauwerte um 28,2\,\% beziehungsweise 63,7\,\%. Da die schwarzen Bereiche in beiden Fällen überproportional abnehmen, steigt der Kontrast.
-
-
-
-Ein höherer Kontrast führt jedoch nicht zu einer messbaren Verbesserung der Erkennung, da diese bereits bei voller Beleuchtung vollständig gelingt. Wie Abbildung~\ref{fig:Licht_test_erkennungsrate} zeigt, wird der Tag in jeder Beleuchtungsstufe ohne Bitfehler erkannt (siehe \ref{fig:Licht_test_erkennungsrate}). Die Auswertung mit \textit{pupil-apriltags} liefert identische Ergebnisse und ist zur besseren Übersicht nicht zusätzlich dargestellt.
-
-
-
-Die geringere Lichtmenge gleichen die Kameras durch eine höhere Verstärkung (\textit{Gain}) aus, die das Bildrauschen ebenfalls verstärkt. Dies wirkt sich auf die Stabilität der Positionsbestimmung aus (Abbildung~\ref{fig:Licht_test_positionsbestimmung}). Bei der Handkamera steigt die mittlere Verschiebung der erkannten Tagposition zwischen den Aufnahmen mit abnehmender Beleuchtung von 0,02\,mm auf 0,05\,mm, bei der Deckenkamera von 0,25\,mm auf knapp 1\,mm. Da sich der Tag zwischen den Aufnahmen nicht bewegt, sind diese Verschiebungen ausschließlich auf das Bildrauschen zurückzuführen. Die Deckenkamera weist dabei auf allen Beleuchtungsstufen ein deutlich stärkeres Rauschen der Positionsbestimmung auf als die Handkamera.
-
-
-% ACHTUNG altes Setup: Der Lichttest der Handkamera lief noch mit 640 x 480 Pixeln und der Kalibrierung vom 23.09.2026,
-%   nicht mit dem heutigen Aufbau (1920 x 1080, Kalibrierung 10.11.2026). Im Text kennzeichnen oder nachmessen.
-% TODO Auf das Messrauschen in Abschnitt subsec:Messrauschen_Decke beziehen: Stufe 100 % entspricht der Bezugsmessung.
-%   Kenngröße angleichen (dort Standardabweichung quer/entlang der Blickrichtung, hier mittlere Verschiebung in x-y).
-
-Die Identifikation der Module ist somit über den gesamten untersuchten Beleuchtungsbereich zuverlässig möglich.
-
-% =====================================================================
-\subsection{Einfluss von Verdeckungen}
-% =====================================================================
-
-Der Einfluss von Verdeckungen wird simulativ untersucht. Dazu werden je ein Bild der Decken- und der Handkamera in ihrer tatsächlichen Auflösung gezielt teilweise verdeckt und mit derselben Konfiguration ausgewertet, die im realen System implementiert ist. Simuliert werden Verdeckungen an unterschiedlichen Positionen des Tags mit schwarzen und weißen Verdeckungsobjekten (Abbildung~\ref{fig:verdeckungs_test}). Tabelle~\ref{tab:verdeckung} fasst den Verdeckungsgrad zusammen, ab dem die Erkennung ausfällt.
-
-Dabei sind zwei Mechanismen zu unterscheiden: Ob ein Tag erkannt wird, hängt von der Verdeckung des äußeren Rahmens ab. Ob seine ID korrekt ausgelesen wird, hängt von der Verdeckung der inneren Datenfelder ab.
-
-Die Versuche E1a bis E2 untersuchen die Verdeckung des Rahmens. Sie zeigen, dass insbesondere weiße Verdeckungen in der Mitte einer Kante die Erkennung unmittelbar verhindern: Bereits eine Verdeckung von 0,5\,\% der Kantenlänge führt zum Ausfall. Weiße Verdeckungen unterbrechen den dunklen Rahmen und stellen damit die kritischste der untersuchten Verdeckungsarten dar. Schwarze Verdeckungen sind hingegen deutlich unkritischer, da sie mit dem schwarzen Rahmen verschmelzen.
-
-Die Versuche E3 bis E5 untersuchen die Verdeckung der Datenfelder. Sie zeigen, dass nicht die verdeckte Fläche entscheidend ist, sondern die Anzahl der dadurch verfälschten Datenbits. Die zulässige Anzahl korrigierbarer Bitfehler wird in OpenCV über den Parameter \texttt{errorCorrectionRate} festgelegt. Im implementierten System ist dieser auf 0,6 eingestellt. Für die Tag-Familie tag36h11 entspricht dies bis zu drei korrigierbaren Bitfehlern, ab dem vierten Bitfehler wird die Erkennung verworfen. % TODO: In Tabelle E5 versagt die Deckenkamera bereits bei 3 Bits. Prüfen!
-In keinem der simulierten Versuche wird eine falsche ID ausgegeben. Bei zu vielen Bitfehlern wird die Erkennung stattdessen verworfen, was dem gewünschten Verhalten entspricht.
-
-Wird ein Tag nicht erkannt, werden weder eine Position noch eine ID ausgegeben. Kritisch ist jedoch eine schwarze Verdeckung entlang einer Außenkante, die mit dem Rahmen verschmilzt. Der Tag wird dann zwar erkannt, erscheint aber größer, als er tatsächlich ist. Da die Entfernung zur Kamera aus der abgebildeten Taggröße berechnet wird, verfälscht dies vor allem die Position entlang der optischen Achse, die $z$-Komponente. Diese ist ohnehin die am ungenauesten bestimmte Komponente (vgl. Abschnitt~[TODO]) und wird für die Positionierung nicht verwendet. Die Identifikation des Moduls ist davon nicht betroffen.
-
-
-% =====================================================================
-\subsection{Bewertung}
-% =====================================================================
-
-Die Versuche zeigen, dass die Module bei allen im Arbeitsbereich auftretenden Abständen sowie über den gesamten untersuchten Beleuchtungsbereich automatisiert und zuverlässig identifiziert werden. Eine falsche ID wird in keinem der Versuche ausgegeben, sodass die Identifikation eindeutig ist. Einschränkungen ergeben sich bei Verdeckungen des Tagrahmens, insbesondere durch helle Objekte, die eine Erkennung bereits bei geringem Verdeckungsgrad verhindern. In diesem Fall wird das Modul jedoch nicht falsch, sondern gar nicht identifiziert. Der Einfluss von Verschmutzungen wurde nicht gesondert untersucht, lässt sich aber durch die simulierten Verdeckungen der Datenfelder abschätzen.
-
-% TODO: Bewertungsstufe festlegen und an Nutzwertanalyse anpassen (siehe Hinweis im Chat).
-Damit erreicht das umgesetzte System in der Anforderung \emph{Identifikation der Module} die Bewertungsstufe [TODO] und bestätigt die in der Konzeptbewertung getroffene Einschätzung.
-
-\section{Robustheit}
-\label{sec:Robustheit_Verifikation}
-
-Die Anforderung an die Robustheit bewertet, wie sich das System bei Störungen verhält (vgl. Tabelle~\ref{tab:punkteskala}). Entscheidend ist wie stark eine Störung die Lokalisierung verhindert oder zu falschen Positionen führt und ob das System bei Auftreten dieser Störungen den Nutzer darauf hinweist oder ob die Störungen unbemerkt bleiben. Die Robustheit des Systems lässt sich aus den durchgeführten Versuchen aus Abschnitt \ref{sec:Identifikation der Module_Verifikation} und \ref{sec:Kalibrierbarkeit_Verifikation} und \ref{sec:Positionsgenauigkeit und Rotationsgenauigkeit_Verifikation} überprüfen. Tabelle~\ref{tab:robustheit} fasst die untersuchten Störgrößen zusammen.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Verhalten des Systems bei den untersuchten Störgrößen}
-    \label{tab:robustheit}
-    \small
-    \renewcommand{\arraystretch}{1.2}
-    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} X >{\raggedright\arraybackslash}p{3.2cm}@{}}
-        \toprule
-        \textbf{Störgröße} & \textbf{Ergebnis} & \textbf{Verhalten} \\
-        \midrule
-        Beleuchtung & Erkennungsrate auf allen Stufen \qty{100}{\percent} (\ref{fig:Licht_test_erkennungsrate}); Positionsrauschen steigt bei der Deckenkamera von \qty{0,25}{} auf knapp \qty{1}{\milli\metre} (\ref{fig:Licht_test_positionsbestimmung})& robust \\
-        Verdeckung des Rahmens & Ausfall bei weißer Verdeckung ab \qty{0,5}{\percent} der Kantenlänge (\ref{tab:verdeckung})& Ausfall, keine Ausgabe \\
-        Verdeckung der Datenfelder & bis zu drei Bitfehler korrigiert, danach verworfen; keine falsche ID (\ref{subsec:Einfluss_der_Beleuchtung})& Ausfall, keine Ausgabe \\
-        Taggröße und Abstand & Erkennung ab \qty{6}{\centi\metre} Kantenlänge im gesamten Arbeitsbereich (\ref{subsec:Erkennungsreichweite})& Ausfall, keine Ausgabe \\
-        Ausfall einzelner WorldTags & Kamerapose aus einem WorldTag streut um \qtyrange{12}{56}{\milli\metre} statt \qty{2,5}{\milli\metre} (\ref{subsec:Redundanz_WOrldtags})& Genauigkeit sinkt deutlich; Anzahl erkannter Tags wird gemeldet \\
-                Ausfall Layer~1 oder Layer~2 & Verbindung zur Decken- oder Handkamera unterbrochen; Ausfall wird gemeldet, das Frontend pausiert Überwachung und Roboterfahrt; bei Ausfall von Layer~1 ist keine Zellüberwachung möglich & sicherer Ausfall \\
-        Störungen am Roboter & Rückkehr aus anderer Richtung bis \qty{3,3}{\milli\metre}; Gelenkgrenze \qty{15,7}{\milli\metre} (\ref{subsec:Störung_am_Roboter})& unbemerkt (Roboter) \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-
-\paragraph{Beleuchtung.}
-Über den gesamten untersuchten Beleuchtungsbereich wird der Tag von beiden Kameras in jeder Aufnahme ohne Bitfehler erkannt (Abbildung ~\ref{fig:Licht_test_erkennungsrate}). Die automatische Belichtungsregelung gleicht die geringere Lichtmenge durch eine höhere Verstärkung aus. Dadurch steigt das Positionsrauschen bei der Handkamera von \qty{0,02}{} auf \qty{0,05}{\milli\metre} und bei der Deckenkamera von \qty{0,25}{\milli\metre} auf knapp \qty{1}{\milli\metre}. Die Beleuchtung beeinflusst damit nicht die Identifikation, sondern nur geringfügig die Präzision. Diese hält sich unter den gegebenen Laborbedingungen im Rahmen der Anforderung (WF3, Tabelle~\ref{tab:wunschforderungen}).
-
-\paragraph{Verdeckungen.}
-Verdeckungen führen in den simulierten Versuchen entweder zu keiner Beeinträchtigung oder zum Ausfall der Erkennung (Abschnitt~\ref{tab:verdeckung}). Eine falsche ID wird in keinem Fall ausgegeben. Bereits eine weiße Verdeckung von \qty{0,5}{\percent} der Kantenlänge in der Mitte einer Kante verhindert die Erkennung. Gegenüber teilweisen Verdeckungen ist das System somit empfindlich. Verdeckungen der Datenfelder werden bis zu drei Bitfehlern korrigiert und darüber hinaus verworfen. Darüber lässt sich auch der Einfluss von Verschmutzungen abschätzen. Kritisch ist allein eine schwarze Verdeckung entlang einer Außenkante, da der Tag dann erkannt wird, aber größer erscheint, was bei der Positionsschätzung der Level 1 Kamera Ungenauigkeiten Verursacht.
-
-\paragraph{Redundanz der WorldTags.}
-\label{subsec:Redundanz_WOrldtags}
-Die Deckenkamera bestimmt ihre Lage gemeinsam aus allen vier WorldTags. Die Kamerapose streut dabei um \qty{2,5}{}/\qty{1,9}{}/\qty{0,7}{\milli\metre}, aus einem einzelnen WorldTag dagegen um \qtyrange{12}{56}{\milli\metre} (Abschnitt~\ref{subsec:Messrauschen_Decke}). Die gemeinsame Lösung macht die Lokalisierung damit robust gegenüber Störungen einzelner WorldTags. Werden jedoch mehrere WorldTags verdeckt, sinkt die Genauigkeit deutlich. Das System kann nach dem die Kamera einmalig lokalisiert ist mit nur einem Worldtag auskommen und meldet, wenn kein Worldtag sichtbar ist. Dann ist auch das Starten der Lokalisierung gesperrt.
-
-\paragraph{Störungen am Roboter.}
-\label{subsec:Störung_am_Roboter}
- Nach einem Verbindungsabbruch erreicht der Roboter dieselbe Pose um bis zu \qty{171}{\micro\metre} versetzt, bei einer Rückkehr aus verschiedenen Richtungen steigt die Wiederholgenauigkeit der Kamera auf \qty{3,3}{\milli\metre} (Abschnitt~\ref{subsec:Roboter_Genauigkeit}). An einer Gelenkgrenze blieb der Roboter etwa \qty{2}{\degree} vor dem Ziel stehen und meldete die Fahrt dennoch als beendet, was zu einem Ausführungsfehler von \qty{15,7}{\milli\metre} führte (Abschnitt~\ref{subsec:Fehlerfortpflanzung}). Diese Fehler bleiben unbemerkt, entstehen jedoch in der Robotersteuerung und nicht in der Lokalisierung.
-
-\paragraph{Ausfall einer Komponente.}
-Bricht die Verbindung zur Decken- oder zur Handkamera ab, wird der Ausfall im Frontend gemeldet. Das System pausiert daraufhin die Überwachung und die Roboterfahrt, sodass keine Bewegung auf Basis veralteter oder fehlender Positionsdaten erfolgt. Bei einem Ausfall von Layer~1 ist die Überwachung der Zelle nicht mehr möglich. Bricht die Verbindung zum Roboter ab, wartet das Frontend auf dessen Signal und meldet den Verbindungsverlust. Der Ausfall einer Komponente führt damit in allen Fällen zu einem sicheren Zustand.
-
-\paragraph{Unabhängigkeit der Module.}
-Jeder Tag wird unabhängig erkannt und ausgewertet. Fällt die Erkennung eines Tags aus, ist ausschließlich das zugehörige Modul betroffen, während die Lokalisierung der übrigen Module weiterläuft. Wird ein Tag erkannt, welches nicht im Modulkatalog hinterlegt ist, wird dies im Frontend gemeldet.
-
-\paragraph{Bewertung.}
-Störungen durch Beleuchtung, Verdeckung oder zu kleine Tags führen nicht zu falschen IDs, sondern zum Ausfall der Erkennung des betroffenen Moduls. Die übrigen Module werden weiterhin lokalisiert. Da die Erkennung bereits bei geringen Verdeckungen des Rahmens ausfällt, ist das System gegenüber teilweisen Verdeckungen empfindlich. Das umgesetzte System erreicht in der Anforderung \emph{Robustheit} damit die Bewertungsstufe 3. Unbemerkte Abweichungen treten vor allem auf der Seite des Roboters auf und werden im Ausblick aufgegriffen.
 
 \section{Kalibrierbarkeit}
 \label{sec:Kalibrierbarkeit_Verifikation}
