@@ -81,48 +81,52 @@ Die Hardware muss das Konzept aus Kapitel~\ref{ch:Kapt3} tragen. Die Deckenkamer
 %Sven: Die Modultags haben 80mm Kantenlänge
 \subsection{Deckenkamera}
 \label{subsec:hw-deckenkamera}
-Bei der Deckenkamera stehen zwei Ziele gegeneinander. Eine kurze Brennweite vergrößert das Bildfeld, bildet einen Tag aber kleiner ab. Eine lange Brennweite bewirkt das Gegenteil. Gesucht ist deshalb ein Bereich von Abständen, in dem beide Ziele erfüllt sind. Ausgelegt wurde auf Tags mit \SI{80}{\milli\metre} Kantenlänge, die mit mindestens 80~Pixeln je Kante abgebildet werden sollen. Für eine robuste Erkennung eines AprilTags werden etwa $p = 5$~Pixel je Modul benötigt~\cite{Roboception2026TagDetect}. Das schwarze Quadrat eines tag36h11 umfasst $r = 8$ Module, die $6 \times 6$ Datenbits und den schwarzen Rand. Ein Tag muss also mit mindestens $r \cdot p = 40$~Pixeln je Kante abgebildet werden. Da $p$ mit Blickwinkel und Beleuchtung schwankt~\cite{Roboception2026TagDetect}, wird mit einem Sicherheitsfaktor von 2 auf 80~Pixel ausgelegt.
-% Quelle: rc_visard 26.10.3, TagDetect, Abschnitt "Tag reading": z = f*s/p, s = t/r, p ~ 5 px/Modul (AprilTag),
-% 36h11: r = 8 (ohne weißen Rand). Gegenprobe HQ Camera: f = 2,7 mm/1,55 um = 1742 px, t = 80 mm
-% -> z_max = 1742*0,08/40 = 3,5 m; Betrieb ca. 1,6 m -> ca. 87 px = Faktor ~2,2 Reserve.
+Die Deckenkamera wird in zwei Schritten ausgelegt. Zuerst legen der Arbeitsbereich und der Raum die Kamera und ihre Montagehöhe fest. Aus dieser Höhe folgt danach die nötige Größe der Tags.
 
-%Meric kürz diesen Absatz, es ist in Ordnung zu sagen, dass die Formel gilt, wenn diese in der Literatur zu finden ist, da es standart Formeln sind
-Beide Grenzen folgen aus dem Abbildungsmaßstab der Lochkamera. Ein Gegenstand der Größe $S$ im Abstand $d$ erscheint auf dem Sensor mit der Größe $f S / d$ \cite{Hartley2004}. Der Arbeitsbereich der Breite $b$ muss auf die kurze Sensorseite passen, und ein Tag der Kantenlänge $s$ muss noch $n_{\mathrm{Tag}}$ Pixel breit sein. Daraus folgt für den Abstand $d$ zwischen Kamera und Tag-Ebene
+Beide Schritte beruhen auf dem Abbildungsmaßstab der Lochkamera. Ein Gegenstand der Größe $S$ im Abstand $d$ erscheint auf dem Sensor mit der Größe $f S / d$~\cite{Hartley2004}. Damit der Arbeitsbereich der Breite $b$ auf die kurze Sensorseite passt, muss die Kamera von seiner Ebene mindestens den Abstand
 \begin{equation}
     d_{\min} = \frac{f \cdot b}{n_{\mathrm{kurz}} \cdot p}
-    \;\le\; d \;\le\;
-    \frac{f \cdot s}{n_{\mathrm{Tag}} \cdot p} = d_{\max} .
     \label{eq:hw-abstand}
 \end{equation}
-Dabei ist $f$ die Brennweite, $n_{\mathrm{kurz}}$ die Pixelzahl der kurzen Sensorseite und $p$ der Pixelabstand. Das Produkt $n_{\mathrm{kurz}} \cdot p$ ist die Sensorbreite, $d_{\min}$ lässt sich also ebenso über den Bildwinkel ausdrücken. Eine Kombination aus Kamera und Objektiv ist geeignet, wenn dieser Bereich mit einer möglichen Montagehöhe überlappt.
+haben. Dabei ist $f$ die Brennweite, $n_{\mathrm{kurz}}$ die Pixelzahl der kurzen Sensorseite und $p$ der Pixelabstand.
 
-%review Meric: das Modul Tisch ist das tiefeste was wir haben mit einer Höhe von 70cm, schau nochmal im Modulkatalog nach. aber die 2x2m sollen auf der Höhe des Roboter tisches sein also 1m. Prüfe alle Rechnungen ob 80mm eingesetzt sind.
-Tabelle~\ref{tab:hw-kamerawahl} vergleicht die betrachteten Kameras. Unter der Hallendecke liegen in \SI{3,70}{\metre} Höhe Deckenpaneele und in \SI{3,00}{\metre} Höhe Lampen. Bei Tags in \SI{1,0}{\metre} Höhe bleibt damit ein Abstand von höchstens etwa \SI{2}{\metre}. Die Camera Module~3 mit fester Brennweite und die HQ Camera mit \SI{6}{\milli\metre}-Objektiv müssten über den Lampen hängen. Die Industriekamera von Basler wäre geeignet, kostet aber ein Vielfaches der HQ Camera. Ihr größerer Pixelabstand verbessert zwar das Signal-Rausch-Verhältnis, bei den großen, kontrastreichen Flächen eines AprilTags bringt das jedoch wenig.
-% Werte Tabelle: d_min/d_max nach Gl. eq:hw-abstand mit b = 2 m, s = 75 mm, n_Tag = 80 (eigene Rechnung).
+Der Arbeitsbereich von \qtyproduct{2 x 2}{\metre} liegt auf der Höhe des Robotertischs bei etwa \SI{1}{\metre}. Unter der Hallendecke liegen in \SI{3,70}{\metre} Höhe Deckenpaneele und in \SI{3,00}{\metre} Höhe Lampen. Bis zur Ebene des Arbeitsbereichs bleibt damit ein Abstand von höchstens etwa \SI{2}{\metre}. Tabelle~\ref{tab:hw-kamerawahl} vergleicht $d_{\min}$ der betrachteten Kameras. Die Camera Module~3 mit fester Brennweite und die HQ Camera mit \SI{6}{\milli\metre}-Objektiv müssten über den Lampen hängen. Die Industriekamera von Basler wäre geeignet, kostet aber ein Vielfaches der HQ Camera. Ihr größerer Pixelabstand verbessert zwar das Signal-Rausch-Verhältnis, bei den großen, kontrastreichen Flächen eines AprilTags bringt das jedoch wenig.
+% Werte Tabelle: d_min nach Gl. eq:hw-abstand mit b = 2 m (eigene Rechnung).
 % Basler a2A3536-31umBAS: Sensor/Pixel/Preis aus Review Meric (Stand 28.11.2026: 380 EUR Kamera + 130 EUR Objektiv f = 6 mm).
 
 \begin{table}[htbp]
     \centering
-    \caption{Betrachtete Deckenkameras (Arbeitsbereich \SI{2}{\metre}, Tag \SI{75}{\milli\metre}, 80~Pixel). Die Preise schließen das Objektiv ein.}
+    \caption{Betrachtete Deckenkameras und Mindestabstand $d_{\min}$ für einen Arbeitsbereich von \SI{2}{\metre} Breite. Die Preise schließen das Objektiv ein.}
     \label{tab:hw-kamerawahl}
     \small
     \begin{tabular}{lrrrrr}
         \toprule
-        \textbf{Kamera} & \textbf{Preis} & \textbf{Sensor (Pixel)} & \textbf{$p$} & \textbf{$f$} & \textbf{$d_{\min}$ bis $d_{\max}$} \\
+        \textbf{Kamera} & \textbf{Preis} & \textbf{Sensor (Pixel)} & \textbf{$p$} & \textbf{$f$} & \textbf{$d_{\min}$} \\
         \midrule
-        RPi Camera Module~3 & \SI{29,90}{\euro} & \numproduct{4608 x 2592} & \SI{1,40}{\micro\metre} & \SI{4,75}{\milli\metre} & \SIrange{2,62}{3,17}{\metre} \\
-        RPi HQ Camera, M12  & \SI{55,45}{\euro}\Add{[+Obj.]} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{6}{\milli\metre}    & \SIrange{2,54}{3,62}{\metre} \\
-        RPi HQ Camera, M12  & \SI{82,85}{\euro} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{2,7}{\milli\metre}  & \SIrange{1,14}{1,63}{\metre} \\
-        Basler ace~2 a2A3536-31umBAS & \SI{510}{\euro} & \numproduct{3536 x 3536} & \SI{2,00}{\micro\metre} & \SI{6}{\milli\metre} & \SIrange{1,70}{2,81}{\metre} \\
+        RPi Camera Module~3 & \SI{29,90}{\euro} & \numproduct{4608 x 2592} & \SI{1,40}{\micro\metre} & \SI{4,75}{\milli\metre} & \SI{2,62}{\metre} \\
+        RPi HQ Camera, M12  & \SI{55,45}{\euro}\Add{[+Obj.]} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{6}{\milli\metre}    & \SI{2,55}{\metre} \\
+        RPi HQ Camera, M12  & \SI{82,85}{\euro} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{2,7}{\milli\metre}  & \SI{1,15}{\metre} \\
+        Basler ace~2 a2A3536-31umBAS & \SI{510}{\euro} & \numproduct{3536 x 3536} & \SI{2,00}{\micro\metre} & \SI{6}{\milli\metre} & \SI{1,70}{\metre} \\
         \bottomrule
     \end{tabular}
 \end{table}
 % HQ Camera 2,7 mm: 55,45 EUR Kamera + 27,40 EUR M12-Objektiv (Preise aus der alten Abbildung 20_Kamera_Auslegung.png).
 % [OFFEN] Preis des 6-mm-M12-Objektivs für die zweite Zeile ergänzen. Preis: 27,40 EUR
 
-Gewählt wurde die Raspberry Pi HQ Camera (Sensor IMX477) mit einem M12-Weitwinkelobjektiv von \SI{2,7}{\milli\metre} Brennweite und einem Bildwinkel von etwa \qtyproduct{99 x 82}{\degree}. Sie hängt \SI{2,5}{\metre} über dem Boden (Abbildung~\ref{fig:hw-kamera-auslegung}). Am Boden deckt die kurze Bildseite dann etwa \SI{4,3}{\metre} ab. Ein ModulTag mit \SI{80}{\milli\metre} Kantenlänge auf einem Tisch erscheint mit etwa 90~Pixeln, ein WorldTag mit \SI{200}{\milli\metre} auf dem Boden mit etwa 140~Pixeln. Beide liegen damit über dem Auslegungsziel.
-% Rechnung: Bodenbreite 2*2,5 m*tan(41 Grad) = 4,35 m; ModulTag 2,7 mm*80 mm/(1,5 m*1,55 um) = 93 px;
-% WorldTag 2,7 mm*200 mm/(2,5 m*1,55 um) = 139 px. Montagehöhe 2,5 m: Review Meric 09.12.2026.
+Gewählt wurde die Raspberry Pi HQ Camera (Sensor IMX477) mit einem M12-Weitwinkelobjektiv von \SI{2,7}{\milli\metre} Brennweite und einem Bildwinkel von etwa \qtyproduct{99 x 82}{\degree}. Sie hängt \SI{2,5}{\metre} über dem Boden (Abbildung~\ref{fig:hw-kamera-auslegung}), also \SI{1,5}{\metre} über der Ebene des Arbeitsbereichs. Dort deckt die kurze Bildseite etwa \SI{2,6}{\metre} ab, am Boden etwa \SI{4,3}{\metre}.
+% Rechnung: kurze Bildseite 2*1,5 m*tan(41 Grad) = 2,61 m (Ebene 1 m), 2*2,5 m*tan(41 Grad) = 4,35 m (Boden).
+% Montagehöhe 2,5 m: Review Meric 09.12.2026.
+
+Aus der Montagehöhe folgt die Größe der Tags. Für eine robuste Erkennung eines AprilTags werden etwa \num{5}~Pixel je Modul benötigt~\cite{Roboception2026TagDetect}. Das schwarze Quadrat eines tag36h11 umfasst \num{8}~Module, die $6 \times 6$ Datenbits und den schwarzen Rand. Ein Tag muss also mit mindestens \num{40}~Pixeln je Kante abgebildet werden. Da der Bedarf je Modul mit Blickwinkel und Beleuchtung schwankt~\cite{Roboception2026TagDetect}, wird mit einem Sicherheitsfaktor von 2 auf $n_{\mathrm{Tag}} = 80$~Pixel ausgelegt. Mit dem Abbildungsmaßstab folgt die Mindestkantenlänge
+\begin{equation}
+    s_{\min} = \frac{n_{\mathrm{Tag}} \cdot p \cdot d}{f} .
+    \label{eq:hw-tagkante}
+\end{equation}
+Die ModulTags liegen auf den Tischplatten in \qtyrange{0,72}{1,0}{\metre} Höhe, also \qtyrange{1,5}{1,8}{\metre} unter der Kamera. Daraus folgen \qtyrange{69}{82}{\milli\metre}. Gewählt wurde eine Kantenlänge von \SI{80}{\milli\metre}. Ein ModulTag erscheint damit je nach Tischhöhe mit 78 bis 93~Pixeln. Auf dem tiefsten Tisch liegt er knapp unter dem Auslegungswert, aber noch fast beim Doppelten der Erkennungsgrenze. Für die WorldTags auf dem Boden, \SI{2,5}{\metre} unter der Kamera, ergibt Gleichung~\eqref{eq:hw-tagkante} \SI{115}{\milli\metre}. Mit \SI{200}{\milli\metre} Kantenlänge erscheinen sie mit etwa 140~Pixeln.
+% Quelle Erkennung: rc_visard 26.10.3, TagDetect, Abschnitt "Tag reading": z = f*s/p, s = t/r, p ~ 5 px/Modul (AprilTag), 36h11: r = 8 (ohne weißen Rand).
+% Tischhöhen: webskillcomposition backend/catalog/module_catalog.json (Rev. 38): Tag auf "Tisch leer" z = 0,717 m, Roboterwagen ca. 1,0 m.
+% Rechnung (f = 2,7 mm, p = 1,55 um): s_min = 80*1,55um*1,5m/2,7mm = 68,9 mm; *1,783 m = 81,9 mm; *2,5 m = 114,8 mm.
+% Pixel 80-mm-Tag: 2,7mm*80mm/(1,5m*1,55um) = 92,9 px; /(1,783 m) = 78,2 px. WorldTag 200 mm bei 2,5 m: 139,4 px.
 
 Das M12-Objektiv hat eine feste Blende. Einstellbar ist nur der Fokus, indem das Objektiv im Gewinde gedreht wird. Er ist so eingestellt, dass Tische und Boden scharf genug für die Erkennung abgebildet werden (Abschnitt~\ref{subsec:bv-layer1}). \Add{[OFFEN: Blendenzahl des Objektivs; daraus Schärfentiefe über die hyperfokale Distanz, mit Quelle]} %https://www.berrybase.de/waveshare-ws1132712-objektiv-2.7mm-12mp-blende-f2.8-fuer-raspberry-pi-hq-kamera-m12-1130-fov Blende ist 2.8 ganz kurze Rechnung für die DoF
 
