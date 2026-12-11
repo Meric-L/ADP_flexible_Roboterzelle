@@ -400,19 +400,28 @@ Gemessen wird nur auf Abruf über die Methode \texttt{MeasureTags}. Sie wertet a
 
 \section{Visual Servoing}
 \label{sec:servoing}
-Layer~1 kennt die Lage der Module nur auf einige Zentimeter genau. Fährt der Roboter allein danach vor einen Tag, liegt dieser womöglich am Bildrand oder gar nicht im Bild. Die Handkamera wird deshalb anhand ihrer eigenen Bilder nachgeführt, bis sie den Tag mittig aus \SI{35}{\centi\metre} Abstand sieht~\cite{Hutchinson1996}. Dort ist die Verzeichnung am kleinsten, ein ModulTag groß genug im Bild, und für diesen Abstand ist die Hand-Auge-Kalibrierung am besten abgesichert (Abschnitt~\ref{subsec:Extrinsik_Hand}).
+Layer~1 liefert die Lage der Module auf etwa einen Zentimeter genau. Fährt der Roboter danach vor einen Tag, hat die Handkamera ihn bereits im Bild, nur nicht ganz mittig und nicht ganz im Sollabstand. Das Nachführen der Kamera anhand ihrer eigenen Bilder~\cite{Hutchinson1996} dient deshalb nicht dazu, den Tag zu finden. Es sorgt dafür, dass jeder Tag unter denselben Bedingungen gemessen wird: mittig und aus \SI{35}{\centi\metre} Abstand. Dort ist die Verzeichnung am kleinsten und die Hand-Auge-Kalibrierung am besten abgesichert (Abschnitt~\ref{subsec:Extrinsik_Hand}).
 
-Geregelt wird auf die Pose des Tags und nicht direkt auf seine Ecken im Bild~\cite{Chaumette2006}. Die Pose wird ohnehin geschätzt, und sie ist auch das gesuchte Ergebnis. Jede Messung wird über die Stellung des Roboters in sein Basissystem übertragen:
+\subsection{Zentrieren}
+\label{subsec:vs-regelung}
+Geregelt wird auf die Pose des Tags, die ohnehin geschätzt wird~\cite{Chaumette2006}. Jede Messung wird über die Stellung des Roboters in sein Basissystem übertragen:
 \begin{equation}
     \mathbf{T}_{\mathrm{Basis,Tag}} = \mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q}) \cdot \mathbf{X} \cdot \mathbf{T}_{\mathrm{Kamera,Tag}} ,
     \label{eq:vs-kette}
 \end{equation}
-mit den gelesenen Gelenkwinkeln $\mathbf{q}$ und der Hand-Auge-Kalibrierung $\mathbf{X}$ (Abschnitt~\ref{subsec:bv-kalibrierung}).
+mit den im Stillstand gelesenen Gelenkwinkeln $\mathbf{q}$ und der Hand-Auge-Kalibrierung $\mathbf{X}$ (Abschnitt~\ref{subsec:bv-kalibrierung}).
+% FE/model/robotDrive.ts: Stillstand = 3 Abfragen < 0,0005 rad (alle 250 ms).
 
-\subsection{Zentrieren im Stop-and-go}
-\label{subsec:vs-regelung}
-Der Roboter fährt, hält an, misst und korrigiert (Abbildung~\ref{fig:vs-zentrieren}). Während der Fahrt zu messen ist nicht möglich. Die Schnittstelle des Roboters nimmt nur Zielstellungen an, und ein Bild aus der Fahrt passt nicht sicher zu den gleichzeitig gelesenen Gelenkwinkeln. Der Roboter gilt als angekommen, wenn sich seine Gelenke in drei Abfragen nacheinander um weniger als \SI{0,0005}{\radian} bewegen. Gleichung~\eqref{eq:vs-kette} wird dann mit den tatsächlich erreichten Gelenkwinkeln ausgewertet, nicht mit dem Fahrziel.
-% FE/model/robotDrive.ts: STILL_RAD 0,0005, ARRIVAL_STILL_READS 3 (Abfrage alle 250 ms).
+Der Roboter fährt, hält an, misst und korrigiert (Abbildung~\ref{fig:vs-zentrieren}). Nach jeder Messung rückt die Kamera von ihrer Position $\mathbf{c}_k$ auf den Punkt im Sollabstand $s$ vor dem Tag zu und behält dabei ihre Blickrichtung $\mathbf{a}$:
+\begin{equation}
+    \mathbf{c}_{k+1} = \mathbf{c}_k + \mathbf{d}_k \cdot \min\!\left(1, \frac{\Delta_{\max}}{\lVert \mathbf{d}_k \rVert}\right),
+    \qquad
+    \mathbf{d}_k = \mathbf{p}_{\mathrm{Tag}} - s\,\mathbf{a} - \mathbf{c}_k .
+    \label{eq:vs-schritt}
+\end{equation}
+Ein Schritt ist auf $\Delta_{\max} = \SI{5}{\centi\metre}$ begrenzt, damit eine Fehlmessung den Arm nicht weit schickt. Zentriert ist der Tag, wenn er seitlich um weniger als \SI{5}{\milli\metre} und im Abstand um weniger als \SI{10}{\milli\metre} abweicht, spätestens nach drei Korrekturen wird abgebrochen. Für einen Tag außerhalb des Bildes gibt es eine Suche über mehrere Blickrichtungen. Seit Layer~1 so genau misst, wird sie praktisch nicht mehr gebraucht.
+% FE/model/tagServo.ts servoStep (Ziel = Tag - s*a, MAX_STEP_M 0,05; zentriert 5 mm / 10 mm), FE/model/centreOnTag.ts
+%   (MAX_CENTRING_ROUNDS 3, MIN_FRAMES 2, RETRY_FRAMES 8; Suche: Mitte + 2 Ringe à 8 Ansichten bei 15/30 Grad, max. 17, zählt nicht als Korrektur).
 
 \begin{figure}[htbp]
     \centering
@@ -421,18 +430,7 @@ Der Roboter fährt, hält an, misst und korrigiert (Abbildung~\ref{fig:vs-zentri
     \label{fig:vs-zentrieren}
 \end{figure}
 
-Nach jeder Messung rückt die Kamera von ihrer Position $\mathbf{c}_k$ auf den Punkt im Sollabstand $s$ vor dem Tag zu. Ihre Blickrichtung $\mathbf{a}$ behält sie dabei bei:
-\begin{equation}
-    \mathbf{c}_{k+1} = \mathbf{c}_k + \mathbf{d}_k \cdot \min\!\left(1, \frac{\Delta_{\max}}{\lVert \mathbf{d}_k \rVert}\right),
-    \qquad
-    \mathbf{d}_k = \mathbf{p}_{\mathrm{Tag}} - s\,\mathbf{a} - \mathbf{c}_k .
-    \label{eq:vs-schritt}
-\end{equation}
-Ein Schritt ist auf $\Delta_{\max} = \SI{5}{\centi\metre}$ begrenzt, damit eine Fehlmessung den Arm nicht weit schicken kann. Der Tag gilt als zentriert, wenn er seitlich um weniger als \SI{5}{\milli\metre} und im Abstand um weniger als \SI{10}{\milli\metre} abweicht. Nach drei Korrekturen wird in jedem Fall abgebrochen. Ist der Tag nur in einem Bild zu sehen, misst die Kamera mit acht Bildern erneut und schwenkt notfalls zur zuletzt gesehenen Lage. Fehlt er ganz, sucht sie bis zu 17 Blickrichtungen um die erwartete Lage ab.
-% FE/model/tagServo.ts servoStep (Ziel = Tag - s*a, MAX_STEP_M 0,05; zentriert 5 mm / 10 mm), FE/model/centreOnTag.ts
-%   (MAX_CENTRING_ROUNDS 3, MIN_FRAMES 2, RETRY_FRAMES 8; Suche: Mitte + 2 Ringe à 8 Ansichten bei 15/30 Grad, zählt nicht als Korrektur).
-
-Die letzte Messung ist zugleich das Ergebnis, jeder Tag wird also aus genau einer Ansicht gemessen. Das hält die Messfahrt kurz, ein fester Fehler dieser Ansicht mittelt sich aber nicht heraus. Übernommen werden nur die Lage in der Ebene und der Gierwinkel. Höhe und Neigung stammen aus dem Modulkatalog.
+Die letzte Messung ist das Ergebnis, jeder Tag wird also aus einer Ansicht gemessen. Übernommen werden nur Lage in der Ebene und Gierwinkel, Höhe und Neigung stammen aus dem Modulkatalog.
 % FE/model/approachPlan.ts:33 (0,35 m), FE/components/ApproachPlanPanel.tsx (ein Foto = letzte Zentriermessung).
 
 \subsection{Messfahrt}
