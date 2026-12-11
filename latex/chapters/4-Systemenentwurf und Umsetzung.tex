@@ -22,7 +22,7 @@ Die Gesamtarchitektur baut auf zwei Grundlagen auf. Die erste ist das in Kapitel
 
 Aus diesen Prinzipien leiten sich die in Abbildung~\ref{fig:komponentendiagramm} gezeigten Komponenten ab. Die AprilTags teilen sich in WorldTags und ModulTags. WorldTags sind ortsfest und eingemessen, während ModulTags an den Modulen sitzen und sich mit ihnen bewegen. Ein Modul kann mehrere ModulTags tragen. Ist ein Tag verdeckt oder für die Handkamera nicht erreichbar, wird das Modul über einen anderen Tag bestimmt. Da die relative Lage jedes Tags am Modul bekannt ist, führt jeder von ihnen zur selben Modulpose. Die Tags werden von der Deckenkamera und von der Handkamera am Roboterflansch erfasst. Beide Kameras sind jeweils mit einem eigenen Raspberry Pi verbunden und laufen mit demselben Programm. Das Programm detektiert die Tags, berechnet deren Pose und stellt die Ergebnisse über einen OPC-UA-Server zur Verfügung. Welche Rolle ein Pi übernimmt, legt allein seine Konfiguration fest. Die Wahl der Hardware wird in Abschnitt~\ref{sec:hardwareauslegung} begründet.
 
-Das bestehende Backend dient als Gateway. Es verbindet sich als OPC-UA-Client mit beiden Pis und mit dem Roboter und leitet die Messergebnisse und Statusmeldungen an den digitalen Zwilling im Browser weiter. Dort liegen die 3D-Szene, der Modulkatalog und die Posenplanung. Der Modulkatalog beschreibt jedes Modul, das das System kennt. Dort werden die Abmessungen, das 3D-Modell und die Position der Tags am Modul hinterlegt. Ein Tag trägt also nur eine ID, seine Bedeutung ergibt sich erst aus dem Katalog (siehe Abschnitt~\ref{sec:digitaler_zwilling}). Kurz gesagt messen die Pis, plant der digitale Zwilling und das Backend vermittelt. Der gestrichelt dargestellte Videostream dient lediglich der Anzeige und ist nicht Teil des Messablaufs (siehe Abschnitt~\ref{sec:communikation_intergration}).
+Das bestehende Backend vermittelt als Gateway zwischen den Pis, dem Roboter und dem digitalen Zwilling im Browser (Abschnitt~\ref{sec:communikation_intergration}). Im Zwilling liegen die 3D-Szene, der Modulkatalog und die Posenplanung. Der Modulkatalog beschreibt jedes Modul, das das System kennt. Dort werden die Abmessungen, das 3D-Modell und die Position der Tags am Modul hinterlegt. Ein Tag trägt also nur eine ID, seine Bedeutung ergibt sich erst aus dem Katalog (siehe Abschnitt~\ref{sec:digitaler_zwilling}). Kurz gesagt messen die Pis, plant der digitale Zwilling und das Backend vermittelt.
 
 
 \begin{figure}[htbp]
@@ -35,7 +35,7 @@ Das bestehende Backend dient als Gateway. Es verbindet sich als OPC-UA-Client mi
 
 Wie die Komponenten zusammenarbeiten, zeigt der Gesamtablauf in Abbildung~\ref{fig:gesamtablauf}. Jede Spalte steht für eine Komponente. Alle Nachrichten zwischen den Spalten laufen über das Backend. Die verwendeten Symbole erklärt Abbildung~\ref{fig:legende}.
 
-Zu Beginn legt der Bediener im Frontend die Zellkarte an. Diese enthält die WorldTags sowie den Katalog der Module inklusive ihrer Tags. Parallel dazu erkennt das Backend die gestarteten Raspberry Pis selbstständig im Netzwerk. Jeder Pi prüft, ob für seine Kamera eine passende Kalibrierung vorliegt, und lehnt Messungen sonst ab. Kalibriert wird mithilfe des Roboters (Abschnitt~\ref{subsec:bv-kalibrierung}).
+Zu Beginn legt der Bediener im Frontend die Zellkarte an. Diese enthält die WorldTags sowie den Katalog der Module inklusive ihrer Tags. Parallel dazu erkennt das Backend die gestarteten Raspberry Pis selbstständig im Netzwerk. Die Kameras werden mithilfe des Roboters kalibriert (Abschnitt~\ref{subsec:bv-kalibrierung}).
 
 Anschließend startet der Bediener den Layer-1-Scan. Der Decken-Pi nimmt den Arbeitsbereich auf und schickt die Posen der erkannten Tags zurück. Das Frontend lädt damit die Module in die 3D-Szene. Diese groben Posen sind der Ausgangspunkt für alle weiteren Schritte.
 
@@ -310,9 +310,6 @@ Der digitale Zwilling plant die Aufnahmeposen deshalb selbst. Er erzeugt Kandida
 %     \end{algorithmic}
 % \end{algorithm}
 
-% REDUNDANZ (R10): "Pi lehnt Messungen ohne passende Kalibrierung ab" steht schon in sec:gesamtarchitektur (Z. 38: "Jeder Pi
-%   prüft, ob für seine Kamera eine passende Kalibrierung vorliegt, und lehnt Messungen sonst ab"). Eine Stelle genügt,
-%   hier ist sie mit dem Grund (Auflösung) besser aufgehoben.
 Die WorldTags werden einmal von Hand eingemessen. Passt eine gespeicherte Kalibrierung nicht zur eingestellten Auflösung, lehnt der Pi Messungen ab, bis neu kalibriert ist. Wie genau die Kalibrierungen sind und wie lange sie dauern, zeigt Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation}.
 % ADP-Repo src/tagloc/calibration.py check_resolution (je Bild geprüft). Ausnahme Decke: allow_resolution_mismatch, Skalierung.
 
@@ -466,10 +463,6 @@ Aus den Messungen entsteht ein Vorschlag. Erst wenn der Bediener ihn bestätigt,
 \label{sec:communikation_intergration}
 Die Grundlagen von OPC UA und der Companion Specifications stehen in Abschnitt~\ref{sec:Kommunikationstechnologien}. Für Bildverarbeitungssysteme gibt es OPC UA for Machine Vision. Teil~1 beschreibt, wie ein Bildverarbeitungssystem über eine feste Zustandsmaschine gesteuert wird und seine Ergebnisse bereitstellt \cite{OPC40100-1}. Teil~2 ergänzt Angaben zum Gerät und zu seinem Zustand \cite{OPC40100-2}. Unabhängig vom Gerätetyp definiert OPC UA in Part~10 Programme, also Abläufe mit festen Zuständen, die ein Client starten, anhalten und zurücksetzen kann und deren Ergebnis er an fester Stelle ausliest \cite{OPC10000-10}. Damit Geräte ohne feste Adresse gefunden werden, sieht OPC UA einen Local Discovery Server (LDS) vor, bei dem sich Server anmelden. Über Multicast DNS (mDNS) kündigen sie sich zusätzlich im lokalen Netz an \cite{OPC10000-12}. Ein Aggregation Server fasst mehrere Server zu einem zusammen \cite{Sain2026}.
 
-% REDUNDANZ (R11): Backend als Gateway (Client zu allen Servern, leitet an das Frontend weiter) ist schon in
-%   sec:gesamtarchitektur Z. 25 beschrieben ("Das bestehende Backend dient als Gateway ..."), ebenso der Videostream
-%   (Z. 25 vs. letzter Absatz dieser Section). Vorschlag: in Z. 25 nur die Rolle nennen, Details (kein OPC UA im Browser, nur
-%   kleine Werte, keine Bilder) hier lassen.
 Das Backend dient als Gateway und verbindet sich mit allen OPC-UA-Servern, das Frontend spricht nur mit dem Backend. So muss der Browser kein OPC UA implementieren, und ein Gerät lässt sich austauschen, ohne dass sich am Frontend etwas ändert. Über OPC UA laufen nur kleine, strukturierte Werte: Posen, Zustände, Befehle und Fehlercodes. Bilder gehören nicht dazu.
 
 Jeder Pi betreibt einen eigenen OPC-UA-Server auf Basis der Python-Bibliothek asyncua. Intern bildet er das Bildverarbeitungssystem nach Teil~1 der Machine-Vision-Spezifikation ab und meldet seinen Gerätezustand nach Teil~2. Das Backend spricht ausschließlich über ein Programm nach Part~10 mit dem Pi, das als Hülle um das Bildverarbeitungssystem dient. Darüber startet es Messaufträge, liest Ergebnisse aus und ruft die übrigen Funktionen auf. So muss das Backend keinen Pi im Detail kennen. Ein Ergebnis enthält je erkanntem Tag die Position in Metern, die Orientierung als Quaternion, das Bezugssystem und eine Konfidenz. Übertragen wird das Ergebnis als JSON-Text. Fehler meldet der Pi als feste Codes mit deutschem Klartext, den das Frontend direkt anzeigt.
