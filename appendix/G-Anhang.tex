@@ -52,7 +52,7 @@ Der wesentliche Vorteil liegt darin, dass die reale Lage des Tags am Modul gemes
 
 Ebenso wichtig ist, was nicht in das Ergebnis eingeht. Der Roboter bringt die Kamera nur in eine günstige Position. Die Korrektur entsteht allein aus der Lage von Tag und Kanten zueinander im selben Bild. Fehler der Roboterkinematik und der Hand-Auge-Kalibrierung gehen deshalb nicht ein. Die Handkamera selbst misst auf wenige Hundertstel Millimeter reproduzierbar (Abschnitt~\ref{subsec:Messrauschen_Hand}).
 
-Als Fehlerquelle bleibt im Wesentlichen das 3D-Modell. Die Bezugskanten stammen aus den CAD-Daten. Weicht das reale Modul von seinem Modell ab, wird der Tag zwar richtig zur realen Kante gemessen, aber in ein falsches Modell eingetragen. Dieser Fehler betrifft jedoch auch das Einmessen von Hand und lässt sich durch ein genaues Modell beheben. 
+Als Fehlerquellen bleiben im Wesentlichen das 3D-Modell und die Kantensuche selbst. Die Bezugskanten stammen aus den CAD-Daten. Weicht das reale Modul von seinem Modell ab, wird der Tag zwar richtig zur realen Kante gemessen, aber in ein falsches Modell eingetragen. Dieser Fehler betrifft auch das Einmessen von Hand und lässt sich durch ein genaues Modell beheben. Bei der Kantensuche tritt zudem dasselbe Problem auf wie beim Geodreieck: An einer abgerundeten Kante gibt es keinen eindeutigen Übergang. Im Bild entstehen dort mehrere Helligkeitssprünge, etwa am Beginn und am Ende der Rundung. Welcher davon der Kante entspricht, die im Modell ausgewählt wurde, ist nicht sicher. Liegt die gefundene Gerade auf dem falschen Übergang, ist der Tag um bis zu den Radius der Rundung versetzt.
 
 \section{Grenzen und Weiterentwicklung}
 \label{app:tag-einmessen-grenzen}
