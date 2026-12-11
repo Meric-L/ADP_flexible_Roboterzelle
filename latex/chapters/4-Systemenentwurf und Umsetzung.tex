@@ -23,7 +23,6 @@ Die Gesamtarchitektur baut auf zwei Grundlagen auf. Die erste ist das in Kapitel
 Aus diesen Prinzipien leiten sich die in Abbildung~\ref{fig:komponentendiagramm} gezeigten Komponenten ab. Die AprilTags teilen sich in WorldTags und ModulTags. WorldTags sind ortsfest und eingemessen, während ModulTags an den Modulen sitzen und sich mit ihnen bewegen. Ein Modul kann mehrere ModulTags tragen. Ist ein Tag verdeckt oder für die Handkamera nicht erreichbar, wird das Modul über einen anderen Tag bestimmt. Da die relative Lage jedes Tags am Modul bekannt ist, führt jeder von ihnen zur selben Modulpose. Die Tags werden von der Deckenkamera und von der Handkamera am Roboterflansch erfasst. Beide Kameras sind jeweils mit einem eigenen Raspberry Pi verbunden und laufen mit demselben Programm. Das Programm detektiert die Tags, berechnet deren Pose und stellt die Ergebnisse über einen OPC-UA-Server zur Verfügung. Welche Rolle ein Pi übernimmt, legt allein seine Konfiguration fest. Die Wahl der Hardware wird in Abschnitt~\ref{sec:hardwareauslegung} begründet.
 
 Das bestehende Backend dient als Gateway. Es verbindet sich als OPC-UA-Client mit beiden Pis und mit dem Roboter und leitet die Messergebnisse und Statusmeldungen an den digitalen Zwilling im Browser weiter. Dort liegen die 3D-Szene, der Modulkatalog und die Posenplanung. Der Modulkatalog beschreibt jedes Modul, das das System kennt. Dort werden die Abmessungen, das 3D-Modell und die Position der Tags am Modul hinterlegt. Ein Tag trägt also nur eine ID, seine Bedeutung ergibt sich erst aus dem Katalog (siehe Abschnitt~\ref{sec:digitaler_zwilling}). Kurz gesagt messen die Pis, plant der digitale Zwilling und das Backend vermittelt. Der gestrichelt dargestellte Videostream dient lediglich der Anzeige und ist nicht Teil des Messablaufs (siehe Abschnitt~\ref{sec:communikation_intergration}).
-% SVEN (Notiz zu "leitet die empfangenen Daten"): Hier nur die Bilder nicht alle daten das ist im Schaubild gut gezeigt Erledigt
 
 
 \begin{figure}[htbp]
@@ -78,7 +77,6 @@ Zum Schluss startet die Zellüberwachung auf dem Decken-Pi. Sie vergleicht laufe
 \label{sec:hardwareauslegung}
 Die Hardware muss das Konzept aus Kapitel~\ref{ch:Kapt3} tragen. Die Deckenkamera soll den Arbeitsbereich von \qtyproduct{2 x 2}{\metre} vollständig sehen (FF2). Die Handkamera soll die Module so genau messen, dass die angestrebte Positioniergenauigkeit erreichbar ist (FF9). Die Kosten dürfen \SI{1000}{\euro} nicht überschreiten (FF1), vorhandenes Material ist zu bevorzugen (FF3), und kein Aufbau darf Personen gefährden (FF6). Dieser Abschnitt legt nacheinander die Deckenkamera, die Handkamera, die Recheneinheiten, die Halterung der Deckenkamera und die Tags aus.
 
-%Sven: Die Modultags haben 80mm Kantenlänge
 \subsection{Deckenkamera}
 \label{subsec:hw-deckenkamera}
 Die Deckenkamera wird in zwei Schritten ausgelegt. Zuerst legen der Arbeitsbereich und der Raum die Kamera und ihre Montagehöhe fest. Aus dieser Höhe folgt danach die nötige Größe der Tags.
@@ -104,14 +102,13 @@ Der Arbeitsbereich von \qtyproduct{2 x 2}{\metre} liegt auf der Höhe des Robote
         \textbf{Kamera} & \textbf{Preis} & \textbf{Sensor (Pixel)} & \textbf{$p$} & \textbf{$f$} & \textbf{$d_{\min}$} \\
         \midrule
         RPi Camera Module~3 & \SI{29,90}{\euro} & \numproduct{4608 x 2592} & \SI{1,40}{\micro\metre} & \SI{4,75}{\milli\metre} & \SI{2,62}{\metre} \\
-        RPi HQ Camera, M12  & \SI{55,45}{\euro}\Add{[+Obj.]} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{6}{\milli\metre}    & \SI{2,55}{\metre} \\
+        RPi HQ Camera, M12  & \SI{82,85}{\euro} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{6}{\milli\metre}    & \SI{2,55}{\metre} \\
         RPi HQ Camera, M12  & \SI{82,85}{\euro} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{2,7}{\milli\metre}  & \SI{1,15}{\metre} \\
         Basler ace~2 a2A3536-31umBAS & \SI{510}{\euro} & \numproduct{3536 x 3536} & \SI{2,00}{\micro\metre} & \SI{6}{\milli\metre} & \SI{1,70}{\metre} \\
         \bottomrule
     \end{tabular}
 \end{table}
-% HQ Camera 2,7 mm: 55,45 EUR Kamera + 27,40 EUR M12-Objektiv (Preise aus der alten Abbildung 20_Kamera_Auslegung.png).
-% [OFFEN] Preis des 6-mm-M12-Objektivs für die zweite Zeile ergänzen. Preis: 27,40 EUR
+% HQ Camera: 55,45 EUR Kamera + 27,40 EUR M12-Objektiv, gleich für 2,7 mm und 6 mm (Angabe Meric 11.12.2026; alte Abbildung 20_Kamera_Auslegung.png).
 
 Gewählt wurde die Raspberry Pi HQ Camera (Sensor IMX477) mit einem M12-Weitwinkelobjektiv von \SI{2,7}{\milli\metre} Brennweite. Sie hängt \SI{2,5}{\metre} über dem Boden (Abbildung~\ref{fig:hw-kamera-auslegung}), also \SI{1,5}{\metre} über der Ebene des Arbeitsbereichs. Dort deckt die kurze Bildseite etwa \SI{2,6}{\metre} ab, am Boden etwa \SI{4,3}{\metre}.
 % Rechnung: kurze Bildseite 2*1,5 m*tan(41 Grad) = 2,61 m (Ebene 1 m), 2*2,5 m*tan(41 Grad) = 4,35 m (Boden).
@@ -128,7 +125,13 @@ Die ModulTags liegen auf den Tischplatten in \qtyrange{0,72}{1,0}{\metre} Höhe,
 % Rechnung (f = 2,7 mm, p = 1,55 um): s_min = 80*1,55um*1,5m/2,7mm = 68,9 mm; *1,783 m = 81,9 mm; *2,5 m = 114,8 mm.
 % Pixel 80-mm-Tag: 2,7mm*80mm/(1,5m*1,55um) = 92,9 px; /(1,783 m) = 78,2 px. WorldTag 200 mm bei 2,5 m: 139,4 px.
 
-Das M12-Objektiv hat eine feste Blende. Einstellbar ist nur der Fokus, indem das Objektiv im Gewinde gedreht wird. Er ist so eingestellt, dass Tische und Boden scharf genug für die Erkennung abgebildet werden (Abschnitt~\ref{subsec:bv-layer1}). \Add{[OFFEN: Blendenzahl des Objektivs; daraus Schärfentiefe über die hyperfokale Distanz, mit Quelle]} %Meric. https://www.berrybase.de/waveshare-ws1132712-objektiv-2.7mm-12mp-blende-f2.8-fuer-raspberry-pi-hq-kamera-m12-1130-fov Blende ist 2.8 ganz kurze Rechnung für die DoF
+Das M12-Objektiv hat eine feste Blende. Einstellbar ist nur der Fokus, indem das Objektiv im Gewinde gedreht wird. Er ist so eingestellt, dass Tische und Boden scharf genug für die Erkennung abgebildet werden (Abschnitt~\ref{subsec:bv-layer1}). Das Objektiv hat die Blendenzahl $N = 2{,}8$~\cite{Berrybase2026Objektiv}. Wie weit der scharf abgebildete Bereich reicht, zeigt die hyperfokale Distanz~\cite{Kingslake1992}
+\begin{equation}
+    H = \frac{f^2}{N \cdot c} + f .
+    \label{eq:hw-hyperfokal}
+\end{equation}
+Als zulässiger Unschärfekreis $c$ wird streng ein Pixel angesetzt, $c = p = \SI{1,55}{\micro\metre}$. Daraus folgt $H \approx \SI{1,7}{\metre}$. Ist das Objektiv auf diese Entfernung fokussiert, wird alles ab etwa $H/2 \approx \SI{0,85}{\metre}$ bis unendlich scharf abgebildet. Die Tische in \qtyrange{1,5}{1,8}{\metre} und der Boden in \SI{2,5}{\metre} Entfernung liegen damit im scharfen Bereich.
+% Blende: Berrybase-Produktseite Waveshare WS1132712 (2,7 mm, f/2.8). Rechnung: H = (2,7 mm)^2/(2,8*1,55 um) + 2,7 mm = 1682 mm, Nahgrenze H/2 = 0,84 m.
 
 %Review Meric: Neue Darstellung, Layer 1 muss grün sein nach usnerer Farbtabelle, markiere die 2m breite auf 1m höhe
 \begin{figure}[htbp]
@@ -140,12 +143,10 @@ Das M12-Objektiv hat eine feste Blende. Einstellbar ist nur der Fokus, indem das
 
 \subsection{Handkamera}
 \label{subsec:hw-handkamera}
-Die Handkamera misst einzelne Tags aus etwa \SI{35}{\centi\metre} Entfernung (Abschnitt~\ref{sec:servoing}). Eingesetzt wird eine vorhandene Intel RealSense D415 \cite{RealSense2026Datenblatt}, von der nur das Farbbild mit \numproduct{1920 x 1080} Pixeln genutzt wird. Über die vorhandene USB-2-Verbindung liefert sie bei dieser Auflösung acht Bilder je Sekunde. Das Tiefenbild ist für die geforderte Genauigkeit zu ungenau und wir daher nicht genutzt.
-% DEn Punkt mit die Höhe wird aus dem Katalog genommen, da diese die schwächste Schätzung ist, kann glaube wo anders eingebaut werden
+Die Handkamera misst einzelne Tags aus etwa \SI{35}{\centi\metre} Entfernung (Abschnitt~\ref{sec:servoing}). Eingesetzt wird eine vorhandene Intel RealSense D415 \cite{RealSense2026Datenblatt}, von der nur das Farbbild mit \numproduct{1920 x 1080} Pixeln genutzt wird. Über die vorhandene USB-2-Verbindung liefert sie bei dieser Auflösung acht Bilder je Sekunde. Das Tiefenbild ist für die geforderte Genauigkeit zu ungenau und wird daher nicht genutzt.
 % 1920x1080 @ 8 Hz: ADP-Repo profiles.py (realsense_resolution/realsense_fps), Standard seit 10.11.2026.
-%Die Sollposition müssten wir hinschreiben wenn wir sie erwähnen
-%Krihcne ist ein guter Grund für rekalibrierung ich denke es kommt häufiger for, das etwas an die Kamera stößt und sie leicht verschiebt. Diesen Punkt in einem Satz kurz erwähnen.
-Die Kamera sitzt über einen Halter am Werkzeugflansch des Roboters. So kann sie jedes erreichbare Modul aus kurzer Entfernung sehen. Als Halter dient die 3D-druckbare Kamerahalterung von Franka Robotics für die D435, die auch zur D415 passt \cite{Franka2026Kamerahalter, RealSense2026Datenblatt}. Aus CAD-Modell und Datenblatt folgt eine Soll-Lage der Kamera am Flansch. Die genaue Lage wird kalibriert (Abschnitt~\ref{subsec:bv-kalibrierung}), die Soll-Lage dient zur Prüfung dieser Kalibrierung (Abschnitt~\ref{subsec:Extrinsik_Hand}). Der Halter ist aus PLA gedruckt. Da PLA unter Dauerlast kriecht, bleibt die Kalibrierung nur gültig, solange sich der Halter nicht verformt (Anhang~\ref{app:mech-kriechen}).
+Die Kamera sitzt über einen Halter am Werkzeugflansch des Roboters. So kann sie jedes erreichbare Modul aus kurzer Entfernung sehen. Als Halter dient die 3D-druckbare Kamerahalterung von Franka Robotics für die D435, die auch zur D415 passt \cite{Franka2026Kamerahalter, RealSense2026Datenblatt}. Aus CAD-Modell und Datenblatt folgt eine Soll-Lage des Farbsensors im Flanschsystem von etwa $(-50;\,-35;\,58{,}7)\,\si{\milli\metre}$. Die genaue Lage wird kalibriert (Abschnitt~\ref{subsec:bv-kalibrierung}), die Soll-Lage dient zur Prüfung dieser Kalibrierung (Abschnitt~\ref{subsec:Extrinsik_Hand}). Der Halter ist aus PLA gedruckt. Da PLA unter Dauerlast kriecht, bleibt die Kalibrierung nur gültig, solange sich der Halter nicht verformt (Anhang~\ref{app:mech-kriechen}). Neu kalibriert werden muss auch, wenn die Kamera irgendwo anstößt und sich dabei leicht verschiebt.
+% Soll-Lage: Franka RealSenseD435_Camera_Mount.step (Kameramitte 50 mm von der Flanschachse), D415-Datenblatt (RGB 35 mm von der Gehäusemitte), RGB 1,30 mm hinter dem Frontglas (Werks-Extrinsik); Hand-Auge 10.11.2026: (-47,3; -34,2; 60,3) mm.
 
 \subsection{Recheneinheiten}
 \label{subsec:hw-rechner}
@@ -169,8 +170,7 @@ Die Recheneinheit wurde über eine Nutzwertanalyse ausgewählt (Tabelle~\ref{tab
     \end{tabular}
 \end{table}
 
-%rewvie meric: verweiss auf lantenz Forderung
-An der Hand arbeitet ein Raspberry Pi~5. Beim visuellen Servoing wartet der Roboter auf jede Messung, die Rechenzeit verlängert also unmittelbar die Messfahrt. insbesondere lässt der Pi~5 Raum für spätere Verfahren wie YOLO (WF1). An der Decke genügt der vorhandene Raspberry Pi~4. Die Deckenkamera muss Tags zuverlässig erkennen, aber nicht schnell. Da sich die Module zwischen zwei Prozessschritten nicht bewegen, ist die Latenz hier unkritisch. 
+An der Hand arbeitet ein Raspberry Pi~5. Beim visuellen Servoing wartet der Roboter auf jede Messung, die Rechenzeit verlängert also unmittelbar die Messfahrt. Zudem lässt der Pi~5 Raum für spätere Verfahren wie YOLO (WF1). An der Decke genügt der vorhandene Raspberry Pi~4. Die Deckenkamera muss Tags zuverlässig erkennen, aber nicht schnell. Da sich die Module zwischen zwei Prozessschritten nicht bewegen, ist die Latenz hier unkritisch. 
 
 
 \subsection{Halterung der Deckenkamera}
@@ -186,8 +186,8 @@ Am besten wäre eine feste Montage an der Decke. Die Kamera müsste dann nur ein
     \label{fig:hw-sichtfeld}
 \end{figure}
 
-%review Meric: Lösch den Hol Kragarm behalte nur Item Kragarm und den Holz Galgen. Der Anhang kann komplett gestrichen werden
-Betrachtet wurden zwei Bauformen, ein frei stehender Galgen und ein Kragarm mit Strebe an der Säule (Abbildung~\ref{fig:hw-varianten}). Als Werkstoff kamen Holz und Item-Profile in Frage. Für Holz spricht der Preis. Der Galgen bräuchte zwei Stützen im Arbeitsbereich und schied deshalb aus. Gewählt wurde der Kragarm aus Item-Profilen. Das Profil wiegt mit \SI[per-mode=symbol]{0,93}{\kilo\gram\per\metre} nur etwa ein Drittel eines Kantholzes (\SI[per-mode=symbol]{2,69}{\kilo\gram\per\metre}). Beim Holz-Kragarm bestimmt das Eigengewicht Durchbiegung und Moment an der Säule (Anhang~\ref{app:mech-holz}). Die Profile sind zudem maßhaltig und lassen sich über ihre Nuten stufenlos verstellen, und die Strebe entlastet die Verbindung zum Mast.
+%review Meric: Teilabbildung Holz-Kragarm in fig:hw-varianten noch entfernen (Text und Anhang erledigt)
+Betrachtet wurden zwei Bauformen, ein frei stehender Galgen aus Holz und ein Kragarm aus Item-Profilen mit Strebe an der Säule (Abbildung~\ref{fig:hw-varianten}). Für den Galgen spricht der günstige Werkstoff. Er bräuchte aber zwei Stützen im Arbeitsbereich und schied deshalb aus. Gewählt wurde der Kragarm. Das Item-Profil wiegt mit \SI[per-mode=symbol]{0,93}{\kilo\gram\per\metre} nur etwa ein Drittel eines Kantholzes (\SI[per-mode=symbol]{2,69}{\kilo\gram\per\metre}), ist maßhaltig und lässt sich über seine Nuten stufenlos verstellen. Die Strebe entlastet die Verbindung zum Mast.
 
 \begin{figure}[htbp]
     \centering
@@ -210,7 +210,7 @@ Betrachtet wurden zwei Bauformen, ein frei stehender Galgen und ein Kragarm mit 
     \label{fig:hw-varianten}
 \end{figure}
 
-Der Mast wird mit zwei Ratschengurten und zwei Edelstahlspannern an der Säule gehalten. Eine Gummimatte zwischen Mast und Säule soll die Reibung erhöhen und schützt die Säule. Zwei Gelenke verbinden Ausleger und Mast, sodass die Richtung des Auslegers einstellbar ist. Eine Abschätzung prüfte, ob Gurtkraft und Reibung den Mast gegen Abheben, Rutschen und Verdrehen halten (Anhang~\ref{app:Mechanik}). Nach der ersten Montage zeigte sich jedoch, dass die Reibung das Verdrehen des Mastes um die Säule nicht verhindert. Der angenommene Reibwert zwischen Gummimatte und Edelstahl-Vierkant war zu hoch. Nachgerüstet wurden deshalb zwei Querprofile, die an den Flächen der Säule anliegen und die Drehung formschlüssig abstützen (Abbildung~\ref{fig:hw-montage}). %Rewvie meric: Im Laufe der Umsetzung über 2.5 MOnate wurde immer wieder geprüft, ob die Spannung noch vorhanden ist und ob der Aufbau noch stabil ist. Diese Überprüfung sollte auch weiterhin gegeben sein, sodass die Sicherheit gegeben sein kann. Mindestens einmal im Monat und gegenfalls die nachziehen. Falls dies nicht gemacht wird, sollte der Aufbau sicherheitshalber wieder demontiert werden. Knapp beschreiben 
+Der Mast wird mit zwei Ratschengurten und zwei Edelstahlspannern an der Säule gehalten. Eine Gummimatte zwischen Mast und Säule soll die Reibung erhöhen und schützt die Säule. Zwei Gelenke verbinden Ausleger und Mast, sodass die Richtung des Auslegers einstellbar ist. Eine Abschätzung prüfte, ob Gurtkraft und Reibung den Mast gegen Abheben, Rutschen und Verdrehen halten (Anhang~\ref{app:Mechanik}). Nach der ersten Montage zeigte sich jedoch, dass die Reibung das Verdrehen des Mastes um die Säule nicht verhindert. Der angenommene Reibwert zwischen Gummimatte und Edelstahl-Vierkant war zu hoch. Nachgerüstet wurden deshalb zwei Querprofile, die an den Flächen der Säule anliegen und die Drehung formschlüssig abstützen (Abbildung~\ref{fig:hw-montage}). Während der rund zweieinhalb Monate der Umsetzung wurden Gurtspannung und Stabilität regelmäßig geprüft. Diese Prüfung muss weiterhin mindestens einmal im Monat erfolgen, gelockerte Gurte werden dabei nachgezogen. Ist das nicht sichergestellt, sollte die Halterung sicherheitshalber abgebaut werden.
 
 \begin{figure}[htbp]
     \centering
@@ -230,8 +230,7 @@ Der Mast wird mit zwei Ratschengurten und zwei Edelstahlspannern an der Säule g
 
 \subsection{AprilTags}
 \label{subsec:hw-tags}
-%Review eingemesse Lage wird in einem später in der Kalibrierung erwähnt. 
-Verwendet werden AprilTags der Familie tag36h11. Die ModulTags haben eine Kantenlänge von \SI{80}{\milli\metre}, die vier WorldTags \SI{200}{\milli\metre}, jeweils gemessen am schwarzen Quadrat. Die ModulTags liegen flach auf den Tischplatten, die WorldTags auf dem Boden. Ihre Lage lässt sich so von Bezugskanten aus messen. Die eingemessenen Lagen der WorldTags stehen in Anhang~\ref{app:Mechanik}.
+Verwendet werden AprilTags der Familie tag36h11. Die ModulTags haben eine Kantenlänge von \SI{80}{\milli\metre}, die vier WorldTags \SI{200}{\milli\metre}, jeweils gemessen am schwarzen Quadrat. Die ModulTags liegen flach auf den Tischplatten, die WorldTags auf dem Boden. Ihre Lage lässt sich so von Bezugskanten aus messen. Wie die WorldTags eingemessen wurden, beschreibt Abschnitt~\ref{subsec:Einmessen_WorldTags}.
 
 
 Ein Tag muss eben sein und eine genaue Kantenlänge haben, sonst stimmen Abstand und Lage der geschätzten Pose nicht. Mit dem Laser in Aluminium gravierte Tags (Abbildung~\ref{fig:hw-tag-gelasert}) sind maßlich genauer als Ausdrucke aus dem Laserdrucker. Sie spiegelten jedoch das Licht der Deckenleuchten, und eine Mattlackierung verschlechterte die Erkennung noch deutlich. Eingesetzt werden deshalb matt laminierte Papiertags. Ihr Maßstab ist nicht exakt, was sich auf die geschätzte Pose auswirkt. Eine gelaserte oder geätzte Variante mit matter Oberfläche wäre vorzuziehen.
@@ -267,18 +266,23 @@ Das Weitwinkelobjektiv der Deckenkamera verzeichnet stark. Es wird nach Kannala 
     \label{eq:bv-kannala}
 \end{equation}
 
-%Review kurz noch das Modell mathematisch aufschreiben bzw auf 4.3 verweisen, wenne s das Modell ist
-Für die Handkamera mit kleinerem Bildwinkel genügt das Modell nach Brown und Conrady mit drei radialen und zwei tangentialen Koeffizienten \cite{Brown1966}. Kalibriert wird mit den zugehörigen OpenCV-Funktionen für Fischaugen- bzw. Standardobjektive nach dem Verfahren von Zhang \cite{Zhang2000}. Eine Kamera nimmt dazu ein Kalibrierbrett aus vielen Lagen auf. Verwendet wird ein ChArUco-Brett mit \numproduct{11 x 7} Feldern, dessen Ecken auch erkannt werden, wenn es nur teilweise im Bild liegt. Durch einen Maßstabsfehler beim Druck misst es \SI{274,8}{\milli\metre} statt \SI{275}{\milli\metre}, gerechnet wird deshalb mit der nachgemessenen Feldgröße von \SI{24,98}{\milli\metre}.
+Für die Handkamera mit kleinerem Bildwinkel genügt das Modell nach Brown und Conrady mit drei radialen und zwei tangentialen Koeffizienten \cite{Brown1966}. Für normierte Bildkoordinaten $(x, y)$ mit $r^2 = x^2 + y^2$ gilt
+\begin{equation}
+    \begin{aligned}
+        x_d &= x \left(1 + k_1 r^2 + k_2 r^4 + k_3 r^6\right) + 2 p_1 x y + p_2 \left(r^2 + 2 x^2\right), \\
+        y_d &= y \left(1 + k_1 r^2 + k_2 r^4 + k_3 r^6\right) + p_1 \left(r^2 + 2 y^2\right) + 2 p_2 x y .
+    \end{aligned}
+    \label{eq:bv-brown}
+\end{equation} Kalibriert wird mit den zugehörigen OpenCV-Funktionen für Fischaugen- bzw. Standardobjektive nach dem Verfahren von Zhang \cite{Zhang2000}. Eine Kamera nimmt dazu ein Kalibrierbrett aus vielen Lagen auf. Verwendet wird ein ChArUco-Brett mit \numproduct{11 x 7} Feldern, dessen Ecken auch erkannt werden, wenn es nur teilweise im Bild liegt. Durch einen Maßstabsfehler beim Druck misst es \SI{274,8}{\milli\metre} statt \SI{275}{\milli\metre}, gerechnet wird deshalb mit der nachgemessenen Feldgröße von \SI{24,98}{\milli\metre}.
 % Brett nachgemessen am 10.11.2026 (274,8 mm über 11 Felder, Feld 24,982 mm, Marker 18,487 mm).
 % Modellwahl: ADP-Repo src/vision_server/server.py (calibration_model "fisheye" Decke, "pinhole" Hand), src/tagloc/lens.py.
 
-Die Aufnahmen übernimmt der Roboter, keine Kamera muss dafür abgebaut werden. Für die Deckenkamera hält er das Brett an eingelernten Positionen im Bildfeld. Auf dem Rückweg fährt er jede fünfte Position erneut an und dreht dabei das Handgelenk, sodass das Brett unter einem anderen Winkel erscheint. %Review meric: Um eine höhere Winkelvielfalt zu haben und somit eine bessere Kalibrierung zu erhalten.
- Für die Handkamera liegt das Brett fest vor dem Roboter, und der Roboter fährt die Kamera darum herum. Aus denselben Bildern entstehen Intrinsik und Hand-Auge-Kalibrierung. %review Meric: Hier nochmal ein bis zwei Sätze warum das ok und warum es nicht eventuell schädlich ist, die gleichen Bilder für zwei Schätzung zu nutzen. Bspw bei machine learning ist das ein no go.
+Die Aufnahmen übernimmt der Roboter, keine Kamera muss dafür abgebaut werden. Für die Deckenkamera hält er das Brett an eingelernten Positionen im Bildfeld. Auf dem Rückweg fährt er jede fünfte Position erneut an und dreht dabei das Handgelenk, sodass das Brett unter einem anderen Winkel erscheint. Das erhöht die Vielfalt der Blickwinkel und verbessert so die Kalibrierung.
+ Für die Handkamera liegt das Brett fest vor dem Roboter, und der Roboter fährt die Kamera darum herum. Aus denselben Bildern entstehen Intrinsik und Hand-Auge-Kalibrierung. Anders als beim maschinellen Lernen ist das hier unbedenklich. Dort würde ein Modell an denselben Daten angepasst und bewertet. Hier werden aus mehreren tausend Brettecken nur wenige physikalische Parameter geschätzt. Geprüft wird die Kalibrierung an unabhängigen Größen, der Soll-Lage aus dem CAD-Modell und den Messungen der Verifikation (Abschnitt~\ref{subsec:Extrinsik_Hand}).
 % Frontend webskillcomposition hefdi/ADP_Lokalisierung: FE/config/camera1CalibrationPositions.ts, FE/model/boardCalibrationPoses.ts (jede 5. Position, Gelenke 5-7 gedreht).
 % fullCalibration: ADP-Repo src/vision_server/handeye_session.py.
 
-%Meric: Die Lage des Brettes wird aus der Homographi bestimmt.
-Die Lage der Handkamera am Flansch, $\mathbf{X} = \mathbf{T}_{\mathrm{Flansch,Kamera}}$, ist konstant, aber unbekannt. In jeder Aufnahme $i$ ist die Flanschpose $\mathbf{T}_{\mathrm{Basis,Flansch},i}$ aus den Gelenkwinkeln bekannt, und die Lage des Bretts $\mathbf{T}_{\mathrm{Kamera,Brett},i}$ wird gemessen. Weil das Brett stillsteht, gilt für je zwei Aufnahmen
+Die Lage der Handkamera am Flansch, $\mathbf{X} = \mathbf{T}_{\mathrm{Flansch,Kamera}}$, ist konstant, aber unbekannt. In jeder Aufnahme $i$ ist die Flanschpose $\mathbf{T}_{\mathrm{Basis,Flansch},i}$ aus den Gelenkwinkeln bekannt, und die Lage des Bretts $\mathbf{T}_{\mathrm{Kamera,Brett},i}$ wird aus den erkannten Ecken über die Homographie der Brettebene bestimmt~\cite{Collins2014}. Weil das Brett stillsteht, gilt für je zwei Aufnahmen
 \begin{equation}
     \mathbf{A}\mathbf{X} = \mathbf{X}\mathbf{B}
     \quad\text{mit}\quad
@@ -287,31 +291,31 @@ Die Lage der Handkamera am Flansch, $\mathbf{X} = \mathbf{T}_{\mathrm{Flansch,Ka
     \mathbf{B} = \mathbf{T}_{\mathrm{Kamera,Brett},j}\, \mathbf{T}_{\mathrm{Kamera,Brett},i}^{-1} .
     \label{eq:bv-axxb}
 \end{equation}
-Eine geschlossene Lösung nach Park und Martin \cite{ParkMartin1994} dient als Startwert. Eine Verfeinerung passt danach $\mathbf{X}$ und die Brettlage gemeinsam so an, dass der Reprojektionsfehler aller Brettecken minimal wird. Große Fehler werden dabei nach Huber schwächer gewichtet, und auffällige Aufnahmen werden verworfen.
-%Review Quelle Huber, was macht Huber?
+Eine geschlossene Lösung nach Park und Martin \cite{ParkMartin1994} dient als Startwert. Eine Verfeinerung passt danach $\mathbf{X}$ und die Brettlage gemeinsam so an, dass der Reprojektionsfehler aller Brettecken minimal wird. Große Fehler werden dabei nach Huber schwächer gewichtet~\cite{Huber1964}. Bis \SI{1}{Pixel} gehen sie quadratisch in die Summe ein, darüber nur linear. So ziehen einzelne schlecht erkannte Ecken die Lösung weniger stark weg. Auffällige Aufnahmen werden zusätzlich verworfen.
 % ADP-Repo src/tagloc/handeye.py: Park & Martin, Huber (delta 1 px), Ausreißer per Leave-one-out mit MAD.
 
-Genau wird die Lösung nur, wenn sich die Aufnahmen in großen Drehungen um verschiedene Achsen unterscheiden \cite{Tsai1989}. (KOMMENTAR MERIC: WELCHE VERSION FINDET IHR BESSER, DIE AUSFÜHRLICHE MIT DEN VERRÜCKTEN Algorithmus VON CLAUDE ODER SKIPPEN WIR DEN)
+Genau wird die Lösung nur, wenn sich die Aufnahmen in großen Drehungen um verschiedene Achsen unterscheiden \cite{Tsai1989}.
 Der digitale Zwilling plant die Aufnahmeposen deshalb selbst. Er erzeugt Kandidaten in sechs Gruppen: senkrecht auf das Brett, geneigt aus mehreren Richtungen, aus zwei Abständen und mit dem Brett am Bildrand für die Intrinsik. Eine Quote wählt daraus bis zu 76 erreichbare Posen. Nach jeder Aufnahme liest der Zwilling die Gelenkwinkel erneut. Hat sich der Arm währenddessen bewegt, wird die Aufnahme wiederholt.
 
-Der digitale Zwilling plant die Aufnahmeposen deshalb selbst. Er erzeugt 116 Kandidaten in sechs Gruppen: senkrecht auf das Brett, seitlich, radial und diagonal geneigt, um die Sichtlinie gedreht sowie mit dem Brett am Bildrand für die Intrinsik. Die Ansichten liegen dabei in zwei Abständen. Kandidaten, die der Roboter nicht kollisionsfrei innerhalb seiner Gelenkgrenzen erreicht, werden verworfen. Aus den übrigen wählt Algorithmus~\ref{alg:posenauswahl} schrittweise jeweils die Pose, welche die Drehinformation der bisherigen Auswahl am stärksten erhöht. Gemessen wird diese über $\log\det H$ mit $H = \sum_{i<j} (\mathbf{R}_{ij} - \mathbf{I})^\top (\mathbf{R}_{ij} - \mathbf{I})$, wobei $\mathbf{R}_{ij}$ die relative Drehung des Flanschs zwischen zwei Posen ist. Da $(\mathbf{R}_{ij} - \mathbf{I})$ entlang der Drehachse verschwindet, wird $H$ singulär, wenn alle Drehungen um dieselbe Achse erfolgen. Ein großes $\det H$ bedeutet also Drehungen um verschiedene Achsen. Eine Quote begrenzt die Zahl der Posen je Gruppe. Ohne sie würden fast nur stark geneigte Posen gewählt, und die senkrechten Ansichten und die Ansichten am Bildrand für die Intrinsik fehlten. Insgesamt werden bis zu 76 Posen gewählt
-% FE/model/handEyeAutoPoses.ts (116 Kandidaten, Gruppen A-F, Quote A8/B16/C16/D12/E8/F16, max. 76), FE/components/HandEyeAutoPanel.tsx.
-
-\begin{algorithm}[htbp]
-    \caption{Auswahl der Aufnahmeposen für die Hand-Auge-Kalibrierung}
-    \label{alg:posenauswahl}
-    \begin{algorithmic}[1]
-        \Require erreichbare Kandidaten $K$, Quote $q_g$ je Gruppe $g$, Höchstzahl $N$
-        \State $S \gets \emptyset$
-        \While{$K \neq \emptyset$ \textbf{und} $|S| < N$}
-            \State $P \gets \{k \in K \mid$ Gruppe von $k$ hat in $S$ weniger als $q_g$ Posen$\}$
-            \If{$P = \emptyset$} \State $P \gets K$ \EndIf
-            \State $k^* \gets \arg\max_{k \in P} \bigl[\log\det H(S \cup \{k\}) + \min(d_{\min}(k, S),\, \SI{0,1}{\metre})\bigr]$
-            \State $S \gets S \cup \{k^*\}$, \quad $K \gets K \setminus \{k^*\}$
-        \EndWhile
-        \State \Return $S$
-    \end{algorithmic}
-\end{algorithm}
+% Lange Fassung mit Posenauswahl (log det H) und Algorithmus, auskommentiert (Entscheidung Meric 11.12.2026):
+% Der digitale Zwilling plant die Aufnahmeposen deshalb selbst. Er erzeugt 116 Kandidaten in sechs Gruppen: senkrecht auf das Brett, seitlich, radial und diagonal geneigt, um die Sichtlinie gedreht sowie mit dem Brett am Bildrand für die Intrinsik. Die Ansichten liegen dabei in zwei Abständen. Kandidaten, die der Roboter nicht kollisionsfrei innerhalb seiner Gelenkgrenzen erreicht, werden verworfen. Aus den übrigen wählt Algorithmus~\ref{alg:posenauswahl} schrittweise jeweils die Pose, welche die Drehinformation der bisherigen Auswahl am stärksten erhöht. Gemessen wird diese über $\log\det H$ mit $H = \sum_{i<j} (\mathbf{R}_{ij} - \mathbf{I})^\top (\mathbf{R}_{ij} - \mathbf{I})$, wobei $\mathbf{R}_{ij}$ die relative Drehung des Flanschs zwischen zwei Posen ist. Da $(\mathbf{R}_{ij} - \mathbf{I})$ entlang der Drehachse verschwindet, wird $H$ singulär, wenn alle Drehungen um dieselbe Achse erfolgen. Ein großes $\det H$ bedeutet also Drehungen um verschiedene Achsen. Eine Quote begrenzt die Zahl der Posen je Gruppe. Ohne sie würden fast nur stark geneigte Posen gewählt, und die senkrechten Ansichten und die Ansichten am Bildrand für die Intrinsik fehlten. Insgesamt werden bis zu 76 Posen gewählt
+% % FE/model/handEyeAutoPoses.ts (116 Kandidaten, Gruppen A-F, Quote A8/B16/C16/D12/E8/F16, max. 76), FE/components/HandEyeAutoPanel.tsx.
+%
+% \begin{algorithm}[htbp]
+%     \caption{Auswahl der Aufnahmeposen für die Hand-Auge-Kalibrierung}
+%     \label{alg:posenauswahl}
+%     \begin{algorithmic}[1]
+%         \Require erreichbare Kandidaten $K$, Quote $q_g$ je Gruppe $g$, Höchstzahl $N$
+%         \State $S \gets \emptyset$
+%         \While{$K \neq \emptyset$ \textbf{und} $|S| < N$}
+%             \State $P \gets \{k \in K \mid$ Gruppe von $k$ hat in $S$ weniger als $q_g$ Posen$\}$
+%             \If{$P = \emptyset$} \State $P \gets K$ \EndIf
+%             \State $k^* \gets \arg\max_{k \in P} \bigl[\log\det H(S \cup \{k\}) + \min(d_{\min}(k, S),\, \SI{0,1}{\metre})\bigr]$
+%             \State $S \gets S \cup \{k^*\}$, \quad $K \gets K \setminus \{k^*\}$
+%         \EndWhile
+%         \State \Return $S$
+%     \end{algorithmic}
+% \end{algorithm}
 
 Die WorldTags werden einmal von Hand eingemessen. Passt eine gespeicherte Kalibrierung nicht zur eingestellten Auflösung, lehnt der Pi Messungen ab, bis neu kalibriert ist. Wie genau die Kalibrierungen sind und wie lange sie dauern, zeigt Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation}.
 % ADP-Repo src/tagloc/calibration.py check_resolution (je Bild geprüft). Ausnahme Decke: allow_resolution_mismatch, Skalierung.
@@ -364,9 +368,7 @@ Getestet wurden außerdem eine höhere Fehlerkorrektur, die mehr fehlerhafte Bit
  Beide Einstellungen werden deshalb nicht verwendet. Die subpixelgenaue Eckenverfeinerung ist abgeschaltet, da sie die Ecken hier nur um \numrange{0,1}{0,3}~Pixel verschiebt.
 % server.py: perspectiveRemovePixelPerCell 8, subpixel_corner_refinement False (Decke, seit 28.11.2026), errorCorrectionRate OpenCV-Standard.
 
-%Wie viele Zentimeter streut es? 
-% Hier querverweis auf die Verifkation
-Der Abstand eines Tags aus seiner Bildgröße streut bei mehreren Metern Entfernung um Zentimeter. Bei schrägem Blick wird dieser Tiefenfehler zu einem Fehler in der Ebene. Weil die Module auf dem Boden stehen, ist die Höhe jedes Tags aus dem Katalog bekannt. Der Decken-Pi liefert deshalb neben den Tagposen die Lage der Kamera in der Welt. Die Lage eines Tags entsteht im digitalen Zwilling als Schnitt des Sehstrahls zur Tag-Mitte mit dieser Höhe, aus der Orientierung wird nur die Drehung um die Hochachse übernommen. Die Neigung eines kleinen Tags aus Metern Entfernung ist Rauschen und würde über den Hebel zum Modulursprung große Fehler erzeugen. Gemittelt wird über drei Bilder. Bilder mit einem Reprojektionsfehler über \SI{3}{Pixel} werden verworfen.
+Der Abstand eines Tags aus seiner Bildgröße streut bei mehreren Metern Entfernung um Zentimeter (Abschnitt~\ref{subsec:Messrauschen_Decke}). Bei schrägem Blick wird dieser Tiefenfehler zu einem Fehler in der Ebene. Weil die Module auf dem Boden stehen, ist die Höhe jedes Tags aus dem Katalog bekannt. Der Decken-Pi liefert deshalb neben den Tagposen die Lage der Kamera in der Welt. Die Lage eines Tags entsteht im digitalen Zwilling als Schnitt des Sehstrahls zur Tag-Mitte mit dieser Höhe, aus der Orientierung wird nur die Drehung um die Hochachse übernommen. Die Neigung eines kleinen Tags aus Metern Entfernung ist Rauschen und würde über den Hebel zum Modulursprung große Fehler erzeugen. Gemittelt wird über drei Bilder. Bilder mit einem Reprojektionsfehler über \SI{3}{Pixel} werden verworfen.
 % server.py: samples_per_job 3, Grenze 3,0 px (Decke); job.py cameraPositionInWorld.
 
 
@@ -387,10 +389,9 @@ Diese Regel stammt aus einem früheren Stand, in dem die Deckenkamera wegen eine
 % cellwatch.py: n = ceil(ln(1e-5)/ln(1-r)), 3..60; Wilson 95 %; unsicher < 0,5 (ab 5 Bildern); Pause 600 s / max. 3600 s.
 % Pause bei Roboterbewegung: FE/model/useRobotMotionWatch.ts.
 
-%hier wird das Bild bei einem Reproduktionsfehler von 1,5Pixel verworfen. Bei der Deckenkamera war es über 3. Eine erklärung warum es hier strenger wird wäre gut
 \subsection{Umsetzung für Layer~2}
 \label{subsec:bv-layer2}
-Die Handkamera misst Tags aus der Nähe. Jede Abweichung der Ecken wirkt dort als fester Versatz der Pose. Deshalb ist die subpixelgenaue Eckenverfeinerung hier eingeschaltet, bei \numproduct{1920 x 1080} Pixeln kostet sie kaum Rechenzeit. Bilder mit einem Reprojektionsfehler über \SI{1,5}{Pixel} werden verworfen, halb so viel wie bei der Deckenkamera. Da die Ecken subpixelgenau bestimmt werden, liegt der Fehler bei einem guten Bild deutlich darunter.
+Die Handkamera misst Tags aus der Nähe. Jede Abweichung der Ecken wirkt dort als fester Versatz der Pose. Deshalb ist die subpixelgenaue Eckenverfeinerung hier eingeschaltet, bei \numproduct{1920 x 1080} Pixeln kostet sie kaum Rechenzeit. Bilder mit einem Reprojektionsfehler über \SI{1,5}{Pixel} werden verworfen, halb so viel wie bei der Deckenkamera. Dort werden die Ecken nur pixelgenau bestimmt, und das stark verzeichnende Weitwinkelobjektiv lässt größere Restfehler. Hier liegt ein gutes Bild dank der subpixelgenauen Ecken deutlich unter der Grenze. Zugleich ist die strengere Grenze nötig, weil aus der Nähe jeder Fehler einer Ecke unmittelbar in die Pose eingeht.
 % server.py: Hand corner refinement "subpix" (CORNER_REFINE_SUBPIX), Grenze 1,5 px.
 
 Gemessen wird nur auf Abruf über die Methode \texttt{MeasureTags}. Sie wertet ausschließlich Bilder aus, die nach dem Aufruf und Stillstand des Roboters eintreffen. Je Tag liefert sie die über mehrere Bilder gemittelte Pose $\mathbf{T}_{\mathrm{Kamera,Tag}}$, ob die Messung mehrdeutig ist, die Zahl der Bilder mit dem Tag, den Reprojektionsfehler und die Bildränder, denen der Tag nahekommt. Mit diesen Angaben führt die Steuerung die Kamera nach (Abschnitt~\ref{sec:servoing}).
@@ -452,7 +453,6 @@ Die Fahrt beginnt an einem WorldTag in Reichweite, dem Anker. Seine Lage in der 
 Übernommen werden davon nur Lage in der Ebene und Gierwinkel. Mit dieser Basis werden die Sichtpunkte der Module neu geplant. Jeder wird von der Grundstellung aus angefahren, danach kehrt der Roboter dorthin zurück.
 % FE/model/tagServo.ts (Basis-Korrektur x/y + Gier), ApproachPlanPanel.tsx (Anker zuerst, Grundstellung).
 
-%Kollisionsprüfung ist im Text erwähnzt aber nicht wie diese umgesetzt ist
 Ein Sichtpunkt liegt \SI{35}{\centi\metre} senkrecht über dem Tag. Ist er nicht erreichbar, wird die Kamera in Schritten von \SI{5}{\degree} bis \SI{75}{\degree} zum Roboter hin geneigt, erst danach der Abstand verändert. Für jede Ansicht werden die Gelenkwinkel gesucht, mit denen die Kamera in der gewünschten Lage steht. Das übernimmt der vorhandene Löser des Zwillings für die inverse Kinematik. Er nähert die Winkel ausgehend von der aktuellen Stellung schrittweise an, sodass der Roboter seine Konfiguration behält. Die Ansicht gilt als erreichbar, wenn der Flansch mit den gefundenen Winkeln höchstens \SI{2}{\milli\metre} und \SI{1}{\degree} von seiner Sollpose abweicht.
 
 Eine Kollisionsprüfung war nicht Teil des Projekts. Der Roboter stieß bei den Messfahrten aber zu häufig gegen seinen eigenen Tisch. Als einfache Lösung wird deshalb vor jeder Fahrt geprüft, ob er dem Tisch zu nahe kommt. Der Arm wird dafür als Kette von Kugeln nachgebildet. Weder in der Zielstellung noch auf dem Weg dorthin darf eine Kugel dem Tisch näher als \SI{2}{\centi\metre} kommen. Als Weg werden die Gelenkwinkel zwischen Start- und Zielstellung linear interpoliert und in Schritten von höchstens \SI{0,05}{\radian} geprüft. Andere Module berücksichtigt die Prüfung nicht, den Weg prüft der Bediener in der Vorschau (Abschnitt~\ref{subsec:dz-fahren}).
@@ -462,7 +462,6 @@ Aus den Messungen entsteht ein Vorschlag. Erst wenn der Bediener ihn bestätigt,
 % robot-control/model/flangeKinematics.ts (closed-chain-ik des Viewports, Start = aktuelle Winkel, bis 20x50 Iterationen, Prüfung per Vorwärtskinematik 2 mm / 1 Grad),
 % FE/model/cellClearance.ts (Kugeln 6/8 cm, Tisch = Wagen +2 cm; Weg = Gerade im Gelenkraum, abgetastet <= 0,05 rad; Bodenprüfung 10 cm existiert, im Text weggelassen, da unerreichbar).
 
-%Hier kann man nochmal das Plug-and-Play Prinzp ansprechen, das durch die Selbstanmeldung eingebaut ist. Adian war da scharf drauf
 
 \section{Kommunikation und Integration}
 \label{sec:communikation_intergration}
@@ -473,7 +472,7 @@ Das Backend dient als Gateway und verbindet sich mit allen OPC-UA-Servern, das F
 Jeder Pi betreibt einen eigenen OPC-UA-Server auf Basis der Python-Bibliothek asyncua. Intern bildet er das Bildverarbeitungssystem nach Teil~1 der Machine-Vision-Spezifikation ab und meldet seinen Gerätezustand nach Teil~2. Das Backend spricht ausschließlich über ein Programm nach Part~10 mit dem Pi, das als Hülle um das Bildverarbeitungssystem dient. Darüber startet es Messaufträge, liest Ergebnisse aus und ruft die übrigen Funktionen auf. So muss das Backend keinen Pi im Detail kennen. Ein Ergebnis enthält je erkanntem Tag die Position in Metern, die Orientierung als Quaternion, das Bezugssystem und eine Konfidenz. Übertragen wird das Ergebnis als JSON-Text. Fehler meldet der Pi als feste Codes mit deutschem Klartext, den das Frontend direkt anzeigt.
 % ADP-Repo src/vision_server: state_machine.py, result_management.py (Teil 1), asset_model.py (Teil 2), vision_program.py (Part 10), payload.py, errors.py.
 
-LDS und Aggregation Server der Zelle sowie die mDNS-Suche des Backends waren bereits vorhanden. Jeder Pi meldet sich beim Start beim LDS an und erneuert die Anmeldung jede Minute \cite{OPC10000-4}. Dadurch nimmt ihn der Aggregation Server automatisch auf. Zusätzlich kündigt er sich per mDNS an, sodass ihn das Backend findet. Nach dem Verbinden sucht das Backend auf jedem Server nach Part-10-Programmen und bindet diese als Gerät ein. Ob es sich um den Decken- oder den Hand-Pi handelt, erkennt das Frontend an der Seriennummer. So wird jedes Gerät mit einem Part-10-Programm ohne Änderung am Frontend erkannt. Der Roboter bringt einen eigenen OPC-UA-Server nach der Companion Specification für Robotik mit \cite{OPC40010-1}. Seine Ansteuerung über das Backend sowie Take Control und Sync waren vorhanden und werden unverändert genutzt.
+LDS und Aggregation Server der Zelle sowie die mDNS-Suche des Backends waren bereits vorhanden. Jeder Pi meldet sich beim Start beim LDS an und erneuert die Anmeldung jede Minute \cite{OPC10000-4}. Dadurch nimmt ihn der Aggregation Server automatisch auf. Zusätzlich kündigt er sich per mDNS an, sodass ihn das Backend findet. Nach dem Verbinden sucht das Backend auf jedem Server nach Part-10-Programmen und bindet diese als Gerät ein. Ob es sich um den Decken- oder den Hand-Pi handelt, erkennt das Frontend an der Seriennummer. So wird jedes Gerät mit einem Part-10-Programm ohne Änderung am Frontend erkannt. Ein weiterer Pi lässt sich damit nach dem Plug-and-Play-Prinzip ergänzen. Sobald er läuft, meldet er sich selbst an und wird vom Backend gefunden, ohne dass dort etwas eingetragen werden muss. Der Roboter bringt einen eigenen OPC-UA-Server nach der Companion Specification für Robotik mit \cite{OPC40010-1}. Seine Ansteuerung über das Backend sowie Take Control und Sync waren vorhanden und werden unverändert genutzt.
 % discovery/lds.py (RegisterServer alle 60 s), discovery/mdns.py (_opcua-tcp._tcp.local.).
 
 Zusätzlich bietet jeder Pi einen Livestream seiner Kamera an (gestrichelte Linie in Abbildung~\ref{fig:komponentendiagramm}). Er gehört nicht zum Messsystem und dient nur der Anschauung bei Vorführungen. Übertragen wird er als HTTP-Stream im MJPEG-Format mit höchstens 960~Pixeln Breite, den der Browser direkt vom Pi lädt. Die Messung arbeitet immer mit dem vollen Kamerabild.
@@ -481,7 +480,6 @@ Zusätzlich bietet jeder Pi einen Livestream seiner Kamera an (gestrichelte Lini
 
 \section{Frontend-Integration in den digitalen Zwilling}
 \label{sec:digitaler_zwilling}
-% Notiz aus dem Team (übernommen): Hier gehört die Erklärung des Modulkatalogs hin.
 % Abschnitt 4.6: Entwurf erstellt mit Claude Opus 5.5 (Anthropic), siehe KI-Hilfsmittel-Verzeichnis.
 Die Messergebnisse werden erst nutzbar, wenn sie im digitalen Zwilling ankommen. Dieser Abschnitt beschreibt den vorhandenen Zwilling und was für die Lokalisierung hinzugekommen ist.
 
@@ -536,7 +534,6 @@ Abbildung~\ref{fig:dz-ergebnis} zeigt den Weg vom Vorschlag bis zur Zellüberwac
     \label{fig:dz-ergebnis}
 \end{figure}
 
-%Das mit dem halbtransparenten Roboter hatte ich noch nicht gesehn. Vielleicht habe ich nicht den aktuellen Stand gesehen
 \subsection{Vorschau und Fahren}
 \label{subsec:dz-fahren}
 Bevor sich der reale Roboter bewegt, zeichnet der Zwilling den geplanten Weg mit allen Haltepunkten in die Szene und stellt die Zielstellung als halbtransparenten Roboter dar. Unerreichbare Ziele werden markiert statt angefahren. Erst danach bestätigt der Bediener die Fahrt, und ein Haltbefehl bricht sie jederzeit ab (FF6). Für eine bestätigte Fahrt schaltet der Zwilling Take Control und Sync selbst ein und wartet jeweils auf die Bestätigung des Robotikservers. Scheitert ein Schritt, nennt die Meldung genau diesen. Nach der Fahrt schaltet er nur das wieder aus, was er selbst eingeschaltet hat. Ein Roboter, den der Bediener schon von Hand übernommen hatte, bleibt so in seiner Hand.

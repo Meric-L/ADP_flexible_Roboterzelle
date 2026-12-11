@@ -9,55 +9,6 @@
 \fi
 \label{app:Mechanik}
 
-\section{Abschätzung des Holz-Kragarms}
-\label{app:mech-holz}
-Betrachtet wird ein Kantholz als Kragarm, an der Säule eingespannt, mit der Kamera als Einzellast an der Spitze. Tabelle~\ref{tab:mech-holz} zeigt die Annahmen \tocite{dataholz.eu, Datenblatt Vollholz C24}.
-% Quelle: https://www.dataholz.eu/fileadmin/dataholz/media/baustoffe/Datenblaetter_de/vh_de_01.pdf
-
-\begin{table}[H]
-    \centering
-    \caption{Annahmen für den Holz-Kragarm}
-    \label{tab:mech-holz}
-    \begin{tabular}{llr}
-        \toprule
-        \textbf{Größe} & \textbf{Symbol} & \textbf{Wert} \\
-        \midrule
-        Länge             & $L$       & \SI{3}{\metre} \\
-        Kantenlänge       & $a$       & \SI{0,08}{\metre} \\
-        Endlast (Masse)   & $m$       & \SI{0,1}{\kilo\gram} \\
-        Holzart           & --        & Fichte / Kiefer C24 \\
-        Elastizitätsmodul & $E$       & \SI[per-mode=symbol]{11000}{\newton\per\square\milli\metre} \\
-        Rohdichte         & $\rho$    & \SI[per-mode=symbol]{420}{\kilo\gram\per\cubic\metre} \\
-        Biegefestigkeit   & $f_{m,k}$ & \SI[per-mode=symbol]{24}{\newton\per\square\milli\metre} \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-Für den Querschnitt gilt
-\begin{equation}
-    A = a^2 = \SI{6,4e-3}{\square\metre}, \qquad
-    I = \frac{a^4}{12} = \SI{3,413e-6}{\metre\tothe{4}}, \qquad
-    W = \frac{a^3}{6} = \SI{8,533e-5}{\cubic\metre},
-\end{equation}
-die Biegesteifigkeit beträgt $EI = \SI{3,755e4}{\newton\square\metre}$. Mit der Streckenlast aus dem Eigengewicht und der Endlast
-\begin{equation}
-    q = \rho \, g \, A = \SI[per-mode=symbol]{26,37}{\newton\per\metre}, \qquad
-    F = m \, g = \SI{0,981}{\newton}
-\end{equation}
-ergibt sich die Durchbiegung an der Spitze zu
-\begin{equation}
-    \delta_F = \frac{F L^3}{3 E I} = \SI{0,235}{\milli\metre}, \qquad
-    \delta_q = \frac{q L^4}{8 E I} = \SI{7,111}{\milli\metre}, \qquad
-    \delta = \delta_F + \delta_q = \SI{7,35}{\milli\metre}.
-\end{equation}
-An der Einspannung wirken
-\begin{equation}
-    M = F L + \frac{q L^2}{2} = \SI{121,6}{\newton\metre}, \qquad
-    V = F + q L = \SI{80,09}{\newton}, \qquad
-    \sigma = \frac{M}{W} = \SI[per-mode=symbol]{1,43}{\newton\per\square\milli\metre} \ll f_{m,k}.
-\end{equation}
-Das Eigengewicht verursacht \SI{97}{\percent} der Durchbiegung.
-
 \section{Sicherheitsabschätzung der Säulenhalterung}
 \label{app:mech-sicherheit}
 Der Mast liegt in zwei Kontaktebenen $S_1$ (oben) und $S_3$ (unten) an der Säule an. Beide liegen um $d$ auseinander, in jeder zieht ein Gurt mit der Kraft $F_s$. Der Ausleger greift in $S_1$ an, die Strebe verbindet $S_3$ mit dem Ausleger im Punkt $S_2$. Im Grundriss steht der Ausleger um $\gamma$ schräg zur Wandnormale. Die Achse $x$ ist die Wandnormale, $y$ zeigt senkrecht nach oben und $z$ entlang der Wand. Tabelle~\ref{tab:mech-werte} zeigt die Werte.
