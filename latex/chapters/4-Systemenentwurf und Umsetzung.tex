@@ -544,7 +544,7 @@ Bevor sich der reale Roboter bewegt, zeichnet der Zwilling den geplanten Weg mit
 
 \subsection{Bedienung}
 \label{subsec:dz-bedienung}
-Tabelle~\ref{tab:dz-funktionen} listet die Funktionsbereiche, die für die Lokalisierung hinzugekommen sind. Abbildung~\ref{fig:dz-screenshot} zeigt den Zwilling während einer Messfahrt.
+Tabelle~\ref{tab:dz-funktionen} listet die Funktionsbereiche, die für die Lokalisierung hinzugekommen sind. Abbildung~\ref{fig:dz-screenshot} zeigt den Zwilling während einer Messfahrt. Die einzelnen Bedienschritte beschreibt das Bedienhandbuch in Anhang~\ref{app:Bedienhandbuch}.
 
 \begin{table}[htbp]
     \centering
@@ -571,8 +571,9 @@ Tabelle~\ref{tab:dz-funktionen} listet die Funktionsbereiche, die für die Lokal
     \label{fig:dz-screenshot}
 \end{figure}
 
-Für den Anwendungsfall Pick-and-Place legt der Roboter einen Würfel auf einem Tisch ab, der nur über die Lokalisierung bekannt ist. Der Ablageort ist relativ zu einem Tag des Tischs festgelegt. Er wird aus der bestätigten Modulpose und der Lage des Tags im Katalog berechnet und in die Roboterbasis übertragen. Nach jeder Ablage nimmt die Handkamera aus \SI{20}{\centi\metre} Höhe ein Foto senkrecht von oben auf, das mit einem vollständigen Datensatz des Laufs auf dem Hand-Pi gespeichert wird. Die Auswertung folgt in Kapitel~\ref{ch:Verifikation}.
-% FE/model/pickPlace.ts (tagTopCentreInBase, Foto aus 20 cm), FE/model/usePickPlaceRun.ts.
+Im Anwendungsfall Pick-and-Place (Abschnitt~\ref{subsec:Anwendungsfall}) ist der Ablageort relativ zu einem Tag des Tischs festgelegt. Er wird aus der bestätigten Modulpose und der Lage des Tags im Katalog berechnet und in die Roboterbasis übertragen.
+% FE/model/pickPlace.ts (tagTopCentreInBase, Kontrollfoto aus 20 cm senkrecht von oben), FE/model/usePickPlaceRun.ts.
+% Ablauf, Kontrollfoto und Auswertung stehen in Kap. 6 (subsec:Anwendungsfall), die Bedienschritte im Bedienhandbuch (appendix/H-Anhang.tex, app:Bedienhandbuch).
 
 %Geometrie und Planung sind als reine Funktionen von der Oberfläche getrennt. Sie sind mit Unit-Tests abgesichert, die ohne Roboter und Kameras laufen, zum Stand vom 30.11.2026 rund 940 Testfälle in 91 Dateien.
 % Zählung it(/test( im Frontend, Branch hefdi/ADP_Lokalisierung (785049f7): 91 Dateien, 939 Testfälle.
