@@ -76,8 +76,9 @@ Zum Schluss startet die Zellüberwachung auf dem Decken-Pi. Sie vergleicht laufe
 
 \section{Hardwareauslegung}
 \label{sec:hardwareauslegung}
-Die Hardware muss das Konzept aus Kapitel~\ref{ch:Kapt3} tragen. Die Deckenkamera soll den Arbeitsbereich von \qtyproduct{2 x 2}{\metre} vollständig sehen (A1). Die Handkamera soll die Module so genau messen, dass die Positioniergenauigkeit von \SI{\pm 3}{\milli\metre} erreichbar ist (A3). Die Kosten dürfen \SI{1000}{\euro} nicht überschreiten, vorhandenes Material ist zu bevorzugen (A2), und kein Aufbau darf Personen gefährden (A6). Dieser Abschnitt legt nacheinander die Deckenkamera, die Handkamera, die Recheneinheiten, die Halterung der Deckenkamera und die Tags aus.
+Die Hardware muss das Konzept aus Kapitel~\ref{ch:Kapt3} tragen. Die Deckenkamera soll den Arbeitsbereich von \qtyproduct{2 x 2}{\metre} vollständig sehen (FF2). Die Handkamera soll die Module so genau messen, dass die angestrebte Positioniergenauigkeit erreichbar ist (FF9). Die Kosten dürfen \SI{1000}{\euro} nicht überschreiten (FF1), vorhandenes Material ist zu bevorzugen (FF3), und kein Aufbau darf Personen gefährden (FF6). Dieser Abschnitt legt nacheinander die Deckenkamera, die Handkamera, die Recheneinheiten, die Halterung der Deckenkamera und die Tags aus.
 
+%Sven: Die Modultags haben 80mm Kantenlänge
 \subsection{Deckenkamera}
 \label{subsec:hw-deckenkamera}
 Bei der Deckenkamera stehen zwei Ziele gegeneinander. Eine kurze Brennweite vergrößert das Bildfeld, bildet einen Tag aber kleiner ab. Eine lange Brennweite bewirkt das Gegenteil. Gesucht ist deshalb ein Bereich von Abständen, in dem beide Ziele erfüllt sind. Ausgelegt wurde auf Tags mit \SI{75}{\milli\metre} Kantenlänge, die mit mindestens 80~Pixeln je Kante abgebildet werden sollen \tocite{Quelle für mindestens 80 Pixel je Tag-Kante}.
@@ -132,6 +133,8 @@ Das M12-Objektiv hat eine feste Blende. Einstellbar ist nur der Fokus, indem das
 Die Handkamera misst einzelne Tags aus etwa \SI{35}{\centi\metre} Entfernung (Abschnitt~\ref{sec:servoing}). Eingesetzt wird eine Intel RealSense D415 \cite{RealSense2026Datenblatt}, von der nur das Farbbild mit \numproduct{1920 x 1080} Pixeln genutzt wird. Über die vorhandene USB-2-Verbindung liefert sie bei dieser Auflösung acht Bilder je Sekunde. Das Tiefenbild ist für die geforderte Genauigkeit zu ungenau. Die Höhe eines Tags stammt deshalb wie bei der Deckenkamera aus dem Modulkatalog. \Add{[OFFEN: Grund der Wahl, z.\,B. bereits vorhanden (A2)]}
 % 1920x1080 @ 8 Hz: ADP-Repo profiles.py (realsense_resolution/realsense_fps), Standard seit 10.11.2026.
 
+%Die Sollposition müssten wir hinschreiben wenn wir sie erwähnen
+%Krihcne ist ein guter Grund für rekalibrierung ich denke es kommt häufiger for, das etwas an die Kamera stößt und sie leicht verschiebt
 Die Kamera sitzt über einen Halter am Werkzeugflansch des Roboters. So kann sie jedes erreichbare Modul aus kurzer Entfernung sehen. Als Halter dient die 3D-druckbare Kamerahalterung von Franka Robotics für die D435, die auch zur D415 passt \cite{Franka2026Kamerahalter, RealSense2026Datenblatt}. Aus CAD-Modell und Datenblatt folgt eine Soll-Lage der Kamera am Flansch. Die genaue Lage wird kalibriert (Abschnitt~\ref{subsec:bv-kalibrierung}), die Soll-Lage dient zur Prüfung dieser Kalibrierung (Abschnitt~\ref{subsec:Extrinsik_Hand}). Der Halter ist aus PLA gedruckt. Weil PLA unter Dauerlast kriecht, bleibt die Kalibrierung nur gültig, solange sich der Halter nicht verformt (Anhang~\ref{app:mech-kriechen}). \Add{[OFFEN: Foto des Halters]}
 
 \subsection{Recheneinheiten}
@@ -156,11 +159,11 @@ Die Recheneinheit wurde über eine Nutzwertanalyse ausgewählt (Tabelle~\ref{tab
     \end{tabular}
 \end{table}
 
-An der Hand arbeitet ein Raspberry Pi~5. Beim visuellen Servoing wartet der Roboter auf jede Messung, die Rechenzeit verlängert also unmittelbar die Messfahrt. Zudem lässt der Pi~5 Raum für spätere Verfahren wie YOLO (A1). An der Decke genügt ein Raspberry Pi~4. Die Deckenkamera muss Tags zuverlässig erkennen, aber nicht schnell. Da sich die Module zwischen zwei Prozessschritten nicht bewegen, ist die Latenz hier unkritisch (A4). \Add{[OFFEN: bestätigen, dass der Pi~4 aus dem Bestand stammt (A2)]}
+An der Hand arbeitet ein Raspberry Pi~5. Beim visuellen Servoing wartet der Roboter auf jede Messung, die Rechenzeit verlängert also unmittelbar die Messfahrt. Zudem lässt der Pi~5 Raum für spätere Verfahren wie YOLO (WF1). An der Decke genügt ein Raspberry Pi~4. Die Deckenkamera muss Tags zuverlässig erkennen, aber nicht schnell. Da sich die Module zwischen zwei Prozessschritten nicht bewegen, ist die Latenz hier unkritisch. \Add{[OFFEN: bestätigen, dass der Pi~4 aus dem Bestand stammt (FF1)]}
 
 \subsection{Halterung der Deckenkamera}
 \label{subsec:hw-halterung}
-Am besten wäre eine feste Montage an der Decke. Die Kamera müsste dann nur einmal kalibriert werden, und ihre feste Lage könnte als Referenz dienen, sodass dauerhaft verlegte WorldTags entfallen könnten. Am Gebäude dürfen jedoch keine dauerhaften Änderungen vorgenommen werden. Die Halterung wird deshalb ohne Eingriff in die Bausubstanz an einer Säule neben der Zelle befestigt. Sie muss die Kamera etwa über der Mitte der Zelle halten (Abbildung~\ref{fig:hw-sichtfeld}), darf nichts in der Zelle auf den Boden stellen und muss sicher halten (A5, A6).
+Am besten wäre eine feste Montage an der Decke. Die Kamera müsste dann nur einmal kalibriert werden, und ihre feste Lage könnte als Referenz dienen, sodass dauerhaft verlegte WorldTags entfallen könnten. Am Gebäude dürfen jedoch keine dauerhaften Änderungen vorgenommen werden. Die Halterung wird deshalb ohne Eingriff in die Bausubstanz an einer Säule neben der Zelle befestigt. Sie muss die Kamera etwa über der Mitte der Zelle halten (Abbildung~\ref{fig:hw-sichtfeld}), darf nichts in der Zelle auf den Boden stellen und muss sicher halten (FF6).
 
 \begin{figure}[htbp]
     \centering
