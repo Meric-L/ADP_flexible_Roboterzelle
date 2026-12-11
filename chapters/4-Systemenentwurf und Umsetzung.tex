@@ -347,7 +347,7 @@ Sind mehrere WorldTags zu sehen, wird die Kamerapose in einem gemeinsamen PnP ü
 
 \subsection{Umsetzung für Layer~1}
 \label{subsec:bv-layer1}
-Abbildung~\ref{fig:bv-layer1} zeigt den Ablauf eines Layer-1-Scans. Die Deckenkamera nimmt mit voller Sensorauflösung von \numproduct{4056 x 3040} Pixeln auf. Ausgewertet wird nur der Bildausschnitt, in dem die Zelle liegt. Die Erkennung auf dem Raspberry Pi~4 dauert je Bild deutlich länger als die Aufnahme, ein Scan ist dennoch in wenigen Sekunden fertig. \Add{[OFFEN: gemessene Dauer je Bild bzw. Scan]}
+Abbildung~\ref{fig:bv-layer1} zeigt den Ablauf eines Layer-1-Scans. Die Deckenkamera nimmt mit voller Sensorauflösung von \numproduct{4056 x 3040} Pixeln auf. Ausgewertet wird nur der Bildausschnitt, in dem die Zelle liegt.
 % server.py: Auflösung 4056x3040, capture_fps 10 (Aufnahme), Detection-ROI (917, 568, 2114, 2079).
 
 \begin{figure}[htbp]
@@ -357,51 +357,45 @@ Abbildung~\ref{fig:bv-layer1} zeigt den Ablauf eines Layer-1-Scans. Die Deckenka
     \label{fig:bv-layer1}
 \end{figure}
 
-Bei der Inbetriebnahme fand der Detektor nicht alle Tags. Ursache war ein falsch eingestellter Fokus. Seit er nachgestellt ist, findet der Detektor mit den Standardeinstellungen von OpenCV alle Tags. Geändert ist nur das Auslesen der Bits. Dafür entzerrt der Detektor jedes gefundene Viereck in ein kleines Raster und wertet darin jede Zelle aus. Standardmäßig ist jede Zelle in diesem Raster vier Pixel breit. Ein ModulTag wird aber mit zehn bis zwölf Pixeln je Zelle abgebildet (Abschnitt~\ref{subsec:hw-deckenkamera}), das grobe Raster lässt also einen Teil der vorhandenen Bildinformation ungenutzt. Mit acht Pixeln je Zelle wird sie nahezu vollständig genutzt. Auf künstlich verschlechterten Bildern mit Unschärfe, Verkleinerung und Rauschen fand der Detektor damit einige Tags mehr, ohne dass falsche IDs auftraten. Die Einstellung hält so Reserve für ein schlechteres Bild bereit, etwa wenn sich der Fokus verstellt.
+Bei der Inbetriebnahme fand der Detektor nicht alle Tags. Ursache war ein falsch eingestellter Fokus. Seit er nachgestellt ist, findet der Detektor mit den Standardeinstellungen von OpenCV alle Tags.
+Geändert ist nur das Auslesen der Bits. Dafür entzerrt der Detektor jedes gefundene Viereck in ein kleines Raster und wertet darin jede Zelle aus. Standardmäßig ist jede Zelle in diesem Raster vier Pixel breit. Ein ModulTag wird aber mit zehn bis zwölf Pixeln je Zelle abgebildet (Abschnitt~\ref{subsec:hw-deckenkamera}), das grobe Raster lässt also einen Teil der vorhandenen Bildinformation ungenutzt. Mit acht Pixeln je Zelle wird sie nahezu vollständig genutzt. Die Einstellung hält so Reserve für ein schlechteres Bild bereit, etwa wenn sich der Fokus verstellt.
 
-Getestet wurden außerdem eine höhere Fehlerkorrektur, die mehr fehlerhafte Bits je Tag korrigiert, und eine lokale Kontrastverstärkung des Bildes. Beide fanden auf schlechten Bildern zusätzliche Tags, lieferten aber auch falsche IDs, also Tags, die gar nicht im Bild lagen. Die Zellüberwachung reagiert auf neue und fehlende Tags und würde aus einer falschen ID ein Modul ableiten, das es nicht gibt. Beide Einstellungen werden deshalb nicht verwendet. Die subpixelgenaue Eckenverfeinerung ist abgeschaltet, da sie die Ecken hier nur um \numrange{0,1}{0,3}~Pixel verschiebt.
+Getestet wurden außerdem eine höhere Fehlerkorrektur, die mehr fehlerhafte Bits je Tag korrigiert, und eine lokale Kontrastverstärkung des Bildes. Beide fanden auf schlechten Bildern zusätzliche Tags, lieferten aber auch falsche IDs. 
+ Beide Einstellungen werden deshalb nicht verwendet. Die subpixelgenaue Eckenverfeinerung ist abgeschaltet, da sie die Ecken hier nur um \numrange{0,1}{0,3}~Pixel verschiebt.
 % server.py: perspectiveRemovePixelPerCell 8, subpixel_corner_refinement False (Decke, seit 28.11.2026), errorCorrectionRate OpenCV-Standard.
-% Belege: doc/projektdoku/kamera-und-detektor-analyse.md, Abschn. 2.1 und 5. Pixel je Zelle: 78-93 px Tagkante / 8 Zellen = 10-12 px.
-% Verschlechterte Bilder (Blur 3,5-5, Verkleinern x0,25-x0,15, Rauschen sigma 24): Standard 42, ppc 8 45 Treffer, keine Fehlalarme.
-% errorCorrectionRate 1.0: 48 Treffer, falsche ID in 2 von 5 Bildern; CLAHE (Clip 2, 8x8): Pseudo-Tags aus verstärktem Rauschen (ID 564, 80).
 
-%Wie viele Zentimeter streut es?
+%Wie viele Zentimeter streut es? 
+% Hier querverweis auf die Verifkation
 Der Abstand eines Tags aus seiner Bildgröße streut bei mehreren Metern Entfernung um Zentimeter. Bei schrägem Blick wird dieser Tiefenfehler zu einem Fehler in der Ebene. Weil die Module auf dem Boden stehen, ist die Höhe jedes Tags aus dem Katalog bekannt. Der Decken-Pi liefert deshalb neben den Tagposen die Lage der Kamera in der Welt. Die Lage eines Tags entsteht im digitalen Zwilling als Schnitt des Sehstrahls zur Tag-Mitte mit dieser Höhe, aus der Orientierung wird nur die Drehung um die Hochachse übernommen. Die Neigung eines kleinen Tags aus Metern Entfernung ist Rauschen und würde über den Hebel zum Modulursprung große Fehler erzeugen. Gemittelt wird über drei Bilder, Bilder mit einem Reprojektionsfehler über \SI{3}{Pixel} werden verworfen.
 % server.py: samples_per_job 3, Grenze 3,0 px (Decke); job.py cameraPositionInWorld.
 
-%Würde schreiben alle zwei Sekunden. Verschwunden ist  umgangsprachlich. Vielleicht eher nicht mehr im Bild erkennbar ist. Und Anstelle ob ein Modul Tag schreiben. Die Kamera wertet ja die Tags aus 
-%Warum gilt ein Modul ab 5cm als verschoben und wird erst ab 15cm im Frontend angezeigt?
+
 \subsection{Zellüberwachung auf dem Decken-Pi}
 \label{subsec:bv-zellueberwachung}
-Die Zellüberwachung läuft auf dem Decken-Pi. Etwa alle zwei Sekunden vergleicht sie die erkannten Tags mit dem zuletzt übernommenen Layer-1-Scan. Sie meldet, ob ein Modul verschoben wurde, hinzugekommen oder verschwunden ist. Als verschoben gilt ein Modul ab \SI{5}{\centi\metre} oder \SI{10}{\degree} Abweichung im Gierwinkel, also der Drehung um die Hochachse. Gemeldet wird eine Änderung erst, wenn sie mindestens \SI{5}{\second} ohne Unterbrechung besteht, sodass eine einzelne Fehlmessung keinen Alarm auslöst. Bei flach liegenden Tags unterscheiden sich die beiden Lösungen einer mehrdeutigen Pose nur in der Neigung, der Gierwinkel ist also auch dann verlässlich. Das Frontend zeigt erst Verschiebungen ab \SI{15}{\centi\metre} an (Abschnitt~\ref{subsec:dz-szene}).
-% ADP-Repo src/vision_server/cellwatch.py: interval_s 2,0; moved 0,05 m / 10 Grad; persist_s 5,0; Frontend-Filter 15 cm: FE/model/cellWatch.ts.
+Die Zellüberwachung läuft auf dem Decken-Pi. Alle drei Sekunden vergleicht sie die erkannten Tags mit dem zuletzt übernommenen Layer-1-Scan. Sie meldet, ob ein Modul verschoben wurde, hinzugekommen oder verschwunden ist. Als verschoben gilt ein Modul ab \SI{5}{\centi\metre} oder \SI{10}{\degree} Abweichung im Gierwinkel, also der Drehung um die Hochachse. Bewertet wird dabei der Median der Messungen, sodass eine einzelne Fehlmessung keinen Alarm auslöst. Gemeldet wird eine Änderung erst, wenn sie mindestens \SI{10}{\second} besteht. Ein Tag gilt erst als verschwunden, wenn er zusätzlich in mehreren Bildern nacheinander fehlt. Die geforderte Zahl richtet sich nach seiner bisherigen Erkennungsrate. Sie wird so gewählt, dass ein vorhandener Tag nur mit einer Wahrscheinlichkeit unter $10^{-5}$ zufällig so oft fehlt, und liegt zwischen 3 und 60 Bildern. 
 
-Schwieriger ist die Frage, wann ein Tag verschwunden ist, denn nicht jeder Tag wird in jedem Bild erkannt. Eine feste Zahl von Fehlbildern würde schlecht erkannte Tags laufend als verschwunden melden. Die Zahl $n$ der geforderten Fehlbilder hängt deshalb von der Erkennungsrate $r$ des Tags ab. Sie wird so gewählt, dass ein vorhandener Tag nur mit einer Wahrscheinlichkeit unter $10^{-5}$ zufällig $n$-mal hintereinander fehlt:
-\begin{equation}
+\begin{equation*}
     (1 - r)^n < 10^{-5}
     \quad\Rightarrow\quad
     n = \left\lceil \frac{\ln 10^{-5}}{\ln(1 - r)} \right\rceil, \qquad 3 \le n \le 60 .
     \label{eq:bv-fehlbilder}
-\end{equation}
-Die obere Grenze sorgt dafür, dass auch ein schlecht erkannter Tag nach spätestens zwei Minuten als fehlend gemeldet wird. Für $r$ wird vorsichtig die untere Grenze des 95-\%-Konfidenzintervalls nach Wilson eingesetzt \cite{Wilson1927}, da eine zu hoch geschätzte Rate zu wenige Fehlbilder fordern würde. Tags mit einer Erkennungsrate unter \SI{50}{\percent} werden als unsicher gekennzeichnet. Während einer Roboterbewegung und auf Wunsch des Bedieners pausiert die Überwachung. Eine Pause endet ohne Angabe nach zehn Minuten, spätestens aber nach einer Stunde, sodass die Überwachung auch nach einem Absturz des Frontends wieder anläuft.
+\end{equation*}
+Diese Regel stammt aus einem früheren Stand, in dem die Deckenkamera wegen eines falsch eingestellten Fokus manche Tags nur in etwa \qty{40}{\percent} der Bilder erkannte. Ohne sie wären solche Tags laufend als verschwunden gemeldet worden. Seit der Fokus korrigiert ist, werden die ModulTags nahezu in jedem Bild erkannt. Im Betrieb gilt ein entfernter Tag deshalb schon nach etwa vier Fehlbildern, also rund \SI{12}{\second}, als verschwunden. Die Regel wirkt damit nur noch als Absicherung für schlecht erkennbare Tags und könnte gegenfalls entfernt werden. Bilder, in denen die Lage der Kamera nicht bestimmt werden konnte, zählen dabei nicht. Ist die Pose eines Tags mehrdeutig, wird nur seine Position überwacht, nicht sein Gierwinkel. Das Frontend zeigt jede Meldung an. Übernimmt der Bediener sie, werden verschobene und neue Module an ihre neue Lage gesetzt und für eine Layer-2-Messung vorgemerkt. Die Überwachung wird während einer Roboterbewegung pausiert.
+% ADP-Repo src/vision_server/cellwatch.py: interval_s 2,0; moved 0,05 m / 10 Grad; persist_s 5,0; Frontend-Filter 15 cm: FE/model/cellWatch.ts.
+
+
 % cellwatch.py: n = ceil(ln(1e-5)/ln(1-r)), 3..60; Wilson 95 %; unsicher < 0,5 (ab 5 Bildern); Pause 600 s / max. 3600 s.
 % Pause bei Roboterbewegung: FE/model/useRobotMotionWatch.ts.
 
 %hier wird das Bild bei einem Reproduktionsfehler von 1,5Pixel verworfen. Bei der Deckenkamera war es über 3. Eine erklärung warum es hier strenger wird wäre gut
 \subsection{Umsetzung für Layer~2}
 \label{subsec:bv-layer2}
-Die Handkamera misst Tags aus der Nähe. Jede Abweichung der Ecken wirkt dort als fester Versatz der Pose. Deshalb ist die subpixelgenaue Eckenverfeinerung hier eingeschaltet, bei \numproduct{1920 x 1080} Pixeln kostet sie kaum Rechenzeit. Bilder mit einem Reprojektionsfehler über \SI{1,5}{Pixel} werden verworfen.
+Die Handkamera misst Tags aus der Nähe. Jede Abweichung der Ecken wirkt dort als fester Versatz der Pose. Deshalb ist die subpixelgenaue Eckenverfeinerung hier eingeschaltet, bei \numproduct{1920 x 1080} Pixeln kostet sie kaum Rechenzeit. Bilder mit einem Reprojektionsfehler über \SI{1,5}{Pixel} werden verworfen, halb so viel wie bei der Deckenkamera. Da die Ecken subpixelgenau bestimmt werden, liegt der Fehler bei einem guten Bild deutlich darunter.
 % server.py: Hand corner refinement "subpix" (CORNER_REFINE_SUBPIX), Grenze 1,5 px.
 
-Gemessen wird nur auf Abruf über die Methode \texttt{MeasureTags}. Sie wertet ausschließlich Bilder aus, die nach dem Aufruf eintreffen, also nie ein Bild aus der Fahrt. Je Tag liefert sie die über mehrere Bilder gemittelte Pose $\mathbf{T}_{\mathrm{Kamera,Tag}}$, ob die Messung mehrdeutig ist, die Zahl der Bilder mit dem Tag, den Reprojektionsfehler und die Bildränder, denen der Tag nahekommt. Mit diesen Angaben führt die Steuerung die Kamera nach (Abschnitt~\ref{sec:servoing}).
+Gemessen wird nur auf Abruf über die Methode \texttt{MeasureTags}. Sie wertet ausschließlich Bilder aus, die nach dem Aufruf und Stillstand des Roboters eintreffen. Je Tag liefert sie die über mehrere Bilder gemittelte Pose $\mathbf{T}_{\mathrm{Kamera,Tag}}$, ob die Messung mehrdeutig ist, die Zahl der Bilder mit dem Tag, den Reprojektionsfehler und die Bildränder, denen der Tag nahekommt. Mit diesen Angaben führt die Steuerung die Kamera nach (Abschnitt~\ref{sec:servoing}).
 % measuretag.py: frames Standard 3, max. 10; nearEdge innerhalb 5 % des Bildrands.
 
-\begin{figure}[htbp]
-    \centering
-    \fbox{\parbox[c][4cm][c]{0.8\textwidth}{\centering\Add{[BILD OFFEN: Bild der Handkamera mit erkanntem Tag und eingeblendetem Achsenkreuz]}}}
-    \caption{Bild der Handkamera mit erkanntem Tag und eingeblendetem Koordinatensystem}
-    \label{fig:bv-tagbild}
-\end{figure}
 
 
 \section{Visual Servoing}
