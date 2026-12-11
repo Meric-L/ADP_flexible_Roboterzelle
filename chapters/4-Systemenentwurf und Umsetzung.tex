@@ -175,33 +175,20 @@ An der Hand arbeitet ein Raspberry Pi~5. Beim visuellen Servoing wartet der Robo
 
 \subsection{Halterung der Deckenkamera}
 \label{subsec:hw-halterung}
-Am besten wäre eine feste Montage an der Decke. Die Kamera müsste dann nur einmal kalibriert werden, und ihre feste Lage könnte als Referenz dienen, sodass dauerhaft verlegte WorldTags entfallen könnten. Am Gebäude dürfen jedoch keine dauerhaften Änderungen vorgenommen werden. Die Halterung wird deshalb ohne Eingriff in die Bausubstanz an einer Säule neben der Zelle befestigt. Sie muss die Kamera etwa über der Mitte der Zelle halten (Abbildung~\ref{fig:hw-sichtfeld}), darf nichts in der Zelle auf den Boden stellen und muss sicher halten (FF6).
+Am besten wäre eine feste Montage an der Decke. Die Kamera müsste dann nur einmal kalibriert werden, und ihre feste Lage könnte als Referenz dienen, sodass dauerhaft verlegte WorldTags entfallen könnten. Am Gebäude dürfen jedoch keine dauerhaften Änderungen vorgenommen werden. Die Halterung wird deshalb ohne Eingriff in die Bausubstanz an einer Säule neben der Zelle befestigt. Sie muss die Kamera etwa über der Mitte der Zelle halten, darf nichts in der Zelle auf den Boden stellen und muss sicher halten (FF6).
 
 
-%rewvie meric: das Bild soll raus
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.55\textwidth]{21_Zelle_Sichtfeld_CAD.png}
-    \caption{Konzept der Deckenkamera an einem Kragarm an der Säule mit Sichtkegel über Roboter und Tischen (CAD-Modell)}
-    \label{fig:hw-sichtfeld}
-\end{figure}
 
-%review Meric: Teilabbildung Holz-Kragarm in fig:hw-varianten noch entfernen (Text und Anhang erledigt)
 Betrachtet wurden zwei Bauformen, ein frei stehender Galgen aus Holz und ein Kragarm aus Item-Profilen mit Strebe an der Säule (Abbildung~\ref{fig:hw-varianten}). Für den Galgen spricht der günstige Werkstoff. Er bräuchte aber zwei Stützen im Arbeitsbereich und schied deshalb aus. Gewählt wurde der Kragarm. Das Item-Profil wiegt mit \SI[per-mode=symbol]{0,93}{\kilo\gram\per\metre} nur etwa ein Drittel eines Kantholzes (\SI[per-mode=symbol]{2,69}{\kilo\gram\per\metre}), ist maßhaltig und lässt sich über seine Nuten stufenlos verstellen. Die Strebe entlastet die Verbindung zum Mast.
 
 \begin{figure}[htbp]
     \centering
-    \begin{subfigure}[b]{0.32\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{22_Halterung_Holz_Kragarm.jpg}
-        \caption{Holz-Kragarm}
-    \end{subfigure}\hfill
-    \begin{subfigure}[b]{0.32\textwidth}
+    \begin{subfigure}[b]{0.45\textwidth}
         \centering
         \includegraphics[width=\textwidth]{23_Halterung_Holz_Galgen.jpg}
         \caption{Holz-Galgen}
     \end{subfigure}\hfill
-    \begin{subfigure}[b]{0.32\textwidth}
+    \begin{subfigure}[b]{0.45\textwidth}
         \centering
         \includegraphics[width=\textwidth]{24_Halterung_Item_Kragarm.png}
         \caption{Item-Kragarm mit Strebe}
