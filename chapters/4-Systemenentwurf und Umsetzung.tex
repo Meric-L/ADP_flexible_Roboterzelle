@@ -513,6 +513,7 @@ Der Modulkatalog ist die einzige Stelle, an der beschrieben ist, welche Module d
 Ein Modul wird über seine Tags gemessen und in die Szene gestellt. Ein WorldTag hat eine feste, eingemessene Pose und legt das Weltkoordinatensystem fest. Ein Roboter wird wie ein Modul über seinen Tag platziert und über die OPC-UA-Adresse zusätzlich mit dem realen Roboter verbunden. Ein neues Modul ist damit nur ein neuer Katalogeintrag, Programmcode muss dafür nicht geändert werden (WF1). Die Pis erhalten aus dem Katalog die Kantenlängen der Tags und die Lage der WorldTags. Vor dem Speichern prüft der Zwilling jeden Eintrag. Fehler wie ein Modul ohne Tag, eine doppelt vergebene Tag-ID oder eine ID außerhalb der 587~Codes der Familie tag36h11 verhindern das Speichern. Auffälligkeiten wie ein Tag, der mehr als \SI{1}{\centi\metre} neben der Oberfläche des Moduls liegt, werden als Hinweis gemeldet.
 % FE/model/catalogValidation.ts.
 
+Die Lage der Tags am Modul wird bisher von Hand mit dem Geodreieck gemessen. Ein Ansatz, sie mit der Handkamera direkt an den Kanten des realen Moduls zu messen, ist in Anhang~\ref{app:Tag_einmessen} beschrieben.
 % Unterabschnitt "Einmessen der Tags" (subsec:dz-tag-einmessen) in Anhang app:Tag_einmessen verschoben (Meric, 09.12.2026).
 
 \subsection{Messergebnisse in der Szene}
