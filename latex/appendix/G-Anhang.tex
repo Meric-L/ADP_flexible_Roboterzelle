@@ -1,20 +1,69 @@
 \cleardoublepage
 % Anhang G: Einmessen der Tags. Aus Kapitel 4 (vorher subsec:dz-tag-einmessen) hierher verschoben, da außerhalb des
-% Umfangs der Arbeit (Entscheidung Meric 09.12.2026). Die Funktion ist testweise implementiert und wurde in den
-% Messreihen nicht verwendet; dort wurden die Tags mit dem Geodreieck eingemessen.
-% Code: webskillcomposition frontend/src/features/cell-modules/model/tagReferenceRun.ts (Ablauf),
-%   ADP_flexible_Roboterzelle src/vision_server/detection/apriltag/reference.py (MeasureTagReference, PlanTagReferenceView).
+% Umfangs der Arbeit (Entscheidung Meric 09.12.2026). Eigene Idee, nicht Teil der Aufgabenstellung. Die Funktion ist
+% testweise implementiert und wurde in den Messreihen nicht verwendet; dort wurden die Tags mit dem Geodreieck eingemessen.
+% Code: webskillcomposition frontend/src/features/cell-modules/model/tagReferenceRun.ts (Ablauf: anfahren, zentrieren,
+%   Ansicht planen, messen), tagReferenceFusion.ts (Ansichten zusammenführen), tagPlacement.ts + modelPlanes.ts
+%   (Tag auf Modellfläche legen, Abstände zu Bezugskanten), tagEdgeDistance.ts (Abstände zur Kontrolle).
+%   ADP_flexible_Roboterzelle src/vision_server/detection/apriltag/reference.py (MeasureTagReference, PlanTagReferenceView),
+%   src/tagloc/reference_edges.py (Querprofile, Gradientenmaxima, RANSAC-Gerade, Korrektur in der Tag-Ebene, Mittelung).
 \chapter{Einmessen der Tags}
 \label{app:Tag_einmessen}
 
-Die Lage eines Tags am Modul steht im Modulkatalog. Bisher wird sie von Hand gemessen, mit Geodreieck oder Lineal von den Kanten des Moduls aus. Als Erweiterung wurde testweise eine Funktion umgesetzt, die diese Lage mit der Handkamera bestimmt.
+Dieser Anhang beschreibt einen Ansatz, die Lage der ModulTags mit der Handkamera direkt am realen Modul zu messen. Er war nicht Teil der Aufgabenstellung, sondern ist während der Arbeit als eigene Idee entstanden. Die Funktion ist umgesetzt und wurde testweise erprobt. In den Messreihen aus Kapitel~\ref{ch:Verifikation} wurde sie nicht verwendet.
 
-Der Roboter fährt die Handkamera zunächst über den Tag, an die Stelle, die Layer~1 und der Katalog vorgeben, und richtet sie auf den Tag aus. Danach plant der Pi eine Kamerapose, aus der der Tag und die Bezugskanten der Modulfläche zugleich im Bild liegen. Die Bezugskanten sind im Katalog als Strecken im Koordinatensystem des Moduls hinterlegt. In jeder Ansicht werden die Kanten im Rohbild gemessen und daraus eine Korrektur der Tag-Lage in der Ebene des Tags berechnet. Die Korrekturen mehrerer Ansichten werden gemittelt.
+\section{Bisheriges Vorgehen}
+\label{app:tag-einmessen-bisher}
+Die Lage eines Tags am Modul, $\mathbf{T}_{\mathrm{Tag,Modul}}$, steht im Modulkatalog (Abschnitt~\ref{subsec:dz-katalog}). Bisher wird sie von Hand bestimmt. Der Bediener legt den Tag im Zwilling auf eine ebene Fläche des 3D-Modells. Am realen Modul misst er mit Geodreieck oder Lineal die Abstände der Tag-Mitte zu zwei Bezugskanten und trägt sie ein. Daraus berechnet der Zwilling die Lage des Tags im Modulkoordinatensystem.
 
-Der Vorteil dieses Verfahrens liegt darin, dass Tag und Bezugskanten im selben Bild liegen. Die Lage des Tags wird so direkt relativ zum realen Modul gemessen. Fehler des Roboters und der Hand-Auge-Kalibrierung gehen nicht ein, und die Handkamera misst auf wenige Hundertstel Millimeter reproduzierbar (Abschnitt~\ref{subsec:Messrauschen_Hand}). Die Genauigkeit des Verfahrens selbst wurde im Rahmen dieser Arbeit nicht untersucht.
+Dieses Vorgehen hat zwei Schwächen. Erstens lässt sich ein Abstand mit dem Geodreieck nur auf etwa \SI{1}{\milli\metre} ablesen, an abgerundeten Ecken ist die Bezugskante zudem nicht eindeutig (Abschnitt~\ref{subsec:Tagposition_Modul}). Zweitens ist der Drehwinkel des Tags in seiner Ebene mit dem Lineal kaum zu messen. Ein leicht schräg aufgeklebter Tag wird deshalb meist als gerade angenommen. Ein Winkelfehler wirkt sich mit dem Abstand zum Tag aus: \SI{0,5}{\degree} ergeben in \SI{50}{\centi\metre} Entfernung bereits rund \SI{4}{\milli\metre} Versatz.
+% Ablesegenauigkeit und u = 0,58 mm: Kap. 6, subsec:Tagposition_Modul (Typ B nach Angaben Meric).
+% Beispielrechnung: 500 mm * tan(0,5 Grad) = 4,36 mm.
 
-\Add{[OFFEN: Diesen Anhang schreibt Meric fertig. Der Entwurf zur Tag-Platzierung auf Modellflächen aus Kapitel~4 steht als Kommentar im Quelltext darunter.]}
-% Entwurf (Ming, mit Claude Opus 5.5) als Vorlage für Meric, aus Kapitel 4 übernommen:
+\section{Einmessen mit der Handkamera}
+\label{app:tag-einmessen-verfahren}
+Die Idee ist, die Bezugskanten nicht mit dem Lineal, sondern im Kamerabild zu messen. Tag und Kanten liegen dabei im selben Bild. Die Messung erfolgt damit vollständig im Koordinatensystem des Tags. Abbildung~\ref{fig:tag-einmessen-aufnahme} zeigt eine solche Aufnahme.
+
+\begin{figure}[htbp]
+    \centering
+    % TODO Meric: Foto einer Messaufnahme einfügen (Handkamerabild mit Tag, Bezugskanten und eingezeichneten
+    %   RANSAC-Geraden, z. B. aus der Debug-Ansicht im Livestream / Messprotokoll von MeasureTagReference).
+    % \includegraphics[width=0.8\textwidth]{Bilder/Anhang/tag_einmessen_aufnahme}
+    \fbox{\parbox[c][5cm][c]{0.8\textwidth}{\centering\Add{[TODO: Foto der Messaufnahme einfügen]}}}
+    \caption{Aufnahme der Handkamera beim Einmessen eines Tags mit den gefundenen Bezugskanten}
+    \label{fig:tag-einmessen-aufnahme}
+\end{figure}
+
+Der Ablauf gliedert sich in vier Schritte:
+\begin{enumerate}
+    \item \textbf{Anfahren.} Der Roboter fährt die Handkamera an die Stelle, an der Layer~1 und der Katalog den Tag vermuten, und richtet sie auf den Tag aus. Danach plant der Pi eine Kamerapose, aus der Tag und Bezugskanten zugleich im Bild liegen, und der Roboter fährt sie an.
+    \item \textbf{Kanten suchen.} Die Bezugskanten sind im Katalog als Strecken im Modulkoordinatensystem hinterlegt. Mit dem bisherigen Wert von $\mathbf{T}_{\mathrm{Tag,Modul}}$ und der gemessenen Tag-Pose wird jede Kante ins Bild projiziert. Quer zu dieser erwarteten Linie werden in kurzen Abständen Helligkeitsprofile ausgelesen. In jedem Profil sind die stärksten Helligkeitssprünge Kandidaten für die Kante.
+    \item \textbf{Geraden schätzen.} Durch die Kandidaten wird mit RANSAC eine Gerade gelegt \cite{fischler_random_1981}. Dabei werden wiederholt zwei Punkte zufällig gezogen und gezählt, wie viele andere Punkte nahe an ihrer Verbindungslinie liegen. Die Linie mit den meisten Punkten gewinnt und wird mit diesen Punkten ausgeglichen. Ausreißer, etwa von Nuten, Schatten oder Schrauben, gehen so nicht in die Kante ein. Die Gerade im Bild wird anschließend über die Sehstrahlen der Kamera auf die Höhe der Kante zurückgerechnet. Das Ergebnis ist die gemessene Kante im Koordinatensystem des Tags.
+    \item \textbf{Korrektur berechnen.} Gesucht ist die Verschiebung und Drehung in der Ebene des Tags, die die erwarteten Kanten bestmöglich auf die gemessenen legt. Diese Korrektur wird auf $\mathbf{T}_{\mathrm{Tag,Modul}}$ angewendet. Für alle drei Freiheitsgrade werden zwei Kanten benötigt, die mindestens \SI{20}{\degree} zueinander stehen. Mit nur einer Kante wird lediglich der Abstand quer zu ihr korrigiert. Neigung und Abstand des Tags zur Fläche bleiben unverändert, da der Tag flach aufliegt. Die Korrekturen mehrerer Ansichten werden gemittelt, ihre Streuung wird mit ausgegeben.
+\end{enumerate}
+% Parameter aus src/tagloc/reference_edges.py: Querprofile alle 4 px, Schritt 0,5 px, Glättung sigma 1,2 px,
+%   min. Kontrast 8 Grauwerte, bis 3 Maxima je Profil, RANSAC 200 Iterationen, Inlier-Grenze 1 px,
+%   max. 15 Grad Abweichung vom Startwert, volle 3-DoF-Korrektur ab 20 Grad Kantenwinkel (MIN_ANGLE_FULL_DEG).
+% Quelle RANSAC: Fischler, Bolles 1981, Communications of the ACM 24(6), 381-395. DOI 10.1145/358669.358692, Bib-Key fischler_random_1981.
+
+\section{Fehlerbetrachtung}
+\label{app:tag-einmessen-fehler}
+Der wesentliche Vorteil liegt darin, dass die reale Lage des Tags am Modul gemessen wird. Wo der Tag beim Aufkleben tatsächlich gelandet ist, ob versetzt oder leicht verdreht, geht direkt in den Katalog ein. Fehler beim Aufbringen der Tags fallen damit heraus, auch der beim Lineal kaum messbare Drehwinkel.
+
+Ebenso wichtig ist, was nicht in das Ergebnis eingeht. Der Roboter bringt die Kamera nur in eine günstige Position. Die Korrektur entsteht allein aus der Lage von Tag und Kanten zueinander im selben Bild. Fehler der Roboterkinematik und der Hand-Auge-Kalibrierung gehen deshalb nicht ein. Die Handkamera selbst misst auf wenige Hundertstel Millimeter reproduzierbar (Abschnitt~\ref{subsec:Messrauschen_Hand}).
+
+Als Fehlerquelle bleibt im Wesentlichen das 3D-Modell. Die Bezugskanten stammen aus den CAD-Daten. Weicht das reale Modul von seinem Modell ab, wird der Tag zwar richtig zur realen Kante gemessen, aber in ein falsches Modell eingetragen. Dieser Fehler betrifft jedoch auch das Einmessen von Hand und lässt sich durch ein genaues Modell beheben.
+
+\section{Grenzen und Weiterentwicklung}
+\label{app:tag-einmessen-grenzen}
+In den Versuchen hat die Funktion zuverlässig gearbeitet, solange sich die Bezugskante farblich vom Hintergrund abhebt. Eine Grenze zeigte sich bei schwarzen Kanten, etwa an schwarzen Aluminiumprofilen vor dunklem Untergrund. Dort ist der Helligkeitssprung an der Kante klein, und Rauschen, Schatten und Nuten liefern ähnlich starke Kandidaten. RANSAC findet dann keine eindeutige Gerade oder legt sie an die falsche Stelle. Die Korrektur ist in diesem Fall falsch. Die Genauigkeit des Verfahrens wurde im Rahmen dieser Arbeit nicht systematisch untersucht.
+% Befund qualitativ aus Versuchen von Meric, keine Messreihe/CSV. Herkunft offen.
+
+Für die Weiterentwicklung bieten sich mehrere Ansätze an. Der Kontrast an der Kante lässt sich mit einer gezielten Beleuchtung oder einer hellen Markierung an der Bezugskante erhöhen. Ergänzend könnte das Verfahren eine Messung verwerfen, wenn die gefundene Gerade zu wenig Kandidaten trägt oder die Ansichten stark streuen, statt eine falsche Korrektur zu übernehmen. Schließlich sollte die Genauigkeit gegen ein unabhängiges Messmittel geprüft werden.
+
+Mit dieser Funktion wird das Einbinden neuer Module noch einfacher. Der Bediener legt das CAD-Modell im Katalog an, klebt den Tag ungefähr an die vorgesehene Stelle und startet die Messfahrt. Das Messen von Hand entfällt. Gerade weil die Funktion bis auf die beschriebene Kontrastgrenze bereits gut arbeitet, lohnt sich eine Weiterentwicklung.
+
+% Entwurf (Ming, mit Claude Opus 5.5), ursprünglich aus Kapitel 4, nur noch als Vorlage zur Ermittlung der Modellflächen:
 % Die Lage eines Tags auf seinem Modul wird mit einem eigenen Werkzeug festgelegt. Der Bediener legt den Tag auf eine Fläche des 3D-Modells und gibt die Abstände zu zwei Bezugskanten ein, die er am realen Modul mit dem Lineal misst. Dafür muss der Zwilling die ebenen Flächen eines Modells und ihre Kanten kennen. Ein CAD-Modell besteht jedoch nur aus Dreiecken, oft aus Millionen. Die meisten davon beschreiben gekrümmte Teile. Die Flächen werden deshalb in zwei Schritten gefunden:
 % \begin{enumerate}
 %     \item \textbf{Ebenen sammeln.} Jedes Dreieck wird nach seiner Normalen und seinem Abstand vom Ursprung einer Ebene zugeordnet, und je Ebene wird die Fläche aufsummiert. Nur Ebenen mit nennenswerter Fläche werden weiter betrachtet.
