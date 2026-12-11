@@ -163,7 +163,8 @@ def tabelle(rows):
               f"im Kreis {r95['n_im_kreis']}/{r95['n']}")
 
 
-def abb_raum(raum):
+def abb_raum(raum, richtungen=True, name="raumskizze"):
+    """Draufsicht der Tischlagen; richtungen=False ohne Linien Ablagepunkt/Tag -> Roboterbasis (Fassung der Thesis)."""
     fig, ax = figur(0.8)
     ax.set_aspect("equal")
     for r in raum:
@@ -192,25 +193,25 @@ def abb_raum(raum):
             ax.text(m[0], m[1], r["name"], ha="center", va="center", fontsize=9, zorder=4)
     rob = next((float(r["x_mm"]), float(r["y_mm"])) for r in raum if r["typ"] == "roboter")
     for r in raum:  # Ablagemittelpunkt (Kreuz) und Modul-Tag 3 (Quadrat) je Lage, Linien zur Roboterbasis
-        if r["typ"] not in ("ablageziel", "modultag"):
+        if not richtungen or r["typ"] not in ("ablageziel", "modultag"):
             continue
         x, y = float(r["x_mm"]), float(r["y_mm"])
         if r["typ"] == "ablageziel":
             ax.plot([x, rob[0]], [y, rob[1]], color=KOMP_RAND["Backend"], lw=0.7, zorder=4)
             ax.plot(x, y, "+", ms=6, mew=1.0, color="black", zorder=6)
         else:
-            ax.plot([x, rob[0]], [y, rob[1]], color=KOMP_FARBE["Frontend"], lw=0.7, ls=(0, (5, 2.5)), zorder=4)
-            ax.plot(x, y, "s", ms=3.5, color=KOMP_FARBE["Frontend"], markeredgecolor=KOMP_RAND["Frontend"], mew=0.4, zorder=6)
+            ax.plot([x, rob[0]], [y, rob[1]], color=KOMP_FARBE["Roboter"], lw=0.7, ls=(0, (5, 2.5)), zorder=4)
+            ax.plot(x, y, "s", ms=3.5, color=KOMP_FARBE["Roboter"], markeredgecolor=KOMP_RAND["Roboter"], mew=0.4, zorder=6)
     ax.set_xlabel("x in mm (Welt)")
     ax.set_ylabel("y in mm (Welt)")
     ax.set_xlim(-250, 1850)
     ax.set_ylim(-250, 2250)
     h = [Patch(facecolor=LAYER_PASTELL[2], edgecolor=LAYER_RAND[2], label="Tisch (Layer 2)"),
-         Patch(facecolor=KOMP_FARBE["Backend"], edgecolor=KOMP_RAND["Backend"], label="Welt-Tag"),
-         Line2D([], [], color=KOMP_RAND["Backend"], lw=0.7, marker="+", mec="black", label="Ablagepunkt → Roboterbasis"),
-         Line2D([], [], color=KOMP_FARBE["Frontend"], lw=0.7, ls=(0, (5, 2.5)), marker="s", ms=3.5, label="Tag → Roboterbasis")]
+         Patch(facecolor=KOMP_FARBE["Backend"], edgecolor=KOMP_RAND["Backend"], label="Welt-Tag")]
+    h += [Line2D([], [], color=KOMP_RAND["Backend"], lw=0.7, marker="+", mec="black", label="Ablagepunkt → Roboterbasis"),
+         Line2D([], [], color=KOMP_FARBE["Roboter"], lw=0.7, ls=(0, (5, 2.5)), marker="s", ms=3.5, label="Tag → Roboterbasis")] if richtungen else []
     ax.legend(handles=h, frameon=True, loc="upper center", ncols=2, fontsize=7)
-    speichern(fig, HIER / "abbildungen", "raumskizze")
+    speichern(fig, HIER / "abbildungen", name)
 
 
 def main():
@@ -219,6 +220,7 @@ def main():
     abb_drehung(rows)
     tabelle(rows)
     abb_raum(lesen(CSV / "reihe11_raum.csv"))
+    abb_raum(lesen(CSV / "reihe11_raum.csv"), richtungen=False, name="raumskizze_ohne_richtungen")  # Thesis Abb. 5.5
 
 
 if __name__ == "__main__":

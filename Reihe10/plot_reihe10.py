@@ -305,7 +305,7 @@ def abb_karte(v):
     b = np.array(basen)
     print(f"Roboterbasis: Mittel ({b[:, 0].mean():.3f}, {b[:, 1].mean():.3f}), "
           f"Spannweite x {np.ptp(b[:, 0]) * 1000:.0f} mm, y {np.ptp(b[:, 1]) * 1000:.0f} mm")
-    ax.plot(b[:, 0].mean(), b[:, 1].mean(), "o", color=FARBEN["RoboterKraeftig"], mec=FARBEN["RoboterRand"],
+    ax.plot(b[:, 0].mean(), b[:, 1].mean(), "o", color=FARBEN["OrangeKraeftig"], mec=FARBEN["OrangeRand"],
             ms=9, zorder=5, label="Roboterbasis")
     ax.set_aspect("equal")
     ax.autoscale_view()
@@ -313,7 +313,7 @@ def abb_karte(v):
     ax.set_xlabel("x in m")
     ax.set_ylabel("y in m")
     ax.legend(handles=[Patch(facecolor=FARBEN["BackendPastell"], edgecolor=GRAU, label="Tisch (0,70 m × 0,35 m)"),
-                       Line2D([], [], marker="o", color=FARBEN["RoboterKraeftig"], mec=FARBEN["RoboterRand"],
+                       Line2D([], [], marker="o", color=FARBEN["OrangeKraeftig"], mec=FARBEN["OrangeRand"],
                               ls="", ms=8, label="Roboterbasis")],
               loc="best", fontsize=9)
     speichern(fig, OUT, "reihe10_posen_karte")

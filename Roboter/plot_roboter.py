@@ -29,7 +29,7 @@ def komma(x, n=0):
 def panel(ax, kam, fl, rk, rf, einheit, titel, faktor=1.0):
     """Draufsicht: Kamera (Kreise), Flansch (Quadrate), gestrichelte RP-Kreise; Abweichungen schon in `einheit`."""
     for pkt, name, fc, ec, mk, r in ((kam, "Kamera", LAYER_FARBE[2], LAYER_RAND[2], "o", rk),
-                                     (fl, "Flansch", KOMP_FARBE["Frontend"], KOMP_RAND["Frontend"], "s", rf)):
+                                     (fl, "Flansch", KOMP_FARBE["Roboter"], KOMP_RAND["Roboter"], "s", rf)):
         ax.scatter(pkt[:, 0], pkt[:, 1], marker=mk, s=34, facecolor=fc, edgecolor=ec, linewidth=0.8, zorder=3,
                    label=name)
         ax.add_patch(Circle((0, 0), r, fill=False, edgecolor=ec, linestyle="--", linewidth=1.3, zorder=2))

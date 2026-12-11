@@ -41,9 +41,9 @@ def tisch_zu_blatt(vx, vy):
     """Vektor aus dem Tisch-KS in das Blatt-KS drehen."""
     a = np.radians(-BLATT_IN_TISCH_GRAD)
     return np.cos(a) * vx - np.sin(a) * vy, np.sin(a) * vx + np.cos(a) * vy
-FARBEN8 = [KOMP_FARBE["Frontend"], KOMP_FARBE["Roboter"], KOMP_FARBE["AchseX"], KOMP_FARBE["AchseY"],
+FARBEN8 = [KOMP_FARBE["Roboter"], KOMP_FARBE["Orange"], KOMP_FARBE["AchseX"], KOMP_FARBE["AchseY"],
            KOMP_FARBE["Backend"], LAYER_FARBE[1], LAYER_FARBE[2], "#222222"]
-RAENDER8 = [KOMP_RAND["Frontend"], KOMP_RAND["Roboter"], KOMP_RAND["AchseX"], KOMP_RAND["AchseY"],
+RAENDER8 = [KOMP_RAND["Roboter"], KOMP_RAND["Orange"], KOMP_RAND["AchseX"], KOMP_RAND["AchseY"],
             KOMP_RAND["Backend"], LAYER_RAND[1], LAYER_RAND[2], "#000000"]
 MARKER8 = ["o", "s", "^", "v", "D", "P", "X", "*"]
 
@@ -81,7 +81,7 @@ def strahlen(ax, rows, pose, zweite, lim):
     u_ziel, u_tag = richtungen(rows, pose, 2)  # Richtungen aus den Layer-2-Versuchen (Layer 1 weicht nur um wenige Grad ab)
     stil = dict(alpha=0.55, lw=0.9) if zweite else dict(lw=1.0)
     for u, farbe, ls in ((u_ziel, KOMP_RAND["Backend"], (0, (1, 1.5)) if zweite else "-"),
-                         (u_tag, KOMP_FARBE["Frontend"], (0, (1, 3)) if zweite else (0, (5, 2.5)))):
+                         (u_tag, KOMP_FARBE["Roboter"], (0, (1, 3)) if zweite else (0, (5, 2.5)))):
         ax.plot([0, 3 * lim * u[0]], [0, 3 * lim * u[1]], color=farbe, ls=ls, zorder=2, **stil)
 
 
@@ -146,7 +146,7 @@ def abb_posen(rows, lim, layer_liste, name, ncols=3):
           Line2D([], [], color=GRAU, lw=0.5, ls="--", label="10 mm (Greiferlimit)"),
           Line2D([], [], marker="+", ls="", color="black", label="Soll"),
           Line2D([], [], color=KOMP_RAND["Backend"], lw=1.0, label="Richtung Ablagepunkt → Roboterbasis"),
-          Line2D([], [], color=KOMP_FARBE["Frontend"], lw=1.0, ls=(0, (5, 2.5)), label="Richtung Tag → Roboterbasis"),
+          Line2D([], [], color=KOMP_FARBE["Roboter"], lw=1.0, ls=(0, (5, 2.5)), label="Richtung Tag → Roboterbasis"),
           Line2D([], [], color="black", lw=0.9, label="Strich: Drehung Δθ, 10-fach überhöht"),
           Line2D([], [], color=GRAU, lw=0.9, ls=(0, (1, 2)), label="zweite Pose: gepunktet, heller")]
     leg.legend(handles=h, frameon=True, loc="center", fontsize=7.5)
