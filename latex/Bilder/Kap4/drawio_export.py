@@ -99,10 +99,12 @@ def bearbeiten(pfad, num):
     return (w, h), zeilen, bool(refs)
 
 
-def drawio(*args):
-    r = subprocess.run(["drawio", "-x", *args], capture_output=True, text=True)
+def drawio(*args, pflicht=True):
+    r = subprocess.run(["drawio", "-x", *args, "--disable-gpu"], capture_output=True, text=True)
     if r.returncode:
-        sys.exit("drawio-Export fehlgeschlagen: %s\n%s" % (args, r.stderr))
+        if pflicht:
+            sys.exit("drawio-Export fehlgeschlagen: %s\n%s" % (args, r.stderr))
+        print("Warnung: Vorschau nicht exportiert: %s" % args[-1])
 
 
 def seite(pdf):
@@ -124,11 +126,15 @@ def main():
         ziel = HIER / (name + ".pdf")
         drawio("-f", "pdf", "--crop", *(["--layers", "0"] if hat_refs else []), "-o", str(ziel), str(src))
         drawio("-f", "pdf", "--crop", "-o", str(a.quelle / (name + ".pdf")), str(src))
-        drawio("-f", "png", "-s", "2", "-o", str(a.quelle / (name + ".drawio.png")), str(src))
+        drawio("-f", "png", "-s", "1.5", "-o", str(a.quelle / (name + ".drawio.png")), str(src), pflicht=False)
         pw, ph = seite(ziel)
         abw = abs(pw / ph - w / h) / (w / h)
         status = "ok" if abw < 0.003 else "FEHLER: Seite %.1fx%.1f pt passt nicht zum Rahmen %.0fx%.0f px" % (pw, ph, w, h)
         fehler |= abw >= 0.003
+        alt = HIER / (name + "_verweise.tex")
+        if not hat_refs and alt.exists():
+            alt.unlink()
+            print("  %s entfernt (keine Verweise mehr)" % alt.name)
         if hat_refs:
             (HIER / (name + "_verweise.tex")).write_text(
                 "%% Automatisch erzeugt von drawio_export.py aus %s.drawio -- nicht von Hand bearbeiten.\n"
