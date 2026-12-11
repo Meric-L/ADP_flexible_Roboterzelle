@@ -36,491 +36,79 @@ Die Versuche nutzen dieselbe Tagerkennung und Posenberechnung wie das System im 
 %   (Kandidat cam_ceiling@2026-10-28T16:54:58 laut DATENQUELLEN.md, prüfen). Handkamera: cam_flange@2026-11-10T10:41:51Z-offline.
 % TODO Kapitel 4 (Hardwareauslegung) nennt für die Handkamera noch 640 x 480, heute 1920 x 1080: dort angleichen.
 
-\section{Robustheit}
-\label{sec:Robustheit_Verifikation}
 
-Die Wunschforderung WF4 bewertet, wie zuverlässig Position und ID der Module unter den im Arbeitsbereich auftretenden Störfaktoren bestimmt werden und ob das System Störungen erkennt und meldet (vgl. Tabelle~\ref{tab:punkteskala}). Zugleich wird die Festforderung FF10 geprüft, nach der jedes Modul automatisiert und eindeutig identifiziert werden muss. Durch die Verwendung von AprilTags wird die ID eines Moduls bei jeder Erkennung zusammen mit dessen Position bestimmt, sodass die Identifikation keinen zusätzlichen Verarbeitungsschritt erfordert. Untersucht werden die Auswirkungen verschiedener Abstände zwischen Kamera und Tag, variierender Beleuchtung, partieller Verdeckung, der Ausfall einzelner WorldTags und Komponenten sowie Störungen am Roboter auf die Positions- und IDerkennung.
+\section{Erweiterbarkeit}
+\label{sec:Aufrüstbarkeit_Verifikation}
 
-% =====================================================================
-\subsection{Erkennungsreichweite}
-\label{subsec:Erkennungsreichweite}
-% =====================================================================
+Eine Anforderung an das Konzept war dessen Erweiterbarkeit(WF1). Eine Erweiterung sollte von einer einzelnen Person in weniger als vier Stunden durchgeführt werden können. Grundsätzlich lässt sich das System auf zwei Arten erweitern:
+\begin{enumerate}
+    \item durch die Vergrößerung des Arbeitsbereichs und
+    \item durch die Aufnahme weiterer Module in das System.
+\end{enumerate}
+Im Folgenden werden beide Fälle betrachtet und bewertet.
 
-Zur Bestimmung der minimal erkennbaren Taggröße wird ein DIN-A4-Blatt mit AprilTags der Familie tag36h11 und den Kantenlängen 8, 6, 4, 2 und \qty{1}{\centi\metre} ausgedruckt und an festgelegten Stellen im Arbeitsbereich platziert. Anschließend wird geprüft, bis zu welcher Kantenlänge die Tags in den jeweiligen Abständen von der Kamera auf Layer~1 und Layer~2 korrekt identifiziert werden.
+\subsection{Erweiterung des Arbeitsbereichs}
 
-Für die Deckenkamera tritt der größte Abstand in den Ecken des Arbeitsbereichs auf. Das Testblatt wird daher in alle vier Ecken gelegt. In allen Ecken werden die Tags bis zu einer Kantenlänge von \qty{6}{\centi\metre} einschließlich ihrer ID korrekt erkannt. Senkrecht unter der Kamera, in einem Abstand von \qty{2,5}{\metre}, gilt dies ebenfalls für Tags bis \qty{6}{\centi\metre} Kantenlänge. Bei einem Abstand von \qty{1,7}{\metre}, der dem Abstand zwischen Robotertisch und Deckenkamera entspricht, werden zusätzlich Tags mit \qty{4}{\centi\metre} Kantenlänge erkannt. Tags mit einer Kantenlänge von \qty{2}{\centi\metre} und kleiner werden in keinem der getesteten Abstände erkannt.
+Der Arbeitsbereich lässt sich zunächst mit der vorhandenen Deckenkamera vergrößern. Reicht das nicht aus, ist eine weitere Deckenkamera nötig.
 
-Für die Handkamera lässt sich kein eindeutiger maximaler Abstand angeben, da das Robotermodul an beliebiger Stelle in der Zelle platziert werden kann. Als ungünstigster Fall wird angenommen, dass das Robotermodul in einer Ecke des Arbeitsbereichs steht und Tags am Boden der diagonal gegenüberliegenden Ecke erfasst werden sollen. Neben dem großen Abstand verringert hier der flache Blickwinkel die im Bild abgebildete Tagfläche zusätzlich. Unter diesen Bedingungen werden Tags bis zu einer Kantenlänge von [TODO]\,cm korrekt identifiziert.
+\paragraph{Mit bestehender Hardware}
+Um den Arbeitsbereich von Level~1 zu vergrößern, muss im einfachsten Fall lediglich der Bildbereich der Deckenkamera erweitert werden. Aktuell ist das Kamerabild auf den tatsächlichen Arbeitsbereich von 2\,m $\times$ 2\,m zugeschnitten. Das spart Rechenleistung und gewährleistet in diesem Bereich eine nahezu vollständige Abdeckung durch die automatische Kamerakalibrierung. Wird stattdessen das volle Kamerabild genutzt, lässt sich bereits ein Bereich von etwa 4\,m $\times$ 4\,m abdecken. Hierfür ist nur eine Einstellung im Code anzupassen. Die automatische Kalibrierung deckt den erweiterten Bereich allerdings nicht ab. Der Roboter erreicht mit dem Kalibrierbrett nur Posen in seinem eigenen Arbeitsbereich, die Bildränder des vollen Kamerabilds bleiben damit unkalibriert. Für die volle Nutzung muss das Kalibrierkonzept deshalb erweitert oder angepasst werden.
 
-Damit ist die Identifikation der Module für Tags ab einer Kantenlänge von \qty{6}{\centi\metre} im gesamten Arbeitsbereich möglich.
+\paragraph{Mit zusätzlicher Deckenkamera}
+Soll der Arbeitsbereich darüber hinaus vergrößert werden, ist eine weitere Deckenkamera über dem zusätzlichen Bereich erforderlich. Dafür sind folgende Schritte notwendig:
+\begin{enumerate}
+    \item \textbf{Montage der Kamera:} Am besten wird die Kamera über eine Bohrung in der Decke befestigt. Da hierfür jedoch zahlreiche Vorschriften zu beachten sind, müsste für eine zerstörungsfreie Montage ein neues Konzept entwickelt werden. Dieser Schritt stellt damit die größte Hürde dar.
+    \item \textbf{Platzieren der Welt-Tags:} Im Sichtfeld der neuen Kamera müssen mindestens zwei Welt-Tags angebracht werden. Das ist einfach umsetzbar, da sich die Tags mit herkömmlichen Druckern ausdrucken lassen. Anschließend werden sie mit dem Lasermessgerät relativ zum Ursprungs-Tag (Tag~0) eingemessen.
+    \item \textbf{Kalibrierung:} Die neue Kamera muss kalibriert werden.
+    \item \textbf{Software-Anbindung:} Der Großteil des bestehenden Codes lässt sich auf die neue Kamera übertragen. Der zugehörige Raspberry~Pi muss sich zusätzlich als zweite Level-1-Kamera mit dem Backend verbinden und das Frontend angepasst werden.
+\end{enumerate}
 
-% =====================================================================
-\subsection{Einfluss der Beleuchtung}
-\label{subsec:Einfluss_der_Beleuchtung}
-% =====================================================================
+\subsection{Einbindung neuer Module}
 
-Zur Untersuchung des Einflusses der Beleuchtung wird die maximale Helligkeit der vier LED-Panels über dem Arbeitsbereich als Beleuchtungsstufe von \qty{100}{\percent} definiert. Die Stufe von \qty{0}{\percent} entspricht dem reinen Umgebungslicht, das durch die Fenster einfällt und von Tageszeit und Wetter abhängt. Da die Messungen am frühen Morgen durchgeführt werden, ist dieser Anteil im Vergleich zur Raumbeleuchtung gering. Durch manuelles Dimmen der Deckenlampen werden schrittweise geringere Beleuchtungsstufen eingestellt, während Tag und Kameraposition unverändert bleiben. Die Stufen geben nur die Reihenfolge abnehmender Helligkeit an und sind zwischen den beiden Kameras nicht direkt vergleichbar, da sie manuell und in getrennten Messreihen eingestellt wurden.
+Neue Module lassen sich in zwei Fällen einbinden. Im einfachen Fall ist das Modul passiv, im aufwendigeren Fall ist es ein weiterer Roboter.
 
-Beide Kameras verfügen über eine automatische Belichtungsregelung, die auch im laufenden Betrieb verwendet wird. Um den realen Betrieb abzubilden, werden die Versuche mit aktivierter Belichtungsregelung durchgeführt. Abbildung~\ref{fig:lichttest_belichtung} zeigt den Einfluss dieser Regelung auf die Bildhelligkeit bei \qty{0}{\percent} Beleuchtung. Pro Beleuchtungsstufe werden 25 Bilder aufgenommen und jeweils mit dem ArUco-Modul von OpenCV sowie mit der Bibliothek \textit{pupil-apriltags} ausgewertet. Als Maß für die Zuverlässigkeit dient die Erkennungsrate, also der Anteil der Bilder, in denen der Tag erkannt wird.
+\paragraph{Passive Module}
+Die Einbindung neuer Module ist deutlich einfacher und umfasst nur wenige Schritte:
+\begin{enumerate}
+    \item Ein neues, noch unbenutztes Tag wird generiert, ausgedruckt und am Modul angebracht.
+    \item Das Modul wird als 3D-Modell zusammen mit der eingemessenen Position des Tags in den Modulkatalog eingetragen.
+\end{enumerate}
+Anschließend kann das System die Position des Moduls auf beiden Layern bestimmen.
 
-\begin{figure}[htbp]
-    \centering
-    \begin{subfigure}[t]{0.30\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Bilder/Kapt6/Decken_Kamera_Lichttest_Fix.png}
-        \caption{Deckenkamera, feste Belichtung}
-        \label{fig:Decke_Lichttest_Fix}
-    \end{subfigure}
-    \hspace{0.8cm}
-    \begin{subfigure}[t]{0.30\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Bilder/Kapt6/Decken_Kamera_Lichttest_Auto.png}
-        \caption{Deckenkamera, automatische Belichtung}
-        \label{fig:Decke_Lichttest_Auto}
-    \end{subfigure}
+\paragraph{Roboter als neues Modul}
+Handelt es sich bei dem neuen Modul um einen Roboter, kommen weitere Schritte hinzu:
+\begin{enumerate}
+    \item Am Roboter muss eine Kamera montiert werden.
+    \item Die Kamera muss eingemessen und kalibriert werden. Hierfür stehen bereits Skripte zur Verfügung.
+    \item Der Roboter muss in das Servernetzwerk eingebunden werden.
+    \item Die Software muss für den Betrieb mit mehreren Level-2-Kameras erweitert werden
+\end{enumerate}
 
-    \vspace{0.4cm}
-
-    \begin{subfigure}[t]{0.30\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Bilder/Kapt6/Hand_Kamera_Lichttest_Fix.png}
-        \caption{Handkamera, feste Belichtung}
-        \label{fig:Hand_Lichttest_Fix}
-    \end{subfigure}
-    \hspace{0.8cm}
-    \begin{subfigure}[t]{0.30\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Bilder/Kapt6/Hand_Kamera_Lichttest_Auto.png}
-        \caption{Handkamera, automatische Belichtung}
-        \label{fig:Hand_Lichttest_Auto}
-    \end{subfigure}
-
-    \caption{Aufnahmen bei 0\,\% Beleuchtung mit fester Belichtung (Einstellung bei 100\,\% Beleuchtung) und mit automatischer Belichtung}
-    \label{fig:lichttest_belichtung}
-\end{figure}
-
-Zur Beschreibung der Bildqualität wird zusätzlich der Michelson-Kontrast zwischen den weißen und schwarzen Bereichen des Tags bestimmt:
-\begin{equation}
-    C_M = \frac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}}
-    \label{eq:michelson}
-\end{equation}
-Dabei bezeichnet $C_M$ den Michelson-Kontrast, $I_{\max}$ den mittleren Grauwert der weißen und $I_{\min}$ den mittleren Grauwert der schwarzen Bereiche des Tags. Der Kontrast liegt zwischen 0 und 1, wobei 0 keinem und 1 dem maximal möglichen Kontrast entspricht. Abbildung~\ref{fig:Tags_Lichttest} zeigt die Aufnahmen beider Kameras bei voller und ausgeschalteter Beleuchtung.
-
-\begin{figure}[H]
-    \centering
-    % Quelle: Repo ADP_Lokalisierung_Messdaten-_und_Auswertungsscripte, Lichttest/lichttest_auswertung.py (grafik_kompakt) -> helligkeit_kompakt_kontrast.png
-    \includegraphics[width=0.9\textwidth]{Bilder/Kapt6/helligkeit_kompakt_kontrast.png}
-    \caption{Aufnahmen des Tags durch Decken- und Handkamera bei 100\,\% und 0\,\% Beleuchtung mit dem jeweils gemessenen Michelson-Kontrast}
-    \label{fig:Tags_Lichttest}
-\end{figure}
-
-Wie Abbildung~\ref{fig:Licht_test_kontrast} zeigt, steigt der Kontrast mit abnehmender Beleuchtung an. Physikalisch sinkt die Leuchtdichte der weißen und schwarzen Bereiche proportional zur Beleuchtung, sodass der Kontrast des gedruckten Tags konstant bleibt. Die Veränderung entsteht daher durch die nichtlineare Bildverarbeitung der Kameras. Die Grauwerte sind auf den Bereich von 0 bis 255 begrenzt. Bei der Handkamera liegen die weißen Bereiche bereits bei voller Beleuchtung im Sättigungsbereich, obwohl sie physikalisch kein reines Weiß darstellen. Sinkt die Beleuchtung, bleibt ihr Grauwert daher nahezu unverändert, während die schwarzen Bereiche deutlich dunkler abgebildet werden. Bei der Handkamera sinkt der Grauwert der weißen Bereiche zwischen voller und ausgeschalteter Beleuchtung lediglich um \qty{0,1}{\percent}, der der schwarzen Bereiche hingegen um \qty{37,5}{\percent}. Bei der Deckenkamera sinken die Grauwerte um \qty{28,2}{\percent} beziehungsweise \qty{63,7}{\percent}. Da die schwarzen Bereiche in beiden Fällen überproportional abnehmen, steigt der Kontrast.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.5\textwidth]{Bilder/Kapt6/plot_michelson_stufen.png}
-    \caption{Michelson-Kontrast des Tags über die Beleuchtungsstufen}
-    \label{fig:Licht_test_kontrast}
-\end{figure}
-
-Ein höherer Kontrast führt jedoch nicht zu einer messbaren Verbesserung der Erkennung, da diese bereits bei voller Beleuchtung vollständig gelingt. Wie Abbildung~\ref{fig:Licht_test_erkennungsrate} zeigt, wird der Tag in jeder Beleuchtungsstufe ohne Bitfehler erkannt. Die Auswertung mit \textit{pupil-apriltags} liefert identische Ergebnisse und ist zur besseren Übersicht nicht zusätzlich dargestellt.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.5\textwidth]{Bilder/Kapt6/plot_erkennungsrate_stufen.png}
-    \caption{Erkennungsrate des Tags über die Beleuchtungsstufen (Auswertung mit OpenCV)}
-    \label{fig:Licht_test_erkennungsrate}
-\end{figure}
-
-Die geringere Lichtmenge gleichen die Kameras durch eine höhere Verstärkung (\textit{Gain}) aus, die das Bildrauschen ebenfalls verstärkt. Dies wirkt sich auf die Stabilität der Positionsbestimmung aus (Abbildung~\ref{fig:Licht_test_positionsbestimmung}). Bei der Handkamera steigt die mittlere Verschiebung der erkannten Tagposition zwischen den Aufnahmen mit abnehmender Beleuchtung von \qty{0,02}{\milli\metre} auf \qty{0,05}{\milli\metre}, bei der Deckenkamera von \qty{0,25}{\milli\metre} auf knapp \qty{1}{\milli\metre}. Da sich der Tag sowie die Kamera zwischen den Aufnahmen nicht bewegt, sind diese Verschiebungen ausschließlich auf das Bildrauschen zurückzuführen. Die Deckenkamera weist dabei auf allen Beleuchtungsstufen ein deutlich stärkeres Rauschen der Positionsbestimmung auf als die Handkamera.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.5\textwidth]{Bilder/Kapt6/plot_jitter_xy_stufen.png}
-    \caption{Mittlere Verschiebung der erkannten Tagposition in der $x$-$y$-Ebene innerhalb der 25 Aufnahmen je Beleuchtungsstufe}
-    \label{fig:Licht_test_positionsbestimmung}
-\end{figure}
-
-% ACHTUNG altes Setup: Der Lichttest der Handkamera lief noch mit 640 x 480 Pixeln und der Kalibrierung vom 23.09.2026,
-%   nicht mit dem heutigen Aufbau (1920 x 1080, Kalibrierung 10.11.2026). Im Text kennzeichnen oder nachmessen.
-% TODO Auf das Messrauschen in Abschnitt subsec:Messrauschen_Decke beziehen: Stufe 100 % entspricht der Bezugsmessung.
-
-Die Beleuchtung beeinflusst damit nicht die Identifikation, sondern nur geringfügig die Präzision der Positionsbestimmung.
-
-% =====================================================================
-\subsection{Einfluss von Verdeckungen}
-\label{subsec:Einfluss_Verdeckungen}
-% =====================================================================
-
-Der Einfluss von Verdeckungen wird simulativ untersucht. Dazu werden je ein Bild der Decken- und der Handkamera in ihrer tatsächlichen Auflösung gezielt teilweise verdeckt und mit derselben Konfiguration ausgewertet, die im realen System implementiert ist. Simuliert werden Verdeckungen an unterschiedlichen Positionen des Tags mit schwarzen und weißen Verdeckungsobjekten (Abbildung~\ref{fig:verdeckungs_test}). Tabelle~\ref{tab:verdeckung} fasst den Verdeckungsgrad zusammen, ab dem die Erkennung ausfällt.
-
-Dabei sind zwei Mechanismen zu unterscheiden. Ob ein Tag erkannt wird, hängt von der Verdeckung des äußeren Rahmens ab, ob seine ID korrekt ausgelesen wird, von der Verdeckung der inneren Datenfelder.
-
-Die Versuche E1a bis E2 untersuchen die Verdeckung des Rahmens. Insbesondere weiße Verdeckungen in der Mitte einer Kante verhindern die Erkennung unmittelbar. Bereits eine Verdeckung von \qty{0,5}{\percent} der Kantenlänge führt zum Ausfall. Weiße Verdeckungen unterbrechen den dunklen Rahmen und stellen damit die kritischste der untersuchten Verdeckungsarten dar. Schwarze Verdeckungen sind hingegen deutlich unkritischer, da sie mit dem schwarzen Rahmen verschmelzen.
-
-Die Versuche E3 bis E5 untersuchen die Verdeckung der Datenfelder. Entscheidend ist dabei nicht die verdeckte Fläche, sondern die Anzahl der dadurch verfälschten Datenbits. Die zulässige Anzahl korrigierbarer Bitfehler wird in OpenCV über den Parameter \texttt{errorCorrectionRate} festgelegt, der im implementierten System auf 0,6 eingestellt ist. Für die Tag-Familie tag36h11 entspricht dies bis zu drei korrigierbaren Bitfehlern. Ab dem vierten Bitfehler wird die Erkennung verworfen. % TODO: In Tabelle E5 versagt die Deckenkamera bereits bei 3 Bits. Prüfen!
-In keinem der simulierten Versuche wird eine falsche ID ausgegeben. Bei zu vielen Bitfehlern wird die Erkennung stattdessen verworfen, was dem gewünschten Verhalten entspricht. Über die Verdeckung der Datenfelder lässt sich zudem der Einfluss von Verschmutzungen abschätzen, der nicht gesondert untersucht wurde.
-
-Wird ein Tag nicht erkannt, werden weder eine Position noch eine ID ausgegeben. Kritisch ist jedoch eine schwarze Verdeckung entlang einer Außenkante, die mit dem Rahmen verschmilzt. Der Tag wird dann zwar erkannt, erscheint aber größer, als er tatsächlich ist. Da die Entfernung zur Kamera aus der abgebildeten Taggröße berechnet wird, verfälscht dies vor allem die Position entlang der optischen Achse, die $z$-Komponente. Diese ist ohnehin die am ungenauesten bestimmte Komponente (vgl. Abschnitt~[TODO]) und nur für die grobe Lokalisierung der Layer 1 Kamera verwendet. Die Identifikation des Moduls sowie die genaue Position durch Layer 2 ist davon nicht betroffen.
-
-
-\begin{table}[htbp]
-    \centering
-    \caption{Verdeckungsgrad, ab dem die Erkennung ausfällt, für verschiedene Verdeckungsarten}
-    \label{tab:verdeckung}
-    \small
-    \renewcommand{\arraystretch}{1.2}
-    \begin{tabular}{>{\raggedright\arraybackslash}p{5.4cm} l c c}
-        \toprule
-        \textbf{Versuch (Bezugsgröße)} & \textbf{Farbe}
-        & \textbf{Deckenkamera} & \textbf{Handkamera} \\
-        \midrule
-        \multirow{2}{=}{E1a -- Kante, ab Ecke (Kantenlänge)}
-            & weiß    & 6,5\,\%   & 35,5\,\% \\
-            & schwarz & 93,5\,\%* & 93,5\,\%* \\
-        \midrule
-        \multirow{2}{=}{E1b -- Kante, mittig (Kantenlänge)}
-            & weiß    & 0,5\,\%   & 0,5\,\% \\
-            & schwarz & 87,5\,\%* & 87\,\%* \\
-        \midrule
-        \multirow{2}{=}{E1c -- Zwei Kanten, L-Form (Kantenlänge)}
-            & weiß    & 10,5\,\%  & 12,5\,\%* \\
-            & schwarz & 93\,\%    & 92,5\,\%* \\
-        \midrule
-        \multirow{2}{=}{E1d -- Vier Kanten, mittig (Kantenlänge)}
-            & weiß    & 0,5\,\%   & 0,5\,\% \\
-            & schwarz & 84\,\%*   & 24\,\%* \\
-        \midrule
-        \multirow{2}{=}{E2 -- Ecke (Tag-Fläche)}
-            & weiß    & 1,6\,\%   & 2,4\,\% \\
-            & schwarz & 16,4\,\%  & kein Ausfall ($>25$\,\%) \\
-        \midrule
-        \multirow{2}{=}{E3 -- Datenfeld, Streifen (Tag-Fläche)}
-            & weiß    & 2,3\,\%   & 4,5\,\% \\
-            & schwarz & 13,9\,\%  & 23,3\,\% \\
-        \midrule
-        \multirow{2}{=}{E4 -- Zufällige Datenzellen (Datenfeld, 36 Zellen)}
-            & weiß    & 11,1\,\% (4 Zellen) & 11,1\,\% (4 Zellen) \\
-            & schwarz & 11,1\,\% (4 Zellen) & 11,1\,\% (4 Zellen) \\
-        \midrule
-        E5 -- Invertierte Bits (Datenfeld, \texttt{errorCorrectionRate} 0,6)
-            & --      & 8,3\,\% (3 Bits)    & 11,1\,\% (4 Bits) \\
-        \bottomrule
-    \end{tabular}
-
-    \vspace{0.2cm}
-    \parbox{\textwidth}{\footnotesize
-        * Das Tag fällt hier nicht sauber aus. Bei stärkerer Verdeckung wird es zeitweise wieder erkannt.}
-\end{table}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]{Bilder/Kapt6/bericht_verdeckungstests.pdf}
-    \caption{Simulierte Verdeckungsfälle der Versuche E1 bis E5}
-    \label{fig:verdeckungs_test}
-\end{figure}
-
-% =====================================================================
-\subsection{Redundanz der WorldTags}
-\label{subsec:Redundanz_WorldTags}
-% =====================================================================
-
-Die Deckenkamera bestimmt ihre Lage gemeinsam aus allen vier WorldTags. Die Kamerapose streut dabei um \qty{2,5}{}/\qty{1,9}{}/\qty{0,7}{\milli\metre}, aus einem einzelnen WorldTag dagegen um \qtyrange{12}{56}{\milli\metre} (Abschnitt~\ref{subsec:Messrauschen_Decke}). Die gemeinsame Lösung macht die Lokalisierung damit robust gegenüber Störungen einzelner WorldTags. Werden jedoch mehrere WorldTags verdeckt, sinkt die Genauigkeit deutlich. Nachdem die Kamera einmalig lokalisiert ist, kommt das System mit einem einzelnen WorldTag aus. Ist kein WorldTag sichtbar, meldet das System dies und sperrt das Starten der Lokalisierung.
-
-% =====================================================================
-\subsection{Ausfall von Komponenten und Unabhängigkeit der Module}
-\label{subsec:Ausfall_Komponenten}
-% =====================================================================
-
-Bricht die Verbindung zur Decken- oder zur Handkamera ab, wird der Ausfall im Frontend gemeldet. Das System pausiert daraufhin die Überwachung und die Roboterfahrt, sodass keine Bewegung auf Basis veralteter oder fehlender Positionsdaten erfolgt. Bei einem Ausfall von Layer~1 ist die Überwachung der Zelle nicht mehr möglich. Bricht die Verbindung zum Roboter ab, wartet das Frontend auf dessen Signal und meldet den Verbindungsverlust. Der Ausfall einer Komponente führt damit in allen Fällen zu einem sicheren Zustand.
-
-Jeder Tag wird unabhängig erkannt und ausgewertet. Fällt die Erkennung eines Tags aus, ist ausschließlich das zugehörige Modul betroffen, während die Lokalisierung und Identifikation der übrigen Module weiterläuft. Wird ein Tag erkannt, der nicht im Modulkatalog hinterlegt ist, wird dies ebenfalls im Frontend gemeldet.
-
-% =====================================================================
-\subsection{Störungen am Roboter}
-\label{subsec:Störung_am_Roboter}
-% =====================================================================
-
-Nach einem Verbindungsabbruch erreicht der Roboter dieselbe Pose um bis zu \qty{171}{\micro\metre} versetzt. Bei einer Rückkehr aus verschiedenen Richtungen steigt die Wiederholgenauigkeit der Kamera auf \qty{3,3}{\milli\metre} (Abschnitt~\ref{subsec:Roboter_Genauigkeit}). An einer Gelenkgrenze blieb der Roboter etwa \qty{2}{\degree} vor dem Ziel stehen und meldete die Fahrt dennoch als beendet, was zu einem Ausführungsfehler von \qty{15,7}{\milli\metre} führte (Abschnitt~\ref{subsec:Fehlerfortpflanzung}). Diese Fehler bleiben unbemerkt, entstehen jedoch in der Robotersteuerung und nicht in der Lokalisierung.
-
-% =====================================================================
 \subsection{Bewertung}
-% =====================================================================
 
-Tabelle~\ref{tab:robustheit} fasst das Verhalten des Systems bei den untersuchten Störgrößen zusammen.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Verhalten des Systems bei den untersuchten Störgrößen}
-    \label{tab:robustheit}
-    \small
-    \renewcommand{\arraystretch}{1.2}
-    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} X >{\raggedright\arraybackslash}p{3.2cm}@{}}
-        \toprule
-        \textbf{Störgröße} & \textbf{Ergebnis} & \textbf{Verhalten} \\
-        \midrule
-        Taggröße und Abstand & Erkennung ab \qty{6}{\centi\metre} Kantenlänge im gesamten Arbeitsbereich (Abschnitt~\ref{subsec:Erkennungsreichweite}) & Ausfall, keine Ausgabe \\
-        Beleuchtung & Erkennungsrate auf allen Stufen \qty{100}{\percent} (Abbildung~\ref{fig:Licht_test_erkennungsrate}); Positionsrauschen der Deckenkamera steigt von \qty{0,25}{} auf knapp \qty{1}{\milli\metre} (Abbildung~\ref{fig:Licht_test_positionsbestimmung}) & robust \\
-        Verdeckung des Rahmens & Ausfall bei weißer Verdeckung ab \qty{0,5}{\percent} der Kantenlänge (Tabelle~\ref{tab:verdeckung}) & Ausfall, keine Ausgabe \\
-        Verdeckung der Datenfelder & bis zu drei Bitfehler korrigiert, danach verworfen; keine falsche ID (Tabelle~\ref{tab:verdeckung}) & Ausfall, keine Ausgabe \\
-        Ausfall einzelner WorldTags & Kamerapose aus einem WorldTag streut um \qtyrange{12}{56}{\milli\metre} statt \qty{2,5}{\milli\metre} (Abschnitt~\ref{subsec:Redundanz_WorldTags}) & Genauigkeit sinkt deutlich; Anzahl erkannter Tags wird gemeldet \\
-        Ausfall Ebene~1 oder Ebene~2 & Verbindung zur Decken- oder Handkamera unterbrochen; Ausfall wird gemeldet, Überwachung und Roboterfahrt pausieren (Abschnitt~\ref{subsec:Ausfall_Komponenten}) & sicherer Ausfall \\
-        Störungen am Roboter & Rückkehr aus anderer Richtung bis \qty{3,3}{\milli\metre}; Gelenkgrenze \qty{15,7}{\milli\metre} (Abschnitt~\ref{subsec:Störung_am_Roboter}) & unbemerkt (Roboter) \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-Die Module werden bei allen im Arbeitsbereich auftretenden Abständen sowie über den gesamten untersuchten Beleuchtungsbereich automatisiert identifiziert. Eine falsche ID wird in keinem der Versuche ausgegeben. Die Festforderung FF10 ist damit erfüllt.
-
-Störungen durch Beleuchtung, Verdeckung oder zu kleine Tags führen nicht zu falschen IDs, sondern zum Ausfall der Erkennung des betroffenen Moduls. Die übrigen Module werden weiterhin lokalisiert und identifiziert, und der Ausfall von Komponenten wird gemeldet. Gegenüber teilweisen Verdeckungen ist das System jedoch empfindlich, da bereits eine weiße Verdeckung von \qty{0,5}{\percent} der Kantenlänge die Erkennung verhindert. Die Unempfindlichkeit gegenüber Beleuchtungsänderungen ist zwar nachgewiesen, kann aber nicht angerechnet werden, da die Bewertungsstufen aufeinander aufbauen. Verschmutzung und mechanische Belastbarkeit wurden nicht gesondert untersucht.
-
-Das umgesetzte System erreicht in der Wunschforderung \emph{Robustheit} (WF4) damit die Bewertungsstufe~2 und bestätigt die Einschätzung der Nutzwertanalyse (Tabelle~\ref{tab:nutzwertanalyse}). Unbemerkte Abweichungen treten vor allem auf der Seite des Roboters auf und werden im Ausblick aufgegriffen.
-
-
-\section{Kalibrierbarkeit}
-\label{sec:Kalibrierbarkeit_Verifikation}
-
-Die Anforderung an die Kalibrierbarkeit(WF 6) sieht vor, dass eine Kalibrierung von einer
-einzelnen Person ohne Demontage und in weniger als vier Stunden durchführbar ist. Die
-einzelnen Kalibrierungen sind voneinander unabhängig. Wird beispielsweise ein Welt-Tag
-verschoben, ist ausschließlich dieser erneut einzumessen. Insgesamt existieren vier
-Kalibrierungen, die nach einer Veränderung am Aufbau erneut durchzuführen sind:
-
-\begin{itemize}
-  \item \textbf{Absolutpositionen der Welt-Tags:} Die Position eines Welt-Tags ist neu
-        einzumessen, sobald der Tag verschoben wird.
-  \item \textbf{Intrinsische Kalibrierung der Kameras:} Die Layer-1- und die
-        Layer-2-Kamera sind neu zu kalibrieren, wenn sich der Fokus ändert, ein anderes
-        Objektiv oder eine andere Kamera montiert wird.
-  \item \textbf{Extrinsische Kalibrierung der Handkamera:} Die Lage der Layer-2-Kamera
-        relativ zum TCP ist neu zu bestimmen, sobald sich ihre Montageposition ändert.
- \item \textbf{Tagposition am Modul:} Die Position und Rotation des Tags am Modul muss neu eingemessen werden, sobald diese verändert wird.
-\end{itemize}
-
-Im Folgenden werden die einzelnen Kalibrierungen erläutert.
-
-% Daten/Skripte: Auswerte-Repo Kalibrierung/ (DATENQUELLEN.md). Aktive Kalibrierung Handkamera in allen Versuchen:
-% cam_flange@2026-11-10T10:41:51Z-offline (auch auf main aktiv).
-
-%Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbildern passt. Er sagt nicht, wie genau die Kamera danach eine Strecke im Raum misst. Deshalb wird jede Kalibrierung zusätzlich an Größen geprüft, die unabhängig vom System bekannt sind. Das Ergebnis ist ein Kennwert in Millimetern oder Prozent, der neben dem Reprojektionsfehler steht.
-
-\subsection{Intrinsische Kalibrierung der Deckenkamera}
-\label{subsec:Intrinsik_Decke}
-%REVIEW Meric: Das ist schon in Kapitel 4 beschrieben redundanz! Nur beschreiben wie der Test für die Güte funktioniert. Den nächsten Absatz auch
-Die intrinsische Kalibrierung der Layer-1-Kamera erfolgt mithilfe eines
-ChArUco-Boards, das nacheinander in unterschiedlichen Posen im Sichtfeld der Kamera
-platziert wird. In jeder Pose wird ein Bild aufgenommen, bis die Aufnahmen den
-gesamten Bildbereich nahezu vollständig abdecken. Ein Optimierungsalgorithmus wertet
-die Aufnahmen anschließend aus und bestimmt die Parameter des zugrunde liegenden
-Kameramodells. Den größten Zeitaufwand verursachen dabei das manuelle Platzieren des
-Boards und die Bildaufnahme.
-
-Entsprechend den Anforderungen ist die Kalibrierung daher automatisiert. Voraussetzung
-ist, dass die Kamera oberhalb des Roboters montiert ist. Nach dem Start der
-Kalibrierung über das Frontend greift der Roboter das Board mit seinem Endeffektor und
-fährt es nacheinander in vordefinierte Posen. Die Software löst in jeder Pose automatisch eine Aufnahme aus und startet abschließend die Optimierung der
-Modellparameter. Der Nutzer entscheidet am Ende, ob die neue Kalibrierung übernommen
-wird. Die im Linealtest verwendete Kalibrierung vom 02.11.2026 beruht auf 19 Aufnahmen, ihr mittlerer Reprojektionsfehler beträgt \qty{0,26}{px}.
-% Quelle: calibrationId cam_ceiling@2026-11-02T14:47:53 in messdaten/05_linealtest/messung_*/messung.json (alle 8 Messungen)
-%   und im Helligkeitstest Layer 1 (06_sonstiges/Helligkeitstest/cam_ceiling); Datei data/calibration/cam_ceiling.json in
-%   Commit fe6b999: sampleCount 19, rmsReprojectionError 0,258. Abdeckung des Bildbereichs nicht gespeichert.
-%   Review Meric "aktuellere Datei mit mehr Aufnahmen": spätere Kalibrierungen vom 17.11.2026 (36 bzw. 44 Aufnahmen,
-%   0,24 bzw. 0,27 px, Commits d6ec12a/6b49c00) existieren, laut Messdaten wurde der Linealtest aber mit der vom 02.11. gemacht.
-
-
-Um zu überprüfen, wie gut die automatische Kalibrierung die starke Verzeichnung des
-Fischaugenobjektivs korrigiert, wird ein Vergleichsversuch vor und nach der
-Kalibrierung durchgeführt. Dazu werden mehrere AprilTags mit einer Kantenlänge von
-8\,cm ausgehend von der Bildmitte entlang der x- und der y-Achse im Abstand von
-jeweils 25\,cm platziert (siehe \ref{fig:LinealTest_Aufbau}). Anschließend werden die Tag-Positionen sowohl aus dem
-Originalbild als auch aus dem entzerrten Bild bestimmt. Bei einer erfolgreichen
-Kalibrierung ergeben sich zwischen benachbarten Tags stets gleiche Abstände, während
-im unkalibrierten Fall die Verzeichnung des Fischaugenobjektivs vollständig in die
-Positionsbestimmung eingeht. Zusätzlich zeigt der Versuch, ob in bestimmten
-Bildbereichen, insbesondere am Bildrand, Restfehler der Kalibrierung verbleiben.
-Abbildung~\ref{fig:LinealTest_Plot} zeigt den gemessenen Positionsfehler der Tags
-entlang der $x$- und $y$-Achse, jeweils für die kalibrierte und die unkalibrierte
-Kamera. Im untersuchten Bereich gleicht die automatische Kalibrierung die durch das
-Fischaugenobjektiv verursachte Verzerrung zuverlässig aus: Der RMS-Fehler beträgt
-lediglich etwa \SI{2}{\milli\metre}. Mit zunehmendem Abstand zur Bildmitte steigt
-der Fehler leicht an.
-
-Besonders deutlich wird der Nutzen der Kalibrierung im Vergleich mit dem
-unkalibrierten Bild. Dort erreicht der Abstandsfehler bis zu
-\SI{-90}{\milli\metre}, da die Fischaugenverzerrung Abstände zum Bildrand hin
-zunehmend staucht. Dabei ist zu beachten, dass die Messungen nicht bis an den
-Bildrand durchgeführt wurden. Da die Verzerrung dort am stärksten ist, sind in
-diesem Bereich noch größere Abweichungen zu erwarten. Die Ergebnisse zeigen, dass
-die Kalibrierung für eine zuverlässige Lokalisierung unverzichtbar ist.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.4\textwidth]{Bilder/Kapt6/bild_01.png}
-    \caption{Bild des Versuchsaufbau}
-    \label{fig:LinealTest_Aufbau}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{Bilder/Kapt6/plot_lineal_test_hoehe_korrigiert.png}
-    \caption{x-y-Abweichungen von Kalibrierten und unkalibrierter Kamera}
-    \label{fig:LinealTest_Plot}
-\end{figure}
-
-%Review meric: müssen mal schauen, finde hier ist der einmessvorgang legitim. Aber vielleicht kommt das auch in die Umsetzung, da wir hier wirklich nur Verifizieren
-\subsection{Absolutpositionen der Welt-Tag}
-\label{subsec:Einmessen_WorldTags}
-Das Einmessen der Absolutpositionen der Welt-Tags erfolgt manuell mit einem
-Laser-Entfernungsmesser, dessen Messtoleranz vom Hersteller mit $\pm 2$\,mm angegeben
-ist. Als Ursprung $(x,y) = (0,0)$ dient der Mittelpunkt des Tags mit der ID~583 (A).
-Die Koordinatenachsen verlaufen parallel zu den Kanten dieses Tags. Entlang der x- und
-der y-Achse ist jeweils ein Hilfspunkt ($x_1$, $x_2$) im Abstand von 1\,m zum Ursprung
-platziert.
-
-Die Positionen der übrigen Tags (B, C, D) werden mittels Trilateration
-\cite{thomas2005trilateration} bestimmt. Im vorliegenden zweidimensionalen Fall sind
-dafür je Tag zwei Abstandsmessungen erforderlich. Zur Überprüfung und zur Abschätzung der
-Messunsicherheit werden je Tag vier Messungen durchgeführt. Das überbestimmte
-Gleichungssystem wird nach der Methode der kleinsten Quadrate gelöst. Die Methode der kleinsten Quadrate wählt die Tag-Positionen so, dass die Summe der quadrierten Abweichungen zwischen den daraus berechneten und den gemessenen Strecken über alle 12 Messungen minimal wird. Abbildung~\ref{fig:welttags_position} zeigt die ermittelten Positionen der Welt-Tags.
-
-Zur Bewertung der Genauigkeit werden die aus den ermittelten Positionen berechneten
-Strecken mit den gemessenen Strecken verglichen. Für die Strecken zwischen den Tags
-beträgt die Abweichung maximal 0,8\,mm, für die
-Strecken zu den Hilfspunkten maximal 1,6\,mm (Tabelle~\ref{tab:trilateration}). Die geringeren Abweichungen gegenüber der Herstellerangabe sind darauf zurückzuführen, dass diese eine Obergrenze für ungünstige Messbedingungen darstellt, während die vorliegenden Messungen über kurze Distanzen unter gleichbleibenden Bedingungen erfolgen. Systematische Gerätefehler sind in den Residuen zudem nicht erkennbar.
-
-Die Messungen sind von einer einzelnen Person ohne Demontage durchführbar. Voraussetzung
-ist eine freie Sichtlinie zwischen den jeweiligen Messpunkten. Befindet sich ein Objekt
-im Strahlengang, ist eine Einmessung mit dem Laser-Entfernungsmesser nicht möglich.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.5\textwidth]{Bilder/Kapt6/tag_positionen.pdf}
-    \caption{Skizze der Absolutpositionen der vermessenen Welt-Tags}
-    \label{fig:welttags_position}
-\end{figure}
-
-\begin{table}[htbp]
-  \centering
-  \caption{Vergleich der gemessenen und berechneten Strecken zwischen den Welt-Tags
-           und zu den Hilfspunkten}
-  \label{tab:trilateration}
-  \renewcommand{\arraystretch}{1.15}
-  \begin{tabular}{@{}l r r r@{}}
-    \toprule
-    \textbf{Strecke} & \textbf{gemessen [mm]} & \textbf{berechnet [mm]} & \textbf{Fehler [mm]} \\
-    \midrule
-    AB & 1594,0 & 1594,4 & $+0{,}4$ \\
-    AC & 1753,5 & 1753,3 & $-0{,}2$ \\
-    AD & 2359,0 & 2359,5 & $+0{,}5$ \\
-    BC & 2373,5 & 2373,6 & $+0{,}1$ \\
-    BD & 1747,0 & 1747,8 & $+0{,}8$ \\
-    CD & 1590,0 & 1590,6 & $+0{,}6$ \\
-    \midrule
-    $x_1$B & 1887,0 & 1885,4 & $-1{,}6$ \\
-    $x_2$B &  593,5 &  594,4 & $+0{,}9$ \\
-    $x_1$C &  752,0 &  753,3 & $+1{,}3$ \\
-    $x_2$C & 2025,0 & 2023,6 & $-1{,}4$ \\
-    $x_1$D & 1757,0 & 1756,2 & $-0{,}8$ \\
-    $x_2$D & 1846,5 & 1845,7 & $-0{,}8$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\subsection{Intrinsische Kalibrierung der Handkamera}
-\label{subsec:Intrinsik_Hand}
-
-Geprüft wird der Maßstab der Kamera. Dazu werden bekannte Strecken mit der Kamera gemessen und mit dem Sollwert verglichen. Die Kamera steht dabei still, nur ein ChArUco-Brett mit nachgemessener Feldgröße wird verschoben. Roboter und Hand-Auge-Kalibrierung gehen so nicht ein. Für die Tiefe liegt das Brett auf Distanzstücken mit \qty{19,9}{}, \qty{39,8}{} und \qty{59,7}{\milli\metre} Höhe. Gemessen wird je Bild der Abstand der Kamera zur Brettebene. Für die seitliche Richtung liegt das Brett zuerst an einem festen Anschlag. Dann werden Distanzstücke bis \qty{79,6}{\milli\metre} zwischen Anschlag und Brettkante gelegt, getrennt in $x$ und $y$. Zum Schluss liegt das Brett wieder am Anschlag. Kalibrierte Endmaße standen nicht zur Verfügung. Als Distanzstücke dienen deshalb Item-Profile, deren Höhe mit einem digitalen Messschieber Proster PST140/PST141 bestimmt wurde.
-% Messschieber: Modell und Bauart (digital) nach Angabe Meric (10.12.2026). Herstellerangabe zur Genauigkeit nicht nachgeschlagen.
-% Quelle: Auswerte-Repo Kalibrierung/extrahieren_kalibrierung.py -> csv/distanzstuecke.csv, plot_kalibrierung.py, tabelle_kalibrierung.py
-%   (DATENQUELLEN.md). Rohdaten messdaten/01_roboter_wiederholgenauigkeit/rohdaten/: Tiefe 2026-11-10_143616 (r_011-r_040),
-%   seitlich x 2026-12-04_102510 (r_001-r_060), seitlich y 2026-12-04_113728 (r_001-r_070). Kalibrierung cam_flange@2026-11-10T10:41:51Z-offline.
-
-Die Kamera stand etwa \qty{0,35}{\metre} über dem Tisch und nahm je Lage zehn Bilder mit $1920 \times 1080$ Pixeln auf. Ausgewertet wurde mit der aktiven Kalibrierung. Abbildung~\ref{fig:distanzstuecke} zeigt das Ergebnis, jeweils bezogen auf die Lage bei \qty{19,9}{\milli\metre}. In der Tiefe ergeben sich Schritte von \qty{19,954}{\milli\metre} (Soll \qty{19,9}{\milli\metre}) und \qty{39,792}{\milli\metre} (Soll \qty{39,8}{\milli\metre}). Der Maßstabsfehler beträgt \qty{+0,04}{\percent}. Bei \qty{0,35}{\metre} Abstand entspricht das etwa \qty{0,15}{\milli\metre}.
-% Tiefe: csv/distanzstuecke.csv, panel tiefe (gemessen_mm); Maßstab: tabelle_kalibrierung.py (rechnen_tiefe)
-
-In $y$ verläuft die Verschiebung quer durch die Bildmitte, das Brett bleibt dabei ganz im Bild. Alle Lagen treffen den Sollwert auf \qty{0,02}{\milli\metre}. Der Maßstabsfehler ist kleiner als \qty{0,01}{\percent}. Die Lage bei \qty{39,8}{\milli\metre} wurde ein zweites Mal angelegt und liegt \qty{0,08}{\milli\metre} neben der ersten. Die Rückkehr an den Anschlag weicht um \qty{0,12}{\milli\metre} ab. Das zeigt, wie genau sich Brett und Distanzstücke von Hand wieder anlegen lassen.
-% y: csv/distanzstuecke.csv, panel seitlich/anschlag, serie y (abweichung_mm 0,013 / -0,002 / -0,014; 39,8 wiederholt -0,081;
-%   Rückkehr -0,118); Maßstab +0,00 %, Rest 0,033 mm (tabelle_kalibrierung.py). Verworfen: 2026-12-04_110058 (Brett bis 0,53° verdreht).
-
-In $x$ weichen die Lagen um bis zu \qty{0,29}{\milli\metre} ab, der Maßstabsfehler beträgt \qty{+0,10}{\percent}. Die Abweichungen folgen keinem Trend. Bei \qty{79,6}{\milli\metre} lag das Brett um \qty{0,7}{\degree} verdreht an. Es berührt das Distanzstück dann nur mit einer Ecke, und die Brettmitte rückt weiter weg. Die Abweichung steigt dort auf \qty{0,91}{\milli\metre}. Diese Lage geht deshalb nicht in den Maßstab ein. Die größere Streuung in $x$ kommt vom Anlegen des Bretts und nicht von der Kamera. Die Kamera misst in $x$ und $y$ mit derselben Kalibrierung, und in $y$ treffen alle Lagen auf \qty{0,02}{\milli\metre}. 
-% x: csv/distanzstuecke.csv, panel seitlich, serie x (abweichung_mm 0,292 / 0,039; 79,6: 0,905 mit drehung_rel_grad 0,696, im_massstab 0);
-%   Maßstab +0,10 %, Rest 0,129 mm, Rückkehr +0,075 mm (tabelle_kalibrierung.py).
-
-Die Intrinsik der Handkamera misst Strecken in der Bildebene und in der Tiefe auf etwa \qty{0,1}{\milli\metre} genau. Größere Abweichungen entstehen beim Anlegen des Bretts. Der Beitrag der Intrinsik zur Ablage ist vernachlässigbar.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics{Bilder/Kapt6/distanzstuecke.pdf}
-    % Quelle: Auswerte-Repo Kalibrierung/abbildungen/distanzstuecke.pdf aus plot_kalibrierung.py (csv/distanzstuecke.csv)
-    \caption{Prüfung der Handkamera mit Distanzstücken, gemessene minus vorgegebene Lage des Bretts, bezogen auf die Lage bei \qty{19,9}{\milli\metre}. (a) Tiefe und (b) seitlich in $x$ und $y$. Die Kamera steht still, geprüft wird nur die Intrinsik. Hohl dargestellt ist die Lage bei \qty{79,6}{\milli\metre} in $x$, an der das Brett um \qty{0,7}{\degree} verdreht lag. Sie geht nicht in den Maßstab ein.}
-    \label{fig:distanzstuecke}
-\end{figure}
-
-\subsection{Extrinsische Kalibrierung der Handkamera}
-\label{subsec:Extrinsik_Hand}
-
-Die Hand-Auge-Kalibrierung $\mathbf{X}$ verbindet die Kamera mit dem Flansch des Roboters. In der Literatur wird sie meist über den Restfehler und den Reprojektionsfehler bewertet~\cite{Enebuse2022Accuracy,Koide2019HandEye}. Wir definieren beide wie Ali et al.\ über eine feste Brettlage in der Roboterbasis~\cite{Ali2019HandEye}. Aus jeder Aufnahme $i$ folgt die Lage des fest liegenden Kalibrierbretts in der Roboterbasis, $\mathbf{Z}_i = \mathbf{F}_i\,\mathbf{X}\,\mathbf{B}_i$. Dabei ist $\mathbf{F}_i$ die Flanschpose und $\mathbf{B}_i$ die Lage des Bretts im Kamerabild. Der Restfehler ist die Abweichung der $\mathbf{Z}_i$ von der gemeinsamen Brettlage $\mathbf{Z}$, getrennt nach Verschiebung und Drehwinkel und gemittelt über alle Aufnahmen (RMS). Für den Reprojektionsfehler werden die Brettecken von $\mathbf{Z}$ über $\mathbf{F}_i$ und $\mathbf{X}$ in jedes Bild projiziert und mit den erkannten Ecken verglichen. Beide Kennwerte zeigen nur, wie gut die Kalibrierung zu ihren eigenen Aufnahmen passt. Wir haben deshalb zwei zusätzliche Versuche entworfen, die die Konsistenz an einem fest liegenden Ziel bestimmen Zusätzlich wird das Ergebnis mit dem CAD-Modell des Halters verglichen.
-
-\paragraph{Kalibrierung.}
-Die Kalibrierung beruht auf 59 Aufnahmen und einer großen Vielfalt von Roboterposen. Die meisten entstanden bei einem Arbeitsabstand von etwa \qty{35}{\centi\metre}. Dort ist die Kalibrierung am besten abgesichert. Die Tags werden deshalb ebenfalls aus etwa \qty{35}{\centi\metre} gemessen. Der Restfehler beträgt \qty{1,41}{\milli\metre} und \qty{0,26}{\degree} (RMS), der Reprojektionsfehler \qty{3,6}{px}. Ali et al.\ kalibrieren einen Industrieroboter mit einer Kamera ähnlicher Auflösung ($1920 \times 1200$ Pixel)~\cite{Ali2019HandEye}. Mit derselben Definition erreichen sie an zwei realen Datensätzen \qtyrange{0,61}{1,61}{\milli\metre}, \qtyrange{0,040}{0,043}{\degree} und \qtyrange{1,6}{2,5}{px}, abgesehen von einem fehlgeschlagenen Lauf. Die Translation liegt bei uns im selben Bereich. Rotation und Reprojektionsfehler sind dagegen deutlich größer.
-
-\paragraph{Drehtest.}
-Beim Drehtest dreht sich die Kamera in 12 Schritten zu je \qty{30}{\degree} um ihre optische Achse. Darunter liegt fest ein Zielblatt. Ist $\mathbf{X}$ richtig, bleibt die Blattmitte in Roboterkoordinaten an derselben Stelle. Ein seitlicher Fehler von $\mathbf{X}$ lässt sie einen Kreis beschreiben. Eine Kippung von $\mathbf{X}$ lässt die Normale des Blatts wandern. Ein Fehler entlang der optischen Achse bleibt beim Drehen unsichtbar, dafür dient der Höhentest. Der Drehtest lief in drei Arbeitsabständen von \qtylist{223;348;534}{\milli\metre}. Wächst der Fehler mit dem Abstand, liegt er in der Drehung von $\mathbf{X}$.
-
-Abbildung~\ref{fig:drehtest} zeigt die Blattmitte je Winkel in $x$ und $y$ der Roboterbasis, bezogen auf ihren Mittelpunkt. Die Kamera blickt dabei nahezu senkrecht nach unten. Die Ebene quer zur Blickrichtung ist also die $x$-$y$-Ebene der Basis. Die Punkte sind in Winkelreihenfolge verbunden, die Raute markiert \qty{0}{\degree}. Als Kennwert dient der RMS-Abstand der Punkte vom Mittelpunkt. Er beträgt \qtylist{1,5;0,6;1,3}{\milli\metre}. Bei \qty{348}{\milli\metre}, nahe dem Kalibrierabstand, ist er am kleinsten. Mit dem Abstand wächst er nicht. Die Normale des Blatts kippt in allen Abständen um \qtyrange{0,5}{0,6}{\degree}.
-
-Die Bahnen sind keine Kreise, sondern gestreckte Schleifen. Ein reiner Fehler von $\mathbf{X}$ dreht mit der Kamera mit und ergäbe einen Kreis. Beim Drehen führt der Arm aber nach, die Gelenke 1 bis 6 bewegen sich um bis zu \qty{57}{\degree}. Fehler der Kinematik ändern sich mit der Gelenkstellung und drehen nicht gleichmäßig mit. Sie überlagern den Kreis und strecken ihn. Der Drehtest prüft $\mathbf{X}$ daher nicht isoliert, sondern zusammen mit dem Roboter. Bei \qty{223}{\milli\metre} weicht der Punkt bei \qty{120}{\degree} deutlich von der Bahn ab. Danach wechselt der Roboter auf die Gegenrichtung. Die Ursache der Abweichung ergibt sich vermutlich daraus, dass der Roboter in ein Gelenklimit gelaufen ist und die Position daher nicht richtig abbilden konnte. Die Robotersteuerung allerdings solche Posen zulässt und auch als erreicht kennzeichnet.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics{Bilder/Kapt6/drehtest.pdf}
-    \caption{Drehtest der Hand-Auge-Kalibrierung in drei Arbeitsabständen: Abweichung der Blattmitte von ihrem Mittelpunkt in $x$ und $y$ der Roboterbasis, während sich die Kamera in 12 Schritten zu je \qty{30}{\degree} um ihre optische Achse dreht. Die Punkte sind in Winkelreihenfolge verbunden, Raute: \qty{0}{\degree}. Rot markiert ist ein auffälliger Einzelwert, er ist in der Auswertung enthalten.}
-    \label{fig:drehtest}
-\end{figure}
-
-\paragraph{Höhentest.}
-Beim Höhentest fährt die Kamera senkrecht über dem Zielblatt auf die Höhen \qtylist{350;300;250;200;150}{\milli\metre}. Verglichen wird die Höhe laut Roboter mit der im Bild gemessenen Höhe. Ein konstanter Unterschied zeigt einen Fehler von $\mathbf{X}$ entlang der Blickrichtung, ein mit der Höhe wachsender Unterschied einen Maßstabsfehler. Ein früherer Höhentest mit einer älteren Kalibrierung deckte so einen Fehler von \qty{9,8}{\milli\metre} auf. Dieser entstand durch nicht aussreichende Vielfalt der Roboterposen. Nach der Neukalibrierung unterschieden sich beide Höhen nur noch um \qty{1,1 \pm 0,7}{\milli\metre}, der konstante Anteil betrug \qty{0,3}{\milli\metre}. Dieser Test lief noch mit $640 \times 480$ Pixeln. Mit der aktiven Kalibrierung in höherer Auflösung wurde er nicht wiederholt, der Unterschied im Ergebnis dürfte gering sein.
-% Quelle: messdaten/03_messkette/hoehentest/lauf_006 (03.11.2026, 640x480, Hand-Auge vom 03.11.), Ergebnis aus
-%   messdaten/03_messkette/messkette-auswertung.md, Abschnitt 2.2 (Lauf 6). Kein Skript im Auswerte-Repo.
-%   Entscheidung Meric 10.12.2026: nicht neu messen, Ergebnis mit niedrigerer Auflösung verwenden.
-
-\paragraph{CAD-Vergleich.}
-Laut Kalibrierung liegt die Kamera bei $(-47,3;\, -34,2;\, 60,3)$\,\unit{\milli\metre} im Flanschsystem. Aus CAD-Modell des Halters und Datenblatt der Kamera folgt $(-50,0;\, -35,0;\, 58,65)$\,\unit{\milli\metre} (Abschnitt~\ref{subsec:hw-handkamera}). Die Soll-Tiefe ergibt sich aus \qty{40}{\milli\metre} Halter und \qty{20}{\milli\metre} Gehäuse, abzüglich \qty{1,3}{\milli\metre} bis zum Farbsensor. Der Abstand vom Flansch zur Oberkante des Halters ist im CAD-Modell nicht bemaßt. Die Abweichung beträgt $(+2,7;\, +0,8;\, +1,6)$\,\unit{\milli\metre} und bleibt damit unter \qty{3}{\milli\metre}. Setzt man statt der Kalibrierung die Werte aus dem CAD-Modell auf dieselben Kalibrieraufnahmen an, steigt der Restfehler von \qty{1,4}{} auf \qty{3,1}{\milli\metre} und der Reprojektionsfehler von \qty{3,6}{} auf \qty{7,4}{px}. Die CAD-Werte dienen deshalb nur zur Plausibilitätsprüfung, im Betrieb wird die Kalibrierung verwendet.
-% Quelle Vergleich CAD gegen Kalibrierung: Nachrechnung 28.11.2026 auf Lauf 20261110T104151Z_77e0dd17 (50 gültige Posen),
-%   kalibriert 1,41 mm / 0,24° / 3,61 px, CAD-Soll (Rz 90°) 3,06 mm / 0,38° / 7,44 px. Skript lag nur im Job-Temp,
-%   nicht im Auswerte-Repo: Herkunft offen, bei Bedarf in Kalibrierung/ nachziehen.
-
-\paragraph{Ursache des Restfehlers.}
-Der vergleichsweise große Restfehler stammt vermutlich vor allem vom Roboter und nicht von der Kamera. Die Kamera Intrinsik erreicht \qty{0,27}{px}, erst über die Kette mit dem Roboter werden es \qty{3,6}{px}. Ali et al.\ nutzen einen steifen Industrieroboter, dessen Positionsfehler sie mit einem Lasersensor zu etwa \qty{0,2}{\milli\metre} Standardabweichung bestimmt haben~\cite{Ali2019HandEye}. Der FR3 ist ein leichter, kollaborativer Roboter. Für ihn wird unkalibriert ein mittlerer Absolutfehler von bis zu \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}. Die Kalibrieraufnahmen decken viele Gelenkstellungen ab. Fehler der Kinematik, die sich mit der Stellung ändern, kann ein einzelnes $\mathbf{X}$ nicht ausgleichen. Sie bleiben als Restfehler stehen. Dazu passen die gestreckten Bahnen im Drehtest und die große Streuung bei der Rückkehr des Roboters aus verschiedenen Richtungen (Abschnitt~\ref{subsec:Roboter_Genauigkeit}).
-
-\subsection{Lage der Tags am Modul}
-\label{subsec:Tagposition_Modul}
-
-Die Lage jedes Tags am Modul steht im Modulkatalog und geht direkt in die gemessene Modullage ein. In dieser Arbeit wurde sie von Hand mit einem Geodreieck von den Kanten des Moduls aus gemessen. Ablesen lässt sie sich so auf etwa \qty{1}{\milli\metre}. Die größte Unsicherheit entsteht an den abgerundeten Ecken der Module, an denen die Bezugskante nicht eindeutig ist. Mit einer Rechteckverteilung ergibt sich $u = \qty{1}{\milli\metre}/\sqrt{3} = \qty{0,58}{\milli\metre}$. Das Einmessen ist von einer Person ohne Demontage durchführbar.
-
-Genauer geht es mit der Funktion Tag einmessen, die testweise umgesetzt wurde (Anhang~\ref{app:Tag_einmessen}). Dabei nimmt die Handkamera den Tag zusammen mit den Bezugskanten des Moduls in einem Bild auf. Die Lage des Tags wird so direkt am realen Modul gemessen, ohne Ablesen von Hand und ohne dass Fehler des Roboters eingehen. Ihr großer Vorteil ist, dass die Position in der realen Welt damit sehr genau aufgenommen werden kann. In den Messreihen dieser Arbeit wurde sie noch nicht eingesetzt, ihre Genauigkeit wurde nicht untersucht.
-% Werte Geodreieck: Typ B nach Angaben Meric (+-1 mm, Rechteckverteilung).
-
-\subsection{Zusammenfassung der Kalibrierungen}
-\label{subsec:Kalibrierung_Zusammenfassung}
-
-Die Intrinsik der Deckenkamera erreicht einen Reprojektionsfehler von \qty{0,26}{px}. Im Linealtest bleibt nach der Entzerrung ein Positionsfehler von etwa \qty{2}{\milli\metre} (RMS), ohne Kalibrierung wären es bis zu \qty{90}{\milli\metre} (Abschnitt~\ref{subsec:Intrinsik_Decke}). Zum Bildrand hin steigt der Fehler leicht an, der äußerste Bildbereich wurde nicht geprüft.
-
-Tabelle~\ref{tab:kalibrierung_kennwerte} stellt für die Handkamera neben den Reprojektionsfehler jeder Kalibrierung einen Kennwert in Millimetern oder Prozent. Die Intrinsik der Handkamera erreicht einen Maßstabsfehler von \qty{0,04}{\percent}, bei \qty{0,35}{\metre} etwa \qty{0,15}{\milli\metre}. Die Hand-Auge-Kalibrierung weicht in der Höhe um \qtyrange{0,4}{0,6}{\milli\metre} und seitlich um \qtyrange{0,6}{1,5}{\milli\metre} ab. Ihre Kippung beträgt \qtyrange{0,5}{0,6}{\degree}.
-
-Die Kalibrierungen der Kameras laufen automatisch, der Roboter fährt das Brett in die Aufnahmeposen. Ein Durchgang dauert je Layer etwa \qty{7}{\minute}. Nur das Einmessen der WorldTags und der Tags an den Modulen erfolgt bisher von Hand. Alle Kalibrierungen sind von einer Person ohne Demontage in deutlich unter zwei Stunden durchführbar. Die Anforderung an die Kalibrierbarkeit ist damit erfüllt, das entspricht der höchsten Stufe der Punkteskala (Tabelle~\ref{tab:punkteskala}).
-% Quelle Dauer: Angabe Meric 09.12.2026 (je Durchgang etwa 7 min für Layer 1 und Layer 2); Hand-Auge-Aufnahme
-%   4,5 bis 6,8 min je Lauf (messdaten/NACHMESSEN.md F3).
+Tabelle~\ref{tab:erweiterbarkeit} fasst die betrachteten Erweiterungsfälle zusammen.
 
 \begin{table}[htbp]
     \centering
-    \caption{Kennwerte der Kalibrierungen der Handkamera}
-    \label{tab:kalibrierung_kennwerte}
-    % Erzeugt im Auswerte-Repo: Kalibrierung/tabelle_kalibrierung.py -> Kalibrierung/tabellen/kalibrierung_kennwerte.tex
-    \input{Tabellen/Kapt6/kalibrierung_kennwerte.tex}
+    \caption{Übersicht der Erweiterungsfälle}
+    \label{tab:erweiterbarkeit}
+    \begin{tabular}{lll}
+        \hline
+        \textbf{Erweiterung} & \textbf{Hardware} & \textbf{Codeänderung} \\
+        \hline
+        Vergrößerung des Bildbereichs & bestehend & Einstellung \\
+        Neues passives Modul & bestehend & keine \\
+        Zusätzliche Deckenkamera & neu & Erweiterung \\
+        Zusätzlicher Roboter & neu & Erweiterung \\
+        \hline
+    \end{tabular}
 \end{table}
 
-\section{Kosten}
+Erweiterungen mit bestehender Hardware, also die Vergrößerung des Bildbereichs oder das Hinzufügen neuer Module, sind sehr einfach umsetzbar und wurden innerhalb von zehn Minuten durchgeführt. Die Anforderung, dass eine Person die bestehende Hardware in weniger als vier Stunden erweitern kann, ist damit deutlich erfüllt.
+
+Das Hinzufügen neuer Hardware, also einer weiteren Deckenkamera oder eines zusätzlichen Roboters, ist hingegen deutlich aufwendiger und erfordert Anpassungen im Code. Da ein Großteil der Software wiederverwendet werden kann, ist aber auch diese Art der Erweiterung vergleichsweise schnell möglich. Die größte Einschränkung liegt in der Deckenmontage einer zusätzlichen Kamera, für die eine zerstörungsfreie Lösung erst noch entwickelt werden müsste.
+
+\section{Kosteneffizienz}
 \label{sec:Kosten_Verifikation}
 
 Die Kosten der beschafften Materialien belaufen sich auf insgesamt 406,41\,\euro{}
@@ -534,8 +122,7 @@ der betrachteten Konzepte erforderlich, um eine absolute Vermessung zu ermöglic
 wirken daher als konstanter Offset für alle Konzepte und verschieben deren relative
 Bewertung nicht.
 
-Die Materialien für die AprilTags (Posten 1 und 17) verursachen Kosten von 94,08\,\euro{}. Im
-Projektverlauf zeigt sich, dass die
+Die Materialien für die AprilTags (Posten 1 und 17) verursachen Kosten von 94,08\,\euro{}. Im Projektverlauf zeigt sich, dass die
 Aluminiumplatten zu stark reflektieren und einen zu geringen Kontrast aufweisen, um eine
 zuverlässige Erkennung der Marker zu gewährleisten und auf Papier gedruckte Tags aus einem Kopiershop bessere Ergebnisse erzielen.  Die Kosten für die Aluminium- sowie die Gravierplatten
 sind somit vollständig vermeidbar.
@@ -558,10 +145,6 @@ Gesamtkonzepts die Grenze von 250\,\euro{} überschreitet. Unter Verzicht auf di
 Aluminiumtargets, mit einer festen Deckenmontage sowie unter Nutzung vorhandener Kameras
 und vorhandenen Messwerkzeugs wären Gesamtkosten unter 150\,\euro{} erreichbar.
 
-% Im Preamble:
-% \usepackage{booktabs}
-% \usepackage{tabularx}
-% \usepackage{eurosym}
 
 \begin{table}[htbp]
   \centering
@@ -595,22 +178,12 @@ und vorhandenen Messwerkzeugs wären Gesamtkosten unter 150\,\euro{} erreichbar.
   \end{tabularx}
 \end{table}
 
-\section{Entwicklungszeit}
-\label{sec:Entwicklungszeit_Verifikation}
-
-Der zeitliche Verlauf des Projekts lässt sich anhand der Commit-Historie auf GitHub gut nachvollziehen. Mit der Umsetzung wurde am 9.~September begonnen; abgeschlossen wurde sie mit dem finalen Software-Freeze am 18.~November. Die gesamte Umsetzungsphase umfasste somit etwa zehn Wochen.
-
-Parallel zur Softwareentwicklung verzögerte sich die Montage des Trägerarms aus mehreren Gründen: Zum einen  wurde ein Problem in der Auslegung festgestellt, sodass das Konzept angepasst werden musste, um eine sichere Montage zu gewährleisten zum anderen kam der Abstimmungsaufwand mit der MachBar für die Bohr- und Sägearbeiten hinzu. In den letzten beiden Wochen vor dem Software-Freeze standen vor allem die Tests im Vordergrund, auf deren Basis die Software weiter angepasst wurde.
-
-Im Vergleich zu unserer ursprünglichen Einschätzung in Tabelle~\ref{tab:punkteskala} muss die angesetzte Entwicklungszeit von unter acht Wochen daher revidiert werden. Zwar konnte ein Großteil des Codes mehrfach wiederverwendet werden, doch führten insbesondere die Probleme bei der Genauigkeit, Störungen am Roboter sowie der Aufwand für die Testdurchführung zu einer längeren Entwicklungszeit. Diese Anforderung wurde somit rückblickend nicht erfüllt.
-
-
 \section{Positionsgenauigkeit und Rotationsgenauigkeit}
 \label{sec:Positionsgenauigkeit und Rotationsgenauigkeit_Verifikation}
 
 % Grundlage: ~/ADP/PLAN_FEHLERFORTPFLANZUNG.md, Nummern der Messungen wie in ~/ADP/messdaten/MESSUNGEN.md.
 
-Anforderung A3 fordert eine Positioniergenauigkeit von \qty{\pm 3}{\milli\metre}. Wir werten sie so aus, dass \qty{95}{\percent} der Ablagen innerhalb eines Kreises mit \qty{3}{\milli\metre} Radius um den Sollpunkt liegen müssen. Geprüft wird das im Anwendungsfall, der Ablage eines Würfels auf einer Zielscheibe. Dieser Versuch zeigt, ob das Ziel erreicht wird. Er zeigt aber nicht, woher eine Abweichung kommt. Deshalb untersuchen wir zusätzlich die gesamte Messkette Glied für Glied.
+Anforderung WF3 fordert eine Positioniergenauigkeit von \qty{\pm 3}{\milli\metre}. Wir werten sie so aus, dass \qty{95}{\percent} der Ablagen innerhalb eines Kreises mit \qty{3}{\milli\metre} Radius um den Sollpunkt liegen müssen. Geprüft wird das im Anwendungsfall, der Ablage eines Würfels auf einer Zielscheibe. Dieser Versuch zeigt, ob das Ziel erreicht wird. Er zeigt aber nicht, woher eine Abweichung kommt. Deshalb untersuchen wir zusätzlich die gesamte Messkette Glied für Glied.
 
 Die Genauigkeit setzt sich aus zwei Teilen zusammen. Die Präzision beschreibt, wie stark wiederholte Messungen streuen. Die Richtigkeit beschreibt, wie weit ihr Mittelwert vom Sollwert entfernt ist~\cite{ISO5725-1}. Beim Roboter entspricht das der Wiederholgenauigkeit und der Positioniergenauigkeit nach ISO~9283~\cite{ISO9283}. Die eigenen Versuche lehnen sich an diese Normen an, folgen aber nicht ihrem genormten Ablauf.
 Die Unsicherheit der Einzelwerte ordnen wir nach dem Leitfaden GUM ein~\cite{JCGM100}. Eine Unsicherheit vom Typ~A stammt aus eigenen Messreihen und wird als Standardabweichung angegeben. Eine Unsicherheit vom Typ~B stammt aus anderen Quellen, etwa aus einem Datenblatt. Ist dort nur eine Grenze $\pm a$ angegeben, setzen wir eine Rechteckverteilung mit $u = a/\sqrt{3}$ an.
@@ -623,6 +196,7 @@ Die Untersuchung folgt vier Schritten:
     \item \textbf{Ursachen:} Der gemessene Ablagefehler wird am Kontrollfoto in Lokalisierung und Ausführung zerlegt und mit den Ergebnissen der einzelnen Glieder erklärt.
 \end{enumerate}
 
+%Ist das die Gaußische Fehlerfortpflanzung?
 Die Einzelergebnisse werden nicht zu einem rechnerischen Fehlerbudget zusammengeführt. Für einige Glieder, etwa das Kinematikmodell des Roboters, liegen keine eigenen Messwerte vor. Ein solches Budget würde daher vor allem Annahmen addieren.
 
 Die gemessene Abweichung der Ablage zerlegen wir in drei Ebenen. Die erste ist die Wiederholbarkeit je Pose, also die Streuung bei mehrfacher Ablage in derselben Tischlage. Die zweite ist ein Fehler, der je Tischlage fest ist, sich aber von Lage zu Lage ändert. Die dritte ist ein konstanter Versatz, der in allen Lagen gleich ist. Die erste Ebene beschreibt die Präzision, die beiden anderen die Richtigkeit.
@@ -964,83 +538,473 @@ Die Zerlegung führt auf drei Ursachen. Die wichtigste vermuten wir in der Messs
 \subsection{Bewertung}
 \label{subsec:Bewertung_Genauigkeit}
 
-Weder Layer~1 noch Layer~2 erreichen die geforderte Genauigkeit nach A3. Der \qty{95}{\percent}-Radius beträgt \qty{9,7}{\milli\metre} für Layer~2 und \qty{23,2}{\milli\metre} für Layer~1. Nach der Punkteskala (Tabelle~\ref{tab:punkteskala}) entspricht Layer~2 damit der Stufe 3~P ($<\qty{\pm 10}{\milli\metre}$), Layer~1 der Stufe 2~P.
+Weder Layer~1 noch Layer~2 erreichen die geforderte Genauigkeit nach WF3. Der \qty{95}{\percent}-Radius beträgt \qty{9,7}{\milli\metre} für Layer~2 und \qty{23,2}{\milli\metre} für Layer~1. Nach der Punkteskala (Tabelle~\ref{tab:punkteskala}) entspricht Layer~2 damit der Stufe 1~P ($<\qty{\pm 10}{\milli\metre}$), die Annahme der Nutzwertanalyse wird dadurch nicht eingehalten. Die Festforderung einer Positionsgenauigkeit von $<\qty{\pm 10}{\milli\metre}$ hingegen schon.
 
-Bei Layer~2 liegt die Ursache vor allem in der Richtigkeit. Rechnet man die systematischen Versätze der Posen heraus, ergibt die Streuung allein einen \qty{95}{\percent}-Radius von \qty{3,0}{\milli\metre}. Layer~2 ist damit gerade präzise genug, um A3 nach Beheben der Versätze zu erreichen. Bei Layer~1 liegt schon die Streuung allein mit \qty{4,0}{\milli\metre} über der Grenze.
+Bei Layer~2 liegt die Ursache vor allem in der Richtigkeit. Rechnet man die systematischen Versätze der Posen heraus, ergibt die Streuung allein einen \qty{95}{\percent}-Radius von \qty{3,0}{\milli\metre}. Layer~2 ist damit gerade präzise genug, um WF3 nach Beheben der Versätze zu erreichen. Bei Layer~1 liegt schon die Streuung allein mit \qty{4,0}{\milli\metre} über der Grenze.
 % Quelle R95: Auswerte-Repo Reihe11/auswerten_r95.py -> csv/reihe11_r95.csv (r95_empirisch_mm; r95_nur_streuung_mm =
 %   Modell mit jeder Pose um ihr Mittel zentriert). Punkteskala: Kap. 3, tab:punkteskala (Positionsgenauigkeit).
 
+\section{Robustheit}
+\label{sec:Robustheit_Verifikation}
 
-\section{Aufrüstbarkeit}
-\label{sec:Aufrüstbarkeit_Verifikation}
+Die Wunschforderung WF4 bewertet, wie zuverlässig Position und ID der Module unter den im Arbeitsbereich auftretenden Störfaktoren bestimmt werden und ob das System Störungen erkennt und meldet (vgl. Tabelle~\ref{tab:punkteskala}). Zugleich wird die Festforderung FF10 geprüft, nach der jedes Modul automatisiert und eindeutig identifiziert werden muss. Durch die Verwendung von AprilTags wird die ID eines Moduls bei jeder Erkennung zusammen mit dessen Position bestimmt, sodass die Identifikation keinen zusätzlichen Verarbeitungsschritt erfordert. Untersucht werden die Auswirkungen verschiedener Abstände zwischen Kamera und Tag, variierender Beleuchtung, partieller Verdeckung, der Ausfall einzelner WorldTags und Komponenten sowie Störungen am Roboter auf die Positions- und IDerkennung.
 
-Eine Anforderung an das Konzept war dessen Aufrüstbarkeit. Eine Erweiterung sollte von einer einzelnen Person in weniger als vier Stunden durchgeführt werden können. Grundsätzlich lässt sich das System auf zwei Arten erweitern:
-\begin{enumerate}
-    \item durch die Vergrößerung des Arbeitsbereichs und
-    \item durch die Aufnahme weiterer Module in das System.
-\end{enumerate}
-Im Folgenden werden beide Fälle betrachtet und bewertet.
+% =====================================================================
+\subsection{Erkennungsreichweite}
+\label{subsec:Erkennungsreichweite}
+% =====================================================================
 
-\subsection{Erweiterung des Arbeitsbereichs}
+Zur Bestimmung der minimal erkennbaren Taggröße wird ein DIN-A4-Blatt mit AprilTags der Familie tag36h11 und den Kantenlängen 8, 6, 4, 2 und \qty{1}{\centi\metre} ausgedruckt und an festgelegten Stellen im Arbeitsbereich platziert. Anschließend wird geprüft, bis zu welcher Kantenlänge die Tags in den jeweiligen Abständen von der Kamera auf Layer~1 und Layer~2 korrekt identifiziert werden.
 
-Der Arbeitsbereich lässt sich zunächst mit der vorhandenen Deckenkamera vergrößern. Reicht das nicht aus, ist eine weitere Deckenkamera nötig.
+Für die Deckenkamera tritt der größte Abstand in den Ecken des Arbeitsbereichs auf. Das Testblatt wird daher in alle vier Ecken gelegt. In allen Ecken werden die Tags bis zu einer Kantenlänge von \qty{6}{\centi\metre} einschließlich ihrer ID korrekt erkannt. Senkrecht unter der Kamera, in einem Abstand von \qty{2,5}{\metre}, gilt dies ebenfalls für Tags bis \qty{6}{\centi\metre} Kantenlänge. Bei einem Abstand von \qty{1,7}{\metre}, der dem Abstand zwischen Robotertisch und Deckenkamera entspricht, werden zusätzlich Tags mit \qty{4}{\centi\metre} Kantenlänge erkannt. Tags mit einer Kantenlänge von \qty{2}{\centi\metre} und kleiner werden in keinem der getesteten Abstände erkannt.
 
-\paragraph{Mit bestehender Hardware}
-Um den Arbeitsbereich von Level~1 zu vergrößern, muss im einfachsten Fall lediglich der Bildbereich der Deckenkamera erweitert werden. Aktuell ist das Kamerabild auf den tatsächlichen Arbeitsbereich von 2\,m $\times$ 2\,m zugeschnitten. Das spart Rechenleistung und gewährleistet in diesem Bereich eine nahezu vollständige Abdeckung durch die automatische Kamerakalibrierung. Wird stattdessen das volle Kamerabild genutzt, lässt sich bereits ein Bereich von etwa 4\,m $\times$ 4\,m abdecken. Hierfür ist nur eine Einstellung im Code anzupassen. Die automatische Kalibrierung deckt den erweiterten Bereich allerdings nicht ab. Der Roboter erreicht mit dem Kalibrierbrett nur Posen in seinem eigenen Arbeitsbereich, die Bildränder des vollen Kamerabilds bleiben damit unkalibriert. Für die volle Nutzung muss das Kalibrierkonzept deshalb erweitert oder angepasst werden.
+Für die Handkamera lässt sich kein eindeutiger maximaler Abstand angeben, da das Robotermodul an beliebiger Stelle in der Zelle platziert werden kann. Als ungünstigster Fall wird angenommen, dass das Robotermodul in einer Ecke des Arbeitsbereichs steht und Tags am Boden der diagonal gegenüberliegenden Ecke erfasst werden sollen. Neben dem großen Abstand verringert hier der flache Blickwinkel die im Bild abgebildete Tagfläche zusätzlich. Unter diesen Bedingungen werden Tags bis zu einer Kantenlänge von [TODO]\,cm korrekt identifiziert.
 
-\paragraph{Mit zusätzlicher Deckenkamera}
-Soll der Arbeitsbereich darüber hinaus vergrößert werden, ist eine weitere Deckenkamera über dem zusätzlichen Bereich erforderlich. Dafür sind folgende Schritte notwendig:
-\begin{enumerate}
-    \item \textbf{Montage der Kamera:} Am besten wird die Kamera über eine Bohrung in der Decke befestigt. Da hierfür jedoch zahlreiche Vorschriften zu beachten sind, müsste für eine zerstörungsfreie Montage ein neues Konzept entwickelt werden. Dieser Schritt stellt damit die größte Hürde dar.
-    \item \textbf{Platzieren der Welt-Tags:} Im Sichtfeld der neuen Kamera müssen mindestens zwei Welt-Tags angebracht werden. Das ist einfach umsetzbar, da sich die Tags mit herkömmlichen Druckern ausdrucken lassen. Anschließend werden sie mit dem Lasermessgerät relativ zum Ursprungs-Tag (Tag~0) eingemessen.
-    \item \textbf{Kalibrierung:} Die neue Kamera muss kalibriert werden.
-    \item \textbf{Software-Anbindung:} Der Großteil des bestehenden Codes lässt sich auf die neue Kamera übertragen. Der zugehörige Raspberry~Pi muss sich zusätzlich als zweite Level-1-Kamera mit dem Backend verbinden und das Frontend angepasst werden.
-\end{enumerate}
+Damit ist die Identifikation der Module für Tags ab einer Kantenlänge von \qty{6}{\centi\metre} im gesamten Arbeitsbereich möglich.
 
-\subsection{Einbindung neuer Module}
+% =====================================================================
+\subsection{Einfluss der Beleuchtung}
+\label{subsec:Einfluss_der_Beleuchtung}
+% =====================================================================
 
-Neue Module lassen sich in zwei Fällen einbinden. Im einfachen Fall ist das Modul passiv, im aufwendigeren Fall ist es ein weiterer Roboter.
+Zur Untersuchung des Einflusses der Beleuchtung wird die maximale Helligkeit der vier LED-Panels über dem Arbeitsbereich als Beleuchtungsstufe von \qty{100}{\percent} definiert. Die Stufe von \qty{0}{\percent} entspricht dem reinen Umgebungslicht, das durch die Fenster einfällt und von Tageszeit und Wetter abhängt. Da die Messungen am frühen Morgen durchgeführt werden, ist dieser Anteil im Vergleich zur Raumbeleuchtung gering. Durch manuelles Dimmen der Deckenlampen werden schrittweise geringere Beleuchtungsstufen eingestellt, während Tag und Kameraposition unverändert bleiben. Die Stufen geben nur die Reihenfolge abnehmender Helligkeit an und sind zwischen den beiden Kameras nicht direkt vergleichbar, da sie manuell und in getrennten Messreihen eingestellt wurden.
 
-\paragraph{Passive Module}
-Die Einbindung neuer Module ist deutlich einfacher und umfasst nur wenige Schritte:
-\begin{enumerate}
-    \item Ein neues, noch unbenutztes Tag wird generiert, ausgedruckt und am Modul angebracht.
-    \item Das Modul wird als 3D-Modell zusammen mit der eingemessenen Position des Tags in den Modulkatalog eingetragen.
-\end{enumerate}
-Anschließend kann das System die Position des Moduls auf beiden Layern bestimmen.
+Beide Kameras verfügen über eine automatische Belichtungsregelung, die auch im laufenden Betrieb verwendet wird. Um den realen Betrieb abzubilden, werden die Versuche mit aktivierter Belichtungsregelung durchgeführt. Abbildung~\ref{fig:lichttest_belichtung} zeigt den Einfluss dieser Regelung auf die Bildhelligkeit bei \qty{0}{\percent} Beleuchtung. Pro Beleuchtungsstufe werden 25 Bilder aufgenommen und jeweils mit dem ArUco-Modul von OpenCV sowie mit der Bibliothek \textit{pupil-apriltags} ausgewertet. Als Maß für die Zuverlässigkeit dient die Erkennungsrate, also der Anteil der Bilder, in denen der Tag erkannt wird.
 
-\paragraph{Roboter als neues Modul}
-Handelt es sich bei dem neuen Modul um einen Roboter, kommen weitere Schritte hinzu:
-\begin{enumerate}
-    \item Am Roboter muss eine Kamera montiert werden.
-    \item Die Kamera muss eingemessen und kalibriert werden. Hierfür stehen bereits Skripte zur Verfügung.
-    \item Der Roboter muss in das Servernetzwerk eingebunden werden.
-    \item Die Software muss für den Betrieb mit mehreren Level-2-Kameras erweitert werden
-\end{enumerate}
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.30\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Bilder/Kapt6/Decken_Kamera_Lichttest_Fix.png}
+        \caption{Deckenkamera, feste Belichtung}
+        \label{fig:Decke_Lichttest_Fix}
+    \end{subfigure}
+    \hspace{0.8cm}
+    \begin{subfigure}[t]{0.30\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Bilder/Kapt6/Decken_Kamera_Lichttest_Auto.png}
+        \caption{Deckenkamera, automatische Belichtung}
+        \label{fig:Decke_Lichttest_Auto}
+    \end{subfigure}
 
-\subsection{Bewertung}
+    \vspace{0.4cm}
 
-Tabelle~\ref{tab:erweiterbarkeit} fasst die betrachteten Erweiterungsfälle zusammen.
+    \begin{subfigure}[t]{0.30\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Bilder/Kapt6/Hand_Kamera_Lichttest_Fix.png}
+        \caption{Handkamera, feste Belichtung}
+        \label{fig:Hand_Lichttest_Fix}
+    \end{subfigure}
+    \hspace{0.8cm}
+    \begin{subfigure}[t]{0.30\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Bilder/Kapt6/Hand_Kamera_Lichttest_Auto.png}
+        \caption{Handkamera, automatische Belichtung}
+        \label{fig:Hand_Lichttest_Auto}
+    \end{subfigure}
+
+    \caption{Aufnahmen bei 0\,\% Beleuchtung mit fester Belichtung (Einstellung bei 100\,\% Beleuchtung) und mit automatischer Belichtung}
+    \label{fig:lichttest_belichtung}
+\end{figure}
+
+Zur Beschreibung der Bildqualität wird zusätzlich der Michelson-Kontrast zwischen den weißen und schwarzen Bereichen des Tags bestimmt:
+\begin{equation}
+    C_M = \frac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}}
+    \label{eq:michelson}
+\end{equation}
+Dabei bezeichnet $C_M$ den Michelson-Kontrast, $I_{\max}$ den mittleren Grauwert der weißen und $I_{\min}$ den mittleren Grauwert der schwarzen Bereiche des Tags. Der Kontrast liegt zwischen 0 und 1, wobei 0 keinem und 1 dem maximal möglichen Kontrast entspricht. Abbildung~\ref{fig:Tags_Lichttest} zeigt die Aufnahmen beider Kameras bei voller und ausgeschalteter Beleuchtung.
+
+\begin{figure}[H]
+    \centering
+    % Quelle: Repo ADP_Lokalisierung_Messdaten-_und_Auswertungsscripte, Lichttest/lichttest_auswertung.py (grafik_kompakt) -> helligkeit_kompakt_kontrast.png
+    \includegraphics[width=0.9\textwidth]{Bilder/Kapt6/helligkeit_kompakt_kontrast.png}
+    \caption{Aufnahmen des Tags durch Decken- und Handkamera bei 100\,\% und 0\,\% Beleuchtung mit dem jeweils gemessenen Michelson-Kontrast}
+    \label{fig:Tags_Lichttest}
+\end{figure}
+
+Wie Abbildung~\ref{fig:Licht_test_kontrast} zeigt, steigt der Kontrast mit abnehmender Beleuchtung an. Physikalisch sinkt die Leuchtdichte der weißen und schwarzen Bereiche proportional zur Beleuchtung, sodass der Kontrast des gedruckten Tags konstant bleibt. Die Veränderung entsteht daher durch die nichtlineare Bildverarbeitung der Kameras. Die Grauwerte sind auf den Bereich von 0 bis 255 begrenzt. Bei der Handkamera liegen die weißen Bereiche bereits bei voller Beleuchtung im Sättigungsbereich, obwohl sie physikalisch kein reines Weiß darstellen. Sinkt die Beleuchtung, bleibt ihr Grauwert daher nahezu unverändert, während die schwarzen Bereiche deutlich dunkler abgebildet werden. Bei der Handkamera sinkt der Grauwert der weißen Bereiche zwischen voller und ausgeschalteter Beleuchtung lediglich um \qty{0,1}{\percent}, der der schwarzen Bereiche hingegen um \qty{37,5}{\percent}. Bei der Deckenkamera sinken die Grauwerte um \qty{28,2}{\percent} beziehungsweise \qty{63,7}{\percent}. Da die schwarzen Bereiche in beiden Fällen überproportional abnehmen, steigt der Kontrast.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Bilder/Kapt6/plot_michelson_stufen.png}
+    \caption{Michelson-Kontrast des Tags über die Beleuchtungsstufen}
+    \label{fig:Licht_test_kontrast}
+\end{figure}
+
+Ein höherer Kontrast führt jedoch nicht zu einer messbaren Verbesserung der Erkennung, da diese bereits bei voller Beleuchtung vollständig gelingt. Wie Abbildung~\ref{fig:Licht_test_erkennungsrate} zeigt, wird der Tag in jeder Beleuchtungsstufe ohne Bitfehler erkannt. Die Auswertung mit \textit{pupil-apriltags} liefert identische Ergebnisse und ist zur besseren Übersicht nicht zusätzlich dargestellt.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Bilder/Kapt6/plot_erkennungsrate_stufen.png}
+    \caption{Erkennungsrate des Tags über die Beleuchtungsstufen (Auswertung mit OpenCV)}
+    \label{fig:Licht_test_erkennungsrate}
+\end{figure}
+
+Die geringere Lichtmenge gleichen die Kameras durch eine höhere Verstärkung (\textit{Gain}) aus, die das Bildrauschen ebenfalls verstärkt. Dies wirkt sich auf die Stabilität der Positionsbestimmung aus (Abbildung~\ref{fig:Licht_test_positionsbestimmung}). Bei der Handkamera steigt die mittlere Verschiebung der erkannten Tagposition zwischen den Aufnahmen mit abnehmender Beleuchtung von \qty{0,02}{\milli\metre} auf \qty{0,05}{\milli\metre}, bei der Deckenkamera von \qty{0,25}{\milli\metre} auf knapp \qty{1}{\milli\metre}. Da sich der Tag sowie die Kamera zwischen den Aufnahmen nicht bewegt, sind diese Verschiebungen ausschließlich auf das Bildrauschen zurückzuführen. Die Deckenkamera weist dabei auf allen Beleuchtungsstufen ein deutlich stärkeres Rauschen der Positionsbestimmung auf als die Handkamera.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Bilder/Kapt6/plot_jitter_xy_stufen.png}
+    \caption{Mittlere Verschiebung der erkannten Tagposition in der $x$-$y$-Ebene innerhalb der 25 Aufnahmen je Beleuchtungsstufe}
+    \label{fig:Licht_test_positionsbestimmung}
+\end{figure}
+
+% ACHTUNG altes Setup: Der Lichttest der Handkamera lief noch mit 640 x 480 Pixeln und der Kalibrierung vom 23.09.2026,
+%   nicht mit dem heutigen Aufbau (1920 x 1080, Kalibrierung 10.11.2026). Im Text kennzeichnen oder nachmessen.
+% TODO Auf das Messrauschen in Abschnitt subsec:Messrauschen_Decke beziehen: Stufe 100 % entspricht der Bezugsmessung.
+
+Die Beleuchtung beeinflusst damit nicht die Identifikation, sondern nur geringfügig die Präzision der Positionsbestimmung.
+
+% =====================================================================
+\subsection{Einfluss von Verdeckungen}
+\label{subsec:Einfluss_Verdeckungen}
+% =====================================================================
+
+Der Einfluss von Verdeckungen wird simulativ untersucht. Dazu werden je ein Bild der Decken- und der Handkamera in ihrer tatsächlichen Auflösung gezielt teilweise verdeckt und mit derselben Konfiguration ausgewertet, die im realen System implementiert ist. Simuliert werden Verdeckungen an unterschiedlichen Positionen des Tags mit schwarzen und weißen Verdeckungsobjekten (Abbildung~\ref{fig:verdeckungs_test}). Tabelle~\ref{tab:verdeckung} fasst den Verdeckungsgrad zusammen, ab dem die Erkennung ausfällt.
+
+Dabei sind zwei Mechanismen zu unterscheiden. Ob ein Tag erkannt wird, hängt von der Verdeckung des äußeren Rahmens ab, ob seine ID korrekt ausgelesen wird, von der Verdeckung der inneren Datenfelder.
+
+Die Versuche E1a bis E2 untersuchen die Verdeckung des Rahmens. Insbesondere weiße Verdeckungen in der Mitte einer Kante verhindern die Erkennung unmittelbar. Bereits eine Verdeckung von \qty{0,5}{\percent} der Kantenlänge führt zum Ausfall. Weiße Verdeckungen unterbrechen den dunklen Rahmen und stellen damit die kritischste der untersuchten Verdeckungsarten dar. Schwarze Verdeckungen sind hingegen deutlich unkritischer, da sie mit dem schwarzen Rahmen verschmelzen.
+
+Die Versuche E3 bis E5 untersuchen die Verdeckung der Datenfelder. Entscheidend ist dabei nicht die verdeckte Fläche, sondern die Anzahl der dadurch verfälschten Datenbits. Die zulässige Anzahl korrigierbarer Bitfehler wird in OpenCV über den Parameter \texttt{errorCorrectionRate} festgelegt, der im implementierten System auf 0,6 eingestellt ist. Für die Tag-Familie tag36h11 entspricht dies bis zu drei korrigierbaren Bitfehlern. Ab dem vierten Bitfehler wird die Erkennung verworfen. % TODO: In Tabelle E5 versagt die Deckenkamera bereits bei 3 Bits. Prüfen!
+In keinem der simulierten Versuche wird eine falsche ID ausgegeben. Bei zu vielen Bitfehlern wird die Erkennung stattdessen verworfen, was dem gewünschten Verhalten entspricht. Über die Verdeckung der Datenfelder lässt sich zudem der Einfluss von Verschmutzungen abschätzen, der nicht gesondert untersucht wurde.
+
+Wird ein Tag nicht erkannt, werden weder eine Position noch eine ID ausgegeben. Kritisch ist jedoch eine schwarze Verdeckung entlang einer Außenkante, die mit dem Rahmen verschmilzt. Der Tag wird dann zwar erkannt, erscheint aber größer, als er tatsächlich ist. Da die Entfernung zur Kamera aus der abgebildeten Taggröße berechnet wird, verfälscht dies vor allem die Position entlang der optischen Achse, die $z$-Komponente. Diese ist ohnehin die am ungenauesten bestimmte Komponente (vgl. Abschnitt~[TODO]) und nur für die grobe Lokalisierung der Layer 1 Kamera verwendet. Die Identifikation des Moduls sowie die genaue Position durch Layer 2 ist davon nicht betroffen.
+
 
 \begin{table}[htbp]
     \centering
-    \caption{Übersicht der Erweiterungsfälle}
-    \label{tab:erweiterbarkeit}
-    \begin{tabular}{lll}
-        \hline
-        \textbf{Erweiterung} & \textbf{Hardware} & \textbf{Codeänderung} \\
-        \hline
-        Vergrößerung des Bildbereichs & bestehend & Einstellung \\
-        Neues passives Modul & bestehend & keine \\
-        Zusätzliche Deckenkamera & neu & Erweiterung \\
-        Zusätzlicher Roboter & neu & Erweiterung \\
-        \hline
+    \caption{Verdeckungsgrad, ab dem die Erkennung ausfällt, für verschiedene Verdeckungsarten}
+    \label{tab:verdeckung}
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{5.4cm} l c c}
+        \toprule
+        \textbf{Versuch (Bezugsgröße)} & \textbf{Farbe}
+        & \textbf{Deckenkamera} & \textbf{Handkamera} \\
+        \midrule
+        \multirow{2}{=}{E1a -- Kante, ab Ecke (Kantenlänge)}
+            & weiß    & 6,5\,\%   & 35,5\,\% \\
+            & schwarz & 93,5\,\%* & 93,5\,\%* \\
+        \midrule
+        \multirow{2}{=}{E1b -- Kante, mittig (Kantenlänge)}
+            & weiß    & 0,5\,\%   & 0,5\,\% \\
+            & schwarz & 87,5\,\%* & 87\,\%* \\
+        \midrule
+        \multirow{2}{=}{E1c -- Zwei Kanten, L-Form (Kantenlänge)}
+            & weiß    & 10,5\,\%  & 12,5\,\%* \\
+            & schwarz & 93\,\%    & 92,5\,\%* \\
+        \midrule
+        \multirow{2}{=}{E1d -- Vier Kanten, mittig (Kantenlänge)}
+            & weiß    & 0,5\,\%   & 0,5\,\% \\
+            & schwarz & 84\,\%*   & 24\,\%* \\
+        \midrule
+        \multirow{2}{=}{E2 -- Ecke (Tag-Fläche)}
+            & weiß    & 1,6\,\%   & 2,4\,\% \\
+            & schwarz & 16,4\,\%  & kein Ausfall ($>25$\,\%) \\
+        \midrule
+        \multirow{2}{=}{E3 -- Datenfeld, Streifen (Tag-Fläche)}
+            & weiß    & 2,3\,\%   & 4,5\,\% \\
+            & schwarz & 13,9\,\%  & 23,3\,\% \\
+        \midrule
+        \multirow{2}{=}{E4 -- Zufällige Datenzellen (Datenfeld, 36 Zellen)}
+            & weiß    & 11,1\,\% (4 Zellen) & 11,1\,\% (4 Zellen) \\
+            & schwarz & 11,1\,\% (4 Zellen) & 11,1\,\% (4 Zellen) \\
+        \midrule
+        E5 -- Invertierte Bits (Datenfeld, \texttt{errorCorrectionRate} 0,6)
+            & --      & 8,3\,\% (3 Bits)    & 11,1\,\% (4 Bits) \\
+        \bottomrule
     \end{tabular}
+
+    \vspace{0.2cm}
+    \parbox{\textwidth}{\footnotesize
+        * Das Tag fällt hier nicht sauber aus. Bei stärkerer Verdeckung wird es zeitweise wieder erkannt.}
 \end{table}
 
-Erweiterungen mit bestehender Hardware, also die Vergrößerung des Bildbereichs oder das Hinzufügen neuer Module, sind sehr einfach umsetzbar und wurden innerhalb von zehn Minuten durchgeführt. Die Anforderung, dass eine Person die bestehende Hardware in weniger als vier Stunden erweitern kann, ist damit deutlich erfüllt.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Bilder/Kapt6/bericht_verdeckungstests.pdf}
+    \caption{Simulierte Verdeckungsfälle der Versuche E1 bis E5}
+    \label{fig:verdeckungs_test}
+\end{figure}
 
-Das Hinzufügen neuer Hardware, also einer weiteren Deckenkamera oder eines zusätzlichen Roboters, ist hingegen deutlich aufwendiger und erfordert Anpassungen im Code. Da ein Großteil der Software wiederverwendet werden kann, ist aber auch diese Art der Erweiterung vergleichsweise schnell möglich. Die größte Einschränkung liegt in der Deckenmontage einer zusätzlichen Kamera, für die eine zerstörungsfreie Lösung erst noch entwickelt werden müsste.
+% =====================================================================
+\subsection{Redundanz der WorldTags}
+\label{subsec:Redundanz_WorldTags}
+% =====================================================================
+
+Die Deckenkamera bestimmt ihre Lage gemeinsam aus allen vier WorldTags. Die Kamerapose streut dabei um \qty{2,5}{}/\qty{1,9}{}/\qty{0,7}{\milli\metre}, aus einem einzelnen WorldTag dagegen um \qtyrange{12}{56}{\milli\metre} (Abschnitt~\ref{subsec:Messrauschen_Decke}). Die gemeinsame Lösung macht die Lokalisierung damit robust gegenüber Störungen einzelner WorldTags. Werden jedoch mehrere WorldTags verdeckt, sinkt die Genauigkeit deutlich. Nachdem die Kamera einmalig lokalisiert ist, kommt das System mit einem einzelnen WorldTag aus. Ist kein WorldTag sichtbar, meldet das System dies und sperrt das Starten der Lokalisierung.
+
+% =====================================================================
+\subsection{Ausfall von Komponenten und Unabhängigkeit der Module}
+\label{subsec:Ausfall_Komponenten}
+% =====================================================================
+
+Bricht die Verbindung zur Decken- oder zur Handkamera ab, wird der Ausfall im Frontend gemeldet. Das System pausiert daraufhin die Überwachung und die Roboterfahrt, sodass keine Bewegung auf Basis veralteter oder fehlender Positionsdaten erfolgt. Bei einem Ausfall von Layer~1 ist die Überwachung der Zelle nicht mehr möglich. Bricht die Verbindung zum Roboter ab, wartet das Frontend auf dessen Signal und meldet den Verbindungsverlust. Der Ausfall einer Komponente führt damit in allen Fällen zu einem sicheren Zustand.
+
+Jeder Tag wird unabhängig erkannt und ausgewertet. Fällt die Erkennung eines Tags aus, ist ausschließlich das zugehörige Modul betroffen, während die Lokalisierung und Identifikation der übrigen Module weiterläuft. Wird ein Tag erkannt, der nicht im Modulkatalog hinterlegt ist, wird dies ebenfalls im Frontend gemeldet.
+
+% =====================================================================
+\subsection{Störungen am Roboter}
+\label{subsec:Störung_am_Roboter}
+% =====================================================================
+
+Nach einem Verbindungsabbruch erreicht der Roboter dieselbe Pose um bis zu \qty{171}{\micro\metre} versetzt. Bei einer Rückkehr aus verschiedenen Richtungen steigt die Wiederholgenauigkeit der Kamera auf \qty{3,3}{\milli\metre} (Abschnitt~\ref{subsec:Roboter_Genauigkeit}). An einer Gelenkgrenze blieb der Roboter etwa \qty{2}{\degree} vor dem Ziel stehen und meldete die Fahrt dennoch als beendet, was zu einem Ausführungsfehler von \qty{15,7}{\milli\metre} führte (Abschnitt~\ref{subsec:Fehlerfortpflanzung}). Diese Fehler bleiben unbemerkt, entstehen jedoch in der Robotersteuerung und nicht in der Lokalisierung.
+
+% =====================================================================
+\subsection{Bewertung}
+% =====================================================================
+
+Tabelle~\ref{tab:robustheit} fasst das Verhalten des Systems bei den untersuchten Störgrößen zusammen.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Verhalten des Systems bei den untersuchten Störgrößen}
+    \label{tab:robustheit}
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} X >{\raggedright\arraybackslash}p{3.2cm}@{}}
+        \toprule
+        \textbf{Störgröße} & \textbf{Ergebnis} & \textbf{Verhalten} \\
+        \midrule
+        Taggröße und Abstand & Erkennung ab \qty{6}{\centi\metre} Kantenlänge im gesamten Arbeitsbereich (Abschnitt~\ref{subsec:Erkennungsreichweite}) & Ausfall, keine Ausgabe \\
+        Beleuchtung & Erkennungsrate auf allen Stufen \qty{100}{\percent} (Abbildung~\ref{fig:Licht_test_erkennungsrate}); Positionsrauschen der Deckenkamera steigt von \qty{0,25}{} auf knapp \qty{1}{\milli\metre} (Abbildung~\ref{fig:Licht_test_positionsbestimmung}) & robust \\
+        Verdeckung des Rahmens & Ausfall bei weißer Verdeckung ab \qty{0,5}{\percent} der Kantenlänge (Tabelle~\ref{tab:verdeckung}) & Ausfall, keine Ausgabe \\
+        Verdeckung der Datenfelder & bis zu drei Bitfehler korrigiert, danach verworfen; keine falsche ID (Tabelle~\ref{tab:verdeckung}) & Ausfall, keine Ausgabe \\
+        Ausfall einzelner WorldTags & Kamerapose aus einem WorldTag streut um \qtyrange{12}{56}{\milli\metre} statt \qty{2,5}{\milli\metre} (Abschnitt~\ref{subsec:Redundanz_WorldTags}) & Genauigkeit sinkt deutlich; Anzahl erkannter Tags wird gemeldet \\
+        Ausfall Ebene~1 oder Ebene~2 & Verbindung zur Decken- oder Handkamera unterbrochen; Ausfall wird gemeldet, Überwachung und Roboterfahrt pausieren (Abschnitt~\ref{subsec:Ausfall_Komponenten}) & sicherer Ausfall \\
+        Störungen am Roboter & Rückkehr aus anderer Richtung bis \qty{3,3}{\milli\metre}; Gelenkgrenze \qty{15,7}{\milli\metre} (Abschnitt~\ref{subsec:Störung_am_Roboter}) & unbemerkt (Roboter) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Die Module werden bei allen im Arbeitsbereich auftretenden Abständen sowie über den gesamten untersuchten Beleuchtungsbereich automatisiert identifiziert. Eine falsche ID wird in keinem der Versuche ausgegeben. Die Festforderung FF10 ist damit erfüllt.
+
+Störungen durch Beleuchtung, Verdeckung oder zu kleine Tags führen nicht zu falschen IDs, sondern zum Ausfall der Erkennung des betroffenen Moduls. Die übrigen Module werden weiterhin lokalisiert und identifiziert, und der Ausfall von Komponenten wird gemeldet. Gegenüber teilweisen Verdeckungen ist das System jedoch empfindlich, da bereits eine weiße Verdeckung von \qty{0,5}{\percent} der Kantenlänge die Erkennung verhindert. Die Unempfindlichkeit gegenüber Beleuchtungsänderungen ist zwar nachgewiesen, kann aber nicht angerechnet werden, da die Bewertungsstufen aufeinander aufbauen. Verschmutzung und mechanische Belastbarkeit wurden nicht gesondert untersucht.
+
+Das umgesetzte System erreicht in der Wunschforderung \emph{Robustheit} (WF4) damit die Bewertungsstufe~2 und bestätigt die Einschätzung der Nutzwertanalyse (Tabelle~\ref{tab:nutzwertanalyse}). Unbemerkte Abweichungen treten vor allem auf der Seite des Roboters auf und werden im Ausblick aufgegriffen.
+
+
+\section{Umsetzungsaufwand}
+\label{sec:Entwicklungszeit_Verifikation}
+
+Der zeitliche Verlauf des Projekts lässt sich anhand der Commit-Historie auf GitHub gut nachvollziehen. Mit der Umsetzung wurde am 9.~September begonnen und abgeschlossen wurde sie mit dem finalen Software-Freeze am 18.~November. Die gesamte Umsetzungsphase umfasste somit etwa zehn Wochen.
+
+Die Montage des Trägerarms verzögerte sich aufgrund der falschen Einschätzung des Reibkoeffizienten zwischen Gummimatte und Aluminium, was ein einer Anpassung des Trägerkonzepts behoben wurde, um eine sichere Montage zu gewährleisten. Zudem kam der Abstimmungsaufwand mit der MachBar für die Bohr- und Sägearbeiten hinzu. In den letzten beiden Wochen vor dem Software-Freeze standen vor allem die Tests im Vordergrund, auf deren Basis die Software weiter angepasst wurde.
+
+Im Vergleich zu unserer ursprünglichen Einschätzung in Tabelle~\ref{tab:punkteskala} muss die angesetzte Entwicklungszeit von unter acht Wochen daher revidiert werden. Zwar konnte ein Großteil des Codes mehrfach wiederverwendet werden, doch führten insbesondere die Probleme bei der Genauigkeit, Störungen am Roboter sowie der Aufwand für die Testdurchführung zu einer längeren Entwicklungszeit. Diese Anforderung wurde somit rückblickend nicht erfüllt.
+
+\section{Kalibrierbarkeit}
+\label{sec:Kalibrierbarkeit_Verifikation}
+
+Die Anforderung an die Kalibrierbarkeit(WF 6) sieht vor, dass eine Kalibrierung von einer
+einzelnen Person ohne Demontage und in weniger als zwei Stunden durchführbar ist. Die
+einzelnen Kalibrierungen sind voneinander unabhängig. Wird beispielsweise ein Welt-Tag
+verschoben, ist ausschließlich dieser erneut einzumessen. Insgesamt existieren vier
+Kalibrierungen, die nach einer Veränderung am Aufbau erneut durchzuführen sind:
+
+\begin{itemize}
+  \item \textbf{Absolutpositionen der Welt-Tags:} Die Position eines Welt-Tags ist neu einzumessen, sobald der Tag verschoben wird.
+  \item \textbf{Intrinsische Kalibrierung der Kameras:} Die Layer-1- und die
+        Layer-2-Kamera sind neu zu kalibrieren, wenn sich der Fokus ändert, ein anderes Objektiv oder eine andere Kamera montiert wird.
+  \item \textbf{Extrinsische Kalibrierung der Handkamera:} Die Lage der Layer-2-Kamera relativ zum TCP ist neu zu bestimmen, sobald sich ihre Montageposition ändert.
+ \item \textbf{Tagposition am Modul:} Die Position und Rotation des Tags am Modul muss neu eingemessen werden, sobald diese verändert wird.
+\end{itemize}
+
+Im Folgenden werden die einzelnen Kalibrierungen erläutert.
+
+% Daten/Skripte: Auswerte-Repo Kalibrierung/ (DATENQUELLEN.md). Aktive Kalibrierung Handkamera in allen Versuchen:
+% cam_flange@2026-11-10T10:41:51Z-offline (auch auf main aktiv).
+
+%Der Reprojektionsfehler zeigt nur, wie gut das Kameramodell zu den Kalibrierbildern passt. Er sagt nicht, wie genau die Kamera danach eine Strecke im Raum misst. Deshalb wird jede Kalibrierung zusätzlich an Größen geprüft, die unabhängig vom System bekannt sind. Das Ergebnis ist ein Kennwert in Millimetern oder Prozent, der neben dem Reprojektionsfehler steht.
+
+\subsection{Intrinsische Kalibrierung der Deckenkamera}
+\label{subsec:Intrinsik_Decke}
+%REVIEW Meric: Das ist schon in Kapitel 4 beschrieben redundanz! Nur beschreiben wie der Test für die Güte funktioniert. Den nächsten Absatz auch
+Die intrinsische Kalibrierung der Layer-1-Kamera erfolgt mithilfe eines
+ChArUco-Boards, das nacheinander in unterschiedlichen Posen im Sichtfeld der Kamera platziert wird. In jeder Pose wird ein Bild aufgenommen, bis die Aufnahmen den gesamten Bildbereich nahezu vollständig abdecken. Ein Optimierungsalgorithmus wertet die Aufnahmen anschließend aus und bestimmt die Parameter des zugrunde liegenden Kameramodells. Den größten Zeitaufwand verursachen dabei das manuelle Platzieren des Boards und die Bildaufnahme.
+
+Entsprechend den Anforderungen ist die Kalibrierung daher automatisiert. Voraussetzung ist, dass die Kamera oberhalb des Roboters montiert ist. Nach dem Start der Kalibrierung über das Frontend greift der Roboter das Board mit seinem Endeffektor und
+fährt es nacheinander in vordefinierte Posen. Die Software löst in jeder Pose automatisch eine Aufnahme aus und startet abschließend die Optimierung der
+Modellparameter. Der Nutzer entscheidet am Ende, ob die neue Kalibrierung übernommen
+wird. Die im Linealtest verwendete Kalibrierung vom 02.11.2026 beruht auf 19 Aufnahmen, ihr mittlerer Reprojektionsfehler beträgt \qty{0,26}{px}.
+% Quelle: calibrationId cam_ceiling@2026-11-02T14:47:53 in messdaten/05_linealtest/messung_*/messung.json (alle 8 Messungen)
+%   und im Helligkeitstest Layer 1 (06_sonstiges/Helligkeitstest/cam_ceiling); Datei data/calibration/cam_ceiling.json in
+%   Commit fe6b999: sampleCount 19, rmsReprojectionError 0,258. Abdeckung des Bildbereichs nicht gespeichert.
+%   Review Meric "aktuellere Datei mit mehr Aufnahmen": spätere Kalibrierungen vom 17.11.2026 (36 bzw. 44 Aufnahmen,
+%   0,24 bzw. 0,27 px, Commits d6ec12a/6b49c00) existieren, laut Messdaten wurde der Linealtest aber mit der vom 02.11. gemacht.
+
+
+Um zu überprüfen, wie gut die automatische Kalibrierung die starke Verzeichnung des Fischaugenobjektivs korrigiert, wird ein Vergleichsversuch vor und nach der
+Kalibrierung durchgeführt. Dazu werden mehrere AprilTags mit einer Kantenlänge von 8\,cm ausgehend von der Bildmitte entlang der x- und der y-Achse im Abstand von jeweils 25\,cm platziert (siehe \ref{fig:LinealTest_Aufbau}). Anschließend werden die Tag-Positionen sowohl aus dem Originalbild als auch aus dem entzerrten Bild bestimmt. Bei einer erfolgreichen Kalibrierung ergeben sich zwischen benachbarten Tags stets gleiche Abstände, während
+im unkalibrierten Fall die Verzeichnung des Fischaugenobjektivs vollständig in die Positionsbestimmung eingeht. Zusätzlich zeigt der Versuch, ob in bestimmten
+Bildbereichen, insbesondere am Bildrand, Restfehler der Kalibrierung verbleiben.
+Abbildung~\ref{fig:LinealTest_Plot} zeigt den gemessenen Positionsfehler der Tags entlang der $x$- und $y$-Achse, jeweils für die kalibrierte und die unkalibrierte Kamera. Im untersuchten Bereich gleicht die automatische Kalibrierung die durch das Fischaugenobjektiv verursachte Verzerrung zuverlässig aus. Der RMS-Fehler beträgt lediglich etwa \SI{2}{\milli\metre}. Mit zunehmendem Abstand zur Bildmitte steigt der Fehler leicht an. Die Kalibrierung ist in der Bildmitte am besten, da hier die meisten Fotos liegen und die Verzerrung durch das Objektiv am geringsten ausfällt.
+
+Besonders deutlich wird der Nutzen der Kalibrierung im Vergleich mit dem
+unkalibrierten Bild. Dort erreicht der Abstandsfehler bis zu
+\SI{-90}{\milli\metre}, da die Fischaugenverzerrung Abstände zum Bildrand hin
+zunehmend staucht. Dabei ist zu beachten, dass die Messungen nicht bis an den
+Bildrand durchgeführt wurden. Da die Verzerrung dort am stärksten ist, sind in
+diesem Bereich noch größere Abweichungen zu erwarten. Die Ergebnisse zeigen, dass die Kalibrierung für eine zuverlässige Lokalisierung unverzichtbar ist.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Bilder/Kapt6/bild_01.png}
+    \caption{Bild des Versuchsaufbau}
+    \label{fig:LinealTest_Aufbau}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Bilder/Kapt6/plot_lineal_test_hoehe_korrigiert.png}
+    \caption{x-y-Abweichungen von Kalibrierten und unkalibrierter Kamera}
+    \label{fig:LinealTest_Plot}
+\end{figure}
+
+%Review meric: müssen mal schauen, finde hier ist der einmessvorgang legitim. Aber vielleicht kommt das auch in die Umsetzung, da wir hier wirklich nur Verifizieren
+\subsection{Absolutpositionen der Welt-Tag}
+\label{subsec:Einmessen_WorldTags}
+Das Einmessen der Absolutpositionen der Welt-Tags erfolgt manuell mit einem
+Laser-Entfernungsmesser, dessen Messtoleranz vom Hersteller mit $\pm 2$\,mm angegeben ist. Als Ursprung $(x,y) = (0,0)$ dient der Mittelpunkt des Tags mit der ID~583 (A). Die Koordinatenachsen verlaufen parallel zu den Kanten dieses Tags. Entlang der x- und der y-Achse ist jeweils ein Hilfspunkt ($x_1$, $x_2$) im Abstand von 1\,m zum Ursprung platziert. Die Positionen der übrigen Tags (B, C, D) werden mittels Trilateration \cite{thomas2005trilateration} bestimmt. Im vorliegenden zweidimensionalen Fall sind dafür je Tag zwei Abstandsmessungen erforderlich. Zur Überprüfung und zur Abschätzung der Messunsicherheit werden je Tag vier Messungen durchgeführt. Das überbestimmte Gleichungssystem wird nach der Methode der kleinsten Quadrate gelöst. Die Methode der kleinsten Quadrate wählt die Tag-Positionen so, dass die Summe der quadrierten Abweichungen zwischen den daraus berechneten und den gemessenen Strecken über alle 12 Messungen minimal wird. Es handelt sich also um ein Optimierungsproblem. Abbildung~\ref{fig:welttags_position} zeigt die ermittelten Positionen der Welt-Tags.
+
+Zur Bewertung der Genauigkeit werden die aus den ermittelten Positionen berechneten Strecken mit den gemessenen Strecken verglichen. Für die Strecken zwischen den Tags beträgt die Abweichung maximal 0,8\,mm, für die
+Strecken zu den Hilfspunkten maximal 1,6\,mm (Tabelle~\ref{tab:trilateration}). Die geringeren Abweichungen gegenüber der Herstellerangabe sind darauf zurückzuführen, dass diese eine Obergrenze für ungünstige Messbedingungen darstellt, während die vorliegenden Messungen über kurze Distanzen unter gleichbleibenden Bedingungen erfolgen. Systematische Gerätefehler sind in den Residuen zudem nicht erkennbar.
+
+Die Messungen sind von einer einzelnen Person ohne Demontage durchführbar. Voraussetzung ist eine freie Sichtlinie zwischen den jeweiligen Messpunkten. Befindet sich ein Objekt im Strahlengang, ist eine Einmessung mit dem Laser-Entfernungsmesser nicht möglich.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Bilder/Kapt6/tag_positionen.pdf}
+    \caption{Skizze der Absolutpositionen der vermessenen Welt-Tags}
+    \label{fig:welttags_position}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Vergleich der gemessenen und berechneten Strecken zwischen den Welt-Tags
+           und zu den Hilfspunkten}
+  \label{tab:trilateration}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}l r r r@{}}
+    \toprule
+    \textbf{Strecke} & \textbf{gemessen [mm]} & \textbf{berechnet [mm]} & \textbf{Fehler [mm]} \\
+    \midrule
+    AB & 1594,0 & 1594,4 & $+0{,}4$ \\
+    AC & 1753,5 & 1753,3 & $-0{,}2$ \\
+    AD & 2359,0 & 2359,5 & $+0{,}5$ \\
+    BC & 2373,5 & 2373,6 & $+0{,}1$ \\
+    BD & 1747,0 & 1747,8 & $+0{,}8$ \\
+    CD & 1590,0 & 1590,6 & $+0{,}6$ \\
+    \midrule
+    $x_1$B & 1887,0 & 1885,4 & $-1{,}6$ \\
+    $x_2$B &  593,5 &  594,4 & $+0{,}9$ \\
+    $x_1$C &  752,0 &  753,3 & $+1{,}3$ \\
+    $x_2$C & 2025,0 & 2023,6 & $-1{,}4$ \\
+    $x_1$D & 1757,0 & 1756,2 & $-0{,}8$ \\
+    $x_2$D & 1846,5 & 1845,7 & $-0{,}8$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Intrinsische Kalibrierung der Handkamera}
+\label{subsec:Intrinsik_Hand}
+
+Geprüft wird der Maßstab der Kamera. Dazu werden bekannte Strecken mit der Kamera gemessen und mit dem Sollwert verglichen. Die Kamera steht dabei still, nur ein ChArUco-Brett mit nachgemessener Feldgröße wird verschoben. Roboter und Hand-Auge-Kalibrierung gehen so nicht ein. Für die Tiefe liegt das Brett auf Distanzstücken mit \qty{19,9}{}, \qty{39,8}{} und \qty{59,7}{\milli\metre} Höhe. Gemessen wird je Bild der Abstand der Kamera zur Brettebene. Für die seitliche Richtung liegt das Brett zuerst an einem festen Anschlag. Dann werden Distanzstücke bis \qty{79,6}{\milli\metre} zwischen Anschlag und Brettkante gelegt, getrennt in $x$ und $y$. Zum Schluss liegt das Brett wieder am Anschlag. Kalibrierte Endmaße standen nicht zur Verfügung. Als Distanzstücke dienen deshalb Item-Profile, deren Höhe mit einem digitalen Messschieber Proster PST140/PST141 bestimmt wurde.
+% Messschieber: Modell und Bauart (digital) nach Angabe Meric (10.12.2026). Herstellerangabe zur Genauigkeit nicht nachgeschlagen.
+% Quelle: Auswerte-Repo Kalibrierung/extrahieren_kalibrierung.py -> csv/distanzstuecke.csv, plot_kalibrierung.py, tabelle_kalibrierung.py
+%   (DATENQUELLEN.md). Rohdaten messdaten/01_roboter_wiederholgenauigkeit/rohdaten/: Tiefe 2026-11-10_143616 (r_011-r_040),
+%   seitlich x 2026-12-04_102510 (r_001-r_060), seitlich y 2026-12-04_113728 (r_001-r_070). Kalibrierung cam_flange@2026-11-10T10:41:51Z-offline.
+
+Die Kamera stand etwa \qty{0,35}{\metre} über dem Tisch und nahm je Lage zehn Bilder mit $1920 \times 1080$ Pixeln auf. Ausgewertet wurde mit der aktiven Kalibrierung. Abbildung~\ref{fig:distanzstuecke} zeigt das Ergebnis, jeweils bezogen auf die Lage bei \qty{19,9}{\milli\metre}. In der Tiefe ergeben sich Schritte von \qty{19,954}{\milli\metre} (Soll \qty{19,9}{\milli\metre}) und \qty{39,792}{\milli\metre} (Soll \qty{39,8}{\milli\metre}). Der Maßstabsfehler beträgt \qty{+0,04}{\percent}. Bei \qty{0,35}{\metre} Abstand entspricht das etwa \qty{0,15}{\milli\metre}.
+% Tiefe: csv/distanzstuecke.csv, panel tiefe (gemessen_mm); Maßstab: tabelle_kalibrierung.py (rechnen_tiefe)
+
+In $y$ verläuft die Verschiebung quer durch die Bildmitte, das Brett bleibt dabei ganz im Bild. Alle Lagen treffen den Sollwert auf \qty{0,02}{\milli\metre}. Der Maßstabsfehler ist kleiner als \qty{0,01}{\percent}. Die Lage bei \qty{39,8}{\milli\metre} wurde ein zweites Mal angelegt und liegt \qty{0,08}{\milli\metre} neben der ersten. Die Rückkehr an den Anschlag weicht um \qty{0,12}{\milli\metre} ab. Das zeigt, wie genau sich Brett und Distanzstücke von Hand wieder anlegen lassen.
+% y: csv/distanzstuecke.csv, panel seitlich/anschlag, serie y (abweichung_mm 0,013 / -0,002 / -0,014; 39,8 wiederholt -0,081;
+%   Rückkehr -0,118); Maßstab +0,00 %, Rest 0,033 mm (tabelle_kalibrierung.py). Verworfen: 2026-12-04_110058 (Brett bis 0,53° verdreht).
+
+In $x$ weichen die Lagen um bis zu \qty{0,29}{\milli\metre} ab, der Maßstabsfehler beträgt \qty{+0,10}{\percent}. Die Abweichungen folgen keinem Trend. Bei \qty{79,6}{\milli\metre} lag das Brett um \qty{0,7}{\degree} verdreht an. Es berührt das Distanzstück dann nur mit einer Ecke, und die Brettmitte rückt weiter weg. Die Abweichung steigt dort auf \qty{0,91}{\milli\metre}. Diese Lage geht deshalb nicht in den Maßstab ein. Die größere Streuung in $x$ kommt vom Anlegen des Bretts und nicht von der Kamera. Die Kamera misst in $x$ und $y$ mit derselben Kalibrierung, und in $y$ treffen alle Lagen auf \qty{0,02}{\milli\metre}. 
+% x: csv/distanzstuecke.csv, panel seitlich, serie x (abweichung_mm 0,292 / 0,039; 79,6: 0,905 mit drehung_rel_grad 0,696, im_massstab 0);
+%   Maßstab +0,10 %, Rest 0,129 mm, Rückkehr +0,075 mm (tabelle_kalibrierung.py).
+
+Die Intrinsik der Handkamera misst Strecken in der Bildebene und in der Tiefe auf etwa \qty{0,1}{\milli\metre} genau. Größere Abweichungen entstehen beim Anlegen des Bretts. Der Beitrag der Intrinsik zur Ablage ist vernachlässigbar.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/distanzstuecke.pdf}
+    % Quelle: Auswerte-Repo Kalibrierung/abbildungen/distanzstuecke.pdf aus plot_kalibrierung.py (csv/distanzstuecke.csv)
+    \caption{Prüfung der Handkamera mit Distanzstücken, gemessene minus vorgegebene Lage des Bretts, bezogen auf die Lage bei \qty{19,9}{\milli\metre}. (a) Tiefe und (b) seitlich in $x$ und $y$. Die Kamera steht still, geprüft wird nur die Intrinsik. Hohl dargestellt ist die Lage bei \qty{79,6}{\milli\metre} in $x$, an der das Brett um \qty{0,7}{\degree} verdreht lag. Sie geht nicht in den Maßstab ein.}
+    \label{fig:distanzstuecke}
+\end{figure}
+
+\subsection{Extrinsische Kalibrierung der Handkamera}
+\label{subsec:Extrinsik_Hand}
+
+Die Hand-Auge-Kalibrierung $\mathbf{X}$ verbindet die Kamera mit dem Flansch des Roboters. In der Literatur wird sie meist über den Restfehler und den Reprojektionsfehler bewertet~\cite{Enebuse2022Accuracy,Koide2019HandEye}. Wir definieren beide wie Ali et al.\ über eine feste Brettlage in der Roboterbasis~\cite{Ali2019HandEye}. Aus jeder Aufnahme $i$ folgt die Lage des fest liegenden Kalibrierbretts in der Roboterbasis, $\mathbf{Z}_i = \mathbf{F}_i\,\mathbf{X}\,\mathbf{B}_i$. Dabei ist $\mathbf{F}_i$ die Flanschpose und $\mathbf{B}_i$ die Lage des Bretts im Kamerabild. Der Restfehler ist die Abweichung der $\mathbf{Z}_i$ von der gemeinsamen Brettlage $\mathbf{Z}$, getrennt nach Verschiebung und Drehwinkel und gemittelt über alle Aufnahmen (RMS). Für den Reprojektionsfehler werden die Brettecken von $\mathbf{Z}$ über $\mathbf{F}_i$ und $\mathbf{X}$ in jedes Bild projiziert und mit den erkannten Ecken verglichen. Beide Kennwerte zeigen nur, wie gut die Kalibrierung zu ihren eigenen Aufnahmen passt. Wir haben deshalb zwei zusätzliche Versuche entworfen, die die Konsistenz an einem fest liegenden Ziel bestimmen Zusätzlich wird das Ergebnis mit dem CAD-Modell des Halters verglichen.
+
+\paragraph{Kalibrierung.}
+Die Kalibrierung beruht auf 59 Aufnahmen und einer großen Vielfalt von Roboterposen. Die meisten entstanden bei einem Arbeitsabstand von etwa \qty{35}{\centi\metre}. Dort ist die Kalibrierung am besten abgesichert. Die Tags werden deshalb ebenfalls aus etwa \qty{35}{\centi\metre} gemessen. Der Restfehler beträgt \qty{1,41}{\milli\metre} und \qty{0,26}{\degree} (RMS), der Reprojektionsfehler \qty{3,6}{px}. Ali et al.\ kalibrieren einen Industrieroboter mit einer Kamera ähnlicher Auflösung ($1920 \times 1200$ Pixel)~\cite{Ali2019HandEye}. Mit derselben Definition erreichen sie an zwei realen Datensätzen \qtyrange{0,61}{1,61}{\milli\metre}, \qtyrange{0,040}{0,043}{\degree} und \qtyrange{1,6}{2,5}{px}, abgesehen von einem fehlgeschlagenen Lauf. Die Translation liegt bei uns im selben Bereich. Rotation und Reprojektionsfehler sind dagegen deutlich größer.
+
+\paragraph{Drehtest.}
+Beim Drehtest dreht sich die Kamera in 12 Schritten zu je \qty{30}{\degree} um ihre optische Achse. Darunter liegt fest ein Zielblatt. Ist $\mathbf{X}$ richtig, bleibt die Blattmitte in Roboterkoordinaten an derselben Stelle. Ein seitlicher Fehler von $\mathbf{X}$ lässt sie einen Kreis beschreiben. Eine Kippung von $\mathbf{X}$ lässt die Normale des Blatts wandern. Ein Fehler entlang der optischen Achse bleibt beim Drehen unsichtbar, dafür dient der Höhentest. Der Drehtest lief in drei Arbeitsabständen von \qtylist{223;348;534}{\milli\metre}. Wächst der Fehler mit dem Abstand, liegt er in der Drehung von $\mathbf{X}$.
+
+Abbildung~\ref{fig:drehtest} zeigt die Blattmitte je Winkel in $x$ und $y$ der Roboterbasis, bezogen auf ihren Mittelpunkt. Die Kamera blickt dabei nahezu senkrecht nach unten. Die Ebene quer zur Blickrichtung ist also die $x$-$y$-Ebene der Basis. Die Punkte sind in Winkelreihenfolge verbunden, die Raute markiert \qty{0}{\degree}. Als Kennwert dient der RMS-Abstand der Punkte vom Mittelpunkt. Er beträgt \qtylist{1,5;0,6;1,3}{\milli\metre}. Bei \qty{348}{\milli\metre}, nahe dem Kalibrierabstand, ist er am kleinsten. Mit dem Abstand wächst er nicht. Die Normale des Blatts kippt in allen Abständen um \qtyrange{0,5}{0,6}{\degree}.
+
+Die Bahnen sind keine Kreise, sondern gestreckte Schleifen. Ein reiner Fehler von $\mathbf{X}$ dreht mit der Kamera mit und ergäbe einen Kreis. Beim Drehen führt der Arm aber nach, die Gelenke 1 bis 6 bewegen sich um bis zu \qty{57}{\degree}. Fehler der Kinematik ändern sich mit der Gelenkstellung und drehen nicht gleichmäßig mit. Sie überlagern den Kreis und strecken ihn. Der Drehtest prüft $\mathbf{X}$ daher nicht isoliert, sondern zusammen mit dem Roboter. Bei \qty{223}{\milli\metre} weicht der Punkt bei \qty{120}{\degree} deutlich von der Bahn ab. Danach wechselt der Roboter auf die Gegenrichtung. Die Ursache der Abweichung ergibt sich vermutlich daraus, dass der Roboter in ein Gelenklimit gelaufen ist und die Position daher nicht richtig abbilden konnte. Die Robotersteuerung allerdings solche Posen zulässt und auch als erreicht kennzeichnet.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/drehtest.pdf}
+    \caption{Drehtest der Hand-Auge-Kalibrierung in drei Arbeitsabständen: Abweichung der Blattmitte von ihrem Mittelpunkt in $x$ und $y$ der Roboterbasis, während sich die Kamera in 12 Schritten zu je \qty{30}{\degree} um ihre optische Achse dreht. Die Punkte sind in Winkelreihenfolge verbunden, Raute: \qty{0}{\degree}. Rot markiert ist ein auffälliger Einzelwert, er ist in der Auswertung enthalten.}
+    \label{fig:drehtest}
+\end{figure}
+
+\paragraph{Höhentest.}
+Beim Höhentest fährt die Kamera senkrecht über dem Zielblatt auf die Höhen \qtylist{350;300;250;200;150}{\milli\metre}. Verglichen wird die Höhe laut Roboter mit der im Bild gemessenen Höhe. Ein konstanter Unterschied zeigt einen Fehler von $\mathbf{X}$ entlang der Blickrichtung, ein mit der Höhe wachsender Unterschied einen Maßstabsfehler. Ein früherer Höhentest mit einer älteren Kalibrierung deckte so einen Fehler von \qty{9,8}{\milli\metre} auf. Dieser entstand durch nicht aussreichende Vielfalt der Roboterposen. Nach der Neukalibrierung unterschieden sich beide Höhen nur noch um \qty{1,1 \pm 0,7}{\milli\metre}, der konstante Anteil betrug \qty{0,3}{\milli\metre}. Dieser Test lief noch mit $640 \times 480$ Pixeln. Mit der aktiven Kalibrierung in höherer Auflösung wurde er nicht wiederholt, der Unterschied im Ergebnis dürfte gering sein.
+% Quelle: messdaten/03_messkette/hoehentest/lauf_006 (03.11.2026, 640x480, Hand-Auge vom 03.11.), Ergebnis aus
+%   messdaten/03_messkette/messkette-auswertung.md, Abschnitt 2.2 (Lauf 6). Kein Skript im Auswerte-Repo.
+%   Entscheidung Meric 10.12.2026: nicht neu messen, Ergebnis mit niedrigerer Auflösung verwenden.
+
+\paragraph{CAD-Vergleich.}
+Laut Kalibrierung liegt die Kamera bei $(-47,3;\, -34,2;\, 60,3)$\,\unit{\milli\metre} im Flanschsystem. Aus CAD-Modell des Halters und Datenblatt der Kamera folgt $(-50,0;\, -35,0;\, 58,65)$\,\unit{\milli\metre} (Abschnitt~\ref{subsec:hw-handkamera}). Die Soll-Tiefe ergibt sich aus \qty{40}{\milli\metre} Halter und \qty{20}{\milli\metre} Gehäuse, abzüglich \qty{1,3}{\milli\metre} bis zum Farbsensor. Der Abstand vom Flansch zur Oberkante des Halters ist im CAD-Modell nicht bemaßt. Die Abweichung beträgt $(+2,7;\, +0,8;\, +1,6)$\,\unit{\milli\metre} und bleibt damit unter \qty{3}{\milli\metre}. Setzt man statt der Kalibrierung die Werte aus dem CAD-Modell auf dieselben Kalibrieraufnahmen an, steigt der Restfehler von \qty{1,4}{} auf \qty{3,1}{\milli\metre} und der Reprojektionsfehler von \qty{3,6}{} auf \qty{7,4}{px}. Die CAD-Werte dienen deshalb nur zur Plausibilitätsprüfung, im Betrieb wird die Kalibrierung verwendet.
+% Quelle Vergleich CAD gegen Kalibrierung: Nachrechnung 28.11.2026 auf Lauf 20261110T104151Z_77e0dd17 (50 gültige Posen),
+%   kalibriert 1,41 mm / 0,24° / 3,61 px, CAD-Soll (Rz 90°) 3,06 mm / 0,38° / 7,44 px. Skript lag nur im Job-Temp,
+%   nicht im Auswerte-Repo: Herkunft offen, bei Bedarf in Kalibrierung/ nachziehen.
+
+\paragraph{Ursache des Restfehlers.}
+Der vergleichsweise große Restfehler stammt vermutlich vor allem vom Roboter und nicht von der Kamera. Die Kamera Intrinsik erreicht \qty{0,27}{px}, erst über die Kette mit dem Roboter werden es \qty{3,6}{px}. Ali et al.\ nutzen einen steifen Industrieroboter, dessen Positionsfehler sie mit einem Lasersensor zu etwa \qty{0,2}{\milli\metre} Standardabweichung bestimmt haben~\cite{Ali2019HandEye}. Der FR3 ist ein leichter, kollaborativer Roboter. Für ihn wird unkalibriert ein mittlerer Absolutfehler von bis zu \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}. Die Kalibrieraufnahmen decken viele Gelenkstellungen ab. Fehler der Kinematik, die sich mit der Stellung ändern, kann ein einzelnes $\mathbf{X}$ nicht ausgleichen. Sie bleiben als Restfehler stehen. Dazu passen die gestreckten Bahnen im Drehtest und die große Streuung bei der Rückkehr des Roboters aus verschiedenen Richtungen (Abschnitt~\ref{subsec:Roboter_Genauigkeit}).
+
+\subsection{Lage der Tags am Modul}
+\label{subsec:Tagposition_Modul}
+
+Die Lage jedes Tags am Modul steht im Modulkatalog und geht direkt in die gemessene Modullage ein. In dieser Arbeit wurde sie von Hand mit einem Geodreieck von den Kanten des Moduls aus gemessen. Ablesen lässt sie sich so auf etwa \qty{1}{\milli\metre}. Die größte Unsicherheit entsteht an den abgerundeten Ecken der Module, an denen die Bezugskante nicht eindeutig ist. Mit einer Rechteckverteilung ergibt sich $u = \qty{1}{\milli\metre}/\sqrt{3} = \qty{0,58}{\milli\metre}$. Das Einmessen ist von einer Person ohne Demontage durchführbar.
+
+Genauer geht es mit der Funktion Tag einmessen, die testweise umgesetzt wurde (Anhang~\ref{app:Tag_einmessen}). Dabei nimmt die Handkamera den Tag zusammen mit den Bezugskanten des Moduls in einem Bild auf. Die Lage des Tags wird so direkt am realen Modul gemessen, ohne Ablesen von Hand und ohne dass Fehler des Roboters eingehen. Ihr großer Vorteil ist, dass die Position in der realen Welt damit sehr genau aufgenommen werden kann. In den Messreihen dieser Arbeit wurde sie noch nicht eingesetzt, ihre Genauigkeit wurde nicht untersucht.
+% Werte Geodreieck: Typ B nach Angaben Meric (+-1 mm, Rechteckverteilung).
+
+\subsection{Zusammenfassung der Kalibrierungen}
+\label{subsec:Kalibrierung_Zusammenfassung}
+
+Die Intrinsik der Deckenkamera erreicht einen Reprojektionsfehler von \qty{0,26}{px}. Im Linealtest bleibt nach der Entzerrung ein Positionsfehler von etwa \qty{2}{\milli\metre} (RMS), ohne Kalibrierung wären es bis zu \qty{90}{\milli\metre} (Abschnitt~\ref{subsec:Intrinsik_Decke}). Zum Bildrand hin steigt der Fehler leicht an, der äußerste Bildbereich wurde nicht geprüft.
+
+Tabelle~\ref{tab:kalibrierung_kennwerte} stellt für die Handkamera neben den Reprojektionsfehler jeder Kalibrierung einen Kennwert in Millimetern oder Prozent. Die Intrinsik der Handkamera erreicht einen Maßstabsfehler von \qty{0,04}{\percent}, bei \qty{0,35}{\metre} etwa \qty{0,15}{\milli\metre}. Die Hand-Auge-Kalibrierung weicht in der Höhe um \qtyrange{0,4}{0,6}{\milli\metre} und seitlich um \qtyrange{0,6}{1,5}{\milli\metre} ab. Ihre Kippung beträgt \qtyrange{0,5}{0,6}{\degree}.
+
+Die Kalibrierungen der Kameras laufen automatisch, der Roboter fährt das Brett in die Aufnahmeposen. Ein Durchgang dauert je Layer etwa \qty{7}{\minute}. Nur das Einmessen der WorldTags und der Tags an den Modulen erfolgt bisher von Hand. Alle Kalibrierungen sind von einer Person ohne Demontage in deutlich unter zwei Stunden durchführbar. Die Anforderung an die Kalibrierbarkeit ist damit erfüllt, das entspricht der höchsten Stufe der Punkteskala (Tabelle~\ref{tab:punkteskala}).
+% Quelle Dauer: Angabe Meric 09.12.2026 (je Durchgang etwa 7 min für Layer 1 und Layer 2); Hand-Auge-Aufnahme
+%   4,5 bis 6,8 min je Lauf (messdaten/NACHMESSEN.md F3).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Kennwerte der Kalibrierungen der Handkamera}
+    \label{tab:kalibrierung_kennwerte}
+    % Erzeugt im Auswerte-Repo: Kalibrierung/tabelle_kalibrierung.py -> Kalibrierung/tabellen/kalibrierung_kennwerte.tex
+    \input{Tabellen/Kapt6/kalibrierung_kennwerte.tex}
+\end{table}
+
+
+
+
+
 
 
 
