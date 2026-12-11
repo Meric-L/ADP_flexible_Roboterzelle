@@ -44,3 +44,23 @@
     \newcommand{\Feedback}[1]{{\color{blue!80!black}#1}}
   	\newcommand{\tocite}[1]{{\color{red!80!black}[TOCITE: #1]}}
 }
+
+%%%%%%%%%%%%%%%%%%%
+% Ablaufdiagramme mit klickbaren Querverweisen (Kap. 4)
+%%%%%%%%%%%%%%%%%%%
+% \VerweisBild[Breite]{Name}: bindet Bilder/Kap4/<Name>.pdf ein (draw.io-Export ohne Ebene "Verweise") und legt die
+% Verweise aus Bilder/Kap4/<Name>_verweise.tex als echtes \ref darüber -- Lage und Schriftgröße wie in draw.io.
+% Beides erzeugt Bilder/Kap4/drawio_export.py. Erstellt mit Claude Opus 5.5, siehe KI-Hilfsmittel-Verzeichnis.
+\newlength{\VBbreite}
+\newcommand{\VBrahmen}[2]{\def\VBw{#1}\def\VBh{#2}}% Exportrahmen in draw.io-px
+\newcommand{\VBverweis}[5]{% {x rechts}{y Mitte}{Schrift px}{Art}{Label}, Lage in px ab links oben
+    \pgfmathsetmacro{\VBs}{\VBbreite/\VBw}%
+    \pgfmathsetmacro{\VBx}{#1*\VBs}\pgfmathsetmacro{\VBy}{(\VBh-#2)*\VBs}\pgfmathsetmacro{\VBf}{#3*\VBs}%
+    \node[anchor=east, inner sep=0pt, text=VerweisGrau, font=\fontsize{\VBf pt}{\VBf pt}\selectfont\itshape]
+        at (\VBx pt, \VBy pt) {$\rightarrow$\,#4~\ref{#5}};}
+\newcommand{\VerweisBild}[2][\textwidth]{%
+    \setlength{\VBbreite}{#1}%
+    \begin{tikzpicture}
+        \node[anchor=south west, inner sep=0pt] at (0,0) {\includegraphics[width=\VBbreite]{#2.pdf}};
+        \input{Bilder/Kap4/#2_verweise}%
+    \end{tikzpicture}}

@@ -27,7 +27,8 @@ Das bestehende Backend dient als Gateway. Es verbindet sich als OPC-UA-Client mi
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{01_Komponentendiagramm_v2.pdf}
+    % Quelle: ~/Dokumente/ADP Ausarbeitung/Draw Io/01_Komponentendiagramm_v4.drawio, Export und Verweise mit Bilder/Kap4/drawio_export.py
+    \VerweisBild{01_Komponentendiagramm_v4}
     \caption{Komponentendiagramm des Gesamtsystems. Die gestrichelte Linie stellt den optionalen Videostream der Kameras dar.}
     \label{fig:komponentendiagramm}
 \end{figure}
@@ -44,7 +45,7 @@ Aus den Messwerten entsteht ein Vorschlag mit präzisen Posen. Der Bediener ents
 
 Zum Schluss startet die Zellüberwachung auf dem Decken-Pi. Sie vergleicht laufend die erkannten Posen mit dem Stand im digitalen Zwilling. Meldet sie ein um \SI{15}{\centi\metre} oder mehr verschobenes Modul, wird es nach Bestätigung durch den Bediener für eine neue Layer-2-Messung vorgemerkt. Kleinere Abweichungen werden nicht gemeldet.
 
-% Kompakte Legende der Ablaufdiagramme, nachgezeichnet nach 00_Legende_v3 (draw.io).
+% Kompakte Legende der Ablaufdiagramme, nachgezeichnet nach 00_Legende_v4 (draw.io).
 % Erstellt mit Claude Opus 5.5, siehe KI-Hilfsmittel-Verzeichnis.
 \begin{figure}[htbp]
     \centering
@@ -59,17 +60,18 @@ Zum Schluss startet die Zellüberwachung auf dem Decken-Pi. Sie vergleicht laufe
         & \legsym{\draw (0,0.18) -- (0.18,0.36) -- (0.82,0.36) arc (90:-90:0.18) -- (0.18,0) -- cycle;} & Anzeige (3D-Szene) \\[0.6ex]
         \legsym{\draw[densely dashed] (0,0.18) -- (0.5,0.38) -- (1,0.18) -- (0.5,-0.02) -- cycle;} & Vereinfacht, nicht im Projektumfang
         & \legsym{\draw[line width=0.8pt] (0,0.23) -- (1,0.23); \draw[line width=0.8pt] (0,0.13) -- (1,0.13);} & Parallele Abläufe beginnen/enden \\[0.8ex]
-        \multicolumn{4}{@{}l@{}}{\glqq via Backend\grqq: Aufruf bzw. Daten laufen über das Backend (OPC-UA-Gateway).}
+        \legsym{\draw[line width=0.6pt, -{Latex[length=2.2mm, width=1.8mm]}] (0,0.18) -- (1,0.18);} & Ablauf innerhalb einer Komponente
+        & \legsym{\draw[BackendRand, line width=0.6pt, {Circle[open, length=1.5mm]}-{Latex[length=2.2mm, width=1.8mm]}] (0,0.18) -- (1,0.18);} & Nachricht über das Backend
     \end{tabular}
     \caption[Legende der Ablaufdiagramme]{Legende der Ablaufdiagramme in diesem Kapitel. Erstellt mit dem KI-Hilfsmittel Claude Opus 5.5 (Anthropic), siehe KI-Hilfsmittel-Verzeichnis.}
     \label{fig:legende}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[p]
     \centering
-    \includegraphics[width=\textwidth]{02_Gesamtablauf_v3.pdf}
+    % Quelle: ~/Dokumente/ADP Ausarbeitung/Draw Io/02_Gesamtablauf_v4.drawio, Export und Verweise mit Bilder/Kap4/drawio_export.py
+    \VerweisBild[0.85\textwidth]{02_Gesamtablauf_v4}
     \caption{Gesamtablauf der Lokalisierung, aufgeteilt auf Frontend, Decken-Pi, Hand-Pi und Roboter. Alle Nachrichten zwischen den Komponenten laufen über das Backend.}
-    % TODO (Notiz aus Caption): Diagramm final überarbeiten, Querverweise auf die anderen Ablaufdiagramme.
     \label{fig:gesamtablauf}
 \end{figure}
 
@@ -343,7 +345,8 @@ Abbildung~\ref{fig:bv-layer1} zeigt den Ablauf eines Layer-1-Scans. Die Deckenka
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.6\textwidth]{04_Layer1_Scan_v3.pdf}
+    % Quelle: ~/Dokumente/ADP Ausarbeitung/Draw Io/04_Layer1_Scan_v4.drawio, Export und Verweise mit Bilder/Kap4/drawio_export.py
+    \includegraphics[width=0.6\textwidth]{04_Layer1_Scan_v4.pdf}
     \caption{Ablauf des Layer-1-Scans}
     \label{fig:bv-layer1}
 \end{figure}
@@ -413,7 +416,8 @@ Ein Schritt ist auf $\Delta_{\max} = \SI{5}{\centi\metre}$ begrenzt, damit eine 
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth]{05b_Zentrieren_v3.pdf}
+    % Quelle: ~/Dokumente/ADP Ausarbeitung/Draw Io/05b_Zentrieren_v4.drawio, Export und Verweise mit Bilder/Kap4/drawio_export.py
+    \includegraphics[width=0.85\textwidth]{05b_Zentrieren_v4.pdf}
     \caption{Zentrieren eines Tags im Stop-and-go}
     \label{fig:vs-zentrieren}
 \end{figure}
@@ -427,7 +431,8 @@ Die Messfahrt plant und fährt der digitale Zwilling, der Hand-Pi misst nur auf 
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth]{05_Layer2_Messen_v3.pdf}
+    % Quelle: ~/Dokumente/ADP Ausarbeitung/Draw Io/05_Layer2_Messen_v4.drawio, Export und Verweise mit Bilder/Kap4/drawio_export.py
+    \VerweisBild[0.85\textwidth]{05_Layer2_Messen_v4}
     \caption{Ablauf der Layer-2-Messfahrt}
     \label{fig:vs-messfahrt}
 \end{figure}
@@ -516,7 +521,8 @@ Abbildung~\ref{fig:dz-ergebnis} zeigt den Weg vom Vorschlag bis zur Zellüberwac
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.55\textwidth]{06_Ergebnis_v3.pdf}
+    % Quelle: ~/Dokumente/ADP Ausarbeitung/Draw Io/06_Ergebnis_v4.drawio, Export und Verweise mit Bilder/Kap4/drawio_export.py
+    \VerweisBild[0.55\textwidth]{06_Ergebnis_v4}
     \caption{Übernahme des Layer-2-Ergebnisses und Zellüberwachung}
     \label{fig:dz-ergebnis}
 \end{figure}
