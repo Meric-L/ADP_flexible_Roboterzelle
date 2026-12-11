@@ -221,14 +221,14 @@ Ein Tag muss eben sein und eine genaue Kantenlänge haben, sonst stimmen Abstand
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.2\textwidth]{26_Tag_gelasert.jpg}
-    \caption{In Aluminium gelaserter AprilTag \Add{[BILD OFFEN: durch Foto des Alu-Tags ersetzen]}}
+    \includegraphics[width=0.2\textwidth]{Bilder/Kap4/TagAlu.jpeg}
+    \caption{In Aluminium gelaserter AprilTag}
     \label{fig:hw-tag-gelasert}
 \end{figure}
 
 \section{Bildverarbeitung}
 \label{sec:bildverarbeitung}
-Die Bildverarbeitung macht aus einem Kamerabild die Pose eines Moduls. Dafür muss sie die Abbildung der Kamera kennen, die Tags im Bild finden, ihre Pose schätzen und diese über eine Kette von Transformationen auf das Modul übertragen. Umgesetzt ist sie mit den Funktionen von OpenCV. Dieser Abschnitt beschreibt deshalb nur, welche Verfahren eingesetzt und wie sie eingestellt sind.
+Die Bildverarbeitung berechnet aus einem Kamerabild die Pose eines Moduls. Dafür muss sie die Abbildung der Kamera kennen, die Tags im Bild finden, ihre Pose schätzen und diese über eine Kette von Transformationen auf das Modul übertragen. Umgesetzt ist sie mit den Funktionen von OpenCV. Dieser Abschnitt beschreibt deshalb nur, welche Verfahren eingesetzt und wie sie eingestellt sind.
 
 \subsection{Kameramodell und Kalibrierung}
 \label{subsec:bv-kameramodell}
@@ -315,12 +315,16 @@ Abbildung~\ref{fig:bv-layer1} zeigt den Ablauf eines Layer-1-Scans. Die Deckenka
     \label{fig:bv-layer1}
 \end{figure}
 
+%Falscher Tausch hört sich komisch an. Vielleicht sowas wie Bei der Zellüberweachung, die ... würde dies zu ungewünschtem Verhalten führen.
 Bei der Inbetriebnahme fand der Detektor nicht alle Tags. Ursache war ein falsch eingestellter Fokus. Seit er nachgestellt ist, findet der Detektor mit den Standardeinstellungen von OpenCV alle Tags. Zusätzlich wird jede Zelle beim Entzerren mit acht statt vier Pixeln abgetastet, was Reserve bei schlechterem Bild gibt. Eine höhere Fehlerkorrektur und eine Kontrastverstärkung fanden zwar mehr Tags, erzeugten aber falsche IDs. Für die Zellüberwachung, die auf neue und fehlende Tags reagiert, wäre das der falsche Tausch. Die subpixelgenaue Eckenverfeinerung ist abgeschaltet, da sie die Ecken hier nur um \numrange{0,1}{0,3}~Pixel verschiebt.
 % server.py: perspectiveRemovePixelPerCell 8, subpixel_corner_refinement False (Decke, seit 28.11.2026), errorCorrectionRate OpenCV-Standard.
 
+%Wie viele Zentimeter streut es?
 Der Abstand eines Tags aus seiner Bildgröße streut bei mehreren Metern Entfernung um Zentimeter. Bei schrägem Blick wird dieser Tiefenfehler zu einem Fehler in der Ebene. Weil die Module auf dem Boden stehen, ist die Höhe jedes Tags aus dem Katalog bekannt. Der Decken-Pi liefert deshalb neben den Tagposen die Lage der Kamera in der Welt. Die Lage eines Tags entsteht im digitalen Zwilling als Schnitt des Sehstrahls zur Tag-Mitte mit dieser Höhe, aus der Orientierung wird nur die Drehung um die Hochachse übernommen. Die Neigung eines kleinen Tags aus Metern Entfernung ist Rauschen und würde über den Hebel zum Modulursprung große Fehler erzeugen. Gemittelt wird über drei Bilder, Bilder mit einem Reprojektionsfehler über \SI{3}{Pixel} werden verworfen.
 % server.py: samples_per_job 3, Grenze 3,0 px (Decke); job.py cameraPositionInWorld.
 
+%Würde schreiben alle zwei Sekunden. Verschwunden ist  umgangsprachlich. Vielleicht eher nicht mehr im Bild erkennbar ist. Und Anstelle ob ein Modul Tag schreiben. Die Kamera wertet ja die Tags aus 
+%Warum gilt ein Modul ab 5cm als verschoben und wird erst ab 15cm im Frontend angezeigt?
 \subsection{Zellüberwachung auf dem Decken-Pi}
 \label{subsec:bv-zellueberwachung}
 Die Zellüberwachung läuft auf dem Decken-Pi. Etwa alle zwei Sekunden vergleicht sie die erkannten Tags mit dem zuletzt übernommenen Layer-1-Scan. Sie meldet, ob ein Modul verschoben wurde, hinzugekommen oder verschwunden ist. Als verschoben gilt ein Modul ab \SI{5}{\centi\metre} oder \SI{10}{\degree} Abweichung im Gierwinkel, also der Drehung um die Hochachse. Gemeldet wird eine Änderung erst, wenn sie mindestens \SI{5}{\second} ohne Unterbrechung besteht, sodass eine einzelne Fehlmessung keinen Alarm auslöst. Bei flach liegenden Tags unterscheiden sich die beiden Lösungen einer mehrdeutigen Pose nur in der Neigung, der Gierwinkel ist also auch dann verlässlich. Das Frontend zeigt erst Verschiebungen ab \SI{15}{\centi\metre} an (Abschnitt~\ref{subsec:dz-szene}).
@@ -337,6 +341,7 @@ Die obere Grenze sorgt dafür, dass auch ein schlecht erkannter Tag nach spätes
 % cellwatch.py: n = ceil(ln(1e-5)/ln(1-r)), 3..60; Wilson 95 %; unsicher < 0,5 (ab 5 Bildern); Pause 600 s / max. 3600 s.
 % Pause bei Roboterbewegung: FE/model/useRobotMotionWatch.ts.
 
+%hier wird das Bild bei einem Reproduktionsfehler von 1,5Pixel verworfen. Bei der Deckenkamera war es über 3. Eine erklärung warum es hier strenger wird wäre gut
 \subsection{Umsetzung für Layer~2}
 \label{subsec:bv-layer2}
 Die Handkamera misst Tags aus der Nähe. Jede Abweichung der Ecken wirkt dort als fester Versatz der Pose. Deshalb ist die subpixelgenaue Eckenverfeinerung hier eingeschaltet, bei \numproduct{1920 x 1080} Pixeln kostet sie kaum Rechenzeit. Bilder mit einem Reprojektionsfehler über \SI{1,5}{Pixel} werden verworfen.
@@ -352,9 +357,10 @@ Gemessen wird nur auf Abruf über die Methode \texttt{MeasureTags}. Sie wertet a
     \label{fig:bv-tagbild}
 \end{figure}
 
+
 \section{Visual Servoing}
 \label{sec:servoing}
-Beim Visual Servoing wird die Bewegung eines Roboters über Informationen aus Kamerabildern geregelt \cite{Hutchinson1996}. Hier dient es dazu, die Handkamera an jeden Tag heranzuführen. Layer~1 kennt die Lage der Module nur auf einige Zentimeter genau. Fährt der Roboter allein danach vor einen Tag, liegt der Tag am Rand oder gar nicht im Bild. Die Kamera wird deshalb nachgeführt, bis sie den Tag mittig und aus festem Abstand sieht. In der Bildmitte ist die Verzeichnung am kleinsten, und die Hand-Auge-Kalibrierung ist für einen Arbeitsabstand von etwa \SI{35}{\centi\metre} am besten abgesichert (Abschnitt~\ref{subsec:Extrinsik_Hand}).
+Beim Visual Servoing wird die Bewegung eines Roboters über Informationen aus Kamerabildern geregelt \cite{Hutchinson1996}. Hier dient es dazu, die Handkamera an jeden Tag heranzuführen. Layer~1 kennt die Lage der Module nur auf einige Zentimeter genau. Fährt der Roboter allein danach vor einen Tag, liegt der Tag möglicherweise am Rand oder gar nicht im Bild. Die Kamera wird deshalb nachgeführt, bis sie den Tag mittig und aus festem Abstand sieht. In der Bildmitte ist die Verzeichnung am kleinsten, und die Hand-Auge-Kalibrierung ist für einen Arbeitsabstand von etwa \SI{35}{\centi\metre} am besten abgesichert (Abschnitt~\ref{subsec:Extrinsik_Hand}).
 
 Es gibt zwei Grundformen \cite{Chaumette2006}. Das bildbasierte Verfahren (IBVS) regelt direkt auf Merkmale im Bild. Das positionsbasierte Verfahren (PBVS) schätzt zuerst eine Pose und regelt auf diese. Gewählt wurde PBVS, weil die Pose des Tags ohnehin vorliegt und das Ziel der Messung eine Pose ist. Jede Messung wird über die Stellung des Roboters in sein Basiskoordinatensystem übertragen:
 \begin{equation}
@@ -365,7 +371,7 @@ $\mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q})$ folgt aus der Vorwärtskinemat
 
 \subsection{Zentrieren im Stop-and-go}
 \label{subsec:vs-regelung}
-Der Roboter fährt im Wechsel: Er fährt, steht still, misst und korrigiert. Eine kontinuierliche Regelung scheidet aus. Die Schnittstelle des Roboters nimmt nur Zielwerte für die Gelenkwinkel an, und ein Bild aus der Fahrt passt nicht sicher zu den gleichzeitig gelesenen Gelenkwinkeln. Stop-and-go ist langsamer, doch für die Lokalisierung zählt die Genauigkeit und nicht die Taktzeit (A4). Nach jedem Fahrbefehl gilt der Roboter als angekommen, wenn sich seine Gelenke in drei aufeinanderfolgenden Abfragen um weniger als \SI{0,0005}{\radian} bewegen. $\mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q})$ wird aus den dann gelesenen Gelenkwinkeln berechnet und nicht aus dem Fahrziel. Eine Abweichung zwischen Ziel und erreichter Stellung geht so nicht in die Messung ein.
+Der Roboter fährt im Wechsel: Er fährt, steht still, misst und korrigiert. Eine kontinuierliche Regelung scheidet aus. Die Schnittstelle des Roboters nimmt nur Zielwerte für die Gelenkwinkel an, und ein Bild aus der Fahrt passt nicht sicher zu den gleichzeitig gelesenen Gelenkwinkeln. Stop-and-go ist langsamer, doch für die Lokalisierung zählt die Genauigkeit und nicht die Taktzeit. Nach jedem Fahrbefehl gilt der Roboter als angekommen, wenn sich seine Gelenke in drei aufeinanderfolgenden Abfragen um weniger als \SI{0,0005}{\radian} bewegen. $\mathbf{T}_{\mathrm{Basis,Flansch}}(\mathbf{q})$ wird aus den dann gelesenen Gelenkwinkeln berechnet und nicht aus dem Fahrziel. Eine Abweichung zwischen Ziel und erreichter Stellung geht so nicht in die Messung ein.
 % FE/model/robotDrive.ts: STILL_RAD 0,0005, ARRIVAL_STILL_READS 3 (Abfrage alle 250 ms).
 
 Aus der gemessenen Tag-Mitte $\mathbf{p}_{\mathrm{Tag}}$, der Blickrichtung $\mathbf{a}$ der Kamera und dem Sollabstand $s$ ergibt sich das Ziel der Kamera:
@@ -407,12 +413,16 @@ Die Messfahrt beginnt an einem WorldTag in Reichweite des Roboters, dem Anker. D
 von der nur Lage in der Ebene und Gierwinkel übernommen werden. Mit dieser Basis werden die Sichtpunkte der Module neu geplant, sodass sie im selben Bezug gemessen werden wie die Welt. Jeder Sichtpunkt wird von der Grundstellung aus angefahren, und der Roboter kehrt danach dorthin zurück.
 % FE/model/tagServo.ts (Basis-Korrektur x/y + Gier), ApproachPlanPanel.tsx (Anker zuerst, Grundstellung).
 
+
+%Kollisionsprüfung ist im Text erwähnzt aber nicht wie diese umgesetzt ist
 Ein Sichtpunkt liegt \SI{35}{\centi\metre} senkrecht über dem Tag. Ist er nicht erreichbar, wird die Ansicht in Schritten von \SI{5}{\degree} bis \SI{75}{\degree} zum Roboter hin geneigt, mit dem Tag weiterhin in der Bildmitte. Erst wenn keine Neigung erreichbar ist, wird der Abstand verändert. Die Drehung der Kamera um ihre Sichtlinie ist frei. Jede Ansicht wird mit einer numerischen inversen Kinematik auf dem URDF-Modell gelöst, die das Ziel auf \SI{2}{\milli\metre} und \SI{1}{\degree} genau treffen muss. Startwert ist die aktuelle Stellung, damit der Arm seine Konfiguration behält. Vor dem Fahren werden Zielstellung und Weg auf Kollision mit dem Wagen und dem Boden geprüft. Der Arm wird dafür als Kette von Kugeln modelliert, mit \SI{2}{\centi\metre} Abstand zum Wagen und \SI{10}{\centi\metre} zum Boden. Andere Module werden dabei nicht berücksichtigt, der Bediener prüft den Weg in der Vorschau (Abschnitt~\ref{subsec:dz-fahren}).
 % FE/model/approachPlan.ts (Neigung 0-75 Grad in 5-Grad-Schritten, Abstand 2,5/5/10 cm, Rollwinkel 0/90/-90/180 Grad),
 % robot-control/model/flangeKinematics.ts (2 mm / 1 Grad), FE/model/cellClearance.ts (Kugeln 6/8 cm, Wagen +2 cm, Boden 10 cm, Weg <= 0,05 rad je Schritt).
 
 Aus den Messungen entsteht ein Vorschlag. Erst wenn der Bediener ihn bestätigt, werden die Module im Zwilling verschoben. Die erreichte Genauigkeit zeigt Kapitel~\ref{ch:Verifikation}. \Add{[OFFEN: Dauer einer Messfahrt je Tag]}
 
+
+%Hier kann man nochmal das Plug-and-Play Prinzp ansprechen, das durch die Selbstanmeldung eingebaut ist. Adian war da scharf drauf
 \section{Kommunikation und Integration}
 \label{sec:communikation_intergration}
 Die Grundlagen von OPC UA und der Companion Specifications stehen in Abschnitt~\ref{sec:Kommunikationstechnologien}. Für Bildverarbeitungssysteme gibt es OPC UA for Machine Vision. Teil~1 beschreibt, wie ein Bildverarbeitungssystem über eine feste Zustandsmaschine gesteuert wird und seine Ergebnisse bereitstellt \cite{OPC40100-1}. Teil~2 ergänzt Angaben zum Gerät und zu seinem Zustand \cite{OPC40100-2}. Unabhängig vom Gerätetyp definiert OPC UA in Part~10 Programme, also Abläufe mit festen Zuständen, die ein Client starten, anhalten und zurücksetzen kann und deren Ergebnis er an fester Stelle ausliest \cite{OPC10000-10}. Damit Geräte ohne feste Adresse gefunden werden, sieht OPC UA einen Local Discovery Server (LDS) vor, bei dem sich Server anmelden. Über Multicast DNS (mDNS) kündigen sie sich zusätzlich im lokalen Netz an \cite{OPC10000-12}. Ein Aggregation Server fasst mehrere Server zu einem zusammen \cite{Sain2026}.
@@ -436,7 +446,7 @@ Die Messergebnisse werden erst nutzbar, wenn sie im digitalen Zwilling ankommen.
 
 \subsection{Ausgangsbasis}
 \label{subsec:dz-basis}
-Der digitale Zwilling baut auf der Webanwendung WebSkillComposition auf. Sie dient der fähigkeitsbasierten Steuerung von Industrierobotern und besteht aus einem Python-Backend und einem Frontend im Browser. Die Roboter werden als URDF-Modelle in einer 3D-Szene dargestellt, unterstützt sind unter anderem der FR3, der EVA von Automata und der UR5e. Im Simulationsbetrieb wirken Bewegungen nur auf den Zwilling. Mit Sync übernimmt der Zwilling die Bewegungen des realen Roboters und schickt eigene Bewegungen an ihn zurück. Vor diesem Projekt kannte der Zwilling damit den Roboter, aber nicht seine Umgebung. Diese Lücke schließt die Lokalisierung. Sie ist als eigener Funktionsbereich ergänzt und vollständig über das vorhandene Web-Frontend bedienbar (A7).
+Der digitale Zwilling baut auf der Webanwendung WebSkillComposition auf. Sie dient der fähigkeitsbasierten Steuerung von Industrierobotern und besteht aus einem Python-Backend und einem Frontend im Browser. Die Roboter werden als URDF-Modelle in einer 3D-Szene dargestellt, unterstützt sind unter anderem der FR3, der EVA von Automata und der UR5e. Im Simulationsbetrieb wirken Bewegungen nur auf den Zwilling. Mit Sync übernimmt der Zwilling die Bewegungen des realen Roboters und schickt eigene Bewegungen an ihn zurück. Vor diesem Projekt kannte der Zwilling damit den Roboter, aber nicht seine Umgebung. Diese Lücke schließt die Lokalisierung. Sie ist als eigener Funktionsbereich ergänzt und vollständig über das vorhandene Web-Frontend bedienbar (FF4).
 
 \subsection{Modulkatalog}
 \label{subsec:dz-katalog}
@@ -462,7 +472,7 @@ Der Modulkatalog ist die einzige Stelle, an der beschrieben ist, welche Module d
     \end{tabularx}
 \end{table}
 
-Ein Modul wird über seine Tags gemessen und in die Szene gestellt. Ein WorldTag hat eine feste, eingemessene Pose und legt das Weltkoordinatensystem fest. Ein Roboter wird wie ein Modul über seinen Tag platziert und über die OPC-UA-Adresse zusätzlich mit dem realen Roboter verbunden. Ein neues Modul ist damit nur ein neuer Katalogeintrag, Programmcode muss dafür nicht geändert werden (A1). Die Pis erhalten aus dem Katalog die Kantenlängen der Tags und die Lage der WorldTags. Vor dem Speichern prüft der Zwilling jeden Eintrag. Fehler wie ein Modul ohne Tag, eine doppelt vergebene Tag-ID oder eine ID außerhalb der 587~Codes der Familie tag36h11 verhindern das Speichern. Auffälligkeiten wie ein Tag, der mehr als \SI{1}{\centi\metre} neben der Oberfläche des Moduls liegt, werden als Hinweis gemeldet.
+Ein Modul wird über seine Tags gemessen und in die Szene gestellt. Ein WorldTag hat eine feste, eingemessene Pose und legt das Weltkoordinatensystem fest. Ein Roboter wird wie ein Modul über seinen Tag platziert und über die OPC-UA-Adresse zusätzlich mit dem realen Roboter verbunden. Ein neues Modul ist damit nur ein neuer Katalogeintrag, Programmcode muss dafür nicht geändert werden (WF1). Die Pis erhalten aus dem Katalog die Kantenlängen der Tags und die Lage der WorldTags. Vor dem Speichern prüft der Zwilling jeden Eintrag. Fehler wie ein Modul ohne Tag, eine doppelt vergebene Tag-ID oder eine ID außerhalb der 587~Codes der Familie tag36h11 verhindern das Speichern. Auffälligkeiten wie ein Tag, der mehr als \SI{1}{\centi\metre} neben der Oberfläche des Moduls liegt, werden als Hinweis gemeldet.
 % FE/model/catalogValidation.ts.
 
 % Unterabschnitt "Einmessen der Tags" (subsec:dz-tag-einmessen) in Anhang app:Tag_einmessen verschoben (Meric, 09.12.2026).
@@ -484,9 +494,10 @@ Abbildung~\ref{fig:dz-ergebnis} zeigt den Weg vom Vorschlag bis zur Zellüberwac
     \label{fig:dz-ergebnis}
 \end{figure}
 
+%Das mit dem halbtransparenten Roboter hatte ich noch nicht gesehn. Vielleicht habe ich nicht den aktuellen Stand gesehen
 \subsection{Vorschau und Fahren}
 \label{subsec:dz-fahren}
-Bevor sich der reale Roboter bewegt, zeichnet der Zwilling den geplanten Weg mit allen Haltepunkten in die Szene und stellt die Zielstellung als halbtransparenten Roboter dar. Unerreichbare Ziele werden markiert statt angefahren. Erst danach bestätigt der Bediener die Fahrt, und ein Haltbefehl bricht sie jederzeit ab (A6). Für eine bestätigte Fahrt schaltet der Zwilling Take Control und Sync selbst ein und wartet jeweils auf die Bestätigung des Robotikservers. Scheitert ein Schritt, nennt die Meldung genau diesen. Nach der Fahrt schaltet er nur das wieder aus, was er selbst eingeschaltet hat. Ein Roboter, den der Bediener schon von Hand übernommen hatte, bleibt so in seiner Hand.
+Bevor sich der reale Roboter bewegt, zeichnet der Zwilling den geplanten Weg mit allen Haltepunkten in die Szene und stellt die Zielstellung als halbtransparenten Roboter dar. Unerreichbare Ziele werden markiert statt angefahren. Erst danach bestätigt der Bediener die Fahrt, und ein Haltbefehl bricht sie jederzeit ab (FF6). Für eine bestätigte Fahrt schaltet der Zwilling Take Control und Sync selbst ein und wartet jeweils auf die Bestätigung des Robotikservers. Scheitert ein Schritt, nennt die Meldung genau diesen. Nach der Fahrt schaltet er nur das wieder aus, was er selbst eingeschaltet hat. Ein Roboter, den der Bediener schon von Hand übernommen hatte, bleibt so in seiner Hand.
 % FE/model/robotHold.ts.
 
 \subsection{Bedienung}
