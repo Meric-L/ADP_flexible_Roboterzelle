@@ -456,6 +456,7 @@
 \label{sec:ModulareFertigung}
 %Review Meric: diesen Absatz ganz knapp, weil unsere Einleitung in die Arbeit das schon beschreibt.
 %Insgesamt kann man das glaube die ganze Section halbieren. Eventuell auch Teile hiervon in die Einleitung und hier das weglassen? Wobei man hier gut sieht wo wir ansetzen.
+[SVEN: SEHR ÄHNLICH WIE IN DER EINLEITUNG HIER KÖNNTE MAN KÜRZEN]
 Produzierende Unternehmen stehen zunehmend vor der Herausforderung, ihre Fertigung an wechselnde Marktanforderungen anzupassen. Eine steigende Produktvielfalt, kürzere Produktlebenszyklen und schwankende Produktionsmengen erfordern Produktionssysteme, die sowohl effizient als auch flexibel betrieben werden können. Klassische, starr aufgebaute Fertigungsanlagen stoßen dabei an ihre Grenzen, da Änderungen häufig mit umfangreichen Umbauten und hohen Kosten verbunden sind. Einen Ansatz zur Bewältigung dieser Herausforderungen bietet die modulare Fertigung \cite{Borgmann2026,Trautner2026}.
 
 Grundlage der modularen Fertigung ist die Aufteilung eines Produktionssystems in einzelne, funktional abgegrenzte Module. Jedes Modul übernimmt dabei eine definierte Aufgabe innerhalb des Gesamtsystems und kann weitgehend unabhängig von anderen Modulen betrieben oder verändert werden. Durch die Kombination unterschiedlicher Module lassen sich verschiedene Anlagenkonfigurationen realisieren. Ziel der Modularisierung ist es, die Abhängigkeiten zwischen einzelnen Systemkomponenten zu reduzieren und dadurch die Anpassungsfähigkeit des Produktionssystems zu erhöhen \cite{Borgmann2026}.
@@ -485,7 +486,7 @@ Eine thematisch verwandte Vorarbeit entstand im Rahmen der am PLCM betreuten Mas
 
 Dieses ADP knüpft an die bestehenden Entwicklungsarbeiten des PLCM an. Ziel ist die Konzeption und der Aufbau einer modularen Roboterzelle, in der Roboter, Sensoren, Aktoren und weitere Komponenten zu einem erweiterbaren Gesamtsystem integriert werden können. Ein wesentlicher Schwerpunkt liegt auf der automatischen Identifikation und Lokalisierung der Prozessmodule. Die ermittelten Positionsdaten sollen an die vorhandene Softwareplattform übertragen werden, sodass die Module innerhalb der Benutzeroberfläche entsprechend ihrer tatsächlichen räumlichen Anordnung dargestellt werden können.
 
-Durch die Integration der Positionsinformationen wird eine Grundlage geschaffen, um weitere Module in die bestehende Systemarchitektur einzubinden und perspektivisch deren Funktionen über geeignete Kommunikationsschnittstellen verfügbar zu machen. Die entwickelte Roboterzelle soll anhand eines ausgewählten Pick-and-Place-Anwendungsfalls verifiziert und validiert werden. Das Projekt leistet damit einen Beitrag zur schrittweisen Umsetzung der PLCM-Vision einer flexibel rekonfigurierbaren Roboterzelle mit digitalem Zwilling.
+Durch die Integration der Positionsinformationen wird eine Grundlage geschaffen, um weitere Module in die bestehende Systemarchitektur einzubinden und perspektivisch deren Funktionen über geeignete Kommunikationsschnittstellen verfügbar zu machen. Die entwickelte Roboterzelle soll anhand eines ausgewählten Pick-and-Place-Anwendungsfalls verifiziert und [SVEN: NUr verifikation. Validierung können wir noch nicht machen]validiert werden. Das Projekt leistet damit einen Beitrag zur schrittweisen Umsetzung der PLCM-Vision einer flexibel rekonfigurierbaren Roboterzelle mit digitalem Zwilling.
 
 \section{Modulare Roboterzellen}
 \label{sec:Modulare Roboterzellen}
@@ -611,6 +612,8 @@ Zusammenfassend zeigen die Untersuchungen, dass AprilTag ein etabliertes Verfahr
 
 
 \subsection{Ultrabreitbandbasierte Lokalisierung}
+\label{sub:UWB}
+[SVEN: Das Kapitel könnte etwas kürzer werden]
 
 Ultra-Wideband (UWB) ist eine funkbasierte Technologie, die zur drahtlosen Kommunikation und zur Positionsbestimmung von Objekten eingesetzt werden kann. Im Gegensatz zu schmalbandigen Funktechnologie nutzt UWB Signale mit einer besonders großen Bandbreite von mindestens \SI{500}{\mega\hertz} beziehungsweise einer relativen Bandbreite von mindestens \SI{20}{\percent}. Insbesondere bei impulsbasierten UWB-Verfahren ermöglichen kurze Funkimpulse eine hohe zeitliche Auflösung der Signallaufzeitmessung und damit eine präzise Abstandsmessung \cite{Elsanhoury2022}.
 
@@ -647,7 +650,7 @@ Bei konventionellen laufzeitbasierten UWB-Systemen wird zunächst die räumliche
 
 Zusammenfassend stellt UWB eine Möglichkeit zur flexiblen Positionsbestimmung von Objekten innerhalb industrieller Umgebungen dar. Während die Technologie insbesondere bei der Lokalisierung beweglicher Ressourcen und größerer Arbeitsbereiche Vorteile bietet, müssen bei Anwendungen mit hohen Anforderungen an die Positions- und Orientierungsgenauigkeit die erreichbare Messgenauigkeit, die erforderliche Infrastruktur sowie mögliche Störeinflüsse berücksichtigt werden.
 
-\subsection{Feldbasierte Lokalisierung}
+\subsection{Feldbasierte Lokalisierung}[SVEN: Das Kapitel könnte etwas kürzer werden]
 
 Feldbasierte Verfahren bestimmen die Lage eines Objekts über ein elektromagnetisches oder magnetisches Feld. Gemessen wird dabei nur in einem begrenzten Nahbereich um das Lesegerät oder den Sensor. Im Folgenden werden mit dem RFID-Grid und dem Hall-Sensor-Array zwei Vertreter dieses Prinzips vorgestellt.
 
