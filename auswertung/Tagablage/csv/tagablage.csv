@@ -1,0 +1,31 @@
+ordner,datei,gespeichert,tag,ziel,gueltig,grund,dx_mm,dy_mm,r_mm,dtheta_deg,kamerahoehe_mm,pi_dx_mm,pi_dy_mm,pi_r_mm,pi_dtheta_deg,methode,r_bewertet_mm
+02_use_case_reihen/rwg_branch/reihe_005,versuch_005.json,2026-11-11T10:05:37,2026-11-11,tag,1,,1.335,2.125,2.509,3.456,199.397,,,,,foto,2.509
+02_use_case_reihen/rwg_branch/reihe_005,versuch_006.json,2026-11-11T10:07:37,2026-11-11,tag,1,,1.617,1.422,2.153,-5.186,199.390,,,,,foto,2.153
+02_use_case_reihen/rwg_branch/reihe_005,versuch_007.json,2026-11-11T10:14:56,2026-11-11,centre,1,,4.301,3.326,5.437,-5.153,199.793,,,,,pi,5.437
+02_use_case_reihen/rwg_branch/reihe_005,versuch_008.json,2026-11-11T10:16:01,2026-11-11,tag,1,,1.150,-4.518,4.662,-0.956,211.282,,,,,foto,4.662
+02_use_case_reihen/rwg_branch/reihe_005,versuch_009.json,2026-11-11T10:22:01,2026-11-11,tag,1,,-0.598,-2.316,2.392,-6.650,196.596,,,,,foto,2.392
+02_use_case_reihen/rwg_branch/reihe_005,versuch_010.json,2026-11-11T10:23:19,2026-11-11,centre,1,,-3.165,0.015,3.165,-0.478,196.646,,,,,pi,3.165
+02_use_case_reihen/rwg_branch/reihe_005,versuch_011.json,2026-11-11T10:30:05,2026-11-11,centre,1,,1.651,0.171,1.660,1.428,194.106,,,,,pi,1.660
+02_use_case_reihen/rwg_branch/reihe_005,versuch_012.json,2026-11-11T10:33:59,2026-11-11,centre,1,,3.517,3.456,4.930,-1.005,199.370,,,,,pi,4.930
+02_use_case_reihen/main_use-case/reihe_001,versuch_029.json,2026-11-11T12:11:49,2026-11-11,centre,0,Kein Wuerfelmarker (ID 10) erkannt,,,,,,,,,,,
+02_use_case_reihen/main_use-case/reihe_001,versuch_030.json,2026-11-11T12:13:11,2026-11-11,centre,1,,1.436,2.729,3.084,1.959,200.723,,,,,pi,3.084
+02_use_case_reihen/main_use-case/reihe_001,versuch_031.json,2026-11-11T12:16:06,2026-11-11,centre,1,,0.041,3.547,3.547,-6.158,200.805,,,,,pi,3.547
+02_use_case_reihen/main_use-case/reihe_001,versuch_032.json,2026-11-11T12:21:05,2026-11-11,centre,1,,3.217,5.674,6.522,-1.760,200.884,,,,,pi,6.522
+02_use_case_reihen/main_use-case/reihe_001,versuch_033.json,2026-11-11T12:27:34,2026-11-11,tag,0,Tag 3 nicht erkannt,,,,,,,,,,,
+02_use_case_reihen/main_use-case/reihe_001,versuch_034.json,2026-11-11T12:29:39,2026-11-11,centre,1,,0.601,5.052,5.088,-7.557,200.336,,,,,pi,5.088
+02_use_case_reihen/main_use-case/reihe_001,versuch_035.json,2026-11-11T12:30:42,2026-11-11,centre,1,,-1.828,3.912,4.318,-0.338,200.336,,,,,pi,4.318
+02_use_case_reihen/main_use-case/reihe_001,versuch_036.json,2026-11-11T12:31:37,2026-11-11,centre,1,,-1.779,3.794,4.190,-0.404,200.474,,,,,pi,4.190
+02_use_case_reihen/main_use-case/reihe_001,versuch_037.json,2026-11-11T12:34:18,2026-11-11,centre,1,,-1.669,4.154,4.477,-0.706,200.626,,,,,pi,4.477
+02_use_case_reihen/main_use-case/reihe_001,versuch_038.json,2026-11-11T12:37:37,2026-11-11,centre,1,,-3.828,2.476,4.559,-0.158,199.122,,,,,pi,4.559
+02_use_case_reihen/main_use-case/reihe_001,versuch_039.json,2026-11-11T12:39:29,2026-11-11,centre,1,,-4.771,1.369,4.964,-0.564,199.656,,,,,pi,4.964
+02_use_case_reihen/main_use-case/reihe_001,versuch_040.json,2026-11-11T12:47:31,2026-11-11,tag,0,Wuerfelmarker nicht erkannt,,,,,,,,,,,
+02_use_case_reihen/main_use-case/reihe_001,versuch_041.json,2026-11-11T12:48:37,2026-11-11,centre,0,Kein Wuerfelmarker (ID 10) erkannt,,,,,,,,,,,
+02_use_case_reihen/main_use-case/reihe_001,versuch_042.json,2026-11-11T12:54:43,2026-11-11,centre,1,,8.669,-3.891,9.502,-0.220,198.928,,,,,pi,9.502
+02_use_case_reihen/main_use-case/reihe_001,versuch_043.json,2026-11-11T12:56:08,2026-11-11,centre,1,,8.253,-3.687,9.039,-0.101,216.768,,,,,pi,9.039
+02_use_case_reihen/main_use-case/reihe_010/zusatz_v061-064_nicht_verwendet,versuch_061.json,2026-11-13T13:04:36,2026-11-13,centre,1,,-3.216,-3.161,4.509,-0.093,194.182,,,,,pi,4.509
+02_use_case_reihen/main_use-case/reihe_010/zusatz_v061-064_nicht_verwendet,versuch_062.json,2026-11-13T13:07:01,2026-11-13,centre,1,,-4.523,-5.264,6.940,-0.007,193.956,,,,,pi,6.940
+02_use_case_reihen/main_use-case/reihe_010/zusatz_v061-064_nicht_verwendet,versuch_064.json,2026-11-13T13:18:25,2026-11-13,tag,1,,2.889,-1.857,3.434,-1.840,207.616,3.532,3.055,4.670,0.700,pi,4.670
+02_use_case_reihen/main_use-case/reihe_012,versuch_001.json,2026-12-07T15:42:39,2026-12-07,tag,1,,-2.583,4.646,5.316,4.697,203.613,-1.271,-5.245,5.396,-3.377,pi,5.396
+02_use_case_reihen/main_use-case/reihe_012,versuch_002.json,2026-12-07T15:44:25,2026-12-07,tag,1,,-0.736,3.768,3.839,3.771,203.787,-0.715,-4.983,5.034,-3.294,pi,5.034
+02_use_case_reihen/main_use-case/reihe_012,versuch_003.json,2026-12-07T15:56:43,2026-12-07,tag,1,,4.557,4.351,6.300,1.076,199.480,4.179,-2.239,4.741,-0.847,pi,4.741
+02_use_case_reihen/main_use-case/reihe_012,versuch_004.json,2026-12-07T15:58:04,2026-12-07,tag,1,,4.622,4.346,6.344,1.929,199.483,4.233,-2.332,4.833,-1.411,pi,4.833
