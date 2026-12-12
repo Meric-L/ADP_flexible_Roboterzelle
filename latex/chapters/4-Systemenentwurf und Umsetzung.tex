@@ -43,11 +43,8 @@ Auf Grundlage der Szene plant das Frontend die Messfahrt für Layer~2. Gleichzei
 
 Aus den Messwerten entsteht ein Vorschlag mit präzisen Posen. Der Bediener entscheidet, ob er ihn übernimmt. Lehnt er ab, bleiben die Posen aus Layer~1 erhalten. Der digitale Zwilling bleibt also in jedem Fall in einem gültigen Zustand.
 
-% REDUNDANZ (R12): "ab 15 cm verschoben -> nach Bestätigung für neue Layer-2-Messung vorgemerkt" steht nochmals in
-%   subsec:dz-szene ("Es zeigt Verschiebungen ab 15 cm an ... vorgemerkt") und in subsec:bv-zellueberwachung ("Übernimmt der
-%   Bediener sie, ... für eine Layer-2-Messung vorgemerkt"). Achtung: bv-zellueberwachung sagt "Das Frontend zeigt jede
-%   Meldung an" -> Widerspruch zum 15-cm-Filter hier und in dz-szene. Eine Stelle wählen.
-Zum Schluss startet die Zellüberwachung auf dem Decken-Pi. Sie vergleicht laufend die erkannten Posen mit dem Stand im digitalen Zwilling. Meldet sie ein um \SI{15}{\centi\metre} oder mehr verschobenes Modul, wird es nach Bestätigung durch den Bediener für eine neue Layer-2-Messung vorgemerkt. Kleinere Abweichungen werden nicht gemeldet.
+
+Zum Schluss startet die Zellüberwachung auf dem Decken-Pi. Sie vergleicht laufend die erkannten Posen mit dem Stand im digitalen Zwilling. 
 
 % Kompakte Legende der Ablaufdiagramme, nachgezeichnet nach 00_Legende_v4 (draw.io).
 % Erstellt mit Claude Opus 5.5, siehe KI-Hilfsmittel-Verzeichnis.
@@ -253,20 +250,22 @@ Die Abbildung einer Kamera wird mit dem Lochkameramodell beschrieben. Ein Punkt 
 \end{equation}
 Die Kameramatrix $\mathbf{K}$ enthält die Brennweiten $f_x$, $f_y$ in Pixeln und den Bildhauptpunkt $(c_x, c_y)$. Zusammen mit der Verzeichnung des Objektivs bildet sie die intrinsischen Parameter. Rotation $\mathbf{R}$ und Translation $\mathbf{t}$ sind die extrinsischen Parameter und beschreiben die Lage der Kamera im Raum \cite{Hartley2004}.
 
-Das Weitwinkelobjektiv der Deckenkamera verzeichnet stark. Es wird nach Kannala und Brandt beschrieben, das den Einfallswinkel $\theta$ eines Strahls über ein Polynom auf den Abstand vom Bildhauptpunkt abbildet \cite{Kannala2006}:
-\begin{equation}
-    \theta_d = \theta \left(1 + k_1 \theta^2 + k_2 \theta^4 + k_3 \theta^6 + k_4 \theta^8\right).
-    \label{eq:bv-kannala}
-\end{equation}
-
-Für die Handkamera mit kleinerem Bildwinkel genügt das Modell nach Brown und Conrady mit drei radialen und zwei tangentialen Koeffizienten \cite{Brown1966}. Für normierte Bildkoordinaten $(x, y)$ mit $r^2 = x^2 + y^2$ gilt
-\begin{equation}
-    \begin{aligned}
-        x_d &= x \left(1 + k_1 r^2 + k_2 r^4 + k_3 r^6\right) + 2 p_1 x y + p_2 \left(r^2 + 2 x^2\right), \\
-        y_d &= y \left(1 + k_1 r^2 + k_2 r^4 + k_3 r^6\right) + p_1 \left(r^2 + 2 y^2\right) + 2 p_2 x y .
-    \end{aligned}
-    \label{eq:bv-brown}
-\end{equation} Kalibriert wird mit den zugehörigen OpenCV-Funktionen für Fischaugen- bzw. Standardobjektive nach dem Verfahren von Zhang \cite{Zhang2000}. Eine Kamera nimmt dazu ein Kalibrierbrett aus vielen Lagen auf. Verwendet wird ein ChArUco-Brett mit \numproduct{11 x 7} Feldern, dessen Ecken auch erkannt werden, wenn es nur teilweise im Bild liegt. Durch einen Maßstabsfehler beim Druck misst es \SI{274,8}{\milli\metre} statt \SI{275}{\milli\metre}, gerechnet wird deshalb mit der nachgemessenen Feldgröße von \SI{24,98}{\milli\metre}.
+Das Weitwinkelobjektiv der Deckenkamera verzeichnet stark. Es wird nach Kannala und Brandt beschrieben, das den Einfallswinkel $\theta$ eines Strahls über ein Polynom auf den Abstand vom Bildhauptpunkt abbildet \cite{Kannala2006}.
+%:
+% \begin{equation}
+%     \theta_d = \theta \left(1 + k_1 \theta^2 + k_2 \theta^4 + k_3 \theta^6 + k_4 \theta^8\right).
+%     \label{eq:bv-kannala}
+% \end{equation}
+Für die Handkamera mit kleinerem Bildwinkel wird das Modell nach Brown und Conrady mit drei radialen und zwei tangentialen Koeffizienten \cite{Brown1966} genutzt. 
+% Für normierte Bildkoordinaten $(x, y)$ mit $r^2 = x^2 + y^2$ gilt
+% \begin{equation}
+%     \begin{aligned}
+%         x_d &= x \left(1 + k_1 r^2 + k_2 r^4 + k_3 r^6\right) + 2 p_1 x y + p_2 \left(r^2 + 2 x^2\right), \\
+%         y_d &= y \left(1 + k_1 r^2 + k_2 r^4 + k_3 r^6\right) + p_1 \left(r^2 + 2 y^2\right) + 2 p_2 x y .
+%     \end{aligned}
+%     \label{eq:bv-brown}
+%\end{equation} 
+Kalibriert wird mit den zugehörigen OpenCV-Funktionen für Fischaugen- bzw. Standardobjektive nach dem Verfahren von Zhang \cite{Zhang2000}. Eine Kamera nimmt dazu ein Kalibrierbrett aus vielen Lagen auf. Verwendet wird ein ChArUco-Brett mit \numproduct{11 x 7} Feldern, dessen Ecken auch erkannt werden, wenn es nur teilweise im Bild liegt. Durch einen Maßstabsfehler beim Druck misst es \SI{274,8}{\milli\metre} statt \SI{275}{\milli\metre}, gerechnet wird deshalb mit der nachgemessenen Feldgröße von \SI{24,98}{\milli\metre}.
 % Brett nachgemessen am 10.11.2026 (274,8 mm über 11 Felder, Feld 24,982 mm, Marker 18,487 mm).
 % Modellwahl: ADP-Repo src/vision_server/server.py (calibration_model "fisheye" Decke, "pinhole" Hand), src/tagloc/lens.py.
 
@@ -485,7 +484,7 @@ Der digitale Zwilling baut auf der Webanwendung WebSkillComposition auf. Sie die
 
 \subsection{Modulkatalog}
 \label{subsec:dz-katalog}
-% REDUNDANZ (R7): Gegenstück zu Kap. 3, sec:Modulkatalog (dort fast derselbe Inhalt, siehe Kommentar dort). Vorschlag: hier
+% Gegenstück zu Kap. 3, sec:Modulkatalog (dort fast derselbe Inhalt, siehe Kommentar dort). Vorschlag: hier
 %   behalten und die dortigen Absätze zu Modellformaten/Ursprung und Tag-Lage hierher übernehmen.
 Der Modulkatalog ist die einzige Stelle, an der beschrieben ist, welche Module das System kennt. Kameras und Zwilling beziehen ihre Angaben von dort. Der Katalog liegt als JSON-Datei im Backend. Das Frontend lädt und speichert ihn über dieselbe WebSocket-Verbindung, über die es auch alle anderen Daten vom Backend erhält. Jede Änderung erhöht die Revisionsnummer des Katalogs und wird sofort an alle geöffneten Seiten verteilt. Speichern zwei Bediener gleichzeitig, wird der zweite Stand abgewiesen statt überschrieben. Tabelle~\ref{tab:dz-katalog} zeigt den Aufbau eines Eintrags.
 % webskill c79a783: backend/src/backend/websocket/module_catalog.py (getModuleCatalog/saveModuleCatalog, Verteilung an alle Seiten,

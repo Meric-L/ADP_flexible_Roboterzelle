@@ -106,9 +106,7 @@ Tabelle~\ref{tab:erweiterbarkeit} fasst die betrachteten Erweiterungsfälle zusa
 
 Erweiterungen mit bestehender Hardware, also die Vergrößerung des Bildbereichs oder das Hinzufügen neuer Module, sind sehr einfach umsetzbar und wurden innerhalb von zehn Minuten durchgeführt. Die Anforderung, dass eine Person die bestehende Hardware in weniger als vier Stunden erweitern kann, ist damit deutlich erfüllt.
 
-% REDUNDANZ (R20, gering): "größte Einschränkung Deckenmontage, zerstörungsfreie Lösung muss erst entwickelt werden" steht
-%   schon in der Aufzählung "Mit zusätzlicher Deckenkamera" (Punkt Montage der Kamera: "größte Hürde"). Ebenso wird die
-%   Anforderung "eine Person, unter vier Stunden" am Anfang und hier genannt.
+
 Das Hinzufügen neuer Hardware, also einer weiteren Deckenkamera oder eines zusätzlichen Roboters, ist hingegen deutlich aufwendiger und erfordert Anpassungen im Code. Da ein Großteil der Software wiederverwendet werden kann, ist aber auch diese Art der Erweiterung vergleichsweise schnell möglich. Die größte Einschränkung liegt in der Deckenmontage einer zusätzlichen Kamera, für die eine zerstörungsfreie Lösung erst noch entwickelt werden müsste.
 
 \section{Kosteneffizienz}
@@ -526,8 +524,6 @@ Die Zerlegung führt auf drei Ursachen. Die wichtigste vermuten wir in der Messs
 
 \emph{Stehenbleiben vor dem Ziel.} Auch fern der Grenzen erreicht der Roboter die geplanten Gelenkwinkel nicht ganz. An der Fotostellung, deren Gelenkwinkel gespeichert sind, fehlen je Gelenk \qtyrange{0,2}{0,5}{\degree}. Die Steuerung des Roboters meldet die Fahrt trotzdem als beendet, und das Frontend übernimmt diese Meldung. Die Kamera steht dadurch \qtyrange{0,6}{6,5}{\milli\metre} neben ihrer geplanten Lage. Die Abweichung ist je Stellung gleich, innerhalb einer Pose streut $\mathbf{A}$ nur um \qtyrange{0,1}{0,4}{\milli\metre}. Das passt zu einem Roboter, der jedes Mal an derselben Stelle vor dem Ziel stehen bleibt, und nicht zu einem Würfel, der beim Loslassen verrutscht. In Pose~1 ist dieser Anteil mit \qty{8}{\milli\metre} der größte. Hinzu kommt die Hand-Auge-Kalibrierung. Die geplante Lage der Kamera wird über $\mathbf{X}$ berechnet. Ist $\mathbf{X}$ ungenau, steht die Kamera auch bei genau erreichten Gelenkwinkeln nicht dort, wo sie geplant war.
 
-% TODO Nach der Stichprobe mit dem neuen Frontend-Stand (Abstand zu den Gelenkgrenzen 2,9 Grad, Nachregeln an Ablage und
-%   Foto, Ist-Gelenke beim Absetzen gespeichert, Option Messstellung wie Ablage): Ergebnis hier ergänzen oder in den Ausblick. Meric: das kommt in den Ausblick. Sowie die Ursache der Hand Augen Kalibrierung finden und verbesseren. Unsere vermutung Toleranzen im Roboter die mit den gemessenen Gelenkstellungen dazu führen, dass die Lösung nicht besser konvergieren kann
 
 \subsection{Bewertung}
 \label{subsec:Bewertung_Genauigkeit}
