@@ -198,23 +198,14 @@ Layering (from `src/tagloc/__init__.py`): `geometry`, `calibration`, `tagmap`, `
 
 ### `README.md`
 - Project overview (German) and repository layout. Links to the technical docs under `doc/project_docs/`.
-- Lists `src/tagloc`, `src/vision_server`, `src/ua_program`, `src/jobs`, `deploy`, `tools`, `config`, `hardware`, `data`, `tests`. Does not list `src/use_case_eval`.
+- Lists `src/tagloc`, `src/vision_server`, `src/ua_program`, `src/jobs`, `deploy`, `tools`, `config`, `data`, `tests` and `auswertung`. Does not list `src/use_case_eval`. The thesis lives on the branch `latex-ausarbeitung`.
 - Test command: `PYTHONPATH=src python3 -m unittest discover -s tests -t .`
 
 ### `requirements.txt`
 - Python dependencies: `opencv-contrib-python>=4.8.0,<5`, `scipy`, `numpy`, `asyncua>=1.1.5`, `zeroconf>=0.131` (optional at runtime), `tzdata`, and `pupil-apriltags` (optional second detector backend).
 - Not listed on purpose: `picamera2` (installed with apt on the ceiling Pi) and `pyrealsense2` (hand Pi, manual install). Comments in the file explain why.
 
-### `setup.sh`
-- One-time setup after clone (Bash): adds the git remote `sharelatex` for the `doc/` subtree and two git aliases, `pushall` and `pullsl`.
-- Idempotent for the remote (skips if it exists). Echo texts are German.
-- Details: `GIT_ANLEITUNG.md`.
-
-### `setup.bat`
-- Windows equivalent of `setup.sh`: same remote and aliases, using `git remote get-url` to check for the remote. Ends with `pause`.
-- Echo texts are German.
-
 ### `.gitignore`
-- Ignores `.venv/`, `__pycache__/`, `*.pyc`, `*.log`, `*.jpg`, `*.txt`, `*.bat`, `*.sh`, with exceptions for `requirements.txt`, `setup.sh`, `setup.bat`.
+- Ignores `.venv/`, `__pycache__/`, `*.pyc`, `*.log`, `*.jpg`, `*.txt`, `*.bat`, `*.sh`, with an exception for `requirements.txt`. New PNGs under `data/` are ignored (`data/**/*.png`); already tracked images stay.
 - Excludes `.claude/worktrees/` and `.claude/settings.local.json`. Ignores `data/calibration/**` and `data/handeye/**` except `cam_flange.json` in each; ignores `data/tagreference/` entirely.
 

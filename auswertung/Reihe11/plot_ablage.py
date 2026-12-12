@@ -205,8 +205,7 @@ def abb_raum(raum, richtungen=True, name="raumskizze"):
             gruppen.append({"n": [pose], "m": [m]})
     for g in gruppen:
         c = np.mean(g["m"], axis=0)
-        ax.text(c[0], c[1], ", ".join(g["n"]), ha="center", va="center", fontsize=9, zorder=4,
-                bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor="none", alpha=0.8))
+        ax.text(c[0], c[1], ", ".join(g["n"]), ha="center", va="center", fontsize=9, zorder=4)
     rob = next((float(r["x_mm"]), float(r["y_mm"])) for r in raum if r["typ"] == "roboter")
     for r in raum:  # Ablagemittelpunkt (Kreuz) und Modul-Tag 3 (Quadrat) je Lage, Linien zur Roboterbasis
         if not richtungen or r["typ"] not in ("ablageziel", "modultag"):

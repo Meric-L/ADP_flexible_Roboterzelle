@@ -2,8 +2,9 @@
 
 Group project on capturing the position and topology of mechatronic modules in
 a reconfigurable lab robot cell (about 5x5 m). The repo holds the
-implementation (`src/`, `tests/`, `hardware/`, `data/`), the project
-documentation (`doc/project_docs/`) and the LaTeX thesis (`doc/`).
+implementation (`src/`, `tests/`, `data/`), the project documentation
+(`doc/project_docs/`) and the evaluation scripts (`auswertung/`). The LaTeX
+thesis lives on the branch `latex-ausarbeitung`.
 
 This file is **binding for everyone**: every team member and every agent
 (Claude chat, subagent, background job). It lives in the repository — whoever
@@ -19,7 +20,8 @@ Exceptions:
   messages, frontend UI texts — stay as they are (German) until they are
   migrated deliberately; do not translate them in passing. Documentation that
   quotes such a text quotes it verbatim.
-- The LaTeX thesis (`doc/*.tex`) keeps its own language.
+- The LaTeX thesis (branch `latex-ausarbeitung`) and the evaluation scripts
+  in `auswertung/` keep their own language (German).
 - File and folder names are English too; renaming one means updating every link to it.
 
 ## Before you start
@@ -84,7 +86,7 @@ own, without pushing.
   according to `doc/project_docs/work-plans/README.md`.
 - A documented interface is not changed silently: first adapt the work plan
   or the topic doc so everyone sees it, then the code.
-- Do not rewrite existing documents in `doc/project_docs/` and `concept/` to
+- Do not rewrite existing documents in `doc/project_docs/` to
   fit something new in. New material goes into its own section or its own
   file.
 - No renaming or deleting of files under `doc/project_docs/` without agreement — other
@@ -96,8 +98,8 @@ own, without pushing.
   `git push origin <branch>`.
 - `main` only gets finished, working features. Work happens on feature
   branches, currently `feature/vision-server`.
-- `doc/*.tex` is the written thesis. Only touch it when the task explicitly
-  concerns the thesis.
+- The written thesis lives on the branch `latex-ausarbeitung` (`latex/`). Only
+  touch it when the task explicitly concerns the thesis.
 
 ## Finding your way in the repo
 
@@ -113,7 +115,7 @@ own, without pushing.
 | `doc/project_docs/adr/` | Architecture decision records |
 | `doc/project_docs/analyses/` | Analyses of measurements and experiments |
 | `doc/project_docs/work-plans/` | Running and finished work plans (see above) |
-| `doc/*.tex` | LaTeX thesis |
+| `auswertung/` | Evaluation scripts, CSVs, figures and tables of the thesis experiments (German; see `auswertung/README.md`) |
 | `src/` | Implementation: OPC UA server, vision, sensors |
 | `tests/` | Pytest tests |
 | `tools/` | Helper scripts |

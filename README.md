@@ -2,7 +2,7 @@
 Theory &amp; practice: investigation and implementation of localization methods for reconfigurable robot cells.
 # Localization in modular robot cells
 
-This repository contains both the practical software implementation and the LaTeX source files of our group work on position and topology detection of mechatronic modules. 
+This repository contains the software implementation, the project documentation and the evaluation scripts of our group work on position and topology detection of mechatronic modules. The LaTeX source of the written thesis lives on the branch `latex-ausarbeitung`. 
 
 ## Project focus
 The goal of the work is the investigation, evaluation and **practical implementation** of various localization technologies for use in a flexible, modular laboratory robot cell (approx. 5x5 meters). Among others, the following are considered:
@@ -14,10 +14,8 @@ The goal of the work is the investigation, evaluation and **practical implementa
 The project is strictly separated into documentation and code components:
 
 ### Documentation
-* `/latex` - The LaTeX source files of the written thesis (synced with ShareLaTeX, see `GIT_ANLEITUNG.md`).
 * `/doc/project_docs` - The technical project documentation as Markdown (see below).
-* `/auswertung/Kalibrierung/handeye_berichte` - Evaluation reports of calibration and measurement runs.
-* `/concept` - Flow diagram and open concept questions.
+* `/auswertung` - Evaluation scripts, CSVs, figures and tables of all experiments in the thesis (one folder per experiment, see [`auswertung/README.md`](auswertung/README.md)). Raw measurement data are not in the repo; path via `ADP_MESSDATEN` (default `~/ADP/messdaten`).
 
 ### Implementation (source code)
 * `/src/tagloc` - AprilTag localization: calibration, detection, coordinate systems.
@@ -28,7 +26,6 @@ The project is strictly separated into documentation and code components:
 * `/deploy` - Template of the systemd unit `opcua-server.service` for the Pis, including deployment instructions.
 * `/tools` - Print sheets for tags and boards, synthetic test scenes.
 * `/config` - Tag map (cell layout), versioned.
-* `/hardware` - CAD files, circuit diagrams or 3D-printing models for the sensor mounts.
 * `/data` - Calibration files and recordings. Only selected files are versioned (see [`code/cell-tools-tests.md`](doc/project_docs/code/cell-tools-tests.md)).
 * `/tests` - `PYTHONPATH=src python3 -m unittest discover -s tests -t .`
 

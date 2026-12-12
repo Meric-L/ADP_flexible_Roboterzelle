@@ -133,7 +133,6 @@ Scope: `tools/`, `deploy/`, `config/`, `data/`, `tests/` on branch `main`. Paths
 | `data/tagreference/` | tag-reference debug data | server, `config.tag_reference_debug_dir`; gitignored |
 | `data/use_case_target/` | default output of `tools/make_use_case_target.py` | tool; not present in the repo |
 | `data/Linealtest/messung_NNN/` | ruler test: `bild_NN.png` and `messung.json` | not written by current code |
-| `data/use_case/reihe_NNN/` | older trial series (`versuch_NNN.json`, PNGs); superseded by `data/use-case/` | not written by current code (`config.use_case_dir` is `data/use-case`) |
 
 - `data/.gitkeep` and `data/rohbilder/.gitkeep` are placeholders.
 - Pi-level details, including the `data/` description in the code handbook: `doc/project_docs/code/README.md` (section on `data/`).

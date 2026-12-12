@@ -1,12 +1,9 @@
-!data/rohbilder/
 *.txt
 *.bat
 *.sh
 # Ausnahmen: diese Dateien sind versioniert (neue Dateien dieser Typen
 # bleiben sonst fuer `git add` unsichtbar)
 !requirements.txt
-!/setup.sh
-!/setup.bat
 .venv/
 .venv*/
 __pycache__/
@@ -16,7 +13,9 @@ __pycache__/
 *.der
 *.jpg
 
-
+# Bilder unter data/ (Rohbilder, Versuchsreihen) nicht mehr versionieren; Messdaten liegen ausserhalb
+# des Repos (ADP_MESSDATEN, Standard ~/ADP/messdaten). Bereits getrackte Bilder bleiben unberuehrt.
+data/**/*.png
 
 # Claude-Code-Konfiguration: Regeln, Skill und Hooks gehoeren ins Repo,
 # damit sie jedes Teammitglied nach dem Clonen hat. Persoenliche Overrides

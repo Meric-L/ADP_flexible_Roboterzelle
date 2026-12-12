@@ -2,8 +2,8 @@
 
 ## Zweck
 
-Dieses Repo dient der Messdaten-Auswertung und der Erstellung der Abbildungen für die Ausarbeitung (LaTeX).
-Rohdaten liegen unter `~/ADP/messdaten`. Die Übersicht steht in `MESSUNGEN.md` und `NACHMESSEN.md`; je Reihe gibt es ein `README.md`.
+Der Ordner `auswertung/` (bis 12.12.2026 ein eigenes Repo) dient der Messdaten-Auswertung und der Erstellung der Abbildungen für die Ausarbeitung (LaTeX, Branch `latex-ausarbeitung`).
+Rohdaten liegen außerhalb des Repos, Pfad über `ADP_MESSDATEN` (Standard `~/ADP/messdaten`). Die Übersicht steht in `MESSUNGEN.md` und `NACHMESSEN.md`; je Reihe gibt es ein `README.md`.
 
 ## Aufbau je Thema
 
@@ -13,7 +13,7 @@ Rohdaten liegen unter `~/ADP/messdaten`. Die Übersicht steht in `MESSUNGEN.md` 
   - `plot_<thema>.py` liest **ausschließlich** diese CSV(s) und schreibt `abbildungen/*.pdf`.
   - Kein Plotskript liest Rohdaten.
 - Immer eine Quellen-CSV `csv/<thema>_quellen.csv` mit den Spalten Datei (relativ zu `messdaten/`), Bytes und sha256. Damit ist festgehalten, welche Rohdaten genau eingingen.
-- Jede Abbildung wird zusätzlich in `DATENQUELLEN.md` (Repo-Wurzel) eingetragen, mit:
+- Jede Abbildung wird zusätzlich in `auswertung/DATENQUELLEN.md` eingetragen, mit:
   - Rohdatenordner,
   - Versuche bzw. Bilder,
   - Herkunft (Repo/Branch/Commit),
@@ -42,7 +42,7 @@ Rohdaten liegen unter `~/ADP/messdaten`. Die Übersicht steht in `MESSUNGEN.md` 
 
 ## Tag-Erkennung und Lageschätzung
 
-- Tag-Erkennung und Lageschätzung immer mit dem Code des Systems, `ADP_flexible_Roboterzelle/src/tagloc`.
+- Tag-Erkennung und Lageschätzung immer mit dem Code des Systems (`src/tagloc` dieses Repos bzw. die eingefrorene Kopie `systemcode_3165885/`).
 - Presets stammen aus `vision_server/server.py`.
 - Nicht `pupil_apriltags` verwenden.
 
@@ -54,17 +54,20 @@ Rohdaten liegen unter `~/ADP/messdaten`. Die Übersicht steht in `MESSUNGEN.md` 
   - Richtigkeit = Mittelwert (systematischer Fehler), mit 95-%-Konfidenzintervall.
   - Präzision = Standardabweichung.
   - Genauigkeit = RMS zum Soll.
+- Ausnahme Thesis-Tabelle Ablagefehler (`Reihe11/tabellen/ablage.tex`, Entscheidung Meric 12.12.2026): Layer nebeneinander,
+  Versatz $\mu_x$/$\mu_y$, eine gemeinsame Streuung $s = \sqrt{(s_x^2+s_y^2)/2}$, Treffer im 3-mm-Kreis, $R_{95}$; kein KI/RMS.
+  Die Abbildung `ablage.pdf` zeigt weiter x und y getrennt mit KI.
 
 ## Git
 
 - Nichts pushen ohne ausdrückliche Freigabe.
-- Arbeit in einem Worktree unter `.claude/worktrees/`, danach auf `main` übernehmen.
+- Arbeit in einem Worktree unter `.claude/worktrees/` des Repos `ADP_flexible_Roboterzelle`, danach auf `main` übernehmen.
 
 ## Ausführen
 
 ```
-python3 <Thema>/extrahieren_<thema>.py
-python3 <Thema>/plot_<thema>.py
+python3 auswertung/<Thema>/extrahieren_<thema>.py
+python3 auswertung/<Thema>/plot_<thema>.py
 ```
 
 Optionen: `--daten` für den Rohdatenpfad.
