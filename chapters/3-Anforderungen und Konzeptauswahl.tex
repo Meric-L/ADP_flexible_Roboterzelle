@@ -228,10 +228,11 @@ Tabelle~\ref{tab:paarvergleich} zeigt das Ergebnis. Am stärksten gewichtet ist 
 \section{Zwei-Layer-Ansatz}
 \label{sec:Zwei-Ebenen-Ansatz}
 % =====================================================================
-% REDUNDANZ (R4): Die Literaturwerte in diesem und dem nächsten Absatz (Hall 1,4 mm / <0,04 mm, UWB 5-30 cm, RFID 4,7/22,8 mm,
 %   Jurado 11,5-15,9 mm bzw. 1,7 mm) stehen bereits in Kap. 2 (Text sec:Lokalisierungstechnologien und Tabelle
 %   tab:lokalisierung_vergleich). Vorschlag: nur den Zielkonflikt Genauigkeit vs. Reichweite nennen und auf die Tabelle verweisen.
-Die Recherche der Lokalisierungstechnologien in Abschnitt~\ref{sec:Lokalisierungstechnologien} zeigt einen Zielkonflikt zwischen der erreichbaren Genauigkeit und dem abdeckbaren Arbeitsbereich. Magnetfeldbasierte Verfahren mit Hall-Sensor-Arrays erreichen hohe Genauigkeiten, etwa einen maximalen Positionsfehler von \SI{1,4}{\milli\metre}~\cite{KawatoKim2005} oder mittlere absolute Fehler von unter \SI{0,04}{\milli\metre}~\cite{Nemeth2025Hall}. Sie sind jedoch auf einen begrenzten Bereich in unmittelbarer Nähe des Sensorarrays beschränkt. UWB-basierte Systeme decken dagegen große industrielle Innenräume ab, erreichen dabei aber lediglich Positionsgenauigkeiten im Bereich von etwa \SIrange{5}{30}{\centi\metre}~\cite{Elsanhoury2022}. Bei RFID-Grid-Systemen hängt die Genauigkeit maßgeblich von der Tag-Dichte ab: Mit 100 Tags pro Quadratmeter ergeben sich mittlere Abweichungen von \SI{4,7}{\milli\metre} in $x$- und \SI{22,8}{\milli\metre} in $y$-Richtung~\cite{MiTakahashi2016}, wobei der Installationsaufwand mit der abzudeckenden Fläche steigt.
+%Die Recherche der Lokalisierungstechnologien in Abschnitt~\ref{sec:Lokalisierungstechnologien} zeigt einen Zielkonflikt zwischen der erreichbaren Genauigkeit und dem abdeckbaren Arbeitsbereich. Magnetfeldbasierte Verfahren mit Hall-Sensor-Arrays erreichen hohe Genauigkeiten, etwa einen maximalen Positionsfehler von \SI{1,4}{\milli\metre}~\cite{KawatoKim2005} oder mittlere absolute Fehler von unter \SI{0,04}{\milli\metre}~\cite{Nemeth2025Hall}. Sie sind jedoch auf einen begrenzten Bereich in unmittelbarer Nähe des Sensorarrays beschränkt. UWB-basierte Systeme decken dagegen große industrielle Innenräume ab, erreichen dabei aber lediglich Positionsgenauigkeiten im Bereich von etwa \SIrange{5}{30}{\centi\metre}~\cite{Elsanhoury2022}. Bei RFID-Grid-Systemen hängt die Genauigkeit maßgeblich von der Tag-Dichte ab: Mit 100 Tags pro Quadratmeter ergeben sich mittlere Abweichungen von \SI{4,7}{\milli\metre} in $x$- und \SI{22,8}{\milli\metre} in $y$-Richtung~\cite{MiTakahashi2016}, wobei der Installationsaufwand mit der abzudeckenden Fläche steigt.
+
+Die Gegenüberstellung der Lokalisierungstechnologien in Tabelle~\ref{tab:lokalisierung_vergleich} zeigt einen Zielkonflikt zwischen erreichbarer Genauigkeit und abdeckbarem Arbeitsbereich. Hall-Sensor-Arrays erreichen Genauigkeiten im Mikrometer- bis Millimeterbereich, allerdings nur in unmittelbarer Nähe des Sensorarrays. UWB deckt große Innenräume ab, jedoch nur auf einige Zentimeter genau. Bei RFID-Grids steigt die Genauigkeit mit der Tag-Dichte und damit auch der Installationsaufwand.
 
 
 
@@ -320,7 +321,6 @@ Schließlich sind Hall-Sensoren anfällig für magnetische Störungen durch ferr
 %Review Meric: top
 \textbf{Nachteile.} Problematisch ist jedoch die Bestimmung der absoluten Position der Tags. Da jedes Tag von Hand platziert werden muss, können sich Platzierungsfehler aufsummieren, und das Einmessen jedes einzelnen Tags ist sehr aufwendig. Zudem liefert ein einzelner Reader lediglich die Information, welches Tag sich unter dem Modul befindet, nicht jedoch dessen Orientierung. Zur Bestimmung der Rotation wären daher mindestens zwei Reader pro Modul erforderlich. Da bereits jedes neue Modul mindestens einen eigenen Reader benötigt, skaliert das Konzept im größeren Maßstab schlecht. Hinzu kommt, dass jeder Reader eine Stromversorgung und eine Datenverbindung benötigt. Dies erfordert zusätzliche Kabel oder Akkus an den verschiebbaren Modulen. Darüber hinaus muss der gesamte Arbeitsbereich mit Tags ausgelegt sein. Diese müssen den Belastungen durch darüber bewegte Module, Gegenstände und Personen dauerhaft standhalten und dürfen nicht verrutschen.
 
-% REDUNDANZ (R6): tab:hybridkonzepte listet für A, B und C genau die Vor- und Nachteile, die in den Paragraphen
 %   Vorteile/Nachteile der drei Konzepte darüber schon ausformuliert sind (z. B. A: gemeinsame Codebasis, kostengünstig,
 %   Messung über Kinematik, Verdeckung, Layer-2-Dauer, zwei Kalibrierungen, optische Achse). Vorschlag: entweder Tabelle als
 %   alleinige Übersicht und Fließtext auf die Begründungen kürzen, oder Tabelle streichen. Ebenso intern mehrfach:
@@ -514,16 +514,10 @@ Da diese Kriterien auf Schätzungen beruhen, ist der Abstand mit Vorsicht zu int
 
 \section{Modulkatalog}
 \label{sec:Modulkatalog}
-%Kommentar MEric: Das ist doppelt in 4.6.2 wird der auch schon beleuchtet.
+%Kommentar MEric: Das ist doppelt in 4.6.2 wird der auch schon beleuchtet. Würde es hier rausstreichen nur kurz im Konzept oben erwähnen, hätte sowieso jedes unserer Konzepte gebraucht
+
 %TODO John: Nochmal anschauen
-% REDUNDANZ (R7): Bestätigt, fast vollständig doppelt mit Kap. 4, subsec:dz-katalog (und Kap. 4 sec:gesamtarchitektur Z. 25):
-%   - "Pis übermitteln nur ID und Pose, Bedeutung nur im Katalog, neues Modul = nur Katalogeintrag"  <-> Kap. 4 Z. 25 und Z. 521
-%   - Inhalt eines Eintrags (ID, Name, 3D-Modell, Tags, Roboter mit OPC-UA-Adresse, WorldTag mit Pose) <-> tab:dz-katalog
-%   - Prüfungen (Tag-ID eindeutig, kein WorldTag, Größenwarnung)          <-> Kap. 4 Z. 521 (Validierung)
-%   - JSON im Backend, Revisionsnummer, spätere Änderung abgewiesen         <-> Kap. 4 Z. 499
-%   Nur hier stehen: Modellformate/Ursprung an Modulecke und Tag-Lage über Fläche + Abstände (die beiden mittleren Absätze).
-%   Vorschlag: Section hier streichen (Kap. 3 ist Konzeptauswahl) und die beiden mittleren Absätze nach subsec:dz-katalog
-%   verschieben; dort die Formatliste angleichen (hier URDF/glTF/Collada/STL, dort STL/glTF/DAE/URDF).
+
 Die Raspberry Pis übermitteln zu jedem erkannten AprilTag lediglich dessen ID und Pose. Welches Modul sich hinter einer ID verbirgt, ist ausschließlich im Modulkatalog des digitalen Zwillings hinterlegt. Ein neues Modul wird daher allein durch einen Katalogeintrag in das System aufgenommen, ohne Änderungen an den Kameras oder am Programmcode.
 
 Ein Eintrag umfasst eine eindeutige Modul-ID, einen Namen, ein 3D-Modell sowie einen oder mehrere AprilTags. Unterschieden wird zwischen Modulen, Robotern und WorldTags: Für Roboter ist zusätzlich die Adresse ihres OPC-UA-Servers hinterlegt, für WorldTags ihre eingemessene Pose im Weltkoordinatensystem.
