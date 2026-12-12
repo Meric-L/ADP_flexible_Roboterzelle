@@ -1,8 +1,8 @@
 % Sprache auswählen!!!
 %-> das nicht genutzte auskommentieren
 \newif\ifdocenglish
-\docenglishtrue % for english
-%\docenglishfalse % Für deutsch 
+%\docenglishtrue % for english
+\docenglishfalse % Für deutsch 
 
 
 % Klassen-Option language:
@@ -174,11 +174,13 @@
 \input{macros}
 
 %%%%%%%%%%%%%%%%%%%
-% Deutsche Begriffe auf der Titelseite (Dokument bleibt sonst englisch)
+% Begriffe auf der Titelseite (für beide Sprachen)
 %%%%%%%%%%%%%%%%%%%
 \setupReviewName{Bewertung}% "1. Review" -> "1. Bewertung"
 \ExplSyntaxOn
 \defcaptionname{english}{\ptxcd_thesisType}{Advanced~Design~Project}
+\defcaptionname{ngerman}{\ptxcd_thesisType}{Advanced~Design~Project}
+\defcaptionname{ngerman}{\ptxcd_submissiondatename}{Datum~der~Abgabe}
 \defcaptionname{english}{\ptxcd_submissiondatename}{Datum~der~Abgabe}
 %\defcaptionname{english}{\ptxcd_byname}{von}% optional: "by" -> "von"
 \ExplSyntaxOff
@@ -193,8 +195,8 @@
   \title{ADP - Flexible Roboterzelle Modul Lokalisierung}
   \subtitle{Visuelle Lokalisierung von Modulen und Einbindung in einen virtuellen Zwilling}
 \else
-  \title{Titel der Thesis}
-  \subtitle{Untertitel}
+  \title{ADP - Flexible Roboterzelle Modul Lokalisierung}
+  \subtitle{Visuelle Lokalisierung von Modulen und Einbindung in einen virtuellen Zwilling}
 \fi 
 
 %\title{Title of Thesis}
