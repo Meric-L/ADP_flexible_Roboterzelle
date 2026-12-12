@@ -22,7 +22,7 @@ Für die Absolutgenauigkeit muss ein beseres Messverfahren entwuckelt werden den
 Betrachtet man nur die Streuung ohne die systematischen Versätze, ist Layer~1 nur wenig weniger präzise als Layer~2 (Abschnitt~\ref{subsec:Bewertung_Genauigkeit}). Der größte Teil dieser Streuung entsteht in beiden Layern bei der Ausführung durch den Roboter, denn die Messung von Layer~2 selbst rauscht nur im Bereich von Hundertstel Millimetern (Abschnitt~\ref{subsec:Messrauschen_Hand}). Mit einer besseren Kalibrierung der Hardware, die die systematischen Versätze behebt, und einer genaueren Ausführung durch den Roboter könnte daher auch Layer~1 allein für das Konzept ausreichen. Voraussetzung ist ein ruhigerer Gierwinkel der Module, da er über den Hebel zwischen Tag und Greifpunkt wirkt. Ansätze dafür sind zwei Tags je Modul in möglichst großem Abstand, größere Tags und subpixelgenaue Ecken. 
 
 //Idee sven: Einbinden der Lokalisierung in eine Produktionsanlage. Prüfen ob ein Produktionsprozess mit der aktuelölen Konfiguration möglich ist und Kollisions Planung implementieren
-% Quelle: R95 nur Streuung aus Auswerte-Repo Reihe11/auswerten_r95.py -> csv/reihe11_r95.csv (r95_nur_streuung_mm).
+% Quelle: R95 nur Streuung aus auswertung/Reihe11/auswerten_r95.py -> csv/reihe11_r95.csv (r95_nur_streuung_mm).
 %   Streuung je Pose bei Layer 2 (0,3 bis 2,5 mm) trotz Messrauschen im Mikrometerbereich -> Ausführung/Roboter.
 %   Gierwinkel Layer 1 in Reihe 11 je Pose 0,07 bis 0,59 Grad (s, Hebel 378,7 mm -> 0,5 bis 3,9 mm). Aussage mit Meric 10.12.2026
 %   abgestimmt; Eignung von Layer 1 allein ist nicht gemessen, sondern abgeschätzt.
@@ -44,7 +44,7 @@ Betrachtet man nur die Streuung ohne die systematischen Versätze, ist Layer~1 n
     \centering
     \caption{Standardabweichung je Einzelbild der Deckenkamera mit pixelgenauen (Betrieb) und subpixelgenauen Ecken, Faktor $\sigma_\text{pixel}/\sigma_\text{subpix}$ (über 1: subpixelgenau ist ruhiger)}
     \label{tab:subpix_vergleich}
-    % Erzeugt im Auswerte-Repo: Rauschen/tabelle_positionsrauschen.py -> Rauschen/tabellen/subpix_vergleich_layer1.tex
+    % Erzeugt in auswertung/: Rauschen/tabelle_positionsrauschen.py -> Rauschen/tabellen/subpix_vergleich_layer1.tex
     \input{Tabellen/Kapt6/subpix_vergleich_layer1.tex}
 \end{table}
 
