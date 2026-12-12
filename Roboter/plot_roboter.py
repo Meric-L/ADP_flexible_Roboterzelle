@@ -2,6 +2,8 @@
 
 Je Zyklus (Burst-Mittel) die Abweichung vom Mittel aller Zyklen in der Draufsicht, Kamera (x/y der Brettebene)
 und Flansch (x/y der Roboterbasis) in einem Panel; gestrichelter Kreis = RP (ISO 9283) um den eigenen Mittelpunkt.
+Achsen getauscht (Wunsch Meric 12.12.2026): waagerecht y (seitlich zum Arm), senkrecht x (nach vorn, entlang des Arms),
+damit die Streuung quer zum Arm auch quer im Bild liegt. Brett-x liegt etwa parallel zu Basis-x (r = 0,89).
 """
 import csv
 import sys
@@ -30,7 +32,7 @@ def panel(ax, kam, fl, rk, rf, einheit, titel, faktor=1.0):
     """Draufsicht: Kamera (Kreise), Flansch (Quadrate), gestrichelte RP-Kreise; Abweichungen schon in `einheit`."""
     for pkt, name, fc, ec, mk, r in ((kam, "Kamera", LAYER_FARBE[2], LAYER_RAND[2], "o", rk),
                                      (fl, "Flansch", KOMP_FARBE["Roboter"], KOMP_RAND["Roboter"], "s", rf)):
-        ax.scatter(pkt[:, 0], pkt[:, 1], marker=mk, s=34, facecolor=fc, edgecolor=ec, linewidth=0.8, zorder=3,
+        ax.scatter(pkt[:, 1], pkt[:, 0], marker=mk, s=34, facecolor=fc, edgecolor=ec, linewidth=0.8, zorder=3,
                    label=name)
         ax.add_patch(Circle((0, 0), r, fill=False, edgecolor=ec, linestyle="--", linewidth=1.3, zorder=2))
     lim = 1.15 * max(rk, rf, np.abs(kam).max(), np.abs(fl).max())
@@ -39,8 +41,8 @@ def panel(ax, kam, fl, rk, rf, einheit, titel, faktor=1.0):
     ax.set_aspect("equal")
     ax.axhline(0, color="#999999", linewidth=0.6, zorder=1)
     ax.axvline(0, color="#999999", linewidth=0.6, zorder=1)
-    ax.set_xlabel(f"Abweichung in x in {einheit}")
-    ax.set_ylabel(f"Abweichung in y in {einheit}")
+    ax.set_xlabel(f"Abweichung in y (seitlich) in {einheit}")
+    ax.set_ylabel(f"Abweichung in x (nach vorn) in {einheit}")
     ax.set_title(titel, fontsize=9.5)
 
 
