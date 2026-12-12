@@ -12,6 +12,7 @@ Ausgabe:
                                 größte Gelenkänderung (Grad); genau die Werte von kinematik.pdf und kinematik.tex
   csv/kinematik_quellen.csv  Datei (relativ zu messdaten/), Bytes, sha256
 """
+import os
 import argparse
 import csv
 import hashlib
@@ -69,7 +70,7 @@ def winkel_deg(Ra, Rb):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--daten", default=str(Path.home() / "ADP" / "messdaten"), help="Rohdatenpfad (messdaten/)")
+    ap.add_argument("--daten", default=os.path.expanduser(os.environ.get("ADP_MESSDATEN", "~/ADP/messdaten")), help="Rohdatenpfad (messdaten/)")
     ap.add_argument("--adp-src", default=str(HIER.parent / "Kalibrierung" / "systemcode_3165885" / "src"))
     a = ap.parse_args()
     D = Path(a.daten)

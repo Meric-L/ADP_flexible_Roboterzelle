@@ -14,7 +14,7 @@ from tagloc.handeye_offline import Observation
 SPEC = BoardSpec(type="chessboard", cols=7, rows=10, square_size_m=0.023)
 CAL = CameraCalibration(np.array([[700., 0, 320], [0, 700., 240], [0, 0, 1]]),
                         np.zeros(5), (640, 480), frame_id="cam_flange")
-DRIFT_PATH = Path(__file__).resolve().parents[1] / "tools" / "handeye_offline_cv4" / "drift.py"
+DRIFT_PATH = Path(__file__).resolve().parents[1] / "auswertung" / "Kalibrierung" / "handeye_offline_cv4" / "drift.py"
 
 
 def _load_drift():

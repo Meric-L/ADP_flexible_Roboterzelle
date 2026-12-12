@@ -10,7 +10,7 @@ from scipy.optimize import least_squares
 from tagloc import geometry, lens
 from tagloc.handeye import intrinsics_from_dict
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 C = ROOT / "data/rohbilder/calibration"
 S = {"S1": "20261109T125050Z_a5c964f0", "S2": "20261109T125825Z_a580eaba",
      "S3": "20261109T142717Z_a7d466a1", "S4": "20261109T143834Z_6852cbc7"}
@@ -60,7 +60,7 @@ if __name__ == "__main__":
     print(np.round(fk(o["q"]), 4)); print(np.round(o["T"], 4))
     errs = [np.linalg.norm(fk(o["q"])[:3, 3] - o["T"][:3, 3]) * 1000 for o in obs]
     print("max |t_FK - t_rs| mm: %.4f" % max(errs))
-    he = json.loads((ROOT / f"doc/auswertung/handeye_cv4/{S['S4']}.json").read_text())["finalSolution"]
+    he = json.loads((ROOT / f"auswertung/Kalibrierung/handeye_berichte/handeye_cv4/{S['S4']}.json").read_text())["finalSolution"]
     print(list(he.keys()))
     for key in S:
         obs, cal = load(key)

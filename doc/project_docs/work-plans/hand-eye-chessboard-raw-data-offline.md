@@ -90,10 +90,10 @@ actual resolution; the software cannot perform this check without the device.
 ## State as of 09.11.2026: comparison with `cv2.calibrateHandEye` (OpenCV 4.14, offline)
 
 Both sessions (`20261109T125050Z_a5c964f0` ChArUco, `20261109T125825Z_a580eaba`
-chessboard) were evaluated again in a separate environment (`tools/handeye_offline_cv4/`,
+chessboard) were evaluated again in a separate environment (`auswertung/Kalibrierung/handeye_offline_cv4/`,
 OpenCV 4.14; the Pis stay on OpenCV 5). Report:
-`doc/auswertung/calibration_cv4_vergleich.html`, raw figures under
-`doc/auswertung/handeye_cv4/`.
+`auswertung/Kalibrierung/handeye_berichte/calibration_cv4_vergleich.html`, raw figures under
+`auswertung/Kalibrierung/handeye_berichte/handeye_cv4/`.
 
 - cv2 Park is identical to `park_numpy`; Tsai/Daniilidis deviate by ≤ 0.45 mm.
   The missing `calibrateHandEye` under OpenCV 5 did not falsify the results.
@@ -116,7 +116,7 @@ The two open points from the state above (warmed-up robot, mixed group order) ha
 - `20261109T142717Z_a7d466a1` (S3, chessboard 7×10): 53 of 55 poses valid, after 15 min warm-up. Groups mixed in rotation, group change 1.00 (cold S1: 0.32).
 - `20261109T143834Z_6852cbc7` (S4, ChArUco 11×7): 47 of 47 poses valid, after 15 min warm-up. Groups mixed in rotation, group change 0.98 (cold S2: 0.28).
 - All four sessions recalculated offline with `analyse.py` and `drift.py --session`.
-- Reports: `doc/auswertung/handeye_warm_vergleich.html` (generator `tools/handeye_offline_cv4/warm_report.py`), individual reports `calibration_schachbrett_2.html` and `calibration_charuco_2.html`.
+- Reports: `auswertung/Kalibrierung/handeye_berichte/handeye_warm_vergleich.html` (generator `auswertung/Kalibrierung/handeye_offline_cv4/warm_report.py`), individual reports `calibration_schachbrett_2.html` and `calibration_charuco_2.html`.
 
 ### Final solutions cold vs. warm
 
@@ -135,7 +135,7 @@ Findings:
 - In S4, after removing tilt and distance, a partial correlation RMS–time of 0.53 remains.
 - Warm-up alone does not bring 0.5 mm. The 0.5 mm target is still not demonstrated.
 
-### Kinematics as a source of error (experiment, `tools/handeye_offline_cv4/kinematik/`)
+### Kinematics as a source of error (experiment, `auswertung/Kalibrierung/handeye_offline_cv4/kinematik/`)
 
 - `T_base_flange` is exactly the nominal Franka forward kinematics of the measured joint angles. The fixed remainder is Rz −45° and z −0.2 mm. The target/actual deviation of the joints from the repeatability measurement therefore plays no role, because the measured angles are used.
 - However, the nominal parameters deviate from the real robot. A joint bundle adjustment with separable kinematic parameters (zero offsets of joints 2 to 6, lengths d3, d5, a4, a5, a7) reduces the reprojection error in every held-out session (leave-one-session-out):
@@ -189,7 +189,7 @@ Files: `handEyeAutoPoses.ts`, `HandEyeAutoPanel.tsx`.
 
 ### Offline intrinsics
 
-- Call: `python tools/handeye_offline_cv4/intrinsik_offline.py <session folder> [--nur-gruppe F]`. The script reads `poses/*/camera.png` directly.
+- Call: `python auswertung/Kalibrierung/handeye_offline_cv4/intrinsik_offline.py <session folder> [--nur-gruppe F]`. The script reads `poses/*/camera.png` directly.
 
 ### First finding without group F
 
@@ -216,6 +216,6 @@ Files: `handEyeAutoPoses.ts`, `HandEyeAutoPanel.tsx`.
 3. **Status:** `HandEyeStatus` has the field `fullCalibration`. With `fullCalibration`, `result` contains `kind: "intrinsicsAndHandEye"` with intrinsics, hand-eye, `excluded` and `backups`.
 4. **Dependencies:** `requirements.txt` names `opencv-contrib-python>=4.8.0` without the upper bound `<5`, because the Pis run with OpenCV 5. `scipy>=1.11` is needed on the Pi; if it is missing, the message is "scipy fehlt auf dem Pi (pip install scipy)" (scipy missing on the Pi (pip install scipy)).
 
-Note: the offline scripts under `tools/handeye_offline_cv4/` are not carried over to this branch. They are on `handauge-schachbrett-offline`.
+Note: the offline scripts under `auswertung/Kalibrierung/handeye_offline_cv4/` are not carried over to this branch. They are on `handauge-schachbrett-offline`.
 
 Deliberately not used are the kinematic correction of the flange pose and the factory intrinsics. The flange pose is the nominal FK from the measured joint angles. The kinematic correction worsened the 1080p session: with correction 4.78 px instead of 3.63 px without.

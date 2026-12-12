@@ -2,7 +2,7 @@
 
 Data: 18 calibration captures `data/calibration/cam_flange_pending/kalib_001..018.jpg` (JPEG, hand Pi, RealSense D415 Color 640×480),
 ChArUco 11×7, DICT_5X5_100, measured scale 274.8 mm over 11 squares (square 24.982 mm, marker 18.487 mm).
-Scripts: `tools/handeye_offline_cv4/intrinsik_offline.py`, `tools/handeye_offline_cv4/kinematik/intr_neu.py`. Nothing activated.
+Scripts: `auswertung/Kalibrierung/handeye_offline_cv4/intrinsik_offline.py`, `auswertung/Kalibrierung/handeye_offline_cv4/kinematik/intr_neu.py`. Nothing activated.
 
 ## Intrinsics
 

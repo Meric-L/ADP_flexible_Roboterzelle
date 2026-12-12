@@ -12,6 +12,7 @@ Tischlage relativ zur Roboterbasis: T_Basis_Tisch = inv(baseInWorld) * table.pos
 Pose 3 (pose1_v001-010), Layer 2: Tisch nach Versuch 8 (11:20:48) angestossen; Versuche 9 und 10 (Dateien 010 und 009, spaeter
 gespeichert) sind Lage "3b", Versuche 6-8 und Layer 1 (Versuche 1-5) Lage "3a". Rohwerte bleiben unveraendert.
 """
+import os
 import argparse
 import csv
 import hashlib
@@ -92,7 +93,7 @@ def raum(zeilen, quellen, wurzel):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--daten", default="~/ADP/messdaten", help="Wurzel der Messdaten")
+    ap.add_argument("--daten", default=os.environ.get("ADP_MESSDATEN", "~/ADP/messdaten"), help="Wurzel der Messdaten")
     wurzel = Path(ap.parse_args().daten).expanduser()
     basis = wurzel / REIHE
     zeilen, quellen = [], []

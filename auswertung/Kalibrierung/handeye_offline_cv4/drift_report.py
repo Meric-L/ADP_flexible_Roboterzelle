@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Erzeugt doc/auswertung/handeye_drift.html aus den Offline-Auswertungen.
+"""Erzeugt auswertung/Kalibrierung/handeye_berichte/handeye_drift.html aus den Offline-Auswertungen.
 
-Nur Python-Standardbibliothek. Liest doc/auswertung/handeye_cv4/ (nur lesen).
-Aufruf: python3 tools/handeye_offline_cv4/drift_report.py
+Nur Python-Standardbibliothek. Liest auswertung/Kalibrierung/handeye_berichte/handeye_cv4/ (nur lesen).
+Aufruf: python3 auswertung/Kalibrierung/handeye_offline_cv4/drift_report.py
 """
 import csv
 import json
@@ -10,7 +10,7 @@ import math
 from html import escape
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "docs" / "auswertung" / "handeye_cv4"
 OUT = ROOT / "docs" / "auswertung" / "handeye_drift.html"
 
@@ -520,13 +520,13 @@ def build():
       '<b>mountDrift</b>: die Kamerahalterung (Hand-Auge-Transformation) darf linear mit der Zeit wandern.</p>')
     A('<p>Brettlage-Abweichung: Brett aus Flansch · Hand-Auge · PnP gegen die gemittelte Brettlage, in Basiskoordinaten. '
       'Die Regressionen (Steigung, Pearson r) sind einfache lineare Regressionen über die Aufnahmezeit.</p>')
-    A('<p>Befehle:<br><code>PYTHONPATH=src python tools/handeye_offline_cv4/analyse.py</code><br>'
-      '<code>PYTHONPATH=src python tools/handeye_offline_cv4/drift.py</code><br>'
-      '<code>python3 tools/handeye_offline_cv4/drift_report.py</code></p>')
+    A('<p>Befehle:<br><code>PYTHONPATH=src python auswertung/Kalibrierung/handeye_offline_cv4/analyse.py</code><br>'
+      '<code>PYTHONPATH=src python auswertung/Kalibrierung/handeye_offline_cv4/drift.py</code><br>'
+      '<code>python3 auswertung/Kalibrierung/handeye_offline_cv4/drift_report.py</code></p>')
     A('<p>Umgebung: OpenCV 4.14 separat, die Pis sind unverändert. Rohdaten wurden nur gelesen.</p>')
     A('<p>Sitzungen:<br>'
-      + "<br>".join(f'{s["short"]}: <code>doc/auswertung/handeye_cv4/{s["id"]}_posen.csv</code>' for s in S)
-      + '<br>Auswertung: <code>doc/auswertung/handeye_cv4/drift.json</code></p>')
+      + "<br>".join(f'{s["short"]}: <code>auswertung/Kalibrierung/handeye_berichte/handeye_cv4/{s["id"]}_posen.csv</code>' for s in S)
+      + '<br>Auswertung: <code>auswertung/Kalibrierung/handeye_berichte/handeye_cv4/drift.json</code></p>')
     A('</div></div>')
 
     OUT.write_text("\n".join(out), encoding="utf-8")

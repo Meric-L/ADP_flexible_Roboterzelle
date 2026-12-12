@@ -1,6 +1,6 @@
 # Repeatability of calibration: three runs from 10.11.2026
 
-Three independent hand-eye raw captures at 1920×1080, ChArUco (measured scale 274.8 mm / 11 squares), each with image-edge group F, and no images discarded due to arm movement. Each run was computed offline on its own (own intrinsics, hand-eye rigid), additionally with shared intrinsics. Script: `tools/handeye_offline_cv4/laeufe_vergleich.py`, numbers: `doc/auswertung/handeye_cv4/laeufe_vergleich_20261110.json`.
+Three independent hand-eye raw captures at 1920×1080, ChArUco (measured scale 274.8 mm / 11 squares), each with image-edge group F, and no images discarded due to arm movement. Each run was computed offline on its own (own intrinsics, hand-eye rigid), additionally with shared intrinsics. Script: `auswertung/Kalibrierung/handeye_offline_cv4/laeufe_vergleich.py`, numbers: `auswertung/Kalibrierung/handeye_berichte/handeye_cv4/laeufe_vergleich_20261110.json`.
 
 | Run | Poses | Accepted online |
 |---|---|---|

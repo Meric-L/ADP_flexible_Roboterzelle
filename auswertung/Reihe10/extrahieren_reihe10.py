@@ -4,6 +4,7 @@ Ausgabe: csv/reihe10_versuche.csv (eine Zeile je Versuch) und csv/reihe10_quelle
 (Pfad, Groesse und SHA-256 der gelesenen JSON-Dateien). Das Plotskript liest nur diese CSVs.
 dx/dy sind im Blatt-KS (Zielblatt auf dem Tisch) und werden nie gedreht.
 """
+import os
 import argparse
 import csv
 import hashlib
@@ -36,7 +37,7 @@ def yaw(q):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--daten", default="~/ADP/messdaten", help="Wurzel der Messdaten")
+    ap.add_argument("--daten", default=os.environ.get("ADP_MESSDATEN", "~/ADP/messdaten"), help="Wurzel der Messdaten")
     wurzel = Path(ap.parse_args().daten).expanduser()
     basis = wurzel / REIHE
 

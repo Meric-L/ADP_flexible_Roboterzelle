@@ -7,6 +7,7 @@ C = Kamerazentrum ueber dem Blatt aus solvePnP (IPPE + LM) auf den Blattmarkern 
 Kalibrierung aus der Versuchs-JSON). dcam = Ist- minus Soll-Kameraposition am Fotoschritt (Hand-Auge poseFlangeCam), ins Blatt-KS gedreht.
 L = C - dcam, A = e - L. Siehe README.md.
 """
+import os
 import argparse
 import csv
 import hashlib
@@ -76,7 +77,7 @@ def kamerazentrum(d, png):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--daten", default="~/ADP/messdaten", help="Wurzel der Messdaten")
+    ap.add_argument("--daten", default=os.environ.get("ADP_MESSDATEN", "~/ADP/messdaten"), help="Wurzel der Messdaten")
     wurzel = Path(ap.parse_args().daten).expanduser()
     zeilen, quellen = [], []
     for pfad in sorted((wurzel / REIHE).glob("*/versuch_*.json")):

@@ -16,6 +16,7 @@ Werte r/dx/dy direkt aus der Pi-Auswertung (messung.r_mm usw.).
 Bewertet wird r aus der Pi-Auswertung, wo sie vorliegt (Zielscheibe, Reihe 12), sonst aus der eigenen Fotomessung
 (Spalte methode). Schreibt csv/tagablage.csv, csv/tagablage_kennwerte.csv und csv/tagablage_quellen.csv.
 """
+import os
 import argparse
 import csv
 import hashlib
@@ -75,7 +76,7 @@ def wuerfel_auf_tag(bild, d, det, K, D):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--daten", default="~/ADP/messdaten")
+    p.add_argument("--daten", default=os.environ.get("ADP_MESSDATEN", "~/ADP/messdaten"))
     p.add_argument("--adp-src", default=str(HIER.parent / "Rauschen" / "systemcode_3165885" / "src"))
     p.add_argument("--out", default=str(HIER / "csv"))
     a = p.parse_args()

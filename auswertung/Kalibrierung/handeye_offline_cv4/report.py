@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Berichtsgenerator Hand-Auge-Offline-Auswertung (OpenCV-Vergleich).
 
-Nur Standardbibliothek. Liest ausschliesslich doc/auswertung/handeye_cv4/
+Nur Standardbibliothek. Liest ausschliesslich auswertung/Kalibrierung/handeye_berichte/handeye_cv4/
 (<session>.json, <session>_posen.csv, vergleich.json, drift.json, optional befunde.html)
-und schreibt doc/auswertung/calibration_cv4_vergleich.html (eigenstaendig, alles inline).
+und schreibt auswertung/Kalibrierung/handeye_berichte/calibration_cv4_vergleich.html (eigenstaendig, alles inline).
 
-Aufruf: python3 tools/handeye_offline_cv4/report.py
+Aufruf: python3 auswertung/Kalibrierung/handeye_offline_cv4/report.py
 """
 import csv
 import json
@@ -13,7 +13,7 @@ import math
 from html import escape
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 IN_DIR = ROOT / "docs" / "auswertung" / "handeye_cv4"
 OUT = ROOT / "docs" / "auswertung" / "calibration_cv4_vergleich.html"
 
@@ -474,10 +474,10 @@ def repro_section(sess):
     env = sess[S1]["j"]["environment"]
     code = (
         "python3 -m venv .venv-cv4\n"
-        ".venv-cv4/bin/pip install -r tools/handeye_offline_cv4/requirements.txt\n"
-        "PYTHONPATH=src .venv-cv4/bin/python tools/handeye_offline_cv4/analyse.py\n"
-        "PYTHONPATH=src .venv-cv4/bin/python tools/handeye_offline_cv4/drift.py\n"
-        "python3 tools/handeye_offline_cv4/report.py   # nur Standardbibliothek")
+        ".venv-cv4/bin/pip install -r auswertung/Kalibrierung/handeye_offline_cv4/requirements.txt\n"
+        "PYTHONPATH=src .venv-cv4/bin/python auswertung/Kalibrierung/handeye_offline_cv4/analyse.py\n"
+        "PYTHONPATH=src .venv-cv4/bin/python auswertung/Kalibrierung/handeye_offline_cv4/drift.py\n"
+        "python3 auswertung/Kalibrierung/handeye_offline_cv4/report.py   # nur Standardbibliothek")
     return (f'<h2 id="repro">Reproduzierbarkeit</h2><pre><code>{escape(code)}</code></pre>'
             f'<p>Versionen aus den Ergebnisdateien: OpenCV {escape(env["cv2"])}, NumPy {escape(env["numpy"])}, SciPy {escape(env["scipy"])}. '
             'Die Rohdaten der Sitzungen werden nur gelesen; die Analyse arbeitet auf einer Kopie in einem temporären Verzeichnis (tempfile). '

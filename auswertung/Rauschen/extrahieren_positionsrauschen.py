@@ -9,6 +9,7 @@ Detektor, Pose, Kamera- und Modullokalisierung kommen aus dem Paket tagloc des M
 
 Das Plotskript plot_positionsrauschen.py liest nur diese CSVs.
 """
+import os
 import argparse
 import csv
 import json
@@ -205,7 +206,7 @@ def quellen_schreiben(pfad, daten, muster):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--daten", default="~/ADP/messdaten")
+    p.add_argument("--daten", default=os.environ.get("ADP_MESSDATEN", "~/ADP/messdaten"))
     p.add_argument("--adp-src", default=str(HIER / "systemcode_3165885" / "src"),
                    help="src-Ordner des Messstand-Systems (Paket tagloc, Commit 3165885)")
     p.add_argument("--kalibrierung-decke", default=None, help="Standard: <adp-src>/../data/calibration/cam_ceiling.json")

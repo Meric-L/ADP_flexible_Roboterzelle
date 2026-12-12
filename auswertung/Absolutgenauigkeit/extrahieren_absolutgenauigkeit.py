@@ -8,12 +8,13 @@ Je Tischlage: Sollposition von Tag 3 aus dem Laser (Tischmitte aus zwei Eckpunkt
 gemessene Position mit Layer 1 und Layer 2 (je eine Messung) und deren Abweichung. Die Diagonale P1-P2 ist für alle
 Lagen derselbe Tisch und dient als Konsistenzprüfung der Lasermessung selbst.
 """
+import os
 import csv
 import hashlib
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
-MESSDATEN = Path.home() / "ADP" / "messdaten"
+MESSDATEN = Path(os.environ.get("ADP_MESSDATEN", "~/ADP/messdaten")).expanduser()
 QUELLE = MESSDATEN / "Absolutgenauigkeit_Tag3.csv"
 SPALTEN = ["Versuch", "Diagonale_mm", "Tag3_Soll_x_mm", "Tag3_Soll_y_mm",
            "L1_dx_mm", "L1_dy_mm", "L1_Fehler_mm", "L1_dDrehung_deg",

@@ -6,6 +6,7 @@ Gueltigkeitsregeln und Laufentrennung spiegeln tools/wiederholgenauigkeit/berich
 Branch roboter-wiederholgenauigkeit, Commit e9e3736); die Kennzahlen selbst berechnet roboter_kern.py.
 Rauschen: nur Lauf 1 (27 Bilder, Roboter steht), wie im Bericht (Lauf 2 hat 4 Bilder nach einer Fahrt).
 """
+import os
 import argparse
 import csv
 import hashlib
@@ -46,7 +47,7 @@ def grund(r):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--daten", default="~/ADP/messdaten", help="Wurzel der Messdaten")
+    ap.add_argument("--daten", default=os.environ.get("ADP_MESSDATEN", "~/ADP/messdaten"), help="Wurzel der Messdaten")
     wurzel = Path(ap.parse_args().daten).expanduser()
 
     zeilen, quellen = [], []

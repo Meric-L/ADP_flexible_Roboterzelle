@@ -16,7 +16,7 @@ The project is strictly separated into documentation and code components:
 ### Documentation
 * `/latex` - The LaTeX source files of the written thesis (synced with ShareLaTeX, see `GIT_ANLEITUNG.md`).
 * `/doc/project_docs` - The technical project documentation as Markdown (see below).
-* `/doc/auswertung` - Evaluation reports of calibration and measurement runs.
+* `/auswertung/Kalibrierung/handeye_berichte` - Evaluation reports of calibration and measurement runs.
 * `/concept` - Flow diagram and open concept questions.
 
 ### Implementation (source code)

@@ -17,7 +17,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 import numpy as np  # noqa: E402
@@ -28,7 +28,7 @@ except ImportError:  # pragma: no cover
     sys.exit("OpenCV (cv2) nicht importierbar.")
 if not hasattr(cv2, "calibrateHandEye"):
     sys.exit(f"cv2.calibrateHandEye fehlt (OpenCV {cv2.__version__}). Bitte die Offline-Umgebung mit "
-             "OpenCV 4.x verwenden (tools/handeye_offline_cv4/requirements.txt).")
+             "OpenCV 4.x verwenden (auswertung/Kalibrierung/handeye_offline_cv4/requirements.txt).")
 import scipy  # noqa: E402
 from scipy.optimize import least_squares  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
@@ -558,7 +558,7 @@ def summary(res):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out", default=str(ROOT / "doc/auswertung/handeye_cv4"))
+    ap.add_argument("--out", default=str(ROOT / "auswertung/Kalibrierung/handeye_berichte/handeye_cv4"))
     ap.add_argument("--session", action="append", help="Sitzungsordner (mehrfach); Default: beide Standardsitzungen")
     args = ap.parse_args()
     sessions = [Path(s) if Path(s).is_absolute() else ROOT / s for s in (args.session or DEFAULT_SESSIONS)]

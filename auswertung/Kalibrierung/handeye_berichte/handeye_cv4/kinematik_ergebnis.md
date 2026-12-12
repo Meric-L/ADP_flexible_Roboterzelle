@@ -1,6 +1,6 @@
 # Kinematics experiment 09.11.2026 (console output)
 
-Scripts: `tools/handeye_offline_cv4/kinematik/` (ba.py, ba2.py). RMS in px, translations in mm.
+Scripts: `auswertung/Kalibrierung/handeye_offline_cv4/kinematik/` (ba.py, ba2.py). RMS in px, translations in mm.
 
 ```
 === ba.py (ueberparametrisiert: dq1..7, dd1..7; Parameter mit X/B nicht trennbar) ===

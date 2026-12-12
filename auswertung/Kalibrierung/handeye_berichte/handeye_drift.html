@@ -109,7 +109,7 @@ th{font-weight:500;color:var(--muted);position:sticky;top:0;background:var(--bg)
 <div class="klein">
 <p><b>rigid</b>: Hand-Auge-Transformation und Brettlage sind über die ganze Sitzung konstant. <b>boardDrift</b>: die Brettlage darf linear mit der Zeit wandern (6 zusätzliche Parameter). <b>mountDrift</b>: die Kamerahalterung (Hand-Auge-Transformation) darf linear mit der Zeit wandern.</p>
 <p>Brettlage-Abweichung: Brett aus Flansch · Hand-Auge · PnP gegen die gemittelte Brettlage, in Basiskoordinaten. Die Regressionen (Steigung, Pearson r) sind einfache lineare Regressionen über die Aufnahmezeit.</p>
-<p>Befehle:<br><code>PYTHONPATH=src python tools/handeye_offline_cv4/analyse.py</code><br><code>PYTHONPATH=src python tools/handeye_offline_cv4/drift.py</code><br><code>python3 tools/handeye_offline_cv4/drift_report.py</code></p>
+<p>Befehle:<br><code>PYTHONPATH=src python auswertung/Kalibrierung/handeye_offline_cv4/analyse.py</code><br><code>PYTHONPATH=src python auswertung/Kalibrierung/handeye_offline_cv4/drift.py</code><br><code>python3 auswertung/Kalibrierung/handeye_offline_cv4/drift_report.py</code></p>
 <p>Umgebung: OpenCV 4.14 separat, die Pis sind unverändert. Rohdaten wurden nur gelesen.</p>
-<p>Sitzungen:<br>S1: <code>doc/auswertung/handeye_cv4/20261109T125050Z_a5c964f0_posen.csv</code><br>S2: <code>doc/auswertung/handeye_cv4/20261109T125825Z_a580eaba_posen.csv</code><br>Auswertung: <code>doc/auswertung/handeye_cv4/drift.json</code></p>
+<p>Sitzungen:<br>S1: <code>auswertung/Kalibrierung/handeye_berichte/handeye_cv4/20261109T125050Z_a5c964f0_posen.csv</code><br>S2: <code>auswertung/Kalibrierung/handeye_berichte/handeye_cv4/20261109T125825Z_a580eaba_posen.csv</code><br>Auswertung: <code>auswertung/Kalibrierung/handeye_berichte/handeye_cv4/drift.json</code></p>
 </div></div>

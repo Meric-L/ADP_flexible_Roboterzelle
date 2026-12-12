@@ -18,6 +18,7 @@ Ergebnisdateien der Kalibrierung:
 
 Die Plot- und Tabellenskripte lesen nur diese CSVs.
 """
+import os
 import argparse
 import csv
 import hashlib
@@ -105,7 +106,7 @@ def f6(x):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--daten", default=str(Path.home() / "ADP" / "messdaten"), help="Rohdatenpfad (messdaten/)")
+    ap.add_argument("--daten", default=os.path.expanduser(os.environ.get("ADP_MESSDATEN", "~/ADP/messdaten")), help="Rohdatenpfad (messdaten/)")
     ap.add_argument("--adp-src", default=str(HIER / "systemcode_3165885" / "src"))
     a = ap.parse_args()
     D = Path(a.daten)

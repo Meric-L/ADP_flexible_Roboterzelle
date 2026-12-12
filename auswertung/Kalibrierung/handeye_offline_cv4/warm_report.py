@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Erzeugt doc/auswertung/handeye_warm_vergleich.html (kalt gegen aufgewaermt).
+"""Erzeugt auswertung/Kalibrierung/handeye_berichte/handeye_warm_vergleich.html (kalt gegen aufgewaermt).
 
 Vergleicht vier Hand-Auge-Sitzungen vom 09.11.2026 (S1/S2 kalt, S3/S4 nach 15 min
-Aufwaermen). Liest nur doc/auswertung/handeye_cv4/ (Ausgaben von analyse.py und
+Aufwaermen). Liest nur auswertung/Kalibrierung/handeye_berichte/handeye_cv4/ (Ausgaben von analyse.py und
 drift.py), nichts wird veraendert. Diagramme: matplotlib, als Inline-SVG mit
 transparentem Hintergrund; die Farben sind Platzhalter, die nach dem Export durch
 CSS-Variablen ersetzt werden (Hell/Dunkel).
 Schreibt zusaetzlich handeye_cv4/warm_vergleich.json mit allen Kennzahlen.
 
 Aufruf (Repo-Wurzel, separate Umgebung):
-    PYTHONPATH=src .venv/bin/python tools/handeye_offline_cv4/warm_report.py [--out doc/auswertung/handeye_warm_vergleich.html]
+    PYTHONPATH=src .venv/bin/python auswertung/Kalibrierung/handeye_offline_cv4/warm_report.py [--out auswertung/Kalibrierung/handeye_berichte/handeye_warm_vergleich.html]
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 # Hilfsfunktionen und CSS aus dem bestehenden Driftbericht uebernehmen
 from drift_report import CSS as BASE_CSS, de, details, table_html  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "doc" / "auswertung" / "handeye_cv4"
 DEFAULT_OUT = ROOT / "doc" / "auswertung" / "handeye_warm_vergleich.html"
 JSON_OUT = DATA / "warm_vergleich.json"
@@ -754,7 +754,7 @@ def build(out_path: Path):
     # 9 Methode
     A("<h2>9. Methode und Daten</h2>")
     A('<div class="klein">')
-    A("<p>Alle Zahlen stammen aus <code>doc/auswertung/handeye_cv4/</code> (nur gelesen). "
+    A("<p>Alle Zahlen stammen aus <code>auswertung/Kalibrierung/handeye_berichte/handeye_cv4/</code> (nur gelesen). "
       "Endlösung: Reprojektions-Verfeinerung (<code>finalSolution</code> in <code>&lt;sitzung&gt;.json</code>). "
       "Abstände: euklidischer Abstand der Translationen beziehungsweise Drehwinkel der Relativrotation. "
       "Sweep: <code>sweep</code> in <code>drift.json</code> (starres Modell, D-optimale Teilmengen), "
@@ -766,15 +766,15 @@ def build(out_path: Path):
     A("<p>Befehle (Repo-Wurzel, separate Umgebung mit OpenCV 4.14):</p>")
     cmds = []
     for s in S:
-        cmds.append(f"PYTHONPATH=src .venv/bin/python tools/handeye_offline_cv4/analyse.py --session data/rohbilder/calibration/{s['id']}")
+        cmds.append(f"PYTHONPATH=src .venv/bin/python auswertung/Kalibrierung/handeye_offline_cv4/analyse.py --session data/rohbilder/calibration/{s['id']}")
     for s in S:
-        cmds.append(f"PYTHONPATH=src .venv/bin/python tools/handeye_offline_cv4/drift.py --session data/rohbilder/calibration/{s['id']}")
-    cmds.append("PYTHONPATH=src .venv/bin/python tools/handeye_offline_cv4/warm_report.py")
+        cmds.append(f"PYTHONPATH=src .venv/bin/python auswertung/Kalibrierung/handeye_offline_cv4/drift.py --session data/rohbilder/calibration/{s['id']}")
+    cmds.append("PYTHONPATH=src .venv/bin/python auswertung/Kalibrierung/handeye_offline_cv4/warm_report.py")
     A("<p>" + "<br>".join(f"<code>{escape(c)}</code>" for c in cmds) + "</p>")
     A("<p>Sitzungen:<br>" + "<br>".join(
         f"{s['short']}: <code>{s['id']}</code> ({s['state']}, {s['board']}), "
-        f"<code>doc/auswertung/handeye_cv4/{s['id']}_posen.csv</code>" for s in S) + "</p>")
-    A("<p>Kennzahlen: <code>doc/auswertung/handeye_cv4/warm_vergleich.json</code>. "
+        f"<code>auswertung/Kalibrierung/handeye_berichte/handeye_cv4/{s['id']}_posen.csv</code>" for s in S) + "</p>")
+    A("<p>Kennzahlen: <code>auswertung/Kalibrierung/handeye_berichte/handeye_cv4/warm_vergleich.json</code>. "
       "Diagramme: matplotlib, als Inline-SVG; Farben folgen den Hell-/Dunkel-Tokens der Seite.</p>")
     A("</div></div>")
 

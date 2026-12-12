@@ -2,8 +2,8 @@
 
 WERK = Werks-Intrinsik der RealSense D415 (Seriennr. 002422062052), Color 640x480, ausgelesen
 mit rs-enumerate-devices -c am 10.11.2026 (Verzeichnung Inverse Brown-Conrady, alle 0).
-Aufruf aus der Repo-Wurzel: PYTHONPATH=src python tools/handeye_offline_cv4/kinematik/intr.py
-Ergebnis: doc/auswertung/handeye_cv4/intrinsik_ergebnis.md
+Aufruf aus der Repo-Wurzel: PYTHONPATH=src python auswertung/Kalibrierung/handeye_offline_cv4/kinematik/intr.py
+Ergebnis: auswertung/Kalibrierung/handeye_berichte/handeye_cv4/intrinsik_ergebnis.md
 """
 import json, sys
 from pathlib import Path
@@ -25,7 +25,7 @@ def rms(r): return float(np.sqrt(np.mean(np.sum(r.reshape(-1, 2) ** 2, 1))))
 def run(keys, K, dist0, *, free_scale=False, free_dist=False, kinfree=False, pfix=None, fixed_scale=None):
     data = [load(k)[0] for k in keys]
     boards = sorted({BOARD[k] for k in keys})
-    X0 = np.array(json.loads((ROOT / f"doc/auswertung/handeye_cv4/{S[keys[0]]}.json").read_text())["finalSolution"]["T_flange_camera"])
+    X0 = np.array(json.loads((ROOT / f"auswertung/Kalibrierung/handeye_berichte/handeye_cv4/{S[keys[0]]}.json").read_text())["finalSolution"]["T_flange_camera"])
     pf = np.zeros(NP) if pfix is None else pfix
     v = list(_vector_from_pose(X0))
     for obs in data:

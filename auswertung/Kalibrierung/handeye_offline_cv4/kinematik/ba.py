@@ -33,7 +33,7 @@ def residual(v, data, mode, fixed=None):
 def rms(r): return float(np.sqrt(np.mean(np.sum(r.reshape(-1, 2) ** 2, 1))))
 
 def start(keys, data):
-    he = json.loads((ROOT / f"doc/auswertung/handeye_cv4/{S[keys[0]]}.json").read_text())["finalSolution"]
+    he = json.loads((ROOT / f"auswertung/Kalibrierung/handeye_berichte/handeye_cv4/{S[keys[0]]}.json").read_text())["finalSolution"]
     X = np.array(he["T_flange_camera"])
     v = list(_vector_from_pose(X))
     for k, (obs, cal) in zip(keys, data):

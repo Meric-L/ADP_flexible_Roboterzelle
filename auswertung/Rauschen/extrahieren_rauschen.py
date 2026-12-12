@@ -4,6 +4,7 @@ Detektor, Pose und Kalibrierung kommen aus dem Paket tagloc des laufenden System
 Ausgabe: rauschen_pixel.csv (zeitliches Pixelrauschen) und rauschen_position.csv
 (Merkmale je Bild und Gruppe). Das Plotskript liest nur diese CSVs.
 """
+import os
 import argparse
 import csv
 import json
@@ -191,7 +192,7 @@ def quellen_schreiben(pfad, daten, muster):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--daten", default="~/ADP/messdaten")
+    p.add_argument("--daten", default=os.environ.get("ADP_MESSDATEN", "~/ADP/messdaten"))
     p.add_argument("--kalibrierung-decke",
                    default=str(HIER / "systemcode_3165885" / "data" / "calibration" / "cam_ceiling.json"))
     p.add_argument("--adp-src", default=str(HIER / "systemcode_3165885" / "src"),
