@@ -33,7 +33,9 @@ Rohdaten `01_roboter_wiederholgenauigkeit/rohdaten/` (relativ zu `~/ADP/messdate
 - Gültiges Bild: Messung ok, 60 Ecken, `settled`, nicht `movedDuringCapture`, Flansch ≤ 5 mm von P. Zyklus = Burst-Mittel der gültigen Bilder.
   Ausgeschlossen: Auto `a_048`, `a_049` (nur 56 Ecken), Hand `h_044` (Roboter in Bewegung).
 - Läufe trennt die Regel „`cycle` wird kleiner als beim vorigen Bild“. Die 34 Auto-Zyklen sind alle vier Läufe gepoolt wie im Bericht (`autoGesamt`);
-  zwischen den Läufen liegt ein Versatz bis 171 µm (Drift/Neustart), er steckt in der RP.
+  zwischen den Läufen liegt ein Versatz bis 171 µm (Kamera) bzw. 128 µm (Flansch), er steckt in der RP (ohne ihn: 195 / 104 µm statt 250 / 160 µm).
+  Berechnet in `roboter_kern.lauf_versatz`, ausgegeben von `tabelle_roboter.py` (Konsole und `tabellen/roboter_laufversatz.csv`).
+  Vermutete Ursache: Bolzenbremse greift bei Verbindungsabbruch, beim Lösen bewegt sich jede Achse etwas (FR3 Product Manual R02210 1.5, Abschn. 4.8).
 - Hand: Im Messdatenordner fehlen schon die 12 Bilder, bei denen der Roboter nicht an P war (h_002–006, h_045–048, h_091–093). Die Regel
   „Flansch ≤ 5 mm von P“ würde sie ebenfalls ausschließen; im vorliegenden Satz greift sie daher bei keinem Bild mehr.
 - Kamera: x/y in der **Brettebene** (`centerOnBoardMm`, Maßstab aus der Homographie, 2D-RP). Flansch: x/y/z in der **Roboterbasis**, RP 3D.

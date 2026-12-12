@@ -234,12 +234,31 @@ def quer_entlang(p, R_zeilen):
     return qu, qv, quer, l.std(ddof=1), np.linalg.norm(m)
 
 
+def ellipse_kopplung(p, z):
+    """Querstreuung der Tagmitte (Ebene senkrecht zum Strahl): Achsverhaeltnis der Ellipse und |r| zwischen der
+    Abweichung entlang ihrer Hauptachse und der Kippung der Tag-Normale (Komponente in der Querebene, je Achse;
+    der groessere Wert). Zeigt, ob die lange Achse aus der Kopplung von Querlage und Neigung des Tags stammt."""
+    qu, qv, _, _, _ = quer_entlang(p, z)
+    m = p.mean(axis=0)
+    r = m / np.linalg.norm(m)
+    u = np.array([1.0, 0, 0]) - r[0] * r
+    u /= np.linalg.norm(u)
+    v = np.cross(r, u)
+    q = np.c_[qu, qv]
+    ew, ev = np.linalg.eigh(np.cov(q.T))
+    haupt = q @ ev[:, 1]
+    n = np.array([R[:, 2] for R in rotationen(z)])  # Tag-Normale im Kamerarahmen
+    dn = n - n.mean(axis=0)
+    rk = max(abs(np.corrcoef(haupt, dn @ u)[0, 1]), abs(np.corrcoef(haupt, dn @ v)[0, 1]))
+    return np.sqrt(ew[1] / ew[0]), rk
+
+
 def tagpose_layer2(zeilen):
     serien = [("LV2_Messrauschen/lauf_003", "2"),
               ("LV2_Messrauschen/lauf_005", "583"), ("LV2_Messrauschen/lauf_006", "584"),
               ("LV2_Messrauschen/lauf_007", "585"), ("LV2_Messrauschen/lauf_008", "586")]
     print("\n== P3: Tagpose Layer 2 (Kamerarahmen, mm / Grad) ==")
-    print("serie  tag  n  dist_mm  quer_mm  entl_mm  s_kipp_deg s_gier_deg  reproj_px  px/mm")
+    print("serie  tag  n  dist_mm  quer_mm  entl_mm  s_kipp_deg s_gier_deg  reproj_px  px/mm  achsverh  r_kipp")
     erg = []
     for serie, tag in serien:
         z = [r for r in zeilen if r["serie"] == serie and r["tag_id"] == tag]
@@ -250,7 +269,9 @@ def tagpose_layer2(zeilen):
         rp = np.mean([float(r["reproj_px"]) for r in z])
         pxmm = np.mean([float(r["px_pro_mm"]) for r in z])
         lauf = serie[-3:]
-        print(f"{lauf}  {tag:>4} {len(z):3d} {dist:8.1f} {quer:8.4f} {ent:8.4f} {sk:10.4f} {sg:10.4f} {rp:10.3f} {pxmm:6.3f}")
+        av, rk = ellipse_kopplung(p, z)
+        print(f"{lauf}  {tag:>4} {len(z):3d} {dist:8.1f} {quer:8.4f} {ent:8.4f} {sk:10.4f} {sg:10.4f} {rp:10.3f} {pxmm:6.3f}"
+              f"  {av:8.1f}  {rk:6.2f}")
         erg.append(dict(lauf=lauf, tag=tag, n=len(z), u=qu, v=qv, quer=quer, ent=ent, dist=dist, kipp=sk, gier=sg))
 
     b = TEXTBREITE_IN
