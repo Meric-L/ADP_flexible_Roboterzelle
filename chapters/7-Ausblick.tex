@@ -6,9 +6,9 @@
 %   Hardware", Robotersteuerung/Roboter vermessen <-> "genauere Ausführung durch den Roboter", mehrere WorldTags <-> zwei Tags
 %   je Modul. Die 19,1 mm RMS und die Verankerung der Basis stehen ausführlich in Kap. 6 (Absolute Modullage).
 %   Beim Ausformulieren je Idee nur einmal aufnehmen.
-Ideen Meric: Ein verbessertes Kalibierkonzept für die verschiedenen Lagen, möglichweiser eine besseres Konzept bzw eine aufschlüsselung des genauen Grundes warum Hand Auge nicht so gut funktioniert. Layer1 streut schon sehr wenig, eventuell könnte man mit einem verbesserten Auswertung von Layer 1 auch sich Layer 2 schon sparen. Auch eine nachregelung mit visuell servoing könnte möglichst sein, als erweitertes Konzept, nachteil mehr Tags im System. Die Befestigung der Kamera sollte in zukunft festgemacht werden, wenn an diesem Konzept festgehalten wird. Das Visuell Servoing was wir nutzen, hat so gut wie kein Nutzen, der Tag ist durch Layer 1 schon immer so gut lokalisiert, dass komm nachgereglt werden muss und die Kalibirerung der intrisic ist im Bildbereich auch gut genug um nicht zwingend die Mitte zu nehmen. Ein besseres Konzept zur Messung der Positionen und des Roboters, unsere größten Vermutungen im zusammenhang mit dem Roboter konnten nicht bestätigt werden, da wir keine Möglichkeit hatten diesen genau zu vermessen. Die Quelle mit den 8.51mm schlägt ein Konzept zur Kalibrierung des Roboters vor, die Modelle dafür wurden schon gedruckt, allerdings wurde die Kalibrierung nicht durchgeführt. Verankerung der Basis: Sie ist vermutlich die Hauptursache des großen absoluten Fehlers von Layer 2 (19,1 mm RMS). Abhilfe wäre, mehrere WorldTags statt eines einzelnen Ankers zu nutzen. Eventuell auch gar nicht mehr ankern und aus layer 1 nutzen. Objektkollision und Bahnplanung wurden nur innerhalb dieses Projektes nur grob eingesetzt, damit der Roboter nicht ständig mit seinem eigenen Tisch kollidiert, andere gegenstände sind nicht eingeschlossen. Robotersteuerung verbesseren bzw genauere Prüfung des Ziel erreicht, obwohl noch einige Grad fehlen. Tag einmessen verbesseren.
+Ideen Meric: Ein verbessertes Kalibierkonzept für die verschiedenen Lagen, möglichweiser eine besseres Konzept bzw eine aufschlüsselung des genauen Grundes warum Hand Auge nicht so gut funktioniert. Layer1 streut schon sehr wenig, eventuell könnte man mit einem verbesserten Auswertung von Layer 1 auch sich Layer 2 schon sparen. Auch eine nachregelung mit visuell servoing könnte möglichst sein, als erweitertes Konzept, nachteil mehr Tags im System. Die Befestigung der Kamera sollte in zukunft festgemacht werden, wenn an diesem Konzept festgehalten wird. Das Visuell Servoing was wir nutzen, hat so gut wie kein Nutzen, der Tag ist durch Layer 1 schon immer so gut lokalisiert, dass komm nachgereglt werden muss und die Kalibirerung der intrisic ist im Bildbereich auch gut genug um nicht zwingend die Mitte zu nehmen. Ein besseres Konzept zur Messung der Positionen und des Roboters, unsere größten Vermutungen im zusammenhang mit dem Roboter konnten nicht bestätigt werden, da wir keine Möglichkeit hatten diesen genau zu vermessen. Die Quelle mit den 8.51mm schlägt ein Konzept zur Kalibrierung des Roboters vor, die Modelle dafür wurden schon gedruckt, allerdings wurde die Kalibrierung nicht durchgeführt. Verankerung der Basis: Sie ist vermutlich die Hauptursache des großen absoluten Fehlers von Layer 2 (19,1 mm RMS). Abhilfe wäre, mehrere WorldTags statt eines einzelnen Ankers zu nutzen. Eventuell auch gar nicht mehr ankern und aus layer 1 nutzen. Objektkollision und Bahnplanung wurden nur innerhalb dieses Projektes nur grob eingesetzt, damit der Roboter nicht ständig mit seinem eigenen Tisch kollidiert, andere gegenstände sind nicht eingeschlossen. Robotersteuerung verbesseren bzw genauere Prüfung des Ziel erreicht, obwohl noch einige Grad fehlen. Tag einmessen verbesseren. Denkbar wäre ein only layer 1 ansatz mit 4 Tags an jedem Modul, da die Schätzung der Kamera position durch die Kamera schon sehr gut funktionert. Mit zusatzdaten wie Modul höhe ergeben sich ziemlich genaue Schätzungen.
 
-Für die Absolutgenauigkeit muss ein beseres Messverfahren entwuckelt werden denkbar wäre laserbasiert. 
+Für die Absolutgenauigkeit muss ein beseres Messverfahren entwuckelt werden denkbar wäre laserbasiert. (Frage Meric: zur auswertung meinst du?)
 \section{Fazit}
 \label{sec:Fazit }
 
@@ -40,12 +40,12 @@ Betrachtet man nur die Streuung ohne die systematischen Versätze, ist Layer~1 n
 %   - Folgerung: Subpixel-Ecken lohnen sich (ca. 3 % Rechenzeit), aber erst wenn die Verfeinerung auch bei den
 %     WorldTags zuverlässig arbeitet (z. B. Fenstergröße prüfen) oder nur für die ModulTags.
 
-\begin{table}[htbp]
-    \centering
-    \caption{Standardabweichung je Einzelbild der Deckenkamera mit pixelgenauen (Betrieb) und subpixelgenauen Ecken, Faktor $\sigma_\text{pixel}/\sigma_\text{subpix}$ (über 1: subpixelgenau ist ruhiger)}
-    \label{tab:subpix_vergleich}
-    % Erzeugt im Auswerte-Repo: Rauschen/tabelle_positionsrauschen.py -> Rauschen/tabellen/subpix_vergleich_layer1.tex
-    \input{Tabellen/Kapt6/subpix_vergleich_layer1.tex}
-\end{table}
+% \begin{table}[htbp]
+%     \centering
+%     \caption{Standardabweichung je Einzelbild der Deckenkamera mit pixelgenauen (Betrieb) und subpixelgenauen Ecken, Faktor $\sigma_\text{pixel}/\sigma_\text{subpix}$ (über 1: subpixelgenau ist ruhiger)}
+%     \label{tab:subpix_vergleich}
+%     % Erzeugt im Auswerte-Repo: Rauschen/tabelle_positionsrauschen.py -> Rauschen/tabellen/subpix_vergleich_layer1.tex
+%     \input{Tabellen/Kapt6/subpix_vergleich_layer1.tex}
+% \end{table}
 
 
