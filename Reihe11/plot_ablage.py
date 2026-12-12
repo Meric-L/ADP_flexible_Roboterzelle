@@ -110,41 +110,45 @@ def komma(x, n=1):
 
 
 def tabelle(rows):
-    zeilen = []
-    kopf = (r"\begin{tabular}{llrrrrrrrrrr}" "\n" r"\toprule" "\n"
-            r"Pose & Layer & $n$ & $\mu_x\pm\mathrm{KI}$ & $\mu_y\pm\mathrm{KI}$ & $\sigma_x$ & $\sigma_y$ & "
-            r"RMS$_x$ & RMS$_y$ & $\bar r$ & $\overline{\Delta\theta}$ & $r\le 3$\,mm \\" "\n"
-            r" & & & [mm] & [mm] & [mm] & [mm] & [mm] & [mm] & [mm] & [°] & $k/n$ \\" "\n" r"\midrule")
-    zeilen.append(kopf)
+    """Thesis-Tabelle (Wunsch Meric 12.12.2026): je Pose Layer 1 und 2 nebeneinander, Versatz mu_x/mu_y (Richtigkeit),
+    eine Streuung s = sqrt((s_x^2 + s_y^2)/2) (Praezision, ddof=1) und Ablagen im 3-mm-Kreis (k/n);
+    Zeile gesamt mit gepoolter Streuung, darunter R95 empirisch und R95 nur Streuung aus csv/reihe11_r95.csv.
+    KI, RMS, mittleres r, Verdrehung und R95-Modell nur noch auf der Konsole bzw. in der CSV."""
+    def s_gem(sx, sy):
+        return np.sqrt((sx ** 2 + sy ** 2) / 2)
 
-    def zeile(name, layer, x, y, r, th, sx=None, sy=None):
-        kx, ky = kz(x, sx), kz(y, sy)
-        return (f"{name} & {layer} & {kx['n']} & {komma(kx['mu'])} $\\pm$ {komma(kx['ki'])} & "
-                f"{komma(ky['mu'])} $\\pm$ {komma(ky['ki'])} & {komma(kx['sigma'])} & {komma(ky['sigma'])} & "
-                f"{komma(kx['rms'])} & {komma(ky['rms'])} & {komma(r.mean())} & {komma(th.mean(), 2)} & {int((r <= ZIEL_MM).sum())}/{len(r)} \\\\")
+    def zellen(x, y, r, sx=None, sy=None):
+        if not len(x):
+            return "-- & -- & -- & --"
+        sx = x.std(ddof=1) if sx is None else sx
+        sy = y.std(ddof=1) if sy is None else sy
+        return (f"{komma(x.mean())} & {komma(y.mean())} & {komma(s_gem(sx, sy))} & "
+                f"{int((r <= ZIEL_MM).sum())}/{len(r)}")
 
-    for i, p in enumerate(POSEN):
-        ls = [l for l in (1, 2) if len(werte(rows, p, l, "dx_mm"))]
-        for j, l in enumerate(ls):
-            zeilen.append(zeile(SONDER.get(p, p) if j == 0 else "", l, werte(rows, p, l, "dx_mm"),
-                                werte(rows, p, l, "dy_mm"), werte(rows, p, l, "r_mm"), werte(rows, p, l, "dtheta_deg")))
-        if i < len(POSEN) - 1:
-            zeilen.append(r"\addlinespace[1pt]")
+    zeilen = [r"\begin{tabular}{l rrrr rrrr}", r"\toprule",
+              r" & \multicolumn{4}{c}{Layer 1} & \multicolumn{4}{c}{Layer 2} \\",
+              r"\cmidrule(lr){2-5} \cmidrule(l){6-9}",
+              r"Pose & $\mu_x$ & $\mu_y$ & $s$ & im Kreis & $\mu_x$ & $\mu_y$ & $s$ & im Kreis \\",
+              r"\midrule"]
+    for p in POSEN:
+        z = [p]  # ohne Stern (Thesis-Fassung)
+        for l in (1, 2):
+            z.append(zellen(werte(rows, p, l, "dx_mm"), werte(rows, p, l, "dy_mm"), werte(rows, p, l, "r_mm")))
+        zeilen.append(" & ".join(z) + r" \\")
     zeilen.append(r"\midrule")
+    z = ["gesamt"]
     for l in (1, 2):
         ps = [p for p in POSEN if len(werte(rows, p, l, "dx_mm"))]
-        a = {sp: np.concatenate([werte(rows, p, l, sp) for p in ps]) for sp in ("dx_mm", "dy_mm", "r_mm", "dtheta_deg")}
-        sx = pooled_sd([werte(rows, p, l, "dx_mm") for p in ps])
-        sy = pooled_sd([werte(rows, p, l, "dy_mm") for p in ps])
-        zeilen.append(zeile("gesamt", l, a["dx_mm"], a["dy_mm"], a["r_mm"], a["dtheta_deg"], sx, sy))
-    zeilen.append(r"\midrule")
-    zeilen.append(r"\multicolumn{12}{l}{A3 als 95-\%-Radius $R_{95}$ ($\le 3$\,mm), je Layer über alle Versuche:} \\")
-    for r95 in lesen(CSV / "reihe11_r95.csv"):
-        ok = lambda f: "erfüllt" if int(r95[f]) else "nicht erfüllt"
-        zeilen.append(f"\\multicolumn{{12}}{{l}}{{Layer {r95['layer']}: $R_{{95}}$ empirisch {komma(float(r95['r95_empirisch_mm']))}\\,mm "
-                      f"({ok('a3_empirisch')}), Modell {komma(float(r95['r95_modell_mm']))}\\,mm ({ok('a3_modell')}); "
-                      f"{komma(100 * float(r95['anteil_im_kreis']), 0)}\\,\\% der Ablagen im 3-mm-Kreis}} \\\\")
-    zeilen.append(r"\bottomrule" "\n" r"\end{tabular}")
+        a = {sp: np.concatenate([werte(rows, p, l, sp) for p in ps]) for sp in ("dx_mm", "dy_mm", "r_mm")}
+        z.append(zellen(a["dx_mm"], a["dy_mm"], a["r_mm"], pooled_sd([werte(rows, p, l, "dx_mm") for p in ps]),
+                        pooled_sd([werte(rows, p, l, "dy_mm") for p in ps])))
+    zeilen.append(" & ".join(z) + r" \\")
+    r95 = {int(r["layer"]): r for r in lesen(CSV / "reihe11_r95.csv")}
+    for titel, sp in ((r"$R_{95}$", "r95_empirisch_mm"), (r"$R_{95}$ nur Streuung", "r95_nur_streuung_mm")):
+        zeilen.append(f"{titel} & \\multicolumn{{4}}{{c}}{{{komma(float(r95[1][sp]))}}} & "
+                      f"\\multicolumn{{4}}{{c}}{{{komma(float(r95[2][sp]))}}} \\\\")
+    zeilen.append(r"\bottomrule")
+    zeilen.append(r"\end{tabular}")
     (HIER / "tabellen").mkdir(exist_ok=True)
     (HIER / "tabellen/ablage.tex").write_text("\n".join(zeilen) + "\n", encoding="utf-8")
     # Konsolenkennzahlen
@@ -167,6 +171,7 @@ def abb_raum(raum, richtungen=True, name="raumskizze"):
     """Draufsicht der Tischlagen; richtungen=False ohne Linien Ablagepunkt/Tag -> Roboterbasis (Fassung der Thesis)."""
     fig, ax = figur(0.8)
     ax.set_aspect("equal")
+    beschriftung = []  # (Name, Tischmitte)
     for r in raum:
         x, y = float(r["x_mm"]), float(r["y_mm"])
         if r["typ"] == "tag":
@@ -188,9 +193,20 @@ def abb_raum(raum, richtungen=True, name="raumskizze"):
             R = np.array([[np.cos(psi), -np.sin(psi)], [np.sin(psi), np.cos(psi)]])
             p = ecken @ R.T + [x, y]
             ax.add_patch(Polygon(p, closed=True, facecolor=LAYER_PASTELL[2], edgecolor=LAYER_RAND[2], lw=0.9, zorder=2))
-            f = {"1": 0.25, "2": 0.75, "6": 0.78, "7": 0.22}.get(r["name"], 0.5)  # ueberlappende Posen versetzt beschriften
-            m = p[0] + f * (p[1] - p[0]) + 0.5 * (p[3] - p[0])
-            ax.text(m[0], m[1], r["name"], ha="center", va="center", fontsize=9, zorder=4)
+            beschriftung.append((r["name"], p.mean(axis=0)))
+    # Fast deckungsgleiche Lagen (1/2: 180-Grad-Test, 6/7) eine gemeinsame Beschriftung in der Mitte
+    # (Wunsch Meric 12.12.2026: einzelne Nummern lagen uebereinander).
+    gruppen = []
+    for pose, m in beschriftung:
+        g = next((g for g in gruppen if np.linalg.norm(g["m"][0] - m) < 250), None)
+        if g:
+            g["n"].append(pose); g["m"].append(m)
+        else:
+            gruppen.append({"n": [pose], "m": [m]})
+    for g in gruppen:
+        c = np.mean(g["m"], axis=0)
+        ax.text(c[0], c[1], ", ".join(g["n"]), ha="center", va="center", fontsize=9, zorder=4,
+                bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor="none", alpha=0.8))
     rob = next((float(r["x_mm"]), float(r["y_mm"])) for r in raum if r["typ"] == "roboter")
     for r in raum:  # Ablagemittelpunkt (Kreuz) und Modul-Tag 3 (Quadrat) je Lage, Linien zur Roboterbasis
         if not richtungen or r["typ"] not in ("ablageziel", "modultag"):
