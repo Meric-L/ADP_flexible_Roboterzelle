@@ -403,3 +403,18 @@ To be filled in during implementation.
 - Row in the index `doc/project_docs/work-plans/README.md` updated.
 - Lasting domain knowledge transferred into the matching topic doc (section 18a in
   `vision-server-interface.md` is already adjusted).
+
+## Addendum 2026-12-12: public sheet pose
+
+Status of this addendum: done. Owner: Meric (via Claude Code). Branch: main.
+
+The sheet pose used inside `measure_trial` is exposed so that evaluation scripts no longer re-implement it.
+
+- Python: `use_case_eval.measure.sheet_pose(image, calibration, *, refine_edges: bool = True) -> SheetPose | None`.
+  `SheetPose` fields: `rvec`, `tvec` (sheet -> camera, mm), `rotation` (3x3), `camera_center_mm` (x, y, z in the
+  sheet frame), `sheet_markers` (IDs used), `reprojection_rms_px`, `sheet_edges_refined`.
+- Returns None (never raises) if the image size does not match the calibration, fewer than `MIN_SHEET_MARKERS`
+  sheet markers are found or solvePnP fails. The cube marker is not required.
+- `measure_trial` calls the same helpers (`_corner_undistorter`, `_solve_sheet_pose`); its results are unchanged
+  (checked on 14 trials of reihe_011: identical output).
+- Tests: `tests/test_use_case_eval.py::SheetPoseTest`.

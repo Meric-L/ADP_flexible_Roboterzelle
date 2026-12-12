@@ -423,6 +423,106 @@ def _tag_pose(gray, marker_raw, calibration, camera_matrix, reference, refine_ed
     return rvec, tvec, rms, extra
 
 
+def _corner_undistorter(gray: np.ndarray, calibration, refine_edges: bool):
+    """Return a function mapping detected marker corners to ``(undistorted corners (4, 2), refined?)``.
+
+    With `refine_edges` the corners come from the outer marker edges (`_refine_quad`);
+    if that fails, or without `refine_edges`, the raw ArUco corners are undistorted.
+    """
+    from tagloc.lens import undistort_points
+
+    blurred = gray.astype(np.float32) if refine_edges else None
+
+    def undistorted_corners(raw: np.ndarray):
+        if blurred is not None:
+            refined = _refine_quad(blurred, raw, calibration)
+            if refined is not None:
+                return refined, True
+        return undistort_points(raw, calibration), False
+
+    return undistorted_corners
+
+
+@dataclass
+class SheetPose:
+    """Pose of the target sheet in the camera frame, from the sheet markers."""
+
+    #: Rodrigues vector and translation (mm) of sheet -> camera.
+    rvec: np.ndarray
+    tvec: np.ndarray
+    #: Rotation matrix sheet -> camera.
+    rotation: np.ndarray
+    #: Camera center in the sheet frame, mm (x, y, z).
+    camera_center_mm: np.ndarray
+    #: IDs of the sheet markers used.
+    sheet_markers: list[int]
+    #: RMS reprojection error of the sheet marker corners, px.
+    reprojection_rms_px: float
+    #: Number of sheet markers whose corners were refined from the edges.
+    sheet_edges_refined: int
+
+
+def _solve_sheet_pose(found: dict[int, np.ndarray], undistorted_corners, camera_matrix: np.ndarray):
+    """Solve the sheet pose from the detected sheet markers.
+
+    Returns:
+        `SheetPose`, or a German error text (fewer than `MIN_SHEET_MARKERS`
+        markers, or solvePnP failed).
+    """
+    import cv2
+
+    sheet_ids = sorted(i for i in found if i in target.SHEET_MARKERS)
+    if len(sheet_ids) < MIN_SHEET_MARKERS:
+        return f"Nur {len(sheet_ids)} Blattmarker erkannt, mindestens {MIN_SHEET_MARKERS} noetig"
+    object_points = np.vstack([target.sheet_marker_corners(i) for i in sheet_ids])
+    sheet_results = [undistorted_corners(found[i]) for i in sheet_ids]
+    sheet_px = np.vstack([corners for corners, _ in sheet_results])
+    sheet_refined = sum(1 for _, refined in sheet_results if refined)
+
+    ok, rvec, tvec = cv2.solvePnP(object_points, sheet_px, camera_matrix, None, flags=cv2.SOLVEPNP_IPPE)
+    if not ok:
+        return "Blattpose nicht berechenbar (solvePnP)"
+    rvec, tvec = cv2.solvePnPRefineLM(object_points, sheet_px, camera_matrix, None, rvec, tvec)
+    projected, _ = cv2.projectPoints(object_points, rvec, tvec, camera_matrix, None)
+    rms = float(np.sqrt(np.mean(np.sum((projected.reshape(-1, 2) - sheet_px) ** 2, axis=1))))
+    rotation, _ = cv2.Rodrigues(rvec)
+    return SheetPose(
+        rvec=rvec,
+        tvec=tvec,
+        rotation=rotation,
+        camera_center_mm=-rotation.T @ tvec.reshape(3),
+        sheet_markers=sheet_ids,
+        reprojection_rms_px=rms,
+        sheet_edges_refined=sheet_refined,
+    )
+
+
+def sheet_pose(image, calibration, *, refine_edges: bool = True) -> SheetPose | None:
+    """Return the pose of the target sheet in `image`, as used by `measure_trial`.
+
+    Same detection, corner refinement and solver as the sheet branch of
+    `measure_trial` (IPPE on the undistorted sheet marker corners, then LM).
+    The cube marker is not needed.
+
+    Args:
+        image: Input image (gray, BGR or BGRA).
+        calibration: `tagloc.calibration.CameraCalibration` of the capture.
+        refine_edges: Refine the marker corners from their outer edges.
+
+    Returns:
+        `SheetPose`, or None if the image size does not match the calibration,
+        fewer than `MIN_SHEET_MARKERS` sheet markers are found or solvePnP fails.
+    """
+    height_px, width_px = np.asarray(image).shape[:2]
+    if (int(width_px), int(height_px)) != tuple(int(v) for v in calibration.image_size):
+        return None
+    gray = _gray(image)
+    found = _detect(gray)
+    camera_matrix = np.asarray(calibration.camera_matrix, dtype=np.float64)
+    pose = _solve_sheet_pose(found, _corner_undistorter(gray, calibration, refine_edges), camera_matrix)
+    return pose if isinstance(pose, SheetPose) else None
+
+
 def measure_trial(
     image,
     calibration,
@@ -473,15 +573,7 @@ def _measure(image, calibration, offset, refine_edges=True, reference=None) -> T
         )
     gray = _gray(image)
     found = _detect(gray)
-    blurred = gray.astype(np.float32) if refine_edges else None
-
-    def undistorted_corners(raw: np.ndarray):
-        """Return ``(undistorted corners (4, 2), refined?)`` of a detected marker."""
-        if blurred is not None:
-            refined = _refine_quad(blurred, raw, calibration)
-            if refined is not None:
-                return refined, True
-        return undistort_points(raw, calibration), False
+    undistorted_corners = _corner_undistorter(gray, calibration, refine_edges)
 
     camera_matrix = np.asarray(calibration.camera_matrix, dtype=np.float64)
     tag_mode = isinstance(reference, dict) and reference.get("kind") == "tag"
@@ -501,25 +593,11 @@ def _measure(image, calibration, offset, refine_edges=True, reference=None) -> T
         sheet_ids = sorted(i for i in found if i in target.SHEET_MARKERS)
         if target.CUBE_MARKER_ID not in found:
             return _fail("Kein Wuerfelmarker (ID 10) erkannt", sheet_markers=sheet_ids)
-        if len(sheet_ids) < MIN_SHEET_MARKERS:
-            return _fail(
-                f"Nur {len(sheet_ids)} Blattmarker erkannt, mindestens {MIN_SHEET_MARKERS} noetig",
-                sheet_markers=sheet_ids,
-            )
-
-        object_points = np.vstack([target.sheet_marker_corners(i) for i in sheet_ids])
-        sheet_results = [undistorted_corners(found[i]) for i in sheet_ids]
-        sheet_px = np.vstack([corners for corners, _ in sheet_results])
-        sheet_refined = sum(1 for _, refined in sheet_results if refined)
-
-        ok, rvec, tvec = cv2.solvePnP(
-            object_points, sheet_px, camera_matrix, None, flags=cv2.SOLVEPNP_IPPE
-        )
-        if not ok:
-            return _fail("Blattpose nicht berechenbar (solvePnP)", sheet_markers=sheet_ids)
-        rvec, tvec = cv2.solvePnPRefineLM(object_points, sheet_px, camera_matrix, None, rvec, tvec)
-        projected, _ = cv2.projectPoints(object_points, rvec, tvec, camera_matrix, None)
-        rms = float(np.sqrt(np.mean(np.sum((projected.reshape(-1, 2) - sheet_px) ** 2, axis=1))))
+        pose = _solve_sheet_pose(found, undistorted_corners, camera_matrix)
+        if not isinstance(pose, SheetPose):
+            return _fail(pose, sheet_markers=sheet_ids)
+        rvec, tvec, rms = pose.rvec, pose.tvec, pose.reprojection_rms_px
+        sheet_refined = pose.sheet_edges_refined
 
     rotation, _ = cv2.Rodrigues(rvec)  # sheet -> camera
     camera_center = -rotation.T @ tvec.reshape(3)  # camera in the sheet frame

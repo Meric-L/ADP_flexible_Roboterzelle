@@ -174,6 +174,7 @@ Layering (from `src/tagloc/__init__.py`): `geometry`, `calibration`, `tagmap`, `
 ### `src/use_case_eval/measure.py`
 - Measures the cube placement in a photo: deviation `dx`, `dy`, `dtheta` from the target centre. Sheet pose via `cv2.solvePnP` from the sheet markers; cube corners cast as rays onto the cube-top plane.
 - Entry points: `measure_trial(image, calibration, sticker_offset_mm, reference=None)` returning `TrialMeasurement`, `annotate`, `summarize`, `sticker_offset_from_pair`.
+- `sheet_pose(image, calibration, *, refine_edges=True)` returns `SheetPose` (rvec, tvec in mm, rotation, `camera_center_mm` in the sheet frame, `sheet_markers`, `reprojection_rms_px`, `sheet_edges_refined`) or None. Same detection, edge refinement and solver (IPPE + LM) as the sheet branch of `measure_trial`, which uses it internally; no cube marker needed. Used by the evaluation scripts in `auswertung/` (Reihe11 decomposition, rotation test).
 - Image points are undistorted through `tagloc.lens`.
 - Details: `doc/project_docs/work-plans/use-case-measurement.md`.
 

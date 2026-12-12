@@ -172,6 +172,36 @@ def trial(dx, dy, dtheta, ok=True):
 
 
 @unittest.skipUnless(np is not None, "numpy/OpenCV fehlen")
+class SheetPoseTest(unittest.TestCase):
+    """`measure.sheet_pose`: Blattpose wie in `measure_trial`, ohne Wuerfel nutzbar."""
+
+    def test_finds_the_camera_over_the_sheet(self):
+        pose = measure.sheet_pose(render(1.0, 0.0, 0.0, camera=(3.0, -2.0, 30.0, 2.0)), CALIBRATION)
+        self.assertIsNotNone(pose)
+        self.assertAlmostEqual(pose.camera_center_mm[0], 3.0, delta=1.0)
+        self.assertAlmostEqual(pose.camera_center_mm[1], -2.0, delta=1.0)
+        self.assertAlmostEqual(pose.camera_center_mm[2], CAMERA_HEIGHT_MM, delta=1.0)
+        self.assertEqual(pose.sheet_markers, [0, 1, 2, 3])
+        self.assertLess(pose.reprojection_rms_px, 0.5)
+
+    def test_matches_measure_trial(self):
+        image = render(2.0, -1.0, 10.0, camera=(-4.0, 5.0, 15.0, 3.0))
+        pose = measure.sheet_pose(image, CALIBRATION)
+        m = measure.measure_trial(image, CALIBRATION)
+        self.assertTrue(m.ok, m.grund)
+        self.assertAlmostEqual(float(pose.camera_center_mm[2]), m.camera_height_mm, places=9)
+        self.assertAlmostEqual(pose.reprojection_rms_px, m.reprojection_rms_px, places=9)
+
+    def test_needs_no_cube(self):
+        self.assertIsNotNone(measure.sheet_pose(render(0, 0, 0, with_cube=False), CALIBRATION))
+
+    def test_returns_none_instead_of_raising(self):
+        self.assertIsNone(measure.sheet_pose(render(0, 0, 0, with_sheet_markers=[1]), CALIBRATION))
+        self.assertIsNone(measure.sheet_pose(np.zeros((240, 320), dtype=np.uint8), CALIBRATION))
+        self.assertIsNone(measure.sheet_pose(np.zeros((480, 640, 3), dtype=np.uint8), CALIBRATION))
+
+
+@unittest.skipUnless(np is not None, "numpy/OpenCV fehlen")
 class SummarizeTest(unittest.TestCase):
     def test_accuracy_and_repeatability_after_iso_9283(self):
         trials = [trial(1.0, 0.0, 1.0), trial(3.0, 0.0, -1.0), trial(2.0, 1.0, 0.0), trial(2.0, -1.0, 0.0)]
