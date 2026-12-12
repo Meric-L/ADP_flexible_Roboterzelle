@@ -1,8 +1,8 @@
 """Extrahiert die Daten zur Güte der Handkamera-Kalibrierung (Intrinsik und Extrinsik/Hand-Auge) in CSV-Dateien.
 
 Aktive Kalibrierung überall: cam_flange@2026-11-10T10:41:51Z-offline (in jeder verwendeten JSON geprüft).
-Tag-/Brett-Erkennung und Lageschätzung kommen aus dem Paket tagloc des Messstands
-(Snapshot von Branch handauge-schachbrett-offline, Commit 3165885, siehe systemcode_3165885/README.md).
+Tag-/Brett-Erkennung und Lageschätzung kommen aus src/ dieses Repos (tagloc, use_case_eval; seit 12.12.2026,
+vorher eingefrorene Kopie systemcode_3165885). Blattpose im Drehtest: use_case_eval.measure.sheet_pose.
 
 Intrinsik (Brett bewegt sich, Kamera steht): Tiefe aus 2026-11-10_143616/02_rauschen, seitlich x aus
 2026-12-04_102510/02_rauschen, seitlich y aus 2026-12-04_113728/02_rauschen:
@@ -107,7 +107,7 @@ def f6(x):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--daten", default=os.path.expanduser(os.environ.get("ADP_MESSDATEN", "~/ADP/messdaten")), help="Rohdatenpfad (messdaten/)")
-    ap.add_argument("--adp-src", default=str(HIER / "systemcode_3165885" / "src"))
+    ap.add_argument("--adp-src", default=str(HIER.parents[1] / "src"), help="src/ dieses Repos (Systemcode)")
     a = ap.parse_args()
     D = Path(a.daten)
     sys.path.insert(0, a.adp_src)
@@ -116,6 +116,7 @@ def main():
     from tagloc.calibration import load_calibration
     from tagloc.geometry import compose, from_position_quaternion, from_rvec_tvec
     from use_case_eval import target
+    from use_case_eval.measure import sheet_pose
 
     quellen = []
 
@@ -248,7 +249,7 @@ def main():
               ["panel", "serie", "lage_soll_mm", "soll_mm", "gemessen_mm", "abweichung_mm", "n_bilder", "bilder", "bezug",
                "drehung_rel_grad", "im_massstab", "session"], zeilen)
 
-    # --- Extrinsik: Drehtest (Blattpose aus den Roh-Ecken der Blattmarker 0-3, wie use_case_eval.measure)
+    # --- Extrinsik: Drehtest (Blattpose aus dem Kontrollfoto mit use_case_eval.measure.sheet_pose, wie measure_trial)
     zeilen = []
     for reihe in DREH_REIHEN:
         for v in range(1, 13):
@@ -262,14 +263,10 @@ def main():
             assert np.allclose(d["pi"]["calibration"]["content"]["cameraMatrix"], cal_j["cameraMatrix"])
             X = from_position_quaternion(he["poseFlangeCam"]["position"], he["poseFlangeCam"]["orientation"])
             F = from_position_quaternion(c["reachedFlangeInBase"]["position"], c["reachedFlangeInBase"]["orientation"])
-            mk = d["messung"]["zwischenwerte"]["marker"]
-            ids = sorted(int(k) for k in mk)
-            assert ids == [0, 1, 2, 3]
-            op = np.vstack([target.sheet_marker_corners(i) for i in ids])
-            ip = np.vstack([lens.undistort_points(np.array(mk[str(i)]["eckenRohPx"], float), cal) for i in ids])
-            _, rv, tv = cv2.solvePnP(op, ip, K, None, flags=cv2.SOLVEPNP_IPPE)
-            rv, tv = cv2.solvePnPRefineLM(op, ip, K, None, rv, tv)
-            Tcs = from_rvec_tvec(rv, tv / 1000.0)  # Blatt in Kamera, Meter (Blattgeometrie in mm)
+            png = lesen(rel.replace(".json", ".png"))
+            pose = sheet_pose(cv2.imread(str(png), cv2.IMREAD_UNCHANGED), cal)
+            assert pose is not None and pose.sheet_markers == [0, 1, 2, 3], rel
+            Tcs = from_rvec_tvec(pose.rvec, pose.tvec / 1000.0)  # Blatt in Kamera, Meter (Blattgeometrie in mm)
             Tb = compose(F, X, Tcs)
             Tb[:3, 3] *= 1000.0  # ab hier mm
             Tcs[:3, 3] *= 1000.0

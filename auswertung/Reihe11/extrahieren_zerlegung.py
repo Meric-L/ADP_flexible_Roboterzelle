@@ -3,8 +3,8 @@
 Ausgabe: csv/reihe11_zerlegung.csv (pose, versuch, ex, ey, Lx, Ly, Ax, Ay) und csv/reihe11_zerlegung_quellen.csv
 (Pfad, Groesse, SHA-256 der verwendeten JSON und Kontrollfotos). Das Plotskript liest nur diese CSV.
 Nur Layer 2 (table.precision == "precise"), messung.ok, Versuch 41 ausgeklammert.
-C = Kamerazentrum ueber dem Blatt aus solvePnP (IPPE + LM) auf den Blattmarkern des Kontrollfotos (Systemcode use_case_eval/tagloc,
-Kalibrierung aus der Versuchs-JSON). dcam = Ist- minus Soll-Kameraposition am Fotoschritt (Hand-Auge poseFlangeCam), ins Blatt-KS gedreht.
+C = Kamerazentrum ueber dem Blatt aus use_case_eval.measure.sheet_pose (src/ dieses Repos, dieselbe Blattpose wie in
+measure_trial) auf dem Kontrollfoto, Kalibrierung aus der Versuchs-JSON. dcam = Ist- minus Soll-Kameraposition am Fotoschritt (Hand-Auge poseFlangeCam), ins Blatt-KS gedreht.
 L = C - dcam, A = e - L. Siehe README.md.
 """
 import os
@@ -21,11 +21,10 @@ import cv2
 import numpy as np
 
 HIER = Path(__file__).resolve().parent
-SRC = HIER.parent / "Kalibrierung/systemcode_3165885/src"
+SRC = HIER.parents[1] / "src"  # Systemcode dieses Repos
 sys.path.insert(0, str(SRC))
-from use_case_eval import measure as M, target as T  # noqa: E402
+from use_case_eval.measure import sheet_pose  # noqa: E402
 from tagloc.calibration import load_calibration  # noqa: E402
-from tagloc.lens import undistort_points  # noqa: E402
 
 REIHE = "02_use_case_reihen/main_use-case/reihe_011"
 ORDNER = {"r10_pose1_neu": "1", "r10_pose1_180grad": "2", "pose1": "3", "pose2": "4", "pose3": "5", "pose4": "6", "pose5": "7"}
@@ -57,22 +56,10 @@ def kamerazentrum(d, png):
     tmp = Path(tempfile.mkdtemp()) / "c.json"
     tmp.write_text(json.dumps(d["pi"]["calibration"]["content"]))
     cal = load_calibration(tmp)
-    gray = M._gray(cv2.imread(str(png)))
-    found = M._detect(gray)
-    blurred = gray.astype(np.float32)
-
-    def und(raw):
-        r = M._refine_quad(blurred, raw, cal)
-        return r if r is not None else undistort_points(raw, cal)
-
-    ids = sorted(i for i in found if i in T.SHEET_MARKERS)
-    obj = np.vstack([T.sheet_marker_corners(i) for i in ids])
-    px = np.vstack([und(found[i]) for i in ids])
-    K = np.asarray(cal.camera_matrix, float)
-    _, rv, tv = cv2.solvePnP(obj, px, K, None, flags=cv2.SOLVEPNP_IPPE)
-    rv, tv = cv2.solvePnPRefineLM(obj, px, K, None, rv, tv)
-    R, _ = cv2.Rodrigues(rv)
-    return (-R.T @ tv.reshape(3))[:2]
+    pose = sheet_pose(cv2.imread(str(png)), cal)  # wie in measure_trial (use_case_eval.measure)
+    if pose is None:
+        raise RuntimeError(f"Blattpose nicht bestimmbar: {png}")
+    return pose.camera_center_mm[:2]
 
 
 def main():
