@@ -361,8 +361,11 @@ Beide fahren die Pose über die eingelernten Gelenkwinkel an. Sie zeigen also, w
 
 \begin{figure}[htbp]
     \centering
+    % Quelle: Auswerte-Repo Roboter/abbildungen/wiederholgenauigkeit.pdf aus Roboter/plot_roboter.py
+    %   (csv/roboter_bilder.csv Serie auto, csv/roboter_rueckkehr.csv). Achsen getauscht: waagerecht y, senkrecht x.
+    %   RP-Werte siehe tab:roboter_kennwerte.
     \includegraphics{Bilder/Kapt6/wiederholgenauigkeit.pdf}
-    \caption{Wiederholgenauigkeit des Roboters beim Anfahren derselben Gelenkstellung: Abweichung jedes Zyklus vom Mittelwert, gemessen mit der Handkamera (Brettebene, 2D) und aus der vom Roboter gemeldeten Flanschpose ($x$/$y$ der Basis). (a) immer aus derselben Vorpose ($n = 34$ Zyklen), (b) von Hand weggeführt und aus verschiedenen Punkten zurück ($n = 29$), beide in \si{\micro\metre}. Gestrichelt der Kreis mit Radius $\mathrm{RP} = \bar{l} + 3 S_l$ nach ISO~9283~\cite{ISO9283}, mit $\bar{l}$ als mittlerem Abstand der Zyklen vom Mittelpunkt und $S_l$ als dessen Standardabweichung. RP Kamera/Flansch: (a) \qty{250}{\micro\metre}/\qty{160}{\micro\metre}, (b) \qty{3,3}{\milli\metre}/\qty{1,4}{\milli\metre} (Kamera 2D, Flansch 3D).}
+    \caption{Wiederholgenauigkeit des Roboters: Abweichung jedes Zyklus vom Mittelwert in der Draufsicht, gemessen mit der Handkamera (Brettebene) und aus der vom Roboter gemeldeten Flanschpose (Roboterbasis). Waagerecht liegt $y$ quer zum Arm, senkrecht $x$ entlang des Arms. (a) aus derselben Vorpose ($n = 34$), (b) aus verschiedenen Vorposen ($n = 29$). Gestrichelt der Kreis mit Radius RP nach ISO~9283~\cite{ISO9283}, für die Kamera in der Brettebene, für den Flansch im Raum.}
     \label{fig:wiederholgenauigkeit}
 \end{figure}
 
