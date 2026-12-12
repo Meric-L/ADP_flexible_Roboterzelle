@@ -187,7 +187,7 @@ und vorhandenen Messwerkzeugs wären Gesamtkosten unter 150\,\euro{} erreichbar.
 Anforderung WF3 fordert eine Positioniergenauigkeit von \qty{\pm 3}{\milli\metre}. Wir werten sie so aus, dass \qty{95}{\percent} der Ablagen innerhalb eines Kreises mit \qty{3}{\milli\metre} Radius um den Sollpunkt liegen müssen. Geprüft wird das im Anwendungsfall, der Ablage eines Würfels auf einer Zielscheibe. Dieser Versuch zeigt, ob das Ziel erreicht wird. Er zeigt aber nicht, woher eine Abweichung kommt. Deshalb untersuchen wir zusätzlich die gesamte Messkette Glied für Glied.
 
 Die Genauigkeit setzt sich aus zwei Teilen zusammen. Die Präzision beschreibt, wie stark wiederholte Messungen streuen. Die Richtigkeit beschreibt, wie weit ihr Mittelwert vom Sollwert entfernt ist~\cite{ISO5725-1}. Beim Roboter entspricht das der Wiederholgenauigkeit und der Positioniergenauigkeit nach ISO~9283~\cite{ISO9283}. Die eigenen Versuche lehnen sich an diese Normen an, folgen aber nicht ihrem genormten Ablauf. Übernommen werden die Begriffe und die Kennwerte mit ihrer Berechnung, etwa die Standardabweichung unter Wiederholbedingungen und die Wiederholgenauigkeit RP. Nicht übernommen werden die genormten Prüfabläufe, also Zahl und Lage der Prüfposen, die Prüfbedingungen und ein externes Referenzmesssystem. Wo ein Versuch von der Norm abweicht, ist das beim jeweiligen Versuch genannt.
-Die Unsicherheit der Einzelwerte ordnen wir nach dem Leitfaden GUM ein~\cite{JCGM100}. Eine Unsicherheit vom Typ~A stammt aus eigenen Messreihen und wird als Standardabweichung angegeben. Eine Unsicherheit vom Typ~B stammt aus anderen Quellen, etwa aus einem Datenblatt. Ist dort nur eine Grenze $\pm a$ angegeben, setzen wir eine Rechteckverteilung mit $u = a/\sqrt{3}$ an. Aus dem GUM übernehmen wir nur diese Einteilung und die Rechteckverteilung. Eine kombinierte Standardunsicherheit nach GUM wird nicht berechnet.
+Die Unsicherheit der Einzelwerte ordnen wir nach dem Leitfaden GUM ein~\cite{JCGM100}. Eine Unsicherheit vom Typ~A stammt aus eigenen Messreihen und wird als Standardabweichung angegeben. Eine Unsicherheit vom Typ~B stammt aus anderen Quellen, etwa aus einem Datenblatt. Ist dort nur eine Grenze $\pm a$ angegeben, setzen wir eine Rechteckverteilung mit $u = a/\sqrt{3}$ an. Aus dem GUM übernehmen wir nur diese Einteilung und die Rechteckverteilung~\cite{JCGM100}. Eine kombinierte Standardunsicherheit nach GUM wird nicht berechnet~\cite{JCGM100}.
 
 Die Untersuchung folgt vier Schritten:
 \begin{enumerate}
@@ -200,7 +200,7 @@ Die Untersuchung folgt vier Schritten:
 %Ist das die Gaußische Fehlerfortpflanzung?
 Die Einzelergebnisse werden nicht zu einem rechnerischen Fehlerbudget zusammengeführt. Für einige Glieder, etwa das Kinematikmodell des Roboters, liegen keine eigenen Messwerte vor. Ein solches Budget würde daher vor allem Annahmen addieren.
 
-Die gemessene Abweichung der Ablage zerlegen wir in drei Ebenen. Die erste ist die Wiederholbarkeit je Pose, also die Streuung bei mehrfacher Ablage in derselben Tischlage. Die zweite ist ein Fehler, der je Tischlage fest ist, sich aber von Lage zu Lage ändert. Die dritte ist ein konstanter Versatz, der in allen Lagen gleich ist. Die erste Ebene beschreibt die Präzision, die beiden anderen die Richtigkeit. Die Zerlegung übernimmt das Grundmodell von ISO~5725-1. Dort setzt sich ein Messwert aus einem Gesamtmittelwert, einer Verzerrung je Laboratorium und einem zufälligen Anteil zusammen~\cite{ISO5725-1}. An die Stelle der Laboratorien treten hier die Tischlagen.
+Die gemessene Abweichung der Ablage zerlegen wir in drei Ebenen. Die erste ist die Wiederholbarkeit je Pose, also die Streuung bei mehrfacher Ablage in derselben Tischlage. Die zweite ist ein Fehler, der je Tischlage fest ist, sich aber von Lage zu Lage ändert. Die dritte ist ein konstanter Versatz, der in allen Lagen gleich ist. Die erste Ebene beschreibt die Präzision, die beiden anderen die Richtigkeit. Die Zerlegung übernimmt das Grundmodell von ISO~5725-1~\cite{ISO5725-1}. Dort setzt sich ein Messwert aus einem Gesamtmittelwert, einer Verzerrung je Laboratorium und einem zufälligen Anteil zusammen~\cite{ISO5725-1}. An die Stelle der Laboratorien treten hier die Tischlagen.
 
 Für die Genauigkeit gibt es zwei Referenzen. Die absolute Lage der Module wurde mit einem Laser-Entfernungsmesser Bosch GLM 40-31 erfasst. Der Hersteller gibt eine typische Messgenauigkeit von \qty{\pm 1,5}{\milli\metre} an, zuzüglich einsatzabhängiger Abweichungen~\cite{Bosch2026GLM4031}. Eine genauere Messtechnik stand nicht zur Verfügung. Diese Messung liefert daher nur eine Angabe der absoluten Genauigkeit mit begrenzter Messgenauigkeit.
 Genauer wird die Ablage im Anwendungsfall relativ gemessen. Ein Kontrollfoto der Handkamera zeigt Zielscheibe und Würfel zugleich. Die Zielscheibe trägt ArUco-Marker, über die das Foto ausgewertet wird. Es liefert die Abweichung des Würfels vom Ziel in beiden Richtungen der Ebene sowie seine Verdrehung. ArUco-Marker werden verwendet, damit die Prüfmessung die AprilTags des Systems nicht beeinflusst.
@@ -308,7 +308,7 @@ Neben dem Rauschen zeigt der Versuch zwei systematische Befunde (Tabelle~\ref{ta
 %   Werte quer/entlang, Gierwinkel (0,009 Grad), Achsverhaeltnis und Korrelation Hauptachse~Kippung (r_kipp 0,64-0,94): Konsole Block P3.
 %   Tag 585, Normale 1,3-2,5 Grad gekippt: Herkunft nicht im Skript. Nachrechnung 30.11. aus csv/tagpose_layer2.csv gegen die
 %   Median-Normale: 10 von 30 Bildern um 1,3-2,8 Grad gekippt, uebrige unter 0,4 Grad.
-Das Messrauschen der Handkamera wird auf dieselbe Weise bestimmt. Bei stillstehendem Roboter nimmt sie einen ModulTag im Arbeitsabstand von \qty{0,35}{\metre} 30-mal auf, zusätzlich die WorldTags 583 bis 586 aus \qtyrange{0,9}{1,3}{\metre}. Die Ecken werden wie im Betrieb subpixelgenau bestimmt (Tabelle~\ref{tab:konfiguration_kameras}). Wie bei der Deckenkamera gelten Wiederholbedingungen nach ISO~5725-1, mit denselben Abweichungen von der Norm. Die Streuung des Roboters ist nicht enthalten, da er während der Aufnahmen stillsteht.
+Das Messrauschen der Handkamera wird auf dieselbe Weise bestimmt. Bei stillstehendem Roboter nimmt sie einen ModulTag im Arbeitsabstand von \qty{0,35}{\metre} 30-mal auf, zusätzlich die WorldTags 583 bis 586 aus \qtyrange{0,9}{1,3}{\metre}. Die Ecken werden wie im Betrieb subpixelgenau bestimmt (Tabelle~\ref{tab:konfiguration_kameras}). Wie bei der Deckenkamera gelten Wiederholbedingungen nach ISO~5725-1, mit denselben Abweichungen von der Norm~\cite{ISO5725-1}. Die Streuung des Roboters ist nicht enthalten, da er während der Aufnahmen stillsteht.
 
 Die WorldTags streuen quer zur Blickrichtung um \qtyrange{0,01}{0,3}{\milli\metre} und entlang der Blickrichtung um \qtyrange{0,06}{1,6}{\milli\metre}. Den größten Wert zeigt Tag~585. In einzelnen Bildern ist seine Normale um \qtyrange{1,3}{2,5}{\degree} gekippt, vermutlich durch die Mehrdeutigkeit von IPPE (Abschnitt~\ref{subsec:bv-pose}). Für die Ablage werden die WorldTags bei Layer~2 nicht benötigt, da sich die Lage der Basis herauskürzt (Abschnitt~\ref{subsec:Auswertekette}).
 
@@ -331,13 +331,58 @@ Die Handkamera bestimmt die Lage des ModulTags damit je Einzelbild auf wenige Hu
 \label{subsec:Katalog_Greifen}
 Die Kalibrierungen und die Lage der Tags am Modul gehen als systematische Größen in die Kette ein. Untersucht sind sie in Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation} und Abschnitt~\ref{subsec:Tagposition_Modul}. Ein Fehler der Intrinsik wirkt vor allem als Maßstabsfehler. Ein Drehfehler der Hand-Auge-Kalibrierung wirkt über den Abstand zwischen Kamera und Tag als Verschiebung und hängt daher von der Stellung des Roboters ab.
 
-Hinzu kommen Greifen und Prüfmessung. Die Module selbst stammen aus CAD-Daten. Der Würfel wird aus einer am Tisch festgeschraubten Form gegriffen und sitzt dadurch reproduzierbar im Greifer. Die Genauigkeit des Kontrollfotos wurde nur von Hand auf Plausibilität geprüft. Das Absetzen ist zufällig und geht über die Streuung je Pose in den Anwendungsfall ein. Tabelle~\ref{tab:eingangsgroessen} fasst alle Glieder der Kette mit ihren Werten zusammen.Tabelle~\ref{tab:eingangsgroessen} fasst alle Glieder der Kette mit ihren Werten zusammen.
+Hinzu kommen Greifen und Prüfmessung. Die Module selbst stammen aus CAD-Daten. Der Würfel wird aus einer am Tisch festgeschraubten Form gegriffen und sitzt dadurch reproduzierbar im Greifer. Die Genauigkeit des Kontrollfotos wurde nur von Hand auf Plausibilität geprüft. Das Absetzen ist zufällig und geht über die Streuung je Pose in den Anwendungsfall ein.
+
+\subsection{Roboter}
+\label{subsec:Roboter_Genauigkeit}
+
+Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt daher nicht der volle Absolutfehler des Roboters, sondern nur der Unterschied zwischen der Stellung bei der Messung und der Stellung bei der Ablage. Untersucht werden die Wiederholgenauigkeit, die Rückkehr aus verschiedenen Stellungen und die Abweichung bei verschiedenen Gelenkstellungen.
+
+% Daten/Skripte: Auswerte-Repo Roboter/ (DATENQUELLEN.md).
+Das Datenblatt nennt für den FR3 nur eine Wiederholgenauigkeit von \qty{\pm 0,1}{\milli\metre}~\cite{Franka2025Datenblatt}, eine Absolutgenauigkeit ist nicht angegeben (Kapitel~\ref{ch:Kapt3}). Für den unkalibrierten Roboter wird ein mittlerer Absolutfehler von bis zu \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}. Bei Layer~2 wirkt dieser Fehler nicht voll auf die Ablage, sondern nur der Unterschied zwischen Mess- und Ablagestellung.
+Die eigenen Messungen zeigen die Größenordnung. Dazu beobachtet die Handkamera ein fest liegendes ChArUco-Brett, während der Roboter fährt. Je Stellung werden zwei Größen erfasst, die unterschiedlich entstehen. Die Flanschpose meldet der Roboter selbst, er berechnet sie aus seinen Gelenkgebern über sein Kinematikmodell. Sie ist daher keine unabhängige Messung, und Fehler der Kinematik sieht sie nicht. Die Lage der Kamera bestimmt die Handkamera dagegen eigenständig aus der Homographie des Bretts, ohne Angaben des Roboters. Sie zeigt, wo die Kamera tatsächlich steht. Kennwert ist die Wiederholgenauigkeit RP in Anlehnung an ISO~9283~\cite{ISO9283}. Übernommen werden ihre Berechnung als $\bar{l} + 3 S_l$, die Zahl von rund 30 Zyklen und das Anfahren der Pose aus derselben Richtung. Abweichend von der Norm wird nur eine Pose statt fünf angefahren, und die Handkamera misst statt eines externen Messsystems am Werkzeugpunkt. Für die Kamera wird RP nur in der Brettebene berechnet, nicht im Raum, und Last und Geschwindigkeit entsprechen dem Betrieb, nicht den Prüfbedingungen der Norm. Steht der Roboter still, streuen Kamera und Flansch um \qty{9}{\micro\metre} und \qty{7}{\micro\metre} (27 Bilder). Das ist die Auflösungsgrenze der Messung.
+
+Für die Wiederholgenauigkeit fährt der Roboter dieselbe Pose 34-mal aus derselben Vorpose an (Abbildung~\ref{fig:wiederholgenauigkeit}a, Tabelle~\ref{tab:roboter_kennwerte}). Das RP beträgt \qty{250}{\micro\metre} für die Kamera in der Brettebene und \qty{160}{\micro\metre} für den Flansch im Raum. Beides liegt in der Größenordnung des Datenblatts. 
+% QUELLE Lauf-Versatz (171 / 128 µm) und RP ohne Versatz (195 / 104 µm): Repo ADP_Lokalisierung_Messdaten-_und_Auswertungsscripte,
+%   Roboter/tabelle_roboter.py -> Konsole "Lauf-Versatz" und Roboter/tabellen/roboter_laufversatz.csv (Funktion roboter_kern.lauf_versatz,
+%   liest Roboter/csv/roboter_bilder.csv, Serie auto, Spalte lauf). Rohdaten 01_roboter_wiederholgenauigkeit/rohdaten/2026-11-09_160215/03_zyklen_auto.
+%   Bolzenbremse: Franka FR3 Product Manual R02210 1.5, Abschnitt 4.8 "Fail-safe locking system", S. 24.
+Die Kamera streut stärker, weil kleine Drehungen über den Hebel zwischen Kamera und Flansch zum Brett als Verschiebung erscheinen. Die 34 Zyklen stammen aus vier Läufen, da der Roboter mehrfach die Verbindung verlor. Die Läufe sind bewusst zusammengefasst. Sie liegen bis zu \qty{171}{\micro\metre} auseinander, auch die gemeldete Flanschpose versetzt sich um bis zu \qty{128}{\micro\metre}. Bei jedem Verbindungsabbruch greift die Bolzenbremse der Gelenke, und beim Lösen bewegt sich jede Achse ein Stück. Der Roboter erreicht die Pose danach vermutlich deshalb leicht anders. Dieser Anteil ist im RP enthalten.
+
+Für die Rückkehr wird der Roboter von Hand weggeführt und fährt aus verschiedenen Punkten zurück (Abbildung~\ref{fig:wiederholgenauigkeit}b). ISO~9283 erfasst den Einfluss der Anfahrrichtung mit einem eigenen Kennwert, der Mehrrichtungs-Abweichung vAP, bei der die Pose aus drei zueinander senkrechten Richtungen angefahren wird~\cite{ISO9283}. Hier werden die Vorposen dagegen von Hand gewählt, und ausgewertet wird wie oben das RP, mit 29 statt 30 Zyklen.Das RP steigt auf \qty{3,3}{\milli\metre} für die Kamera und \qty{1,4}{\milli\metre} für den Flansch. Die Vorpose beeinflusst das Ergebnis also deutlich. Die Kamerapunkte bilden zwei Gruppen bei etwa \qty{+1,5}{\milli\metre} und \qty{-2}{\milli\metre} in $y$. Vermutlich hängt die Gruppe von der Richtung der Rückkehr ab, als Ursache kommen Spiel und Elastizität in den Gelenken in Frage. Der Flansch streut deutlich enger.
+
+Beide Versuche liefen am 09.11. noch mit $640 \times 480$ Pixeln. 
+%Die Lage der Kamera in Millimetern folgt aus der Homographie zwischen Bild und Brettebene. Den Maßstab liefert die bekannte Feldgröße des Bretts von etwa \qty{25}{\milli\metre}. Für die Streuung reicht das aus. 
+Beide fahren die Pose über die eingelernten Gelenkwinkel an. Sie zeigen also, wie genau der Roboter dieselben Gelenkwinkel wieder erreicht, nicht den Fehler des Kinematikmodells. Für die Kinematik bleibt daher nur der Literaturwert~\cite{Franzese2026Calibration}.
+% TODO Meric: Kinematiktest ggf. wiederholen. Aufbau: Roboter frei (nichts greifen), ChArUco-Brett fest, dieselbe Flanschpose mit
+%   verschiedenen Ellbogenstellungen (7. Gelenk) anfahren, je Stellung etwa 10 Bilder. Dann fällt die Hand-Auge-
+%   Kalibrierung heraus und es bleibt der stellungsabhängige Fehler der Kinematik. Auswertung: Auswerte-Repo
+%   Roboter/extrahieren_kinematik.py. Bisherige Versuche: 11.11., 13.11. mit einzelnem Tag; 26.11. mit ChArUco
+%   (Greifer hielt ein festgeschraubtes Item-Profil und verrutschte dabei).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Kapt6/wiederholgenauigkeit.pdf}
+    \caption{Wiederholgenauigkeit des Roboters beim Anfahren derselben Gelenkstellung: Abweichung jedes Zyklus vom Mittelwert, gemessen mit der Handkamera (Brettebene, 2D) und aus der vom Roboter gemeldeten Flanschpose ($x$/$y$ der Basis). (a) immer aus derselben Vorpose ($n = 34$ Zyklen), (b) von Hand weggeführt und aus verschiedenen Punkten zurück ($n = 29$), beide in \si{\micro\metre}. Gestrichelt der Kreis mit Radius $\mathrm{RP} = \bar{l} + 3 S_l$ nach ISO~9283~\cite{ISO9283}, mit $\bar{l}$ als mittlerem Abstand der Zyklen vom Mittelpunkt und $S_l$ als dessen Standardabweichung. RP Kamera/Flansch: (a) \qty{250}{\micro\metre}/\qty{160}{\micro\metre}, (b) \qty{3,3}{\milli\metre}/\qty{1,4}{\milli\metre} (Kamera 2D, Flansch 3D).}
+    \label{fig:wiederholgenauigkeit}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Eigene Messungen zur Genauigkeit des Roboters, Kennwerte in Anlehnung an ISO~9283~\cite{ISO9283} ($\bar{l}$ mittlerer Abstand, $S_l$ Standardabweichung, $\mathrm{RP} = \bar{l} + 3 S_l$)}
+    \label{tab:roboter_kennwerte}
+    % Erzeugt im Auswerte-Repo: Roboter/tabelle_roboter.py -> Roboter/tabellen/roboter_kennwerte.tex
+    \input{Tabellen/Kapt6/roboter_kennwerte.tex}
+\end{table}
+
+Tabelle~\ref{tab:eingangsgroessen} fasst alle Glieder der Kette mit ihren Werten und der Art ihrer Unsicherheit zusammen.
+
 % Quellen der Werte: Messrauschen und Kalibrierungen siehe Quellkommentare der jeweiligen Abschnitte.
 %   Tag am Modul, CAD, Zielscheibe: Typ B nach Angaben Meric (je +-1 mm, Rechteckverteilung u = 1 mm/sqrt(3) = 0,58 mm).
 %   Würfel im Greifer: 10 Greifvorgänge mit Messschieber Proster PST140/PST141 gemessen (Angabe Meric), Mittel 0,1 mm, Standardabweichung 0,1 mm.
 %   Roboter: Tabelle tab:roboter_kennwerte (Auswerte-Repo Roboter/), Literatur Franzese2026Calibration.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
     \centering
     \caption{Glieder der Messkette mit Wert und Art der Unsicherheit (Typ~A aus eigenen Messreihen, Typ~B aus anderen Quellen, bei Grenzen $\pm a$ mit $u = a/\sqrt{3}$)}
     \label{tab:eingangsgroessen}
@@ -361,48 +406,7 @@ Hinzu kommen Greifen und Prüfmessung. Die Module selbst stammen aus CAD-Daten. 
         \bottomrule
     \end{tabularx}
 \end{table}
-
-\subsection{Roboter}
-\label{subsec:Roboter_Genauigkeit}
-
-Die Handkamera misst über die Kinematik des Roboters. Für die Ablage zählt daher nicht der volle Absolutfehler des Roboters, sondern nur der Unterschied zwischen der Stellung bei der Messung und der Stellung bei der Ablage. Untersucht werden die Wiederholgenauigkeit, die Rückkehr aus verschiedenen Stellungen und die Abweichung bei verschiedenen Gelenkstellungen.
-
-% Daten/Skripte: Auswerte-Repo Roboter/ (DATENQUELLEN.md).
-Das Datenblatt nennt für den FR3 nur eine Wiederholgenauigkeit von \qty{\pm 0,1}{\milli\metre}~\cite{Franka2025Datenblatt}, eine Absolutgenauigkeit ist nicht angegeben (Kapitel~\ref{ch:Kapt3}). Für den unkalibrierten Roboter wird ein mittlerer Absolutfehler von bis zu \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}. Bei Layer~2 wirkt dieser Fehler nicht voll auf die Ablage, sondern nur der Unterschied zwischen Mess- und Ablagestellung.
-Die eigenen Messungen zeigen die Größenordnung. Dazu beobachtet die Handkamera ein fest liegendes ChArUco-Brett, während der Roboter fährt. Je Stellung werden zwei Größen erfasst, die unterschiedlich entstehen. Die Flanschpose meldet der Roboter selbst, er berechnet sie aus seinen Gelenkgebern über sein Kinematikmodell. Sie ist daher keine unabhängige Messung, und Fehler der Kinematik sieht sie nicht. Die Lage der Kamera bestimmt die Handkamera dagegen eigenständig aus der Homographie des Bretts, ohne Angaben des Roboters. Sie zeigt, wo die Kamera tatsächlich steht. Kennwert ist die Wiederholgenauigkeit RP in Anlehnung an ISO~9283~\cite{ISO9283}. Übernommen werden ihre Berechnung als $\bar{l} + 3 S_l$, die Zahl von rund 30 Zyklen und das Anfahren der Pose aus derselben Richtung. Abweichend von der Norm wird nur eine Pose statt fünf angefahren, und die Handkamera misst statt eines externen Messsystems am Werkzeugpunkt. Für die Kamera wird RP nur in der Brettebene berechnet, nicht im Raum, und Last und Geschwindigkeit entsprechen dem Betrieb, nicht den Prüfbedingungen der Norm. Steht der Roboter still, streuen Kamera und Flansch um \qty{9}{\micro\metre} und \qty{7}{\micro\metre} (27 Bilder). Das ist die Auflösungsgrenze der Messung.
-
-Für die Wiederholgenauigkeit fährt der Roboter dieselbe Pose 34-mal aus derselben Vorpose an (Abbildung~\ref{fig:wiederholgenauigkeit}a, Tabelle~\ref{tab:roboter_kennwerte}). Das RP beträgt \qty{250}{\micro\metre} für die Kamera in der Brettebene und \qty{160}{\micro\metre} für den Flansch im Raum. Beides liegt in der Größenordnung des Datenblatts. 
-% QUELLE Lauf-Versatz (171 / 128 µm) und RP ohne Versatz (195 / 104 µm): Repo ADP_Lokalisierung_Messdaten-_und_Auswertungsscripte,
-%   Roboter/tabelle_roboter.py -> Konsole "Lauf-Versatz" und Roboter/tabellen/roboter_laufversatz.csv (Funktion roboter_kern.lauf_versatz,
-%   liest Roboter/csv/roboter_bilder.csv, Serie auto, Spalte lauf). Rohdaten 01_roboter_wiederholgenauigkeit/rohdaten/2026-11-09_160215/03_zyklen_auto.
-%   Bolzenbremse: Franka FR3 Product Manual R02210 1.5, Abschnitt 4.8 "Fail-safe locking system", S. 24.
-Die Kamera streut stärker, weil kleine Drehungen über den Hebel zwischen Kamera und Flansch zum Brett als Verschiebung erscheinen. Die 34 Zyklen stammen aus vier Läufen, da der Roboter mehrfach die Verbindung verlor. Die Läufe sind bewusst zusammengefasst. Sie liegen bis zu \qty{171}{\micro\metre} auseinander, auch die gemeldete Flanschpose versetzt sich um bis zu \qty{128}{\micro\metre}. Bei jedem Verbindungsabbruch greift die Bolzenbremse der Gelenke, und beim Lösen bewegt sich jede Achse ein Stück. Der Roboter erreicht die Pose danach vermutlich deshalb leicht anders. Dieser Anteil ist im RP enthalten.
-
-Für die Rückkehr wird der Roboter von Hand weggeführt und fährt aus verschiedenen Punkten zurück (Abbildung~\ref{fig:wiederholgenauigkeit}b). ISO~9283 erfasst den Einfluss der Anfahrrichtung mit einem eigenen Kennwert, der Mehrrichtungs-Abweichung vAP, bei der die Pose aus drei zueinander senkrechten Richtungen angefahren wird. Hier werden die Vorposen dagegen von Hand gewählt, und ausgewertet wird wie oben das RP, mit 29 statt 30 Zyklen.Das RP steigt auf \qty{3,3}{\milli\metre} für die Kamera und \qty{1,4}{\milli\metre} für den Flansch. Die Vorpose beeinflusst das Ergebnis also deutlich. Die Kamerapunkte bilden zwei Gruppen bei etwa \qty{+1,5}{\milli\metre} und \qty{-2}{\milli\metre} in $y$. Vermutlich hängt die Gruppe von der Richtung der Rückkehr ab, als Ursache kommen Spiel und Elastizität in den Gelenken in Frage. Der Flansch streut deutlich enger.
-
-Beide Versuche liefen am 09.11. noch mit $640 \times 480$ Pixeln. 
-%Die Lage der Kamera in Millimetern folgt aus der Homographie zwischen Bild und Brettebene. Den Maßstab liefert die bekannte Feldgröße des Bretts von etwa \qty{25}{\milli\metre}. Für die Streuung reicht das aus. 
-Beide fahren die Pose über die eingelernten Gelenkwinkel an. Sie zeigen also, wie genau der Roboter dieselben Gelenkwinkel wieder erreicht, nicht den Fehler des Kinematikmodells. Für die Kinematik bleibt daher nur der Literaturwert~\cite{Franzese2026Calibration}.
-% TODO Meric: Kinematiktest ggf. wiederholen. Aufbau: Roboter frei (nichts greifen), ChArUco-Brett fest, dieselbe Flanschpose mit
-%   verschiedenen Ellbogenstellungen (7. Gelenk) anfahren, je Stellung etwa 10 Bilder. Dann fällt die Hand-Auge-
-%   Kalibrierung heraus und es bleibt der stellungsabhängige Fehler der Kinematik. Auswertung: Auswerte-Repo
-%   Roboter/extrahieren_kinematik.py. Bisherige Versuche: 11.11., 13.11. mit einzelnem Tag; 26.11. mit ChArUco
-%   (Greifer hielt ein festgeschraubtes Item-Profil und verrutschte dabei).
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics{Bilder/Kapt6/wiederholgenauigkeit.pdf}
-    \caption{Wiederholgenauigkeit des Roboters beim Anfahren derselben Gelenkstellung: Abweichung jedes Zyklus vom Mittelwert, gemessen mit der Handkamera (Brettebene, 2D) und aus der vom Roboter gemeldeten Flanschpose ($x$/$y$ der Basis). (a) immer aus derselben Vorpose ($n = 34$ Zyklen), (b) von Hand weggeführt und aus verschiedenen Punkten zurück ($n = 29$), beide in \si{\micro\metre}. Gestrichelt der Kreis mit Radius $\mathrm{RP} = \bar{l} + 3 S_l$ nach ISO~9283, mit $\bar{l}$ als mittlerem Abstand der Zyklen vom Mittelpunkt und $S_l$ als dessen Standardabweichung. RP Kamera/Flansch: (a) \qty{250}{\micro\metre}/\qty{160}{\micro\metre}, (b) \qty{3,3}{\milli\metre}/\qty{1,4}{\milli\metre} (Kamera 2D, Flansch 3D).}
-    \label{fig:wiederholgenauigkeit}
-\end{figure}
-
-\begin{table}[htbp]
-    \centering
-    \caption{Eigene Messungen zur Genauigkeit des Roboters, Kennwerte in Anlehnung an ISO~9283 ($\bar{l}$ mittlerer Abstand, $S_l$ Standardabweichung, $\mathrm{RP} = \bar{l} + 3 S_l$)}
-    \label{tab:roboter_kennwerte}
-    % Erzeugt im Auswerte-Repo: Roboter/tabelle_roboter.py -> Roboter/tabellen/roboter_kennwerte.tex
-    \input{Tabellen/Kapt6/roboter_kennwerte.tex}
-\end{table}
+\FloatBarrier
 
 \subsection{Anwendungsfall}
 \label{subsec:Anwendungsfall}
@@ -411,7 +415,7 @@ Beide fahren die Pose über die eingelernten Gelenkwinkel an. Sie zeigen also, w
 
 Für die Gesamtkette gibt es zwei getrennte Messreihen. Die erste ist der Anwendungsfall mit Ablage. Aus ihr stammen die Wiederholgenauigkeit der Lokalisierung und der Ablagefehler. Die zweite erfasst nur die absolute Lage der Module mit dem Lasermessgerät. In dieser zweiten Messreihe wurde nicht abgelegt und je Tischlage nur einmal mit Layer~1 und einmal mit Layer~2 gemessen. Die Wiederholgenauigkeit kommt deshalb allein aus dem Anwendungsfall.
 
-Im Anwendungsfall legt der Roboter einen Würfel auf eine Zielscheibe auf dem Modul ab. In jeder Tischlage wird je fünfmal nur mit Layer~1 und fünfmal mit Layer~2 abgelegt. So lassen sich beide Layer unter gleichen Bedingungen vergleichen. Aus ISO~5725-1 übernimmt die Auswertung die Trennung in Richtigkeit und Präzision und die oben beschriebene Zerlegung in drei Ebenen. Abweichend von der Norm ist der Sollwert kein Referenzwert mit bekannter Unsicherheit, er stammt aus dem Kontrollfoto, dessen Genauigkeit nur von Hand geprüft wurde. Mit ISO~9283 teilt der Versuch nur das wiederholte Anfahren, gemessen wird die Lage des abgelegten Würfels und nicht die Pose des Roboters.Aus denselben Versuchen werden zwei Größen ausgewertet. Die vom System gemessene Lage des Moduls und die Abweichung der Ablage vom Ziel. Der Vergleich beider zeigt, welcher Teil des Ablagefehlers schon in der Lokalisierung entsteht und welcher erst danach, beim Roboter, beim Greifen und bei der Kalibrierung.
+Im Anwendungsfall legt der Roboter einen Würfel auf eine Zielscheibe auf dem Modul ab. In jeder Tischlage wird je fünfmal nur mit Layer~1 und fünfmal mit Layer~2 abgelegt. So lassen sich beide Layer unter gleichen Bedingungen vergleichen. Aus ISO~5725-1 übernimmt die Auswertung die Trennung in Richtigkeit und Präzision und die oben beschriebene Zerlegung in drei Ebenen~\cite{ISO5725-1}. Abweichend von der Norm ist der Sollwert kein Referenzwert mit bekannter Unsicherheit, er stammt aus dem Kontrollfoto, dessen Genauigkeit nur von Hand geprüft wurde. Mit ISO~9283 teilt der Versuch nur das wiederholte Anfahren, gemessen wird die Lage des abgelegten Würfels und nicht die Pose des Roboters~\cite{ISO9283}. Aus denselben Versuchen werden zwei Größen ausgewertet. Die vom System gemessene Lage des Moduls und die Abweichung der Ablage vom Ziel. Der Vergleich beider zeigt, welcher Teil des Ablagefehlers schon in der Lokalisierung entsteht und welcher erst danach, beim Roboter, beim Greifen und bei der Kalibrierung.
 
 % Daten: Reihe 11 (~/ADP/messdaten/02_use_case_reihen/main_use-case/reihe_011, sieben Posen inkl. Pose 1 neu und 180°-Test),
 %   Versuch 41 ausklammern. Reihe 11 ersetzt Reihe 10. Auswerte-Repo Reihe11/.
@@ -431,7 +435,7 @@ Die Wiederholungen je Tischlage zeigen, wie stark die gemessene Lage des Tischs 
 % Hebel 378,7 mm und Umrechnung 0,07-0,59 Grad -> 0,5-3,9 mm: Anhang app:Modullage (Auswerte-Repo Reihe11/, tabellen/modullage.tex).
 
 \paragraph{Absolute Modullage.}
-In der zweiten Messreihe wurde der Tisch in fünf Lagen gestellt und die Position von Tag~3 mit dem Lasermessgerät bestimmt. Tabelle~\ref{tab:absolutgenauigkeit} vergleicht sie mit der Messung des Systems. Von ISO~5725-1 bleibt hier nur der Vergleich mit einem Referenzwert, also die Richtigkeit. Eine Präzision lässt sich aus einer Messung je Lage nicht angeben, und die Referenz ist mit \qty{\pm 1,5}{\milli\metre} nicht deutlich genauer als die geforderten \qty{3}{\milli\metre}.Layer~1 weicht im Mittel (RMS) um \qty{8,4}{\milli\metre} ab, Layer~2 um \qty{19,1}{\milli\metre}. Wie genau die Referenz selbst ist, zeigt die Diagonale des Tischs. Sie wurde in jeder Lage mit dem Laser mitgemessen und schwankt bei demselben Tisch zwischen \qty{772,4}{} und \qty{781,8}{\milli\metre}. Abweichungen von einigen Millimetern lassen sich mit dieser Referenz also nicht auflösen. Die großen Abweichungen von Layer~2 gehen aber deutlich darüber hinaus. Wir führen sie vor allem auf die Verankerung der Roboterbasis in der Welt zurück. Bei Layer~2 folgt die Lage der Basis aus einem einzelnen WorldTag, dem Anker (Gleichung~\eqref{eq:vs-anker}). Ein Fehler dieser Verankerung verschiebt alle Messungen von Layer~2 in der Welt. Ein Fehler im Gierwinkel dreht sie zusätzlich um die Basis, bei \qty{1}{\metre} Abstand ergibt schon \qty{1}{\degree} etwa \qty{17}{\milli\metre}. Auf die Ablage wirkt das nicht, denn dort kürzt sich die Lage der Basis heraus (Abschnitt~\ref{subsec:Auswertekette}).
+In der zweiten Messreihe wurde der Tisch in fünf Lagen gestellt und die Position von Tag~3 mit dem Lasermessgerät bestimmt. Tabelle~\ref{tab:absolutgenauigkeit} vergleicht sie mit der Messung des Systems. Von ISO~5725-1 bleibt hier nur der Vergleich mit einem Referenzwert, also die Richtigkeit~\cite{ISO5725-1}. Eine Präzision lässt sich aus einer Messung je Lage nicht angeben, und die Referenz ist mit \qty{\pm 1,5}{\milli\metre} nicht deutlich genauer als die geforderten \qty{3}{\milli\metre}.Layer~1 weicht im Mittel (RMS) um \qty{8,4}{\milli\metre} ab, Layer~2 um \qty{19,1}{\milli\metre}. Wie genau die Referenz selbst ist, zeigt die Diagonale des Tischs. Sie wurde in jeder Lage mit dem Laser mitgemessen und schwankt bei demselben Tisch zwischen \qty{772,4}{} und \qty{781,8}{\milli\metre}. Abweichungen von einigen Millimetern lassen sich mit dieser Referenz also nicht auflösen. Die großen Abweichungen von Layer~2 gehen aber deutlich darüber hinaus. Wir führen sie vor allem auf die Verankerung der Roboterbasis in der Welt zurück. Bei Layer~2 folgt die Lage der Basis aus einem einzelnen WorldTag, dem Anker (Gleichung~\eqref{eq:vs-anker}). Ein Fehler dieser Verankerung verschiebt alle Messungen von Layer~2 in der Welt. Ein Fehler im Gierwinkel dreht sie zusätzlich um die Basis, bei \qty{1}{\metre} Abstand ergibt schon \qty{1}{\degree} etwa \qty{17}{\milli\metre}. Auf die Ablage wirkt das nicht, denn dort kürzt sich die Lage der Basis heraus (Abschnitt~\ref{subsec:Auswertekette}).
 % Ursache Verankerung: Einschätzung Meric und Claude 10.12.2026, nicht getrennt gemessen.
 % QUELLE: Auswerte-Repo Absolutgenauigkeit/extrahieren_absolutgenauigkeit.py (liest messdaten/Absolutgenauigkeit_Tag3.csv,
 %   erstellt von Sven aus Lasermessung und tag-positionen_*.json vom 07.12.2026) -> csv/absolutgenauigkeit.csv ->
@@ -469,7 +473,7 @@ Die gemessene Tischlage streut bei Layer~2 je Pose um höchstens \qty{2,6}{\mill
 
 \begin{table}[htbp]
     \centering
-    \caption{Ablagefehler je Pose und Layer: Richtigkeit (Mittelwert mit halber Breite des 95-\%-Konfidenzintervalls), Präzision (Standardabweichung) und Genauigkeit (RMS zum Soll) in Anlehnung an ISO~5725-1. $R_{95}$ empirisch aus allen Ablagen; Modell: je Pose eine Normalverteilung mit gemessenem Versatz und gemessener Streuung, daraus simuliert}
+    \caption{Ablagefehler je Pose und Layer: Richtigkeit (Mittelwert mit halber Breite des 95-\%-Konfidenzintervalls), Präzision (Standardabweichung) und Genauigkeit (RMS zum Soll) in Anlehnung an ISO~5725-1~\cite{ISO5725-1}. $R_{95}$ empirisch aus allen Ablagen; Modell: je Pose eine Normalverteilung mit gemessenem Versatz und gemessener Streuung, daraus simuliert}
     \label{tab:ablage}
     % Erzeugt im Auswerte-Repo: Reihe11/plot_ablage.py -> Reihe11/tabellen/ablage.tex
     \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/ablage.tex}}
