@@ -23,7 +23,7 @@ def main():
          "Lage & $x$ & $y$ & $\\Delta x$ & $\\Delta y$ & $|\\Delta|$ & $\\Delta x$ & $\\Delta y$ & $|\\Delta|$ \\\\",
          "\\midrule"]
     for r in z:
-        stern = "$^{*}$" if r["hinweis"] else ""
+        stern = ""  # kein Sternchen an Lage 1 (Hinweis "P1 nur aus 2 Abstaenden" steht nur in der CSV; Entscheidung Meric 10.12.2026)
         s.append(" & ".join([f"{int(r['versuch'])}{stern}", k(r["tag3_soll_x_mm"]), k(r["tag3_soll_y_mm"]),
                              k(r["l1_dx_mm"], 1, True), k(r["l1_dy_mm"], 1, True), k(r["l1_fehler_mm"]),
                              k(r["l2_dx_mm"], 1, True), k(r["l2_dy_mm"], 1, True), k(r["l2_fehler_mm"])]) + " \\\\")
