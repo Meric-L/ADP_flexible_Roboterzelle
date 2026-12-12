@@ -1,7 +1,7 @@
 """Kinematik-Experiment 2: identifizierbares Kinematikmodell: dq2..dq6, dd3, dd5, da4, da5, da7; alle Sitzungen, Leave-one-session-out.
 
-Aufruf aus der Repo-Wurzel: PYTHONPATH=src python auswertung/Kalibrierung/handeye_offline_cv4/kinematik/ba2.py
-Ergebnis vom 09.11.2026: auswertung/Kalibrierung/handeye_berichte/handeye_cv4/kinematik_ergebnis.md
+Aufruf aus der Repo-Wurzel: PYTHONPATH=src python tools/handeye_offline_cv4/kinematik/ba2.py
+Ergebnis vom 09.11.2026: doc/auswertung/handeye_cv4/kinematik_ergebnis.md
 """
 import json, sys
 from pathlib import Path
@@ -39,7 +39,7 @@ def residual(v, data, kinfree, pfix):
 
 def solve(keys, kinfree, pfix=np.zeros(NP)):
     data = [load(k) for k in keys]
-    X = np.array(json.loads((ROOT / f"auswertung/Kalibrierung/handeye_berichte/handeye_cv4/{S[keys[0]]}.json").read_text())["finalSolution"]["T_flange_camera"])
+    X = np.array(json.loads((ROOT / f"doc/auswertung/handeye_cv4/{S[keys[0]]}.json").read_text())["finalSolution"]["T_flange_camera"])
     v = list(_vector_from_pose(X))
     for obs, cal in data:
         v += list(_vector_from_pose(geometry.average_poses([fk2(o["q"], pfix) @ X @ o["Tcb"] for o in obs])))

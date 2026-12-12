@@ -34,62 +34,62 @@ Scope: `tools/`, `deploy/`, `config/`, `data/`, `tests/` on branch `main`. Paths
 - Interface: positional `reihenordner` (e.g. `data/use-case/reihe_001`); options `--neu-messen`, `--bilder`, `--aufkleber-kalibrieren VOR NACH`, `--intrinsik` (see `--help`).
 - Uses `use_case_eval` (package `src/use_case_eval/`) and `tagloc.calibration`. Tested via `tests/test_use_case_eval.py`. Details: `doc/project_docs/work-plans/use-case-measurement.md`.
 
-### `auswertung/Kalibrierung/handeye_offline_cv4/`
+### `tools/handeye_offline_cv4/`
 - Purpose: offline analysis of stored hand-eye sessions with OpenCV 4.x (`cv2.calibrateHandEye`), separate from the Pis, which stay on OpenCV 5.
-- Dependencies: `auswertung/Kalibrierung/handeye_offline_cv4/requirements.txt` (opencv-contrib-python-headless 4.14.0.94, numpy 2.5.4, scipy 1.18.1). Scripts import `tagloc` and need `PYTHONPATH=src`.
-- Inputs: session folders under `data/rohbilder/calibration/<session>/`. Outputs: JSON/CSV/HTML under `auswertung/Kalibrierung/handeye_berichte/handeye_cv4/`, `auswertung/Kalibrierung/handeye_berichte/*.html`, and, for the activation script, the active calibration files under `data/`.
-- Results and interpretation: `auswertung/Kalibrierung/handeye_berichte/*.md`, `doc/project_docs/work-plans/hand-eye-chessboard-raw-data-offline.md`.
+- Dependencies: `tools/handeye_offline_cv4/requirements.txt` (opencv-contrib-python-headless 4.14.0.94, numpy 2.5.4, scipy 1.18.1). Scripts import `tagloc` and need `PYTHONPATH=src`.
+- Inputs: session folders under `data/rohbilder/calibration/<session>/`. Outputs: JSON/CSV/HTML under `doc/auswertung/handeye_cv4/`, `doc/auswertung/*.html`, and, for the activation script, the active calibration files under `data/`.
+- Results and interpretation: `doc/auswertung/*.md`, `doc/project_docs/work-plans/hand-eye-chessboard-raw-data-offline.md`.
 
-### `auswertung/Kalibrierung/handeye_offline_cv4/analyse.py`
+### `tools/handeye_offline_cv4/analyse.py`
 - Purpose: reads sessions (read-only, works on a temporary copy) and computes hand-eye results, residuals and a comparison against the OpenCV closed-form methods.
 - Entry points: `analyse_session`, `load_states`, `closed_forms`, `refine`, `write_csv`; CLI `main`.
-- Interface: `--out` (default `auswertung/Kalibrierung/handeye_berichte/handeye_cv4`), repeatable `--session`. Writes `<session>.json`, `<session>_posen.csv`, `vergleich.json`.
+- Interface: `--out` (default `doc/auswertung/handeye_cv4`), repeatable `--session`. Writes `<session>.json`, `<session>_posen.csv`, `vergleich.json`.
 
-### `auswertung/Kalibrierung/handeye_offline_cv4/drift.py`
+### `tools/handeye_offline_cv4/drift.py`
 - Purpose: drift test. Fits a rigid hand-eye model against models where the board or mount drifts linearly over time.
 - Entry points: `fit`, `analyse`, `main`.
-- Interface: `--out` (default `auswertung/Kalibrierung/handeye_berichte/handeye_cv4`), repeatable `--session`. Writes `drift.json`.
+- Interface: `--out` (default `doc/auswertung/handeye_cv4`), repeatable `--session`. Writes `drift.json`.
 
-### `auswertung/Kalibrierung/handeye_offline_cv4/drift_report.py`
+### `tools/handeye_offline_cv4/drift_report.py`
 - Purpose: builds the drift HTML report from the offline outputs. Standard library only.
 - Entry points: `build()` (run by the `__main__` block); helpers `load`, `table_html`, `details`, `chart4`–`chart6`. Provides `CSS`, `de`, `details`, `table_html` to `warm_report.py`.
-- Interface: no arguments; reads `auswertung/Kalibrierung/handeye_berichte/handeye_cv4/`, writes `auswertung/Kalibrierung/handeye_berichte/handeye_drift.html`.
+- Interface: no arguments; reads `doc/auswertung/handeye_cv4/`, writes `doc/auswertung/handeye_drift.html`.
 
-### `auswertung/Kalibrierung/handeye_offline_cv4/report.py`
-- Purpose: builds the OpenCV comparison report. Standard library only; reads only `auswertung/Kalibrierung/handeye_berichte/handeye_cv4/`.
+### `tools/handeye_offline_cv4/report.py`
+- Purpose: builds the OpenCV comparison report. Standard library only; reads only `doc/auswertung/handeye_cv4/`.
 - Entry points: `load`, `method_section`, `reproj_section`, `influence_section`, `repro_section`; module-level run writes `OUT`.
-- Interface: no arguments; writes `auswertung/Kalibrierung/handeye_berichte/calibration_cv4_vergleich.html` (self-contained, inline).
+- Interface: no arguments; writes `doc/auswertung/calibration_cv4_vergleich.html` (self-contained, inline).
 
-### `auswertung/Kalibrierung/handeye_offline_cv4/warm_report.py`
+### `tools/handeye_offline_cv4/warm_report.py`
 - Purpose: compares cold and warmed-up hand-eye sessions of 09.11.2026 with matplotlib plots embedded as inline SVG.
 - Entry points: `main()` (parses `--out`, default `DEFAULT_OUT`), `build(out_path)`, `compute`, `plot_final`, `plot_sweep`, `plot_time`, `plot_driftmm`.
-- Writes `auswertung/Kalibrierung/handeye_berichte/handeye_warm_vergleich.html` and a JSON companion. Reads `analyse.py`/`drift.py` outputs only.
+- Writes `doc/auswertung/handeye_warm_vergleich.html` and a JSON companion. Reads `analyse.py`/`drift.py` outputs only.
 
-### `auswertung/Kalibrierung/handeye_offline_cv4/laeufe_vergleich.py`
+### `tools/handeye_offline_cv4/laeufe_vergleich.py`
 - Purpose: compares several 1080p calibration runs (intrinsics and hand-eye per run) and shows their spread.
 - Entry points: module-level script; `load`, `intrinsics`, `pnp`, `handeye`, `angles`.
 - Interface: session folders as `sys.argv[1:]` (read at import time). No `__main__` guard. Details: `doc/project_docs/analyses/hand-eye-runs-comparison-20261110.md`.
 
-### `auswertung/Kalibrierung/handeye_offline_cv4/intrinsik_offline.py`
+### `tools/handeye_offline_cv4/intrinsik_offline.py`
 - Purpose: offline intrinsics from ChArUco images of the hand camera (11x7, DICT_5X5_100); compares three distortion models with leave-one-out, against the factory intrinsics. Stores and activates nothing.
 - Entry points: module-level script; helper `evalK`.
 - Interface: positional `muster` (default glob `data/calibration/cam_flange_pending/kalib_*.jpg`), `--nur-gruppe`. Reads `data/calibration/cam_flange.json`.
 - Details: `doc/project_docs/analyses/intrinsics-20261110.md`.
 
-### `auswertung/Kalibrierung/handeye_offline_cv4/intrinsik_1080.py`
+### `tools/handeye_offline_cv4/intrinsik_1080.py`
 - Purpose: offline intrinsics at 1920x1080 from a hand-eye raw recording (ChArUco, measured board scale).
 - Entry points: module-level script; helper `evalK`. No `__main__` guard.
 - Details: `doc/project_docs/analyses/hand-eye-1080-20261110.md`.
 
-### `auswertung/Kalibrierung/handeye_offline_cv4/kalibrierung_aktivieren.py`
+### `tools/handeye_offline_cv4/kalibrierung_aktivieren.py`
 - Purpose: writes the offline calibration of one session as the active files: intrinsics to `data/calibration/cam_flange.json`, hand-eye to `data/handeye/cam_flange.json`, using the `tagloc` save functions.
 - Entry points: module-level script (argparse at top). Options: `--aufloesung 1920x1080|640x480` (required), `--sitzung` (default `data/rohbilder/calibration/20261110T104151Z_77e0dd17`), `--quelle`.
 - Overwrites both files directly; there is no backup step in the script. Usage in `doc/project_docs/analyses/hand-eye-1080-20261110.md`.
 
-### `auswertung/Kalibrierung/handeye_offline_cv4/kinematik/`
+### `tools/handeye_offline_cv4/kinematik/`
 - Purpose: experiments on the Franka kinematic model (joint offsets and link lengths) and their effect on hand-eye results. Writes candidate files into the session `results/` folder.
 - `kin.py`: helper module (nominal forward kinematics, `load`, `resid`, `rms`); imported by `ba.py`, `ba2.py`, `intr.py`.
-- `ba.py`: bundle adjustment, over-parameterised, "only as an indication". `ba2.py`: identifiable kinematic model, leave-one-session-out. Both have a `__main__` guard. Result: `auswertung/Kalibrierung/handeye_berichte/handeye_cv4/kinematik_ergebnis.md`.
+- `ba.py`: bundle adjustment, over-parameterised, "only as an indication". `ba2.py`: identifiable kinematic model, leave-one-session-out. Both have a `__main__` guard. Result: `doc/auswertung/handeye_cv4/kinematik_ergebnis.md`.
 - `intr.py`: experiment with several intrinsics (factory values of the RealSense D415 as `WERK`); `run()` is also imported by `intr_neu.py` and `handeye_1080.py`.
 - `intr_neu.py`: runs the four sessions of 09.11.2026 with the offline intrinsics of 10.11.2026; no `__main__` guard.
 - `handeye_1080.py`: rigid and kinematics-corrected hand-eye for the 1080p session. Positional args: session folder, input JSON, optional model name. Writes `results/candidate_handeye_offline.json`. No `__main__` guard. Line 20 contains a dead conditional (`... if False else ...`).
@@ -128,7 +128,7 @@ Scope: `tools/`, `deploy/`, `config/`, `data/`, `tests/` on branch `main`. Paths
 | `data/handeye/<frame_id>.json` | hand-eye result | `tagloc.handeye`, hand-eye session |
 | `data/handeye/sessions/<Zeit>/` | hand-eye sessions from the hand Pi (`session.json`) | not present in the repo; written at runtime |
 | `data/rohbilder/` | raw camera images (`cam_ceiling_<date>-<time>.png`), `.gitkeep` | `SaveRawImage` method |
-| `data/rohbilder/calibration/<session>/` | hand-eye sessions: `poses/`, `results/` | `src/vision_server/handeye_session.py`, `runner/hand_eye.py`; read by the `auswertung/Kalibrierung/handeye_offline_cv4/` scripts |
+| `data/rohbilder/calibration/<session>/` | hand-eye sessions: `poses/`, `results/` | `src/vision_server/handeye_session.py`, `runner/hand_eye.py`; read by the `tools/handeye_offline_cv4/` scripts |
 | `data/use-case/reihe_NNN/` | trials `versuch_NNN.json` and `versuch_NNN_messung.png` | `SaveUseCaseImage` (`config.use_case_dir`); `tools/use_case_auswertung.py` adds `auswertung.csv/json` |
 | `data/tagreference/` | tag-reference debug data | server, `config.tag_reference_debug_dir`; gitignored |
 | `data/use_case_target/` | default output of `tools/make_use_case_target.py` | tool; not present in the repo |

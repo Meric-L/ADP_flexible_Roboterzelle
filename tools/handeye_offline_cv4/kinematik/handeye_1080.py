@@ -4,8 +4,8 @@ Starr = nominelle Franka-Kinematik (wie Roboter und Pi rechnen). Kinematik-Korre
 vom Datenblattmodell (Nullpunkte Gelenk 2-6, Laengen d3, d5, a4, a5, a7), geschaetzt aus den vier
 Sitzungen vom 09.11.2026. Schreibt die starre Loesung als Kandidat nach <Sitzung>/results/.
 Aufruf aus der Repo-Wurzel:
-    PYTHONPATH=src python auswertung/Kalibrierung/handeye_offline_cv4/kinematik/handeye_1080.py <Sitzung> <intrinsik.json> [Modell]
-<intrinsik.json> wie von auswertung/Kalibrierung/handeye_offline_cv4/intrinsik_1080.py geschrieben.
+    PYTHONPATH=src python tools/handeye_offline_cv4/kinematik/handeye_1080.py <Sitzung> <intrinsik.json> [Modell]
+<intrinsik.json> wie von tools/handeye_offline_cv4/intrinsik_1080.py geschrieben.
 """
 import json, sys
 from pathlib import Path
@@ -37,7 +37,7 @@ for f in sorted(SES.glob("poses/*/camera.png")):
     o = o.reshape(-1, 3).astype(np.float64) * F; p = p.reshape(-1, 2).astype(np.float64)
     obs.append(dict(id=f.parent.name, g=st["poseGroup"], q=np.array(st["jointAnglesRad"]), T=np.array(st["T_base_flange"]), P=o, uv=p))
 print("Posen fuer Hand-Auge (>=25 Ecken):", len(obs), {g: sum(o["g"] == g for o in obs) for g in "ABCDEF"})
-X0 = np.array(json.loads(Path("auswertung/Kalibrierung/handeye_berichte/handeye_cv4/20261109T143834Z_6852cbc7.json").read_text())["finalSolution"]["T_flange_camera"])
+X0 = np.array(json.loads(Path("doc/auswertung/handeye_cv4/20261109T143834Z_6852cbc7.json").read_text())["finalSolution"]["T_flange_camera"])
 
 def fit(p=None, sel=lambda o: True):
     O = [o for o in obs if sel(o)]

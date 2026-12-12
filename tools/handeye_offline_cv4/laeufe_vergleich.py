@@ -1,4 +1,4 @@
-"""Aufruf aus der Repo-Wurzel: PYTHONPATH=src python auswertung/Kalibrierung/handeye_offline_cv4/laeufe_vergleich.py <Sitzung> <Sitzung> ...
+"""Aufruf aus der Repo-Wurzel: PYTHONPATH=src python tools/handeye_offline_cv4/laeufe_vergleich.py <Sitzung> <Sitzung> ...
 
 Vergleich mehrerer 1080p-Kalibrierlaeufe: Intrinsik und Hand-Auge je Lauf, Streuung zwischen den Laeufen."""
 import json, sys
@@ -97,4 +97,4 @@ for mode in ("eigene Intrinsik", "gemeinsame Intrinsik"):
             print("    %s vs %s: %.2f mm, %.3f Grad" % (names[i][9:16], names[j][9:16], dt, dr))
 json.dump({f"{m}|{n}": {"t_mm": (v["X"][:3, 3] * 1000).tolist(), "T_flange_camera": v["X"].tolist(), "rms_px": v["rms"], "spread_mm": v["spread"], "n": v["n"]} for (m, n), v in res.items()} |
           {"intrinsik_gemeinsam": {"K": KA.tolist(), "D": DA.tolist(), "rms": rA}} | {f"intrinsik|{n}": {"K": v[0].tolist(), "D": v[1].tolist()} for n, v in intr.items()},
-          open("auswertung/Kalibrierung/handeye_berichte/handeye_cv4/laeufe_vergleich_20261110.json", "w"), indent=1)
+          open("doc/auswertung/handeye_cv4/laeufe_vergleich_20261110.json", "w"), indent=1)

@@ -15,6 +15,7 @@ The project is strictly separated into documentation and code components:
 
 ### Documentation
 * `/doc/project_docs` - The technical project documentation as Markdown (see below).
+* `/doc/auswertung` - Evaluation reports of calibration and measurement runs (written by `tools/handeye_offline_cv4/`).
 * `/auswertung` - Evaluation scripts, CSVs, figures and tables of all experiments in the thesis (one folder per experiment, see [`auswertung/README.md`](auswertung/README.md)). Raw measurement data are not in the repo; path via `ADP_MESSDATEN` (default `~/ADP/messdaten`).
 
 ### Implementation (source code)

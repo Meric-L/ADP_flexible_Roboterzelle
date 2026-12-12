@@ -13,7 +13,7 @@ Translation ueber die D-optimalen Teilmengen (15/25/40/alle). Nur Auswertung,
 nichts wird gespeichert oder aktiviert.
 
 Aufruf (separate Umgebung, siehe requirements.txt):
-    PYTHONPATH=src python auswertung/Kalibrierung/handeye_offline_cv4/drift.py [--out auswertung/Kalibrierung/handeye_berichte/handeye_cv4] [--session <ordner> ...]
+    PYTHONPATH=src python tools/handeye_offline_cv4/drift.py [--out doc/auswertung/handeye_cv4] [--session <ordner> ...]
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ from tagloc.handeye_offline import (
     solve_subset,
 )
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 SESSIONS = [
     ROOT / "data/rohbilder/calibration/20261109T125050Z_a5c964f0",
     ROOT / "data/rohbilder/calibration/20261109T125825Z_a580eaba",
@@ -138,7 +138,7 @@ def analyse(folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--out", type=Path, default=ROOT / "auswertung/Kalibrierung/handeye_berichte/handeye_cv4")
+    parser.add_argument("--out", type=Path, default=ROOT / "doc/auswertung/handeye_cv4")
     parser.add_argument("--session", action="append", type=Path,
                         help="Sitzungsordner (mehrfach); Default: beide Standardsitzungen")
     args = parser.parse_args()

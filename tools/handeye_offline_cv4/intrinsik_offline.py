@@ -5,7 +5,7 @@ Marker 18,487 mm). Vergleicht drei Verzeichnungsmodelle (inkl. Leave-one-out) mi
 Werks-Intrinsik der D415 und der alten cam_flange.json. Nichts wird gespeichert oder aktiviert.
 
 Aufruf aus der Repo-Wurzel:
-    python auswertung/Kalibrierung/handeye_offline_cv4/intrinsik_offline.py [Bildmuster | Hand-Auge-Sitzungsordner] [--nur-gruppe F]
+    python tools/handeye_offline_cv4/intrinsik_offline.py [Bildmuster | Hand-Auge-Sitzungsordner] [--nur-gruppe F]
 Ein Sitzungsordner (mit config.json und poses/) nimmt poses/*/camera.png; --nur-gruppe filtert
 ueber poseGroup in poses/*/robot_state.json.
 Standard-Bildmuster: data/calibration/cam_flange_pending/kalib_*.jpg (18 Bilder vom 10.11.2026)
