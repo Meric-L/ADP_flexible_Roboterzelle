@@ -49,3 +49,26 @@ def serie(rows, name):
         z = zyklen(sel)
     return dict(n=len(z), kam=rp([c for c, _ in z]), fl=rp([f for _, f in z]), zyklen=z,
                 n_bilder=len(sel))
+
+
+def lauf_versatz(rows, name="auto"):
+    """Versatz zwischen den Laeufen einer Serie (Laeufe = Neuverbinden nach Verbindungsabbruch).
+
+    Je Lauf: Mittel der Burst-gemittelten Zyklen (Kamera 2D, Flansch 3D). Paare: Abstand der Laufmittel.
+    Zusaetzlich RP mit je Lauf zentrierten Zyklen (= RP ohne den Lauf-Versatz) zum Vergleich mit der gepoolten RP.
+    Rueckgabe: dict(laeufe=[(lauf, n, kam_mittel, fl_mittel)], paare=[(i, j, d_kam, d_fl)], rp_gepoolt, rp_zentriert)."""
+    sel = [r for r in rows if r["serie"] == name]
+    je = {}
+    for r in sel:
+        je.setdefault(r["lauf"], []).append(r)
+    laeufe = []
+    for lauf in sorted(je, key=int):
+        z = zyklen(je[lauf])
+        laeufe.append((int(lauf), len(z), np.mean([c for c, _ in z], 0), np.mean([f for _, f in z], 0), z))
+    paare = [(a[0], b[0], float(np.linalg.norm(b[2] - a[2])), float(np.linalg.norm(b[3] - a[3])))
+             for i, a in enumerate(laeufe) for b in laeufe[i + 1:]]
+    zen_k = [c - l[2] for l in laeufe for c, _ in l[4]]
+    zen_f = [f - l[3] for l in laeufe for _, f in l[4]]
+    s = serie(rows, name)
+    return dict(laeufe=[l[:4] for l in laeufe], paare=paare,
+                rp_gepoolt=(s["kam"]["rp"], s["fl"]["rp"]), rp_zentriert=(rp(zen_k)["rp"], rp(zen_f)["rp"]))
