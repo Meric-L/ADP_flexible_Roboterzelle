@@ -455,12 +455,13 @@ In der zweiten Messreihe wurde der Tisch in fünf Lagen gestellt und die Positio
 \paragraph{Ablagefehler.}
 % QUELLEN: Repo ADP_Lokalisierung_Messdaten-_und_Auswertungsscripte, Reihe11/plot_ablage.py -> Reihe11/tabellen/ablage.tex
 %   (= Tabellen/Kapt6/ablage.tex) und abbildungen/ablage.pdf; alle Zahlen dieses Absatzes stehen in der Tabelle
-%   (Zeilen je Pose und "gesamt", R95-Zeilen). 2,6 mm Streuung der Tischlage: Absatz "Gemessene Modullage" / Anhang app:Modullage.
+%   (Zeilen je Pose und "gesamt", R95-Zeilen). Verdrehung 0,9/1,8 Grad: Mittel von dtheta_deg je Layer aus
+%   Reihe11/csv/reihe11_ablage.csv (Abb. drehung.pdf, Anhang app:Drehung). 2,6 mm Streuung der Tischlage: Absatz "Gemessene Modullage" / Anhang app:Modullage.
 % TODO Ursache der Verdrehung prüfen (Würfel in Form/Greifer oder Ausrichtung der Zielscheibe?). Meric: was genau ist die Verdrehung, die war systematisch immer gleich richtig? Eventuell war das vom Roboter zum boden, da der Boden leicht schief war und wie der Roboter greift, daher den Würfel immer leicht auf einer Ecke/kante abgelegt hat, verdreht der Würfel sich immer etwas
 
 Abbildung~\ref{fig:ablage} und Tabelle~\ref{tab:ablage} zeigen das Ergebnis.\footnote{In Pose~3 wurde der Tisch nach Versuch~8 angestoßen, die Versuche~9 und~10 zählen deshalb als eigene Tischlage~3b.} Mit Layer~2 liegen 12 von 35 Ablagen im \qty{3}{\milli\metre}-Kreis, mit Layer~1 nur 2 von 33. Der \qty{95}{\percent}-Radius beträgt \qty{9,7}{\milli\metre} für Layer~2 und \qty{23,2}{\milli\metre} für Layer~1.
 
-Die drei Ebenen tragen sehr unterschiedlich bei. Die Wiederholbarkeit je Pose ist bei beiden Layern ähnlich, die Standardabweichung beträgt in $x$/$y$ \qty{1,2}{}/\qty{0,8}{\milli\metre} bei Layer~2 und \qty{1,3}{}/\qty{1,6}{\milli\metre} bei Layer~1. Den größten Anteil hat der lageabhängige Fehler. Die Posen liegen gegeneinander versetzt, bei Layer~1 um bis zu \qty{22}{\milli\metre} in $x$, bei Layer~2 um \qtyrange{6}{11}{\milli\metre} in $x$ in den Posen 3a, 3b und~4. Nur in Pose~2 und~6 liegen bei Layer~2 alle fünf Ablagen im Kreis. Ein konstanter Versatz ist dagegen nicht nachweisbar. 
+Die drei Ebenen tragen sehr unterschiedlich bei. Die Wiederholbarkeit je Pose ist bei beiden Layern ähnlich, die Streuung $s$ beträgt \qty{1,0}{\milli\metre} bei Layer~2 und \qty{1,4}{\milli\metre} bei Layer~1. Den größten Anteil hat der lageabhängige Fehler. Die Posen liegen gegeneinander versetzt, bei Layer~1 um bis zu \qty{22}{\milli\metre} in $x$, bei Layer~2 um \qtyrange{6}{11}{\milli\metre} in $x$ in den Posen 3a, 3b und~4. Nur in Pose~2 und~6 liegen bei Layer~2 alle fünf Ablagen im Kreis. Ein konstanter Versatz ist dagegen nicht nachweisbar. 
 %Das Gesamtmittel schließt bei beiden Layern null in seinem Konfidenzintervall ein, bei Layer~2 mit \qty{-1,1 \pm 1,7}{\milli\metre} in $x$ und \qty{0,5 \pm 0,9}{\milli\metre} in $y$.
 
 Die gemessene Tischlage streut bei Layer~2 je Pose um höchstens \qty{2,6}{\milli\metre}. Die Versätze von bis zu \qty{11}{\milli\metre} sind also nicht durch die Streuung der Lokalisierung erklärt, sondern systematisch. Woher sie kommen, untersucht Abschnitt~\ref{subsec:Fehlerfortpflanzung}. Der Würfel liegt zudem in fast allen Posen in dieselbe Richtung verdreht, im Mittel um \qty{0,9}{\degree} bei Layer~2 und \qty{1,8}{\degree} bei Layer~1 (Anhang~\ref{app:Drehung}).
@@ -475,10 +476,10 @@ Die gemessene Tischlage streut bei Layer~2 je Pose um höchstens \qty{2,6}{\mill
 
 \begin{table}[htbp]
     \centering
-    \caption{Ablagefehler je Pose und Layer: Richtigkeit (Mittelwert mit halber Breite des 95-\%-Konfidenzintervalls), Präzision (Standardabweichung) und Genauigkeit (RMS zum Soll) in Anlehnung an ISO~5725-1~\cite{ISO5725-1}. $R_{95}$ empirisch aus allen Ablagen; Modell: je Pose eine Normalverteilung mit gemessenem Versatz und gemessener Streuung, daraus simuliert}
+    \caption{Ablagefehler je Pose in \si{\milli\metre}: mittlerer Versatz $\mu$ (Richtigkeit), Streuung $s = \sqrt{(s_x^2 + s_y^2)/2}$ (Präzision) und Zahl der Ablagen im \qty{3}{\milli\metre}-Kreis, in Anlehnung an ISO~5725-1~\cite{ISO5725-1}. $R_{95}$: Radius, in dem \qty{95}{\percent} aller Ablagen liegen, „nur Streuung“ nach Abzug der Versätze je Pose.}
     \label{tab:ablage}
     % Erzeugt im Auswerte-Repo: Reihe11/plot_ablage.py -> Reihe11/tabellen/ablage.tex
-    \resizebox{\textwidth}{!}{\input{Tabellen/Kapt6/ablage.tex}}
+    \input{Tabellen/Kapt6/ablage.tex}
 \end{table}
 
 \subsection{Ursachen des Ablagefehlers}
