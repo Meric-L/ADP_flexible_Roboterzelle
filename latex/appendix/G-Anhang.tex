@@ -34,7 +34,7 @@ Die Idee ist, die Bezugskanten nicht mit dem Lineal, sondern im Kamerabild zu me
     %   Ausgedünnte Fassung der Debug-Ansicht im Betrieb: oben Gesamtbild um die Tag-Mitte, unten beide Suchstreifen vergrößert
     %   mit Kandidatenpunkten (jeder zweite), verworfenen RANSAC-Hypothesen und gewählter Hypothese; ohne Maske und Messwerte.
     \includegraphics{Bilder/Anhang/tag_einmessen_aufnahme.pdf}
-    \caption[Aufnahme der Handkamera beim Einmessen eines Tags]{Aufnahme der Handkamera beim Einmessen von Tag~3 mit grobem Startwert, unten die beiden Suchbereiche vergrößert. Orange gestrichelt die aus dem Startwert erwartete Kante, darum der Suchbereich. Blau die Kandidatenpunkte aus den Helligkeitsprofilen, lila die von RANSAC verworfenen Hypothesen, etwa an der Nut des Profils, rot die gewählte Hypothese. Sie liegt einige Millimeter neben der erwarteten Kante; um diese Abweichung wird die Lage des Tags korrigiert.}
+    \caption[Aufnahme der Handkamera beim Einmessen eines Tags]{Einmessen von Tag~3 mit grobem Startwert: erwartete Kante mit Suchbereich (orange), Kandidatenpunkte (blau), verworfene (lila) und gewählte RANSAC-Hypothese (rot); unten die Suchbereiche vergrößert}
     \label{fig:tag-einmessen-aufnahme}
 \end{figure}
 
@@ -60,8 +60,13 @@ Als Fehlerquellen bleiben im Wesentlichen das 3D-Modell und die Kantensuche selb
 
 \section{Grenzen und Weiterentwicklung}
 \label{app:tag-einmessen-grenzen}
-In den Versuchen hat die Funktion zuverlässig gearbeitet, solange sich die Bezugskante farblich vom Hintergrund abhebt. Eine Grenze zeigte sich bei schwarzen Kanten, etwa an den schwarzen Profilabdeckungen vor dunklem Untergrund. Dort ist der Helligkeitssprung an der Kante klein, und Rauschen, Schatten und Nuten liefern ähnlich starke Kandidaten. RANSAC findet dann keine eindeutige Gerade oder legt sie an die falsche Stelle. Die Korrektur ist in diesem Fall falsch. Die Genauigkeit des Verfahrens wurde im Rahmen dieser Arbeit nicht systematisch untersucht.
-% Befund qualitativ aus Versuchen von Meric, keine Messreihe/CSV. Herkunft offen.
+In den Versuchen hat die Funktion zuverlässig gearbeitet, solange sich die Bezugskante farblich vom Hintergrund abhebt. Abbildung~\ref{fig:tag-einmessen-aufnahme} zeigt beide Fälle an einer Aufnahme. An der Vorderkante der Tischplatte grenzt das helle Aluminiumprofil an den dunklen Boden. Die Kandidatenpunkte liegen dicht auf einer Linie, und die gewählte Gerade stützt sich auf rund 145 Punkte über fast 600~Pixel mit einem Restfehler von 0,3~Pixeln. Die Nut im Profil erzeugt zwar eine zweite Linie aus Kandidaten, RANSAC verwirft sie aber als schwächere Hypothese. Die gefundene Kante liegt rund \SI{3,6}{\milli\metre} neben dem Startwert, um diesen Betrag wird der Tag korrigiert.
+% Werte: auswertung/Tag_einmessen/csv/tag_einmessen_kanten.csv (Vorderkante: Stuetze 580 px, Rest 0,28 px, Versatz 3,61 mm)
+%   und tag_einmessen_geometrie.csv (145 Inlier von 438 Kandidaten). Startwert in der Abbildung bewusst versetzt (README dort).
+
+An der Seitenkante liegt eine schwarze Profilabdeckung vor dem dunklen Boden. Die Bezugskante im CAD-Modell ist die Außenkante dieser Abdeckung. Sie hebt sich im Bild kaum ab, Kandidaten entstehen fast nur am Übergang vom hellen Profil zur Abdeckung. Mehrere Hypothesen konkurrieren, und die gewählte Gerade liegt auf der Profilkante statt auf der Kante aus dem Modell. Die Messung ist dabei nicht als mehrdeutig markiert. Der Tag würde deshalb um die Dicke der Abdeckung falsch korrigiert, ohne dass das Verfahren den Fehler bemerkt. Allgemein gilt: Ist der Helligkeitssprung an der gesuchten Kante klein, liefern Rauschen, Schatten, Nuten oder benachbarte Kanten ähnlich starke Kandidaten. RANSAC findet dann keine eindeutige Gerade oder legt sie an die falsche Stelle. Die Genauigkeit des Verfahrens wurde im Rahmen dieser Arbeit nicht systematisch untersucht.
+% Seitenkante: tag_einmessen_kanten.csv (mehrdeutig = 0, 4 Hypothesen), tag_einmessen_geometrie.csv (45 Inlier von 160 Kandidaten).
+%   Dass die gewählte Gerade auf der Profilkante und nicht auf der CAD-Kante (Außenkante Abdeckung) liegt: Befund Meric aus dem Bild.
 
 Für die Weiterentwicklung bieten sich mehrere Ansätze an. Der Kontrast an der Kante lässt sich mit einer gezielten Beleuchtung oder einer hellen Markierung an der Bezugskante erhöhen. Ergänzend könnte das Verfahren eine Messung verwerfen, wenn die gefundene Gerade zu wenig Kandidaten trägt oder die Ansichten stark streuen, statt eine falsche Korrektur zu übernehmen. Schließlich sollte die Genauigkeit gegen ein unabhängiges Messmittel geprüft werden.
 
