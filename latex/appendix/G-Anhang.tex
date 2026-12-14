@@ -27,11 +27,12 @@ Die Idee ist, die Bezugskanten nicht mit dem Lineal, sondern im Kamerabild zu me
 \begin{figure}[htbp]
     \centering
     % Quelle: ADP_flexible_Roboterzelle main, auswertung/Tag_einmessen/extrahieren_tag_einmessen.py -> csv/tag_einmessen_*.csv
-    %   -> plot_tag_einmessen.py -> abbildungen/tag_einmessen_aufnahme.pdf (Commit 314e8cf). Rohbild messdaten/Anhang_D_Tag_einmessen/
+    %   -> plot_tag_einmessen.py -> abbildungen/tag_einmessen_aufnahme.pdf (Commit 046749a). Rohbild messdaten/Anhang_D_Tag_einmessen/
     %   cam_flange_20261214-151343.png (Tag 3, ca. 25 cm Abstand), Kalibrierung cam_flange@2026-11-10T10:41:51Z-offline,
     %   Detektor-Preset cam_flange. Kantensuche mit dem Systemcode (measure_reference_lines); Startwert der Kanten bewusst
     %   um 4 mm bzw. 4 mm und 1 Grad versetzt, damit erwartete und gefundene Kante unterscheidbar sind (Annahmen im README dort).
-    %   Reduzierte Fassung der Debug-Ansicht im Betrieb (ohne Suchband, Maske, Kandidatenpunkte).
+    %   Reduzierte Fassung der Debug-Ansicht im Betrieb: Tag, Suchbereich (+-15 mm), erwartete und gefundene Kante;
+%   ohne Maske, Kandidatenpunkte und Messwerte. Ausschnitt um die Tag-Mitte.
     \includegraphics{Bilder/Anhang/tag_einmessen_aufnahme.pdf}
     \caption{Aufnahme der Handkamera beim Einmessen eines Tags mit erwarteten und gefundenen Bezugskanten}
     \label{fig:tag-einmessen-aufnahme}
