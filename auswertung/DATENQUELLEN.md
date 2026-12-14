@@ -132,3 +132,10 @@ Skriptkette: `Reihe11/extrahieren_zerlegung.py` → `Reihe11/csv/reihe11_zerlegu
 | `zerlegung.pdf` | 2 | `02_use_case_reihen/main_use-case/reihe_011/`, alle 7 Posenordner, nur `precision = precise` (Versuche 1–40, 42–50, 65–86 `r10_…`, ohne 41), JSON und Kontrollfoto-PNG je Versuch | Repo `ADP_flexible_Roboterzelle`, Branch `handauge-schachbrett-offline`; Commit `3165885` (Reihe 11), `ce87f94` (`r10_…`) | Handkamera `cam_flange@2026-11-10T10:41:51Z-offline` (je Versuch in der JSON), Hand-Auge `client.poseFlangeCam` | Kamerazentrum C aus solvePnP (IPPE + LM) auf den Blattmarkern des Kontrollfotos mit dem Systemcode `use_case_eval`/`tagloc` (`Kalibrierung/systemcode_3165885`); Ablagefehler `messung.dx_mm/dy_mm`; Soll-/Ist-Kamerapose aus `route[role=photo].flangeInBase` und `actual.flangeInBase`; L = C − dcam, A = e − L (Annahmen in `Reihe11/README.md`) |
 
 Dateiliste mit Größe und SHA-256 je JSON und PNG: `Reihe11/csv/reihe11_zerlegung_quellen.csv`.
+
+### Tag einmessen (Anhang G)
+Skriptkette: `Tag_einmessen/extrahieren_tag_einmessen.py` → `Tag_einmessen/csv/tag_einmessen_geometrie.csv`, `tag_einmessen_kanten.csv`, `tag_einmessen_quellen.csv` → `Tag_einmessen/plot_tag_einmessen.py` → `Tag_einmessen/abbildungen/tag_einmessen_aufnahme.pdf`.
+
+| Abbildung | Layer | Rohdaten | Herkunft | Kalibrierung | Detektor/Einstellungen |
+|---|---|---|---|---|---|
+| `tag_einmessen_aufnahme.pdf` | 2 | `Anhang_D_Tag_einmessen/cam_flange_20261214-151343.png` (eines von vier Rohbildern, 14.12.2026, Tag 3) | Repo `ADP_flexible_Roboterzelle`, Branch `main`, Systemcode `src/tagloc` (Commit `7c303bc`) | Handkamera `cam_flange@2026-11-10T10:41:51Z-offline` (`data/calibration/cam_flange.json`) | Preset `cam_flange` (cv2.aruco, tag36h11, Subpixel `subpix`, 80 mm); Kantensuche `measure_reference_lines` mit Startwert im Tag-KS, bewusst um 4 mm/1° versetzt (Annahmen in `Tag_einmessen/README.md`) |
