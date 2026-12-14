@@ -20,7 +20,7 @@ ID trat nicht auf (FF10). Die geforderte Genauigkeit von $\pm10$\,mm (FF9) errei
 Ablagen liegen innerhalb von 9,7\,mm um den Sollpunkt. Layer~1 allein verfehlt sie mit 23,2\,mm.
 Die absolute Lage der Module in der Welt bestimmt Layer~2 mit 19,1\,mm (RMS) dagegen ungenauer als Layer~1
 mit 8,4\,mm. Für die Ablage spielt das keine Rolle, da sich die Lage der Roboterbasis dort heraus kürzt
-(Abschnitt~5.4.1).
+(Abschnitt~\ref{subsec:Auswertekette}).
 
 \paragraph{Wunschforderungen.}
 Tabelle~\ref{tab:fazit_nwa} stellt die Bewertung aus der Nutzwertanalyse den Ergebnissen der Verifikation
@@ -55,14 +55,15 @@ verworfenen Aluminium-Tags. Den größten Abstand zur Erwartung zeigt die Positi
 Das Ziel von $\pm3$\,mm wird nicht erreicht. Mit Layer~2 liegen 12 von 35 Ablagen im 3\,mm-Kreis.
 Die Ursache liegt jedoch nicht in der Präzision, sondern in der Richtigkeit. Die Handkamera selbst rauscht nur
 im Bereich von Hundertstel Millimetern, und ohne die systematischen Versätze je Tischlage ergibt die Streuung
-allein einen 95\,\%-Radius von 3,0\,mm (Abschnitt~5.4.8). Die Versätze von bis zu 11\,mm entstehen in der
+allein einen 95\,\%-Radius von 3,0\,mm 
+(Abschnitt~\ref{subsec:Bewertung_Genauigkeit}). Die Versätze von bis zu 11\,mm entstehen in der
 Kette aus Hand-Auge-Kalibrierung und Roboter. Drei Ursachen ließen sich eingrenzen: die unterschiedliche
 Stellung des Roboters beim Messen und beim Ablegen, Fahrten an die Gelenkgrenzen und ein Roboter, der vor
-dem Ziel stehen bleibt und die Fahrt dennoch als beendet meldet (Abschnitt~5.4.7).
+dem Ziel stehen bleibt und die Fahrt dennoch als beendet meldet (Abschnitt~\ref{subsec:Fehlerfortpflanzung}).
 
 Damit hat sich eine zentrale Annahme der Konzeptphase nur eingeschränkt bestätigt. Erwartet wurde, dass sich
 Fehler der Kinematik aufheben, weil Messung und Griff über dieselbe kinematische Kette laufen
-(Abschnitt~3.11.1). Das gilt jedoch nur, wenn Mess- und Ablagestellung einander ähneln. Beim FR3 mit seiner
+(Abschnitt~\ref{subsec:konzeptA}). Das gilt jedoch nur, wenn Mess- und Ablagestellung einander ähneln. Beim FR3 mit seiner
 geringen Absolutgenauigkeit und einer Messung aus etwa 0,35\,m über dem Tag ist das nicht der Fall. Die
 Grenze des Systems liegt damit weniger in der Bildverarbeitung als im Zusammenspiel von Kalibrierung und
 Roboter.
@@ -71,7 +72,7 @@ Roboter.
 Das System erfüllt seine Grundfunktion: Es erkennt nach einem Umbau selbstständig, welches Modul wo steht,
 überträgt diese Information in den digitalen Zwilling und ermöglicht dem Roboter, die Module anzufahren.
 Damit entfällt das manuelle Einmessen nach jeder Rekonfiguration, das bisher den Vorteil der Modularität
-aufgehoben hat (Abschnitt~1.2). Die hohe Genauigkeit für präzise Montageaufgaben erreicht es noch nicht.
+aufgehoben hat (Abschnitt~\ref{sec:Konkretisierung der Aufgabenstellung}. Die hohe Genauigkeit für präzise Montageaufgaben erreicht es noch nicht.
 Die Verifikation zeigt aber, wo die Fehler entstehen und dass die Messung selbst präzise genug wäre. Die
 Nutzwertanalyse beruhte auf Schätzungen und hat vor allem die Genauigkeit zu optimistisch bewertet. Da
 auch die Konzepte~B und~C über den Roboter messen, ist anzunehmen, dass sie davon in ähnlicher Weise
@@ -106,7 +107,7 @@ Die folgenden Punkte sind nach ihrem erwarteten Einfluss auf die Genauigkeit geo
 
 \paragraph{Ursachen der Versätze trennen.}
 Ob die Versätze überwiegend aus der Hand-Auge-Kalibrierung oder aus der Kinematik des Roboters stammen,
-ließ sich mit den vorhandenen Messmitteln nicht klären (Abschnitt~5.4.7). Dafür ist eine unabhängige,
+ließ sich mit den vorhandenen Messmitteln nicht klären (Abschnitt~\ref{subsec:Fehlerfortpflanzung}. Dafür ist eine unabhängige,
 deutlich genauere Referenz nötig, etwa ein laserbasiertes Messsystem, das die Lage des Werkzeugs direkt
 erfasst. Zusätzlich sollten im Anwendungsfall auch die Gelenkwinkel beim Absetzen gespeichert werden, damit
 der Ausführungsfehler gemessen und nicht nur als Rest bestimmt wird.
@@ -116,37 +117,37 @@ Für den unkalibrierten FR3 werden Absolutfehler von bis zu 8,51\,mm berichtet [
 zugleich ein Verfahren zur Kalibrierung vor, dessen Vorrichtungen im Projekt bereits gedruckt, aber nicht
 eingesetzt wurden. Eine kalibrierte Kinematik würde die stellungsabhängigen Fehler verringern und damit
 auch den Restfehler der Hand-Auge-Kalibrierung, der vermutlich zum großen Teil vom Roboter stammt
-(Abschnitt~5.7.4).
+(Abschnitt~\ref{subsec:Extrinsik_Hand}).
 
 \paragraph{Mess- und Ablagestellung angleichen.}
 Unabhängig von einer Kalibrierung lässt sich der Fehler verringern, indem die Messstellung der Ablagestellung
 ähnlicher gewählt wird. Dazu gehören eine gleiche Drehung des Flanschs beim Messen und beim Absetzen, ein
 geringerer Messabstand und eine einheitliche Anfahrrichtung. Letztere ist besonders wirksam, da die Rückkehr
 aus verschiedenen Richtungen die Wiederholgenauigkeit von 0,25\,mm auf 3,3\,mm verschlechtert
-(Abschnitt~5.4.5).
+(Abschnitt~\ref{subsec:Roboter_Genauigkeit}).
 
 \paragraph{Ausführung durch den Roboter prüfen.}
-Fahrten, die der Roboter vor dem Ziel beendet, erkennt das System bisher nicht (Abschnitt~5.5.6). Ein Vergleich
+Fahrten, die der Roboter vor dem Ziel beendet, erkennt das System bisher nicht (Abschnitt~\ref{subsec:Störung_am_Roboter}). Ein Vergleich
 der erreichten mit den geplanten Gelenkwinkeln nach jeder Fahrt würde solche Fälle aufdecken. Die Bahnplanung
 sollte außerdem einen Sicherheitsabstand zu den Gelenkgrenzen einhalten, an denen in Pose~4 der größte
 Einzelfehler von 15,7\,mm entstand.
 
 \paragraph{Verankerung der Roboterbasis.}
 Der große absolute Fehler von Layer~2 geht vermutlich auf die Verankerung der Roboterbasis über einen
-einzelnen WorldTag zurück (Abschnitt~5.4.6). Werden mehrere WorldTags gemeinsam genutzt oder wird die Lage
+einzelnen WorldTag zurück (Abschnitt~\ref{subsec:Anwendungsfall}). Werden mehrere WorldTags gemeinsam genutzt oder wird die Lage
 der Basis aus Layer~1 übernommen, sollte dieser Fehler deutlich sinken. Für die Ablage ist das ohne Bedeutung,
 für eine konsistente Darstellung aller Module im digitalen Zwilling jedoch erforderlich.
 
 \paragraph{Layer 1 als eigenständige Lösung.}
 Layer~1 bestimmt die absolute Lage der Module genauer als Layer~2, und seine Streuung liegt mit einem
-95\,\%-Radius von 4,0\,mm nur wenig über der von Layer~2 (Abschnitt~5.4.8). Anders als bei Layer~2 entsteht
+95\,\%-Radius von 4,0\,mm nur wenig über der von Layer~2 (Abschnitt~\ref{subsec:Bewertung_Genauigkeit}). Anders als bei Layer~2 entsteht
 diese Streuung aber zu einem großen Teil in der Messung selbst, vor allem im Gierwinkel, der über den Hebel
-zwischen Tag und Greifpunkt wirkt (Abschnitt~5.4.6). Ansätze dafür sind zwei oder vier Tags je Modul in
+zwischen Tag und Greifpunkt wirkt (Abschnitt~\ref{subsec:Anwendungsfall}). Ansätze dafür sind zwei oder vier Tags je Modul in
 möglichst großem Abstand, größere Tags, subpixelgenaue Ecken und die Höhe aus dem Modulkatalog. Gelingt es,
 den Gierwinkel zu beruhigen und die Versätze der Ausführung zu beheben, könnte Layer~1 allein ausreichen.
 Die Messfahrt und damit die längste Phase der Lokalisierung würden entfallen. Dafür müsste die Kalibrierung
 der Deckenkamera auch die Bildränder abdecken, die der Roboter mit dem Kalibrierbrett nicht erreicht
-(Abschnitt~5.2.1).
+(Abschnitt~\ref{sec:Erweiterung_des_Arbeitsbereichs}).
 
 \paragraph{Visual Servoing.}
 % [TODO] Diese Aussage ist in Kap. 5 nicht belegt. Entweder dort eine Messung ergaenzen
@@ -159,14 +160,14 @@ zusätzliche Tags am Ablageort angebracht werden.
 
 \paragraph{Einmessen der Tags.}
 Die Lage der Tags am Modul wird bisher von Hand auf etwa 1\,mm genau gemessen. Die testweise umgesetzte
-Funktion zum Einmessen mit der Handkamera (Anhang~D) sollte auf ihre Genauigkeit untersucht und anschließend
+Funktion zum Einmessen mit der Handkamera (Anhang~\ref{app:Tag_einmessen}) sollte auf ihre Genauigkeit untersucht und anschließend
 als Standardverfahren übernommen werden.
 
 \paragraph{Aufbau und Robustheit.}
 Wird am Konzept festgehalten, sollte die Deckenkamera fest montiert werden. Das senkt die Kosten und erleichtert
-die Erweiterung um weitere Kameras (Abschnitt~5.2.1). Verschmutzung und mechanische Belastung der Tags wurden
+die Erweiterung um weitere Kameras (Abschnitt~\ref{sec:Erweiterung_des_Arbeitsbereichs}). Verschmutzung und mechanische Belastung der Tags wurden
 nicht untersucht und sind vor einem Dauerbetrieb zu prüfen. Gegenüber Verdeckungen des Rahmens ist die
-Erkennung empfindlich (Abschnitt~5.5.3), mehrere Tags je Modul würden auch hier helfen.
+Erkennung empfindlich (Abschnitt~\ref{subsec:Einfluss_Verdeckungen}), mehrere Tags je Modul würden auch hier helfen.
 
 \paragraph{Einbindung in den Produktionsbetrieb.}
 Kollisionsprüfung und Bahnplanung berücksichtigen bisher nur den Tisch des Roboters. Da alle Module mit Lage
