@@ -27,14 +27,14 @@ Die Idee ist, die Bezugskanten nicht mit dem Lineal, sondern im Kamerabild zu me
 \begin{figure}[htbp]
     \centering
     % Quelle: ADP_flexible_Roboterzelle main, auswertung/Tag_einmessen/extrahieren_tag_einmessen.py -> csv/tag_einmessen_*.csv
-    %   -> plot_tag_einmessen.py -> abbildungen/tag_einmessen_aufnahme.pdf (Commit 046749a). Rohbild messdaten/Anhang_D_Tag_einmessen/
+    %   -> plot_tag_einmessen.py -> abbildungen/tag_einmessen_aufnahme.pdf (Commit df088fc). Rohbild messdaten/Anhang_D_Tag_einmessen/
     %   cam_flange_20261214-151343.png (Tag 3, ca. 25 cm Abstand), Kalibrierung cam_flange@2026-11-10T10:41:51Z-offline,
     %   Detektor-Preset cam_flange. Kantensuche mit dem Systemcode (measure_reference_lines); Startwert der Kanten bewusst
     %   um 4 mm bzw. 4 mm und 1 Grad versetzt, damit erwartete und gefundene Kante unterscheidbar sind (Annahmen im README dort).
-    %   Reduzierte Fassung der Debug-Ansicht im Betrieb: Tag, Suchbereich (+-15 mm), erwartete und gefundene Kante;
-%   ohne Maske, Kandidatenpunkte und Messwerte. Ausschnitt um die Tag-Mitte.
+    %   Ausgedünnte Fassung der Debug-Ansicht im Betrieb: oben Gesamtbild um die Tag-Mitte, unten beide Suchstreifen vergrößert
+    %   mit Kandidatenpunkten (jeder zweite), verworfenen RANSAC-Hypothesen und gewählter Hypothese; ohne Maske und Messwerte.
     \includegraphics{Bilder/Anhang/tag_einmessen_aufnahme.pdf}
-    \caption{Aufnahme der Handkamera beim Einmessen eines Tags mit erwarteten und gefundenen Bezugskanten}
+    \caption[Aufnahme der Handkamera beim Einmessen eines Tags]{Aufnahme der Handkamera beim Einmessen von Tag~3 mit grobem Startwert, unten die beiden Suchbereiche vergrößert. Orange gestrichelt die aus dem Startwert erwartete Kante, darum der Suchbereich. Blau die Kandidatenpunkte aus den Helligkeitsprofilen, lila die von RANSAC verworfenen Hypothesen, etwa an der Nut des Profils, rot die gewählte Hypothese. Sie liegt einige Millimeter neben der erwarteten Kante; um diese Abweichung wird die Lage des Tags korrigiert.}
     \label{fig:tag-einmessen-aufnahme}
 \end{figure}
 
