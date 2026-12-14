@@ -184,7 +184,7 @@ und vorhandenen Messwerkzeugs wären Gesamtkosten unter 150\,\euro{} erreichbar.
 
 % Grundlage: ~/ADP/PLAN_FEHLERFORTPFLANZUNG.md, Nummern der Messungen wie in ~/ADP/messdaten/MESSUNGEN.md.
 
-Anforderung WF3 fordert eine Positioniergenauigkeit von \qty{\pm 3}{\milli\metre}. Wir werten sie so aus, dass \qty{95}{\percent} der Ablagen innerhalb eines Kreises mit \qty{3}{\milli\metre} Radius um den Sollpunkt liegen müssen. Geprüft wird das im Anwendungsfall, der Ablage eines Würfels auf einer Zielscheibe. Dieser Versuch zeigt, ob das Ziel erreicht wird. Er zeigt aber nicht, woher eine Abweichung kommt. Deshalb untersuchen wir zusätzlich die gesamte Messkette Glied für Glied.
+Anforderung WF3 fordert eine Positioniergenauigkeit von \qty{\pm 5}{\milli\metre}. Wir werten sie so aus, dass \qty{95}{\percent} der Ablagen innerhalb eines Kreises mit \qty{5}{\milli\metre} Radius um den Sollpunkt liegen müssen. Die \qty{5}{\milli\metre} sind nach Abschnitt~\ref{sec:Wunschforderungen} der Anteil, der für die Lokalisierung bleibt. Der Anwendungsfall misst dagegen den gesamten Ablagefehler einschließlich Roboter, die Bewertung ist damit strenger als die Herleitung. Geprüft wird das im Anwendungsfall, der Ablage eines Würfels auf einer Zielscheibe. Dieser Versuch zeigt, ob das Ziel erreicht wird. Er zeigt aber nicht, woher eine Abweichung kommt. Deshalb untersuchen wir zusätzlich die gesamte Messkette Glied für Glied.
 
 Die Genauigkeit setzt sich aus zwei Teilen zusammen. Die Präzision beschreibt, wie stark wiederholte Messungen streuen. Die Richtigkeit beschreibt, wie weit ihr Mittelwert vom Sollwert entfernt ist~\cite{ISO5725-1}. Beim Roboter entspricht das der Wiederholgenauigkeit und der Positioniergenauigkeit nach ISO~9283~\cite{ISO9283}. Die eigenen Versuche lehnen sich an diese Normen an, folgen aber nicht ihrem genormten Ablauf. Übernommen werden die Begriffe und die Kennwerte mit ihrer Berechnung, etwa die Standardabweichung unter Wiederholbedingungen und die Wiederholgenauigkeit RP. Nicht übernommen werden die genormten Prüfabläufe, also Zahl und Lage der Prüfposen, die Prüfbedingungen und ein externes Referenzmesssystem. Wo ein Versuch von der Norm abweicht, ist das beim jeweiligen Versuch genannt.
 Die Unsicherheit der Einzelwerte ordnen wir nach dem Leitfaden GUM ein~\cite{JCGM100}. Eine Unsicherheit vom Typ~A stammt aus eigenen Messreihen und wird als Standardabweichung angegeben. Eine Unsicherheit vom Typ~B stammt aus anderen Quellen, etwa aus einem Datenblatt. Ist dort nur eine Grenze $\pm a$ angegeben, setzen wir eine Rechteckverteilung mit $u = a/\sqrt{3}$ an. Aus dem GUM übernehmen wir nur diese Einteilung und die Rechteckverteilung~\cite{JCGM100}. Eine kombinierte Standardunsicherheit nach GUM wird nicht berechnet~\cite{JCGM100}.
@@ -459,7 +459,7 @@ In der zweiten Messreihe wurde der Tisch in fünf Lagen gestellt und die Positio
 %   Reihe11/csv/reihe11_ablage.csv (Abb. drehung.pdf, Anhang app:Drehung). 2,6 mm Streuung der Tischlage: Absatz "Gemessene Modullage" / Anhang app:Modullage.
 % TODO Ursache der Verdrehung prüfen (Würfel in Form/Greifer oder Ausrichtung der Zielscheibe?). Meric: was genau ist die Verdrehung, die war systematisch immer gleich richtig? Eventuell war das vom Roboter zum boden, da der Boden leicht schief war und wie der Roboter greift, daher den Würfel immer leicht auf einer Ecke/kante abgelegt hat, verdreht der Würfel sich immer etwas
 
-Abbildung~\ref{fig:ablage} und Tabelle~\ref{tab:ablage} zeigen das Ergebnis.\footnote{In Pose~3 wurde der Tisch nach Versuch~8 angestoßen, die Versuche~9 und~10 zählen deshalb als eigene Tischlage~3b.} Mit Layer~2 liegen 12 von 35 Ablagen im \qty{3}{\milli\metre}-Kreis, mit Layer~1 nur 2 von 33. Der \qty{95}{\percent}-Radius beträgt \qty{9,7}{\milli\metre} für Layer~2 und \qty{23,2}{\milli\metre} für Layer~1.
+Abbildung~\ref{fig:ablage} und Tabelle~\ref{tab:ablage} zeigen das Ergebnis.\footnote{In Pose~3 wurde der Tisch nach Versuch~8 angestoßen, die Versuche~9 und~10 zählen deshalb als eigene Tischlage~3b.} Mit Layer~2 liegen 21 von 35 Ablagen im \qty{5}{\milli\metre}-Kreis, mit Layer~1 nur 4 von 33. Der \qty{95}{\percent}-Radius beträgt \qty{9,7}{\milli\metre} für Layer~2 und \qty{23,2}{\milli\metre} für Layer~1.
 
 Die drei Ebenen tragen sehr unterschiedlich bei. Die Wiederholbarkeit je Pose ist bei beiden Layern ähnlich, die Streuung $s$ beträgt \qty{1,0}{\milli\metre} bei Layer~2 und \qty{1,4}{\milli\metre} bei Layer~1. Den größten Anteil hat der lageabhängige Fehler. Die Posen liegen gegeneinander versetzt, bei Layer~1 um bis zu \qty{22}{\milli\metre} in $x$, bei Layer~2 um \qtyrange{6}{11}{\milli\metre} in $x$ in den Posen 3a, 3b und~4. Nur in Pose~2 und~6 liegen bei Layer~2 alle fünf Ablagen im Kreis. Ein konstanter Versatz ist dagegen nicht nachweisbar. 
 %Das Gesamtmittel schließt bei beiden Layern null in seinem Konfidenzintervall ein, bei Layer~2 mit \qty{-1,1 \pm 1,7}{\milli\metre} in $x$ und \qty{0,5 \pm 0,9}{\milli\metre} in $y$.
@@ -470,13 +470,13 @@ Die gemessene Tischlage streut bei Layer~2 je Pose um höchstens \qty{2,6}{\mill
     \centering
     % Quelle: Reihe11/abbildungen/ablage.pdf aus Reihe11/plot_ablage.py (auswertung/)
     \includegraphics{Bilder/Kapt6/ablage.pdf}
-    \caption{Ablagefehler im Anwendungsfall je Pose im Koordinatensystem des Zielblatts, (a) in $x$, (b) in $y$: Einzelversuche (kleine Punkte) und Mittelwert mit 95-\%-Konfidenzintervall, Layer~1 gegen Layer~2. Gestrichelt die geforderten \qty{\pm 3}{\milli\metre}.}
+    \caption{Ablagefehler im Anwendungsfall je Pose im Koordinatensystem des Zielblatts, (a) in $x$, (b) in $y$: Einzelversuche (kleine Punkte) und Mittelwert mit 95-\%-Konfidenzintervall, Layer~1 gegen Layer~2. Gestrichelt die geforderten \qty{\pm 5}{\milli\metre}.}
     \label{fig:ablage}
 \end{figure}
 
 \begin{table}[htbp]
     \centering
-    \caption{Ablagefehler je Pose in \si{\milli\metre}: mittlerer Versatz $\mu$, Streuung $s$ und Zahl der Ablagen im \qty{3}{\milli\metre}-Kreis, in Anlehnung an ISO~5725-1~\cite{ISO5725-1}. $R_{95}$: Radius, in dem \qty{95}{\percent} aller Ablagen liegen, „nur Streuung“ nach Abzug der Versätze je Pose.}
+    \caption{Ablagefehler je Pose in \si{\milli\metre}: mittlerer Versatz $\mu$, Streuung $s$ und Zahl der Ablagen im \qty{5}{\milli\metre}-Kreis, in Anlehnung an ISO~5725-1~\cite{ISO5725-1}. $R_{95}$: Radius, in dem \qty{95}{\percent} aller Ablagen liegen, „nur Streuung“ nach Abzug der Versätze je Pose.}
     \label{tab:ablage}
     % Erzeugt in auswertung/: Reihe11/plot_ablage.py -> Reihe11/tabellen/ablage.tex
     \input{Tabellen/Kapt6/ablage.tex}
@@ -504,7 +504,7 @@ Die Zerlegung hat Grenzen. Die Gelenkwinkel beim Absetzen wurden nicht gespeiche
     \centering
     % Quelle: Reihe11/abbildungen/zerlegung.pdf aus Reihe11/plot_zerlegung.py (csv/reihe11_zerlegung.csv), ohne Einzelversuche
     \includegraphics{Bilder/Kapt6/zerlegung.pdf}
-    \caption{Zerlegung des mittleren Ablagefehlers je Pose bei Layer~2 im Koordinatensystem des Zielblatts: Lokalisierung $\mathbf{L}$ (gelb) und Ausführung beim Absetzen $\mathbf{A}$ (blau) ergeben zusammen den Ablagefehler $\mathbf{e}$ (schwarzer Punkt). Der Kreis hat \qty{3}{\milli\metre} Radius.}
+    \caption{Zerlegung des mittleren Ablagefehlers je Pose bei Layer~2 im Koordinatensystem des Zielblatts: Lokalisierung $\mathbf{L}$ (gelb) und Ausführung beim Absetzen $\mathbf{A}$ (blau) ergeben zusammen den Ablagefehler $\mathbf{e}$ (schwarzer Punkt). Der Kreis hat \qty{5}{\milli\metre} Radius.}
     \label{fig:zerlegung}
 \end{figure}
 
@@ -538,7 +538,7 @@ Die Zerlegung führt auf drei Ursachen. Die wichtigste vermuten wir in der Messs
 
 Mit den \qty{95}{\percent}-Radien aus dem Anwendungsfall (Tabelle~\ref{tab:ablage}) erreicht weder Layer~1 noch Layer~2 die geforderte Genauigkeit nach WF3. Nach der Punkteskala (Tabelle~\ref{tab:punkteskala}) entspricht Layer~2 damit der Stufe 1~P ($<\qty{\pm 10}{\milli\metre}$), die Annahme der Nutzwertanalyse wird dadurch nicht eingehalten. Die Festforderung einer Positionsgenauigkeit von $<\qty{\pm 10}{\milli\metre}$ hingegen schon.
 
-Bei Layer~2 liegt die Ursache vor allem in der Richtigkeit. Rechnet man die systematischen Versätze der Posen heraus, ergibt die Streuung allein einen \qty{95}{\percent}-Radius von \qty{3,0}{\milli\metre}. Layer~2 ist damit gerade präzise genug, um WF3 nach Beheben der Versätze zu erreichen. Bei Layer~1 liegt schon die Streuung allein mit \qty{4,0}{\milli\metre} über der Grenze.
+Bei beiden Layern liegt die Ursache vor allem in der Richtigkeit. Rechnet man die systematischen Versätze der Posen heraus, ergibt die Streuung allein einen \qty{95}{\percent}-Radius von \qty{3,0}{\milli\metre} bei Layer~2 und \qty{4,0}{\milli\metre} bei Layer~1. Beide Layer wären damit präzise genug, um WF3 nach Beheben der Versätze zu erreichen, Layer~2 mit der größeren Reserve.
 % Quelle R95: auswertung/Reihe11/auswerten_r95.py -> csv/reihe11_r95.csv (r95_empirisch_mm; r95_nur_streuung_mm =
 %   Modell mit jeder Pose um ihr Mittel zentriert). Punkteskala: Kap. 3, tab:punkteskala (Positionsgenauigkeit).
 
