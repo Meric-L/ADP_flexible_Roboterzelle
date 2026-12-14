@@ -18,7 +18,8 @@ gedreht. Die Suche selbst läuft unverändert (Suchband +-15 mm).
 
 Ausgabe:
   csv/tag_einmessen_geometrie.csv  Pixelkoordinaten (Rohbild) aller gezeichneten Elemente:
-                                   element = tag_ecke | erwartet | kantenpunkt | gefunden
+                                   element = tag_ecke | erwartet | suchband | kantenpunkt | gefunden
+                                   (suchband = Umriss des Suchbereichs: Querprofile +- bandPx entlang der Normalen)
   csv/tag_einmessen_kanten.csv     je Kante: gefunden, mehrdeutig, Versatz in mm, Winkel in Grad, Stützlänge,
                                    Restfehler, Kontrast, Kandidaten
   csv/tag_einmessen_quellen.csv    Datei (relativ zu messdaten/), Bytes, sha256 (Rohbild und Kalibrierung)
@@ -109,6 +110,13 @@ def main():
             continue
         for i, (u, v) in enumerate(eintrag.get("guessPx") or []):
             geo.append(["erwartet", name, i, f3(u), f3(v)])
+        pos = np.asarray(eintrag.get("profilesPx") or [], dtype=float).reshape(-1, 2)
+        nor = np.asarray(eintrag.get("normalsPx") or [], dtype=float).reshape(-1, 2)
+        band = float(eintrag.get("bandPx") or 0.0)
+        if len(pos) >= 2 and len(pos) == len(nor) and band > 0:
+            umriss = np.vstack([pos + band * nor, (pos - band * nor)[::-1]])
+            for i, (u, v) in enumerate(umriss):
+                geo.append(["suchband", name, i, f3(u), f3(v)])
         gewaehlt = [k for k in (eintrag.get("candidates") or []) if k.get("chosen")]
         for k in gewaehlt:
             for i, (u, v) in enumerate(k.get("inliersPx") or []):
