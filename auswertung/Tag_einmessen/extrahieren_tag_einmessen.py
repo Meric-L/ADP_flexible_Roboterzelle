@@ -18,8 +18,12 @@ gedreht. Die Suche selbst läuft unverändert (Suchband +-15 mm).
 
 Ausgabe:
   csv/tag_einmessen_geometrie.csv  Pixelkoordinaten (Rohbild) aller gezeichneten Elemente:
-                                   element = tag_ecke | erwartet | suchband | kantenpunkt | gefunden
-                                   (suchband = Umriss des Suchbereichs: Querprofile +- bandPx entlang der Normalen)
+                                   element = tag_ecke | erwartet | suchband | kandidat | kantenpunkt | verworfen | gefunden
+                                   suchband   = Umriss des Suchbereichs (Querprofile +- bandPx entlang der Normalen)
+                                   kandidat   = alle Gradientenmaxima in den Querprofilen (edgePointsPx)
+                                   kantenpunkt = Inlier der gewählten RANSAC-Hypothese
+                                   verworfen  = Ausgleichsgerade der übrigen RANSAC-Hypothesen über ihre Inlier
+                                                (Endpunkte = äußerste Inlier), Spalte hypothese = Rang
   csv/tag_einmessen_kanten.csv     je Kante: gefunden, mehrdeutig, Versatz in mm, Winkel in Grad, Stützlänge,
                                    Restfehler, Kontrast, Kandidaten
   csv/tag_einmessen_quellen.csv    Datei (relativ zu messdaten/), Bytes, sha256 (Rohbild und Kalibrierung)
@@ -117,10 +121,20 @@ def main():
             umriss = np.vstack([pos + band * nor, (pos - band * nor)[::-1]])
             for i, (u, v) in enumerate(umriss):
                 geo.append(["suchband", name, i, f3(u), f3(v)])
-        gewaehlt = [k for k in (eintrag.get("candidates") or []) if k.get("chosen")]
-        for k in gewaehlt:
-            for i, (u, v) in enumerate(k.get("inliersPx") or []):
-                geo.append(["kantenpunkt", name, i, f3(u), f3(v)])
+        for i, (u, v) in enumerate(eintrag.get("edgePointsPx") or []):
+            geo.append(["kandidat", name, i, f3(u), f3(v)])
+        for rang, k in enumerate(eintrag.get("candidates") or []):
+            inl = np.asarray(k.get("inliersPx") or [], dtype=float).reshape(-1, 2)
+            if k.get("chosen"):
+                for i, (u, v) in enumerate(inl):
+                    geo.append(["kantenpunkt", name, i, f3(u), f3(v)])
+            elif len(inl) >= 2:
+                mitte = inl.mean(axis=0)
+                richtung = np.linalg.svd(inl - mitte)[2][0]
+                t = (inl - mitte) @ richtung
+                for i, tt in enumerate((t.min(), t.max())):
+                    u, v = mitte + tt * richtung
+                    geo.append([f"verworfen{rang}", name, i, f3(u), f3(v)])
         for i, (u, v) in enumerate(eintrag.get("measuredPolyPx") or eintrag.get("measuredPx") or []):
             geo.append(["gefunden", name, i, f3(u), f3(v)])
     schreiben("tag_einmessen_geometrie.csv", ["element", "kante", "index", "u_px", "v_px"], geo)

@@ -4,9 +4,10 @@ Liest nur csv/tag_einmessen_*.csv. Das Foto selbst ist Rohdatum und lässt sich 
 steht in csv/tag_einmessen_quellen.csv und wird vor dem Zeichnen per sha256 geprüft. Alle eingezeichneten
 Elemente kommen aus csv/tag_einmessen_geometrie.csv.
 
-Gegenüber der Debug-Ansicht im Betrieb (tagloc.reference_overlay) bewusst reduziert: keine Maske,
-keine Kantenpunkte (sie liegen mit < 0,5 px Restfehler auf der Geraden und würden sie verdecken), keine Messwerte
-im Bild. Gezeigt werden Tag-Rahmen, Suchbereich, erwartete Kante (Startwert) und gefundene Gerade (RANSAC).
+Oben das Gesamtbild (Ausschnitt um die Tag-Mitte), unten die beiden Suchstreifen vergrößert.
+Angelehnt an die Debug-Ansicht im Betrieb (tagloc.reference_overlay), aber ausgedünnt: Tag-Rahmen, Suchstreifen,
+erwartete Kante (Startwert), Kandidatenpunkte (jeder KANDIDAT_SCHRITT-te), verworfene RANSAC-Hypothesen als
+Ausgleichsgeraden und die gewählte Hypothese. Keine Maske, keine Messwerte im Bild.
 Ausschnitt symmetrisch um die Tag-Mitte.
 """
 import argparse
@@ -19,7 +20,7 @@ from pathlib import Path
 import matplotlib.patheffects as pe
 import numpy as np
 from matplotlib.lines import Line2D
-from matplotlib.patches import Patch
+from matplotlib.patches import Patch, Rectangle
 
 import sys
 
@@ -34,10 +35,39 @@ F_TAG = ps.FARBEN["LayerEinsKraeftig"]
 F_ERWARTET = ps.FARBEN["OrangeKraeftig"]
 F_BAND = ps.FARBEN["OrangePastell"]
 F_BAND_RAND = ps.FARBEN["OrangeRand"]
+F_KANDIDAT = ps.FARBEN["RoboterKraeftig"]
+F_VERWORFEN = ps.FARBEN["AchseYKraeftig"]
+KANDIDAT_SCHRITT = 2
 F_GEFUNDEN = ps.FARBEN["AchseXKraeftig"]
 HALO = [pe.Stroke(linewidth=3.2, foreground="black", alpha=0.55), pe.Normal()]
-# Beschriftungen (Rohbild-px, Textanker)
-BESCHRIFTUNG = {"Vorderkante": (1480, 925), "Seitenkante": (880, 110)}
+# Vergrößerte Ausschnitte (Rohbild-px: links, rechts, oben, unten) und Breite des Gesamtbilds (Anteil Textbreite)
+ZOOM = {"Seitenkante": (620, 820, 0, 270), "Vorderkante": (1330, 1688, 710, 915)}
+OBEN_BREITE = 0.62
+
+
+def zeichnen(ax, bild, pts, kanten, fenster, uebersicht):
+    """Zeichnet Ausschnitt `fenster` (l, r, o, u in Rohbild-px) mit allen Elementen."""
+    l, r, o, u = fenster
+    ax.imshow(bild[o:u, l:r], extent=(l - 0.5, r - 0.5, u - 0.5, o - 0.5), interpolation="antialiased")
+    tag = pts[("tag_ecke", "")]
+    ax.plot(*np.vstack([tag, tag[:1]]).T, color=F_TAG, lw=1.6, path_effects=HALO)
+    for k in kanten:
+        b = pts[("suchband", k)]
+        ax.fill(*b.T, facecolor=F_BAND, alpha=0.35, edgecolor="none", zorder=1)
+        ax.fill(*b.T, facecolor="none", edgecolor=F_BAND_RAND, lw=0.7, zorder=1)
+        e = pts[("erwartet", k)]
+        ax.plot(*np.array([e[0], e[-1]]).T, color=F_ERWARTET, lw=1.4, ls=(0, (4, 2.5)), path_effects=HALO, zorder=2)
+        if not uebersicht:
+            c = pts[("kandidat", k)][::KANDIDAT_SCHRITT]
+            ax.scatter(*c.T, s=6, color=F_KANDIDAT, edgecolors="white", linewidths=0.3, zorder=5)
+        for (el, kk), v in pts.items():
+            if kk == k and el.startswith("verworfen"):
+                ax.plot(*v.T, color=F_VERWORFEN, lw=1.2 if not uebersicht else 0.8, zorder=3, path_effects=HALO)
+        g = pts[("gefunden", k)]
+        ax.plot(*g.T, color=F_GEFUNDEN, lw=1.8 if not uebersicht else 1.2, zorder=4, path_effects=HALO)
+    ax.set_xlim(l - 0.5, r - 0.5)
+    ax.set_ylim(u - 0.5, o - 0.5)
+    ax.set_axis_off()
 
 
 def lesen(name):
@@ -67,32 +97,33 @@ def main():
     l, r = int(round(mu - HALB_B)), int(round(mu + HALB_B))
     o, u = int(round(mv - HALB_H)), int(round(mv + HALB_H))
     assert l >= 0 and o >= 0 and r <= bild.shape[1] and u <= bild.shape[0], (l, r, o, u)
-    fig, ax = ps.figur(hoehe_anteil=(u - o) / (r - l) + 0.1)
-    ax.imshow(bild[o:u, l:r], extent=(l - 0.5, r - 0.5, u - 0.5, o - 0.5), interpolation="antialiased")
 
-    ax.plot(*np.vstack([tag, tag[:1]]).T, color=F_TAG, lw=1.6, path_effects=HALO)
-    for k in kanten:
-        b = pts[("suchband", k)]
-        ax.fill(*b.T, facecolor=F_BAND, alpha=0.45, edgecolor="none", zorder=1)
-        ax.fill(*b.T, facecolor="none", edgecolor=F_BAND_RAND, lw=0.7, zorder=1)
-        e = pts[("erwartet", k)]
-        ax.plot(*np.array([e[0], e[-1]]).T, color=F_ERWARTET, lw=1.4, ls=(0, (4, 2.5)), path_effects=HALO)
-        g = pts[("gefunden", k)]
-        ax.plot(*g.T, color=F_GEFUNDEN, lw=1.8, zorder=4, path_effects=HALO)
-        if k in BESCHRIFTUNG:
-            ax.text(*BESCHRIFTUNG[k], k, ha="center", va="center", fontsize=10,
-                    bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.85))
+    # Höhen so wählen, dass alle Bilder unverzerrt sind: unten beide Vergrößerungen gleich hoch über die volle Breite
+    seiten = [(rr - ll) / (uu - oo) for ll, rr, oo, uu in ZOOM.values()]
+    h_unten = 1.0 / (sum(seiten) + 0.04)
+    h_oben = OBEN_BREITE * (u - o) / (r - l)
+    fig = ps.plt.figure(figsize=(ps.TEXTBREITE_IN, ps.TEXTBREITE_IN * (h_oben + h_unten + 0.16)), layout="constrained")
+    gs = fig.add_gridspec(2, len(ZOOM), height_ratios=[h_oben, h_unten], width_ratios=seiten)
+    ax = fig.add_subplot(gs[0, :])
+    zeichnen(ax, bild, pts, kanten, (l, r, o, u), uebersicht=True)
+    for (name, (ll, rr, oo, uu)) in ZOOM.items():
+        ax.add_patch(Rectangle((ll, oo), rr - ll, uu - oo, fill=False, ec="white", lw=1.0, ls="-", zorder=6))
+        ax.text(ll + 8, oo + 8, name, ha="left", va="top", fontsize=9, zorder=7,
+                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.85))
+    for i, (name, fenster) in enumerate(ZOOM.items()):
+        az = fig.add_subplot(gs[1, i])
+        zeichnen(az, bild, pts, kanten, fenster, uebersicht=False)
+        az.set_title(name, fontsize=10, pad=3)
 
-    ax.set_xlim(l - 0.5, r - 0.5)
-    ax.set_ylim(u - 0.5, o - 0.5)
-    ax.set_axis_off()
     legende = [
         Line2D([], [], color=F_TAG, lw=1.6, label="erkannter Tag"),
         Patch(facecolor=F_BAND, alpha=0.8, edgecolor=F_BAND_RAND, lw=0.7, label="Suchbereich"),
         Line2D([], [], color=F_ERWARTET, lw=1.4, ls=(0, (4, 2.5)), label="erwartete Kante"),
-        Line2D([], [], color=F_GEFUNDEN, lw=1.8, label="gefundene Kante (RANSAC)"),
+        Line2D([], [], color=F_KANDIDAT, marker="o", ms=3, ls="none", label="Kandidatenpunkte"),
+        Line2D([], [], color=F_VERWORFEN, lw=1.2, label="verworfene Hypothesen"),
+        Line2D([], [], color=F_GEFUNDEN, lw=1.8, label="gewählte Hypothese (Kante)"),
     ]
-    fig.legend(handles=legende, loc="outside lower center", ncols=2, handlelength=1.8, columnspacing=2.0)
+    fig.legend(handles=legende, loc="outside lower center", ncols=3, handlelength=1.8, columnspacing=1.5)
     ps.speichern(fig, HIER / "abbildungen", "tag_einmessen_aufnahme")
 
 

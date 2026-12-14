@@ -32,7 +32,8 @@ zeigen dieselbe Szene aus leicht anderen Posen (151412 um 90° gedreht an der St
 - Ausnahme von „Plot liest nur CSV“: Das Foto selbst ist Hintergrund der Abbildung. Das Plotskript liest seinen Pfad aus
   `csv/tag_einmessen_quellen.csv` und prüft den sha256. Alle eingezeichneten Elemente kommen aus
   `csv/tag_einmessen_geometrie.csv`.
-- Eingezeichnet: Tag-Rahmen, Suchbereich (±15 mm um die erwartete Kante, Umriss der Querprofile), erwartete und
-  gefundene Kante. Ausschnitt symmetrisch um die Tag-Mitte (±700 × ±520 px).
-- Nicht eingezeichnet (gegenüber dem Betrieb): Tag-Maske, verworfene RANSAC-Kandidaten, Kantenpunkte (liegen
-  mit < 0,5 px auf der Geraden), Messwerte. Die Kantenpunkte stehen trotzdem in der Geometrie-CSV.
+- Aufbau: oben das Gesamtbild (symmetrisch um die Tag-Mitte, ±700 × ±520 px), darunter beide Suchstreifen vergrößert.
+- Eingezeichnet wie in der Debug-Ansicht im Betrieb, nur ausgedünnt: Tag-Rahmen, Suchbereich (±15 mm um die
+  erwartete Kante), erwartete Kante, Kandidatenpunkte (jeder zweite, nur in den Vergrößerungen), verworfene
+  RANSAC-Hypothesen (Ausgleichsgerade über ihre Inlier, im Extraktionsskript berechnet) und die gewählte Hypothese.
+- Nicht eingezeichnet: Tag-Maske und Messwerte.
