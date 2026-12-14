@@ -23,7 +23,7 @@ wie sie ausgewertet werden sollen; Ergebnisse abgewogen und geprüft (siehe KI-H
 | 5.18 | `fig:drehtest` | Drehtest der Hand-Auge-Kalibrierung | `drehtest.pdf` | wie 5.17 | `Kalibrierung/csv/drehtest_versuche.csv` |
 | B.1 | `fig:modullage` | Gemessene Modullage je Tischlage | `modullage.pdf` | `Reihe11/extrahieren_reihe11.py` → `Reihe11/plot_reihe11.py` | `Reihe11/csv/reihe11_lage.csv` |
 | B.2 | `fig:drehung` | Verdrehung des abgelegten Würfels | `drehung.pdf` | `Reihe11/plot_ablage.py` | `Reihe11/csv/reihe11_ablage.csv` |
-| G.1 | `fig:tag-einmessen-aufnahme` | Handkamerabild beim Einmessen eines Tags (erwartete und gefundene Bezugskante) | `Bilder/Anhang/tag_einmessen_aufnahme.pdf` | `Tag_einmessen/extrahieren_tag_einmessen.py` → `Tag_einmessen/plot_tag_einmessen.py` | `Tag_einmessen/csv/tag_einmessen_geometrie.csv` |
+| D.1 | `fig:tag-einmessen-aufnahme` | Handkamerabild beim Einmessen eines Tags (erwartete und gefundene Bezugskante) | `Bilder/Anhang/tag_einmessen_aufnahme.pdf` | `Tag_einmessen/extrahieren_tag_einmessen.py` → `Tag_einmessen/plot_tag_einmessen.py` | `Tag_einmessen/csv/tag_einmessen_geometrie.csv` |
 
 ## Tabellen
 
