@@ -38,7 +38,7 @@ def main():
         L = np.array([[x["Lx"], x["Ly"]] for x in r]).mean(0)
         me = e.mean(0)
         A = np.array([[x["Ax"], x["Ay"]] for x in r]).mean(0)
-        ax.plot(3 * np.cos(t), 3 * np.sin(t), color=GRAU, lw=0.5, zorder=1)
+        ax.plot(5 * np.cos(t), 5 * np.sin(t), color=GRAU, lw=0.5, zorder=1)
         ax.plot([0], [0], marker="+", color="black", ms=7, mew=0.8, zorder=2)
         # Einzelversuche nicht mehr gezeigt (Review Meric 09.12.2026), nur Mittel je Pose.
         pfeil(ax, (0, 0), L, LAYER_FARBE[2], 4)
@@ -62,7 +62,7 @@ def main():
     h = [Line2D([], [], color=LAYER_FARBE[2], lw=1.4, label="Lokalisierung L"),
          Line2D([], [], color=KOMP_FARBE["Roboter"], lw=1.4, label="Ausführung A"),
          Line2D([], [], marker="o", ls="", color="black", ms=4, label="Ablagefehler e (Mittel)"),
-         Line2D([], [], color=GRAU, lw=0.5, label="3-mm-Kreis (A3)")]
+         Line2D([], [], color=GRAU, lw=0.5, label="5-mm-Kreis (WF3)")]
     fig.legend(handles=h, frameon=False, loc="outside lower center", ncols=4, fontsize=7.5, columnspacing=0.8, handlelength=1.2, handletextpad=0.4)
     speichern(fig, HIER / "abbildungen", "zerlegung")
     return fig

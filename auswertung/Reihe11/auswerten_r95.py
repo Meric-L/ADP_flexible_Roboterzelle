@@ -1,4 +1,4 @@
-"""A3 als 95-%-Radius (Reihe 11): liest nur csv/reihe11_ablage.csv, schreibt csv/reihe11_r95.csv.
+"""WF3 als 95-%-Radius (Reihe 11): liest nur csv/reihe11_ablage.csv, schreibt csv/reihe11_r95.csv.
 
 Radialer Fehler r = sqrt(dx^2 + dy^2) im Blatt-KS. Je Layer ueber alle Posen (gepoolte Einzelversuche, gleiche Ausschluesse wie die Ablage-CSV):
 (a) empirisch: 95. Perzentil von r, numpy-Interpolation "linear" (Typ 7, Position (n-1)*0,95);
@@ -6,7 +6,7 @@ Radialer Fehler r = sqrt(dx^2 + dy^2) im Blatt-KS. Je Layer ueber alle Posen (ge
     und der Stichprobenkovarianz der Pose (ddof=1; bei n < 3 die gepoolte Kovarianz innerhalb der Posen, Freiheitsgrad-gewichtet);
     Posengewicht = Anzahl der Versuche; fester Seed. R95 = 95. Perzentil (linear) der gezogenen Radien.
 (c) nur Streuung: wie (b), aber jede Pose um ihr Mittel zentriert (Praezision ohne Versatz).
-Ausserdem Anteil der Ablagen mit r <= 3 mm (Anforderung A3).
+Ausserdem Anteil der Ablagen mit r <= 5 mm (Wunschforderung WF3, seit 14.12.2026; vorher 3 mm).
 """
 import csv
 from pathlib import Path
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 HIER = Path(__file__).resolve().parent
-ZIEL_MM = 3.0
+ZIEL_MM = 5.0
 N_MC = 10 ** 6
 SEED = 20261128
 
@@ -55,7 +55,7 @@ def main():
         emp = np.percentile(rad, 95)
         mod = r95_modell(gruppen, np.random.default_rng(SEED + layer))
         # (c) nur Praezision: dasselbe Modell mit jeder Pose um ihr Mittel zentriert, also R95, wenn alle
-        #     systematischen Versaetze behoben waeren (Bewertung A3, Kap. 6).
+        #     systematischen Versaetze behoben waeren (Bewertung WF3, Kap. 6).
         streu = r95_modell([g - g.mean(0) for g in gruppen], np.random.default_rng(SEED + 10 + layer))
         out.append(dict(layer=layer, n=len(rad), n_im_kreis=int((rad <= ZIEL_MM).sum()),
                         anteil_im_kreis=round((rad <= ZIEL_MM).mean(), 4), r95_empirisch_mm=round(emp, 3),

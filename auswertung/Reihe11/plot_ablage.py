@@ -6,8 +6,8 @@ Kennzahlen nach ISO 5725, x und y getrennt: Richtigkeit = Mittel mit 95-%-KI (t-
 Praezision = Stichproben-Std (ddof=1), Genauigkeit = RMS zum Soll (Soll = 0).
 Zeile "gesamt" je Layer: Mittel und RMS ueber alle Einzelversuche, KI mit n-1 Freiheitsgraden,
 Praezision = gepoolte Std innerhalb der Posen (Freiheitsgrad-gewichtet).
-A3 (3 mm) ist ein 95-%-Radius: Tabelle zeigt je Zeile "im 3-mm-Kreis" (k/n mit r <= 3 mm) und je Layer R95 (empirisch/Modell) aus
-csv/reihe11_r95.csv (erzeugt von auswerten_r95.py). Die +-3-mm-Linien in ablage.pdf gelten je Achse, das Kriterium ist radial.
+WF3 (5 mm, seit 14.12.2026; vorher 3 mm) ist ein 95-%-Radius: Tabelle zeigt je Zeile "im 5-mm-Kreis" (k/n mit r <= 5 mm) und je Layer R95 (empirisch/Modell) aus
+csv/reihe11_r95.csv (erzeugt von auswerten_r95.py). Die +-5-mm-Linien in ablage.pdf gelten je Achse, das Kriterium ist radial.
 """
 import csv
 import sys
@@ -26,7 +26,7 @@ from plotstil import (GRAU, KOMP_FARBE, KOMP_RAND, LAYER_FARBE, LAYER_NAME, LAYE
 
 CSV = HIER / "csv"
 POSEN = ["1", "2", "3a", "3b", "4", "5", "6", "7"]
-ZIEL_MM = 3.0  # Anforderung A3
+ZIEL_MM = 5.0  # Wunschforderung WF3 (Kap. 3, Fehlerbudget sqrt(10^2 - 8,51^2))
 SONDER = {"1": "1$^{*}$", "2": "2$^{*}$"}  # 180-Grad-Test
 
 
@@ -80,7 +80,7 @@ def legende(ax, ziel=True, loc="best"):
     h = [Line2D([], [], marker="o", ls="", color=LAYER_FARBE[l], markeredgecolor=LAYER_RAND[l], label=LAYER_NAME[l])
          for l in (1, 2)]
     if ziel:
-        h.append(Line2D([], [], color=KOMP_FARBE["Backend"], ls="--", lw=0.9, label="±3 mm (A3)"))
+        h.append(Line2D([], [], color=KOMP_FARBE["Backend"], ls="--", lw=0.9, label="±5 mm (WF3)"))
     ax.legend(handles=h, frameon=True, loc=loc, fontsize=8)
 
 
@@ -111,7 +111,7 @@ def komma(x, n=1):
 
 def tabelle(rows):
     """Thesis-Tabelle (Wunsch Meric 12.12.2026): je Pose Layer 1 und 2 nebeneinander, Versatz mu_x/mu_y (Richtigkeit),
-    eine Streuung s = sqrt((s_x^2 + s_y^2)/2) (Praezision, ddof=1) und Ablagen im 3-mm-Kreis (k/n);
+    eine Streuung s = sqrt((s_x^2 + s_y^2)/2) (Praezision, ddof=1) und Ablagen im 5-mm-Kreis (k/n);
     Zeile gesamt mit gepoolter Streuung, darunter R95 empirisch und R95 nur Streuung aus csv/reihe11_r95.csv.
     KI, RMS, mittleres r, Verdrehung und R95-Modell nur noch auf der Konsole bzw. in der CSV."""
     def s_gem(sx, sy):
@@ -161,9 +161,9 @@ def tabelle(rows):
         for p in ps:
             kx, ky = kz(werte(rows, p, l, "dx_mm")), kz(werte(rows, p, l, "dy_mm"))
             r = werte(rows, p, l, "r_mm")
-            print(f"  L{l} pose {p}: im 3-mm-Kreis {int((r <= ZIEL_MM).sum())}/{len(r)}  mittl. r {r.mean():.1f}")
+            print(f"  L{l} pose {p}: im 5-mm-Kreis {int((r <= ZIEL_MM).sum())}/{len(r)}  mittl. r {r.mean():.1f}")
     for r95 in lesen(CSV / "reihe11_r95.csv"):
-        print(f"L{r95['layer']} A3 (95-%-Radius): R95 emp {r95['r95_empirisch_mm']} mm, Modell {r95['r95_modell_mm']} mm, "
+        print(f"L{r95['layer']} WF3 (95-%-Radius): R95 emp {r95['r95_empirisch_mm']} mm, Modell {r95['r95_modell_mm']} mm, "
               f"im Kreis {r95['n_im_kreis']}/{r95['n']}")
 
 

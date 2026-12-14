@@ -51,13 +51,13 @@ Kette: `extrahieren_reihe11.py` -> `csv/reihe11_ablage.csv` (dx/dy/dtheta/r aus 
 - Kennzahlen (ISO 5725, je Achse): Richtigkeit = Mittel mit 95-%-KI (t-Verteilung, Halbbreite t*s/sqrt(n)); Praezision = Stichproben-Std (ddof=1);
   Genauigkeit = RMS zum Soll 0. Zeile "gesamt": Mittel/RMS ueber alle Einzelversuche des Layers (KI mit n-1 Freiheitsgraden, Posen-Cluster nicht beruecksichtigt);
   Praezision = gepoolte Std innerhalb der Posen. Bei n = 2 bis 3 ist das KI sehr breit/unsicher.
-- **A3 = 95-%-Radius (Nutzerentscheidung):** 95 % der Ablagen muessen in einem Kreis von 3 mm Radius um das Soll liegen, radialer Fehler r = sqrt(dx^2 + dy^2) im Blatt-KS.
+- **WF3 = 95-%-Radius (Nutzerentscheidung; seit 14.12.2026 5 mm statt 3 mm, Herleitung Kap. 3 aus dem Fehlerbudget):** 95 % der Ablagen muessen in einem Kreis von 5 mm Radius um das Soll liegen, radialer Fehler r = sqrt(dx^2 + dy^2) im Blatt-KS.
   Ersetzt das fruehere Kriterium "RMS <= 3 mm in x und y". Tabelle: je Pose und Layer Spalte "r <= 3 mm" (k von n Ablagen im Kreis) und mittlerer Radius; **kein 95-%-Radius je Pose**
   (bei n = 4-5 nicht belastbar). Je Layer ueber alle Posen (gepoolte Einzelversuche, gleiche Ausschluesse) in `auswerten_r95.py`: (a) empirisch = 95. Perzentil von r (numpy `percentile`,
   lineare Interpolation, Typ 7); (b) Modell = Monte Carlo, N = 10^6, Mischung ueber Posen (Gewicht = Versuchszahl), je Pose bivariate Normalverteilung mit Posenmittel (dx, dy) und
   Stichprobenkovarianz (ddof=1; bei n < 3, d. h. Pose 3b Layer 2, gepoolte Kovarianz innerhalb der Posen), fester Seed (20261128 + Layer). Dazu Anteil der Ablagen mit r <= 3 mm.
-  Ergebnis in `csv/reihe11_r95.csv`: Layer 1 R95 23,2 mm (empirisch) / 23,2 mm (Modell), 2 von 33 im Kreis; Layer 2 R95 9,7 / 11,6 mm, 12 von 35 im Kreis; A3 in beiden Layern nicht erfuellt.
-- Referenz +-3 mm in `ablage.pdf` (gestrichelt, grau) gilt je Achse und dient nur der Orientierung; das Kriterium ist radial (siehe oben). Das KI ist je Pose und Layer eigene Stichprobe, keine Aussage ueber Pose-zu-Pose-Variation.
+  Ergebnis in `csv/reihe11_r95.csv`: Layer 1 R95 23,2 mm (empirisch) / 23,2 mm (Modell), 4 von 33 im Kreis (5 mm); Layer 2 R95 9,7 / 11,6 mm, 21 von 35 im Kreis (5 mm); A3 in beiden Layern nicht erfuellt.
+- Referenz +-5 mm in `ablage.pdf` (gestrichelt, grau) gilt je Achse und dient nur der Orientierung; das Kriterium ist radial (siehe oben). Das KI ist je Pose und Layer eigene Stichprobe, keine Aussage ueber Pose-zu-Pose-Variation.
 - Raumskizze: Welt-Tags aus `Rauschen/systemcode_3165885/config/tagmap.json` (Soll-Lagen, 200 mm), Deckenkamera = Mittel der Loesung "joint" ueber alle
   Laeufe/Ecken in `Rauschen/csv/kamerapose_layer1.csv` (x, y), Roboter = Mittel `baseInWorld` aller Layer-2-Versuche (x, y). Tischumriss: Tischplatte 700 x 350 mm aus
   `client.place.measurement.size` (Katalogmodul `module-MOD-8`), Tisch-Ursprung = Ecke (der Platzierpunkt liegt bei ca. (340, 167) mm im Tisch-KS, d. h. nahe der Mitte
@@ -103,4 +103,4 @@ Je Pose wird der Ablagefehler e in eine Lokalisierungskomponente L und eine Ausf
   **A = e - L:** Ausfuehrung beim Absetzen inklusive allem, was nach der Referenz der Fotopose kommt.
 - Grenze: Die tatsaechlichen Gelenkwinkel beim Absetzen wurden in Reihe 11 nicht protokolliert. A ist daher der Rest e - L, nicht direkt gemessen.
 - CSV-Werte auf 3 Nachkommastellen gerundet; Vergleich mit dem Prototyp (ungerundet): maximale Abweichung 0,0005 mm.
-- Abbildung: je Pose das Mittel als Vektorkette (Ursprung -> L -> e), Einzelversuche als helle Punkte, 3-mm-Kreis (A3); gleiche Achsen in allen Panels.
+- Abbildung: je Pose das Mittel als Vektorkette (Ursprung -> L -> e), Einzelversuche als helle Punkte, 5-mm-Kreis (WF3); gleiche Achsen in allen Panels.
