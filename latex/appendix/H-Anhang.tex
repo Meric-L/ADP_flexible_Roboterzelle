@@ -3,4 +3,205 @@
 \chapter{Bedienhandbuch}
 \label{app:Bedienhandbuch}
 
-\Add{[OFFEN: Bedienhandbuch folgt -- Modulkatalog, Tag-Werkzeuge, Layer~1, Layer~2, Kalibrierung, Pick-and-Place]}
+\section{Bedienung der Lokalisierung in der Webanwendung}
+\label{sec:lokalisierung_bedienung}
+
+Dieser Abschnitt beschreibt kurz, wie die Lokalisierung in der Webanwendung
+bedient wird. Sie läuft in zwei Stufen ab: \textbf{Level~1} erkennt die Module
+und überwacht sie, \textbf{Level~2} bestimmt ihre Position genauer.
+
+% ---------------------------------------------------------------
+\subsection{Voraussetzungen}
+\label{subsec:lok_voraussetzungen}
+
+Die Lokalisierung lässt sich nur starten, wenn der Raspberry~Pi für Level~1
+verbunden ist. Das zeigt ein grüner Punkt neben dem Eintrag
+\btn{Zellüberwachung} (Abbildung \ref{fig:seitenpanel}). Erst dann lässt sich die Zellüberwachung starten.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Bilder/Anhang/SidePanel2.png}
+    \caption{Aufbau des Seitenpanels}
+    \label{fig:seitenpanel}
+\end{figure}
+
+% ---------------------------------------------------------------
+\subsection{Level 1: Module erkennen und platzieren}
+\label{subsec:lok_level1_erkennung}
+
+\begin{enumerate}
+  \item Ein Klick auf \btn{Zelle überwachen} öffnet die Level-1-Erkennung (Abbildung \ref{fig:lv1_erkennung}).
+  \item Im Livebild werden die erkannten AprilTags markiert und in einer Liste
+        angezeigt. Dabei wird jede Tag-ID mit dem Modulnamen verknüpft, der im
+        Modulkatalog für sie hinterlegt ist.
+  \item Ein Klick auf \btn{Module laden} lädt die 3D-Modelle der erkannten
+        Module in den Viewport.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Bilder/Anhang/LV1.png}
+    \caption{Level-1-Erkennung}
+    \label{fig:lv1_erkennung}
+\end{figure}
+
+
+% ---------------------------------------------------------------
+\subsection{Level-1-Überwachung}
+\label{subsec:lok_level1_ueberwachung}
+
+\subsubsection{Anzeige der aktiven Überwachung}
+
+Bei jedem überwachten Modul zeigen ein grünes Symbol und ein kurzer Text im Seitenpanel an,
+dass die Überwachung läuft (Abbildung \ref{fig:seitenpanel}). Zur Orientierung stehen im Viewport außerdem die Welt-Tags (Abbildung \ref{fig:viewport}). Sie sind fest
+platziert und lassen sich nicht verschieben. Über dem Tag wird seine ID angezeigt. Das Augen-Icon daneben zeigt, ob Level~1 das Tag gerade sehen kann.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Bilder/Anhang/Viewport.png}
+    \caption{3D-Ansicht mit geladenen Modellen und Welt-Tags}
+    \label{fig:viewport}
+\end{figure}
+
+
+
+\subsubsection{Erkennen von Veränderungen}
+\label{subsubsec:lok_veraenderungen}
+
+Wird ein Modul verdeckt, verschoben oder entfernt, meldet Level~1 das, solange
+die Überwachung läuft. Daraufhin passiert Folgendes:
+
+\begin{itemize}
+  \item Ein Pop-up zeigt die neue Pose an.
+  \item Im Viewport erscheint die neue Pose \textbf{grün}. Wurde das Modul
+        entfernt, erscheint es \textbf{rot}.
+\end{itemize}
+
+Der Nutzer entscheidet dann im Pop-up, ob die neue Position übernommen oder verworfen wird. Beim Verwerfen wird die aktuelle Position als neue Referenz gespeichert (Abbildung \ref{fig:lv1_popup}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Bilder/Anhang/PoseÜbernehmen.png}
+    \caption{Pop-up-Fenster nach der Level-1-Lokalisierung}
+    \label{fig:lv1_popup}
+\end{figure}
+
+Ist die Liveüberwachung ausgeschaltet, meldet Level~1 keine Veränderungen
+mehr. Die Module, die bis dahin geladen wurden, bleiben an ihren Positionen im
+Viewport sichtbar.
+
+% ---------------------------------------------------------------
+\subsection{Level-2-Positionierung}
+\label{subsec:lok_level2}
+
+\subsubsection{Freigabe}
+
+Level~2 lässt sich erst starten, wenn die Level-1-Positionierung mindestens
+einmal gelaufen und der Level-2-Pi verbunden ist (ebenfalls durch einen grünen Punkt gekennzeichnet, siehe Abbildung \ref{fig:seitenpanel}). Die Schaltfläche zum Ausführen der
+Level-2-Positionierung wird farbig hervorgehoben, wenn
+
+\begin{itemize}
+  \item Level~1 zum ersten Mal durchgelaufen ist oder
+  \item Level~1 eine Veränderung erkannt und der Nutzer sie bestätigt hat.
+\end{itemize}
+
+\subsubsection{Module auswählen}
+
+Im Bereich \glqq Level-2-Positionierung\grqq{} stehen alle Module, die Level~1
+erkannt hat. Über die Checkbox lässt sich festlegen, welche Module in den
+Durchlauf aufgenommen werden und welche nicht.
+
+Nach einer bestätigten Veränderung wählt das System die betroffenen Module
+automatisch aus. Wurde zum Beispiel nur ein Modul verschoben, ist nur dieses
+angehakt. Bei allen anderen fehlt der Haken. Die Level-2-Positionierung fährt
+dann nur dieses eine Modul an.
+
+\subsubsection{Ausführen und bestätigen}
+
+Wie bei Level~1 zeigt ein Pop-up nach dem Durchlauf die neue Position an,
+zusammen mit der Abweichung ($\Delta$) in Position und Rotation. Der Nutzer
+kann sie dann bestätigen (Abbildung \ref{fig:lv2_popup}).
+
+\begin{center}
+  \fbox{%
+    \parbox{0.9\linewidth}{%
+      \textbf{Sicherheitshinweis:} Die Schaltfläche
+      \btn{Level-2-Fahrt ausführen} muss ein Bediener selbst betätigen.
+      Der Roboter fährt nie von sich aus los.%
+    }%
+  }
+\end{center}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Anhang/PositionübernehmenLV2.png}
+    \caption{Pop-up-Fenster nach der Level-2-Positionierung}
+    \label{fig:lv2_popup}
+\end{figure}
+
+% ---------------------------------------------------------------
+\subsection{Einstellungen}
+\label{subsec:lok_einstellungen}
+
+Unter \btn{Settings} $\rightarrow$ \btn{Zellüberwachung} (Abbildung \ref{fig:settings}) können die Welt-Tags im Viewport ausgeblendet werden.
+Auch das Prüfintervall sowie die Zeit, die ein Tag nicht erkannt werden darf, bis eine Meldung ausgegeben wird, lassen sich hier einstellen.
+Zudem startet der Nutzer von hier aus die Kalibrierung der Kameras. Dabei bewegt sich auch der Roboter. Deshalb muss
+ein Nutzer die Kalibrierung zuerst freigeben.
+Die Schaltfläche \btn{Job abbrechen} setzt die State-Machine der Pis zurück und bringt sie wieder in den Ausgangszustand. Das kann hilfreich sein, wenn sich ein Pi aufgehängt hat oder ein Job zu lange dauert.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{Bilder/Anhang/Settings.png}
+    \caption{Einstellungen der Zellüberwachung}
+    \label{fig:settings}
+\end{figure}
+
+Zum Debuggen lassen sich in den Einstellungen die Livebilder der Level-1- und
+der Level-2-Kamera anzeigen. Über ein Dropdown-Menü wählt man den Filter:
+
+\begin{itemize}
+  \item \textbf{Tag-Markierung:} Die erkannten AprilTags werden im Bild
+        markiert.
+  \item \textbf{Rohbild:} Das unbearbeitete Kamerabild wird angezeigt.
+  \item \textbf{Entzerrtes Bild:} Das Bild wird mit der Kalibrierung entzerrt
+        angezeigt.
+\end{itemize}
+
+Mit \btn{Rohbild speichern} wird die aktuelle Aufnahme auf dem Raspberry~Pi
+gespeichert.
+
+
+\subsubsection{Hinzufügen neuer Module}
+\label{subsubsec:lok_modulkatalog}
+
+Auch der Modulkatalog (Abbildung \ref{fig:modulkatalog}) liegt in den Einstellungen. Er führt alle eingetragenen
+Module mit \textbf{Name}, \textbf{Tag-ID} und \textbf{Position des Tags} auf.
+
+Zum Hinzufügen eines neuen Moduls klickt der Nutzer auf \btn{New Module}. Für jedes neue Modul muss Folgendes eingetragen werden (Abbildung \ref{fig:modulkatalog_eintrag}):
+
+\begin{enumerate}
+  \item Bezeichnung
+  \item Typ (Roboter, Welt-Tag, passives Modul, z.\,B. Tisch)
+  \item Tag-ID
+  \item Tag-Position
+  \item Link zum 3D-Modell
+  \item Tag-Kantenlänge
+  \item OPC-UA-Adresse (nur bei Robotern)
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Bilder/Anhang/Modulkatalog.png}
+    \caption{Modulkatalog}
+    \label{fig:modulkatalog}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Bilder/Anhang/Modulkatalog2.png}
+    \caption{Eintrag im Modulkatalog}
+    \label{fig:modulkatalog_eintrag}
+\end{figure}
+
+
+

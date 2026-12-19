@@ -257,7 +257,10 @@ Aus diesem Grund wird die Lokalisierung in zwei Layer unterteilt, die jeweils nu
 %REVIEW John: Morohologischer Kasten referenzieren oder noch was dazu schreiben, was sich als Layer 1 und Layer 2 eignet, weil da ist unsere Auswahl eher Random, wenn wir sagt das wir alles kombiniert haben und dann diese 3 Vorstellen  (da es zwei mal Layer 1 Kamera ist). +1 von Meric würde den hinzufügen, den wir in der Excel mal hatten
 In der Konzeptphase technischer Entwicklungen ist es wichtig, sich nicht frühzeitig auf eine bestimmte Technologie festzulegen. Dies kann den Lösungsraum einschränken, sodass Lösungen, die unkonventionell erscheinen, aber eventuell die besten Ergebnisse liefern, bereits von vornherein ausgeschlossen werden. Um eine Voreingenommenheit gegenüber einer favorisierten Lösung zu vermeiden, werden in Anlehnung an den morphologischen Kasten unterschiedliche Konzeptvarianten durch die Kombination der vorgestellten Technologien für Layer 1 und Layer 2 erarbeitet. Diese werden anschließend anhand der im Paarvergleich gewichteten Kriterien gegeneinander abgewogen. Die drei betrachteten Konzeptvarianten werden im Folgenden kurz vorgestellt. 
 
-Die in Abschnitt~\ref{sub:UWB} betrachtete UWB-Technologie wird in den erarbeiteten Konzepten nicht verwendet. Aufgrund ihrer Genauigkeit im Bereich von 2,cm eignet sie sich allenfalls für die Groblokalisierung auf Layer~1. Ihre größte Stärke, die hohe Reichweite, mit der sich ganze Lagerhallen abdecken lassen, kommt bei einem Arbeitsbereich von \qtyproduct{2 x 2}{\metre} nicht zum Tragen. Zwar benötigt UWB keine freie Sichtlinie und ist damit unempfindlicher gegenüber Verdeckungen als eine kamerabasierte Lösung. Dem stehen jedoch mehrere Nachteile gegenüber. Metallische Komponenten der Roboterzelle können die Messung durch Mehrwegeausbreitung beeinträchtigen. Diese und weitere Fehlerquellen, etwa die Abschattung durch Personen oder die Ausrichtung der Antennen, lassen sich zudem schwer eingrenzen. Während bei einer Kamera das aufgenommene Bild unmittelbar zeigt, warum ein Marker nicht erkannt wird, erfordert die Fehlersuche bei Funksignalen spezielle Messausrüstung, die im Labor nicht zur Verfügung steht. Zudem reicht die Genauigkeit nur eingeschränkt aus, um den Roboterarm gezielt für die Feinlokalisierung auf Layer~2 an ein Modul heranzuführen. Für die Groblokalisierung sind optische Verfahren daher besser geeignet.
+% REVIEW Philipp:
+% UWB Genauigkeit passend zu stand der technik geändert ==> von 2cm auf 5-30cm geändert
+
+Aufgrund der in Abschnitt~\ref{sub:UWB} dargestellten Positionsgenauigkeiten im Bereich von \SIrange{5}{30}{\centi\metre} kommt UWB allenfalls für die Groblokalisierung auf Layer~1 infrage. Ihre größte Stärke, die hohe Reichweite, mit der sich ganze Lagerhallen abdecken lassen, kommt bei einem Arbeitsbereich von \qtyproduct{2 x 2}{\metre} nicht zum Tragen. Zwar benötigt UWB keine freie Sichtlinie und ist damit unempfindlicher gegenüber Verdeckungen als eine kamerabasierte Lösung. Dem stehen jedoch mehrere Nachteile gegenüber. Metallische Komponenten der Roboterzelle können die Messung durch Mehrwegeausbreitung beeinträchtigen. Diese und weitere Fehlerquellen, etwa die Abschattung durch Personen oder die Ausrichtung der Antennen, lassen sich zudem schwer eingrenzen. Während bei einer Kamera das aufgenommene Bild unmittelbar zeigt, warum ein Marker nicht erkannt wird, erfordert die Fehlersuche bei Funksignalen spezielle Messausrüstung, die im Labor nicht zur Verfügung steht. Zudem reicht die Genauigkeit nur eingeschränkt aus, um den Roboterarm gezielt für die Feinlokalisierung auf Layer~2 an ein Modul heranzuführen. Für die Groblokalisierung sind optische Verfahren daher besser geeignet.
 
 \subsection{Konzept A: Optische Marker auf beiden Layern}
 \label{subsec:konzeptA}
@@ -515,24 +518,6 @@ Bei der Positioniergenauigkeit erreichen alle drei Konzepte die volle Punktzahl.
 Da diese Kriterien auf Schätzungen beruhen, ist der Abstand mit Vorsicht zu interpretieren. Die Bewertung der vorgeschlagenen Konzepte anhand der aufgestellten Kriterien zeigt, dass Konzept A als beste Lösung hervorgeht. Der folgende Abschnitt beleuchtet die konkrete Umsetzung des ausgewählten Konzepts.
 
 
-\section{Modulkatalog}
-\label{sec:Modulkatalog}
-%Kommentar MEric: Das ist doppelt in 4.6.2 wird der auch schon beleuchtet. Würde es hier rausstreichen nur kurz im Konzept oben erwähnen, hätte sowieso jedes unserer Konzepte gebraucht
-
-%TODO John: Nochmal anschauen
-
-Die Raspberry Pis übermitteln zu jedem erkannten AprilTag lediglich dessen ID und Pose. Welches Modul sich hinter einer ID verbirgt, ist ausschließlich im Modulkatalog des digitalen Zwillings hinterlegt. Ein neues Modul wird daher allein durch einen Katalogeintrag in das System aufgenommen, ohne Änderungen an den Kameras oder am Programmcode.
-
-Ein Eintrag umfasst eine eindeutige Modul-ID, einen Namen, ein 3D-Modell sowie einen oder mehrere AprilTags. Unterschieden wird zwischen Modulen, Robotern und WorldTags: Für Roboter ist zusätzlich die Adresse ihres OPC-UA-Servers hinterlegt, für WorldTags ihre eingemessene Pose im Weltkoordinatensystem.
-
-Die 3D-Modelle werden aus einem festen Verzeichnis der Webanwendung geladen, in dem die verfügbaren Dateien automatisch zur Auswahl angeboten werden. Unterstützt werden die gängigen Formate URDF, glTF, Collada und STL, sodass sowohl CAD-Exporte als auch bestehende Robotermodelle verwendet werden können. Das Modell legt zugleich das Koordinatensystem des Moduls fest. Hierzu wird auf dem Modell ein Ursprung gewählt, typischerweise eine Ecke, an der auch am realen Modul gemessen werden kann. Alle Tag-Positionen beziehen sich auf diesen Punkt.
-
-Die Lage eines Tags auf dem Modul wird direkt am 3D-Modell festgelegt. Aus der Geometrie des Modells werden die großen ebenen Flächen mit ihren Kanten und Ecken ermittelt. Der Bediener wählt die Fläche, auf der der Tag angebracht ist, und gibt dessen Lage so an, wie sie am realen Modul mit einem Lineal gemessen wird: entweder als zwei Abstände von einer Ecke oder als Abstände von zwei Kanten. Daraus werden Position und Orientierung des Tags im Modulkoordinatensystem berechnet. % Satz zum Einmessen jedes Tags mit der Handkamera entfernt (Meric, 10.12.2026): Tag einmessen ist außerhalb des Umfangs
-%   der Arbeit und nicht ausreichend getestet, siehe Anhang app:Tag_einmessen.
-
-Um Fehlkonfigurationen zu vermeiden, wird jeder Eintrag vor dem Speichern geprüft. So muss jede Tag-ID im gesamten Katalog eindeutig sein und darf nicht als WorldTag vergeben sein, da das System ein solches Modul sonst als festen Bezugspunkt der Welt interpretieren würde. Weicht die Größe eines Tags von der Größe ab, die die Kameras annehmen, wird der Bediener gewarnt.
-
-Der Katalog wird im Backend als JSON-Datei gespeichert, sodass alle Browser denselben Stand sehen. Jede Änderung wird mit einer Revisionsnummer versehen. Speichern zwei Bediener gleichzeitig, wird die spätere Änderung abgelehnt und der aktuelle Stand neu geladen, sodass keine Änderung unbemerkt überschrieben wird. Da die Datei im Repository liegt, sind alle Änderungen am Katalog zudem versioniert und nachvollziehbar.
 % \section{Aggregation Server}
 % \section{Tag einmessen und Platzieren /Kantenerkennung}
 % \section{Autokalibrierung lv 1 und 2}

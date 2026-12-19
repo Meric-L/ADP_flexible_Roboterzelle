@@ -1,5 +1,6 @@
 \cleardoublepage
 \chapter{Fazit \& Ausblick}
+\label{ch:FazitAusblick}
 
 Ziel dieser Arbeit war ein System, das die Module einer rekonfigurierbaren Roboterzelle automatisch
 identifiziert, lokalisiert und in den bestehenden digitalen Zwilling überführt.
@@ -41,17 +42,17 @@ verworfenen Aluminium-Tags. Den größten Abstand zur Erwartung zeigt die Positi
     WF2 Kosteneffizienz        & 17\,\% & 4 & 3 & 5.3 \\
     WF3 Positioniergenauigkeit & 33\,\% & 4 & 1 & 5.4 \\
     WF4 Robustheit             & 10\,\% & 2 & 2 & 5.5 \\
-    WF5 Umsetzungsaufwand      & 13\,\% & 4 & [TODO] & 5.6 \\
+    WF5 Umsetzungsaufwand      & 13\,\% & 4 & 4 & 5.6 \\
     WF6 Kalibrierbarkeit       & 10\,\% & 3 & 4 & 5.7 \\
     \midrule
-    Nutzwert                   &        & 370 & [TODO] & \\
-    Technische Wertigkeit      &        & 92,5\,\% & [TODO] & \\
+    Nutzwert                   &        & 370 & 264 & \\
+    Technische Wertigkeit      &        & 92,5\,\% & 44,0\,\% & \\
     \bottomrule
   \end{tabular}
 \end{table}
 % Hinweis: Mit WF5 = 4 ergibt sich ein Nutzwert von 264 (66,0 %), mit WF5 = 3 von 251 (62,8 %).
 
-\paragraph{Genauigkeit.}
+\paragraph{Positionsenauigkeit.}
 Das Ziel von $\pm5$\,mm (WF3) wird nicht erreicht. Mit Layer~2 liegen 21 von 35 Ablagen im 5\,mm-Kreis.
 Die Ursache liegt jedoch nicht in der Präzision, sondern in der Richtigkeit. Die Handkamera selbst rauscht nur
 im Bereich von Hundertstel Millimetern, und ohne die systematischen Versätze je Tischlage ergibt die Streuung
@@ -71,48 +72,24 @@ Roboter.
 Das System erfüllt seine Grundfunktion: Es erkennt nach einem Umbau selbstständig, welches Modul wo steht,
 überträgt diese Information in den digitalen Zwilling und ermöglicht dem Roboter, die Module anzufahren.
 Damit entfällt das manuelle Einmessen nach jeder Rekonfiguration, das bisher den Vorteil der Modularität
-aufgehoben hat (Abschnitt~\ref{sec:Konkretisierung der Aufgabenstellung}. Die hohe Genauigkeit für präzise Montageaufgaben erreicht es noch nicht.
+aufgehoben hat (Abschnitt~\ref{sec:Konkretisierung der Aufgabenstellung}). Die hohe Genauigkeit für präzise Montageaufgaben erreicht es noch nicht.
 Die Verifikation zeigt aber, wo die Fehler entstehen und dass die Messung selbst präzise genug wäre. Die
 Nutzwertanalyse beruhte auf Schätzungen und hat vor allem die Genauigkeit zu optimistisch bewertet. Da
 auch die Konzepte~B und~C über den Roboter messen, ist anzunehmen, dass sie davon in ähnlicher Weise
 betroffen gewesen wären.
 
-
-\section{Ausblick}
-
-Die folgenden Punkte sind nach ihrem erwarteten Einfluss auf die Genauigkeit geordnet.
-
-%Layer~1 als eigenständige Lösung.}
-%Betrachtet man nur die Streuung ohne die systematischen Versätze, ist Layer~1 nur wenig weniger präzise als Layer~2 (Abschnitt~\ref{subsec:Bewertung_Genauigkeit}). Der größte Teil dieser Streuung entsteht in beiden Layern bei der Ausführung durch den Roboter, denn die Messung von Layer~2 selbst rauscht nur im Bereich von Hundertstel Millimetern (Abschnitt~\ref{subsec:Messrauschen_Hand}). Mit einer besseren Kalibrierung der Hardware, die die systematischen Versätze behebt, und einer genaueren Ausführung durch den Roboter könnte daher auch Layer~1 allein für das Konzept ausreichen. Voraussetzung ist ein ruhigerer Gierwinkel der Module, da er über den Hebel zwischen Tag und Greifpunkt wirkt. Ansätze dafür sind zwei Tags je Modul in möglichst großem Abstand, größere Tags und subpixelgenaue Ecken. 
-
-%Idee sven: Einbinden der Lokalisierung in eine Produktionsanlage. Prüfen ob ein Produktionsprozess mit der aktuelölen Konfiguration möglich ist und Kollisions Planung implementieren
-% Quelle: R95 nur Streuung aus auswertung/Reihe11/auswerten_r95.py -> csv/reihe11_r95.csv (r95_nur_streuung_mm).
-%   Streuung je Pose bei Layer 2 (0,3 bis 2,5 mm) trotz Messrauschen im Mikrometerbereich -> Ausführung/Roboter.
-%   Gierwinkel Layer 1 in Reihe 11 je Pose 0,07 bis 0,59 Grad (s, Hebel 378,7 mm -> 0,5 bis 3,9 mm). Aussage mit Meric 10.12.2026
-%   abgestimmt; Eignung von Layer 1 allein ist nicht gemessen, sondern abgeschätzt.
-
-% SKIZZE Gierwinkel des Tischs bei Layer 1: kommt heute aus einem 80-mm-Tag, über den Hebel zum Bezugspunkt (etwa 640 mm)
-%   werden aus einem Pixel mehrere Millimeter. Verbesserungen: zwei Tags am Tisch, möglichst weit auseinander (Gierwinkel aus
-%   der Verbindungslinie: bei 500 mm Abstand ergeben 1 mm Positionsfehler nur etwa 0,1°), größerer Tag, Subpixel-Ecken.
-% SKIZZE Subpixel-Ecken an der Deckenkamera (Tabelle tab:subpix_vergleich): Im Betrieb pixelgenaue Ecken. Auf denselben
-%   25 Bildern mit subpixelgenauen Ecken nachgerechnet:
-%   - Gierwinkel der Module 5- bis 7-mal ruhiger (0,69 -> 0,15° und 1,3 -> 0,18°). Das ist der größte Rauschbeitrag
-%     von Layer 1 zur Ablage (Hebel ca. 0,33 m): von 4 bis 7 mm auf etwa 1 mm.
-%   - Kamerapose dagegen etwa doppelt so unruhig, damit auch x/y der Module (Faktor 0,5 bis 0,7).
-%     Grund: Bei den WorldTags (200 mm) bleibt die Hälfte bis drei Viertel der Ecken trotz Verfeinerung ganzzahlig,
-%     die Verfeinerung greift von Bild zu Bild mal und mal nicht. Bei den ModulTags greift sie immer. Ursache nicht untersucht.
-%   - Folgerung: Subpixel-Ecken lohnen sich (ca. 3 % Rechenzeit), aber erst wenn die Verfeinerung auch bei den
-%     WorldTags zuverlässig arbeitet (z. B. Fenstergröße prüfen) oder nur für die ModulTags.
+Aus der Verifikation ergeben sich die folgenden Ansätze, das bestehende System zu verbessern. Sie sind
+nach ihrem erwarteten Einfluss auf die Genauigkeit geordnet.
 
 \paragraph{Ursachen der Versätze trennen.}
 Ob die Versätze überwiegend aus der Hand-Auge-Kalibrierung oder aus der Kinematik des Roboters stammen,
-ließ sich mit den vorhandenen Messmitteln nicht klären (Abschnitt~\ref{subsec:Fehlerfortpflanzung}. Dafür ist eine unabhängige,
+ließ sich mit den vorhandenen Messmitteln nicht klären (Abschnitt~\ref{subsec:Fehlerfortpflanzung}). Dafür ist eine unabhängige,
 deutlich genauere Referenz nötig, etwa ein laserbasiertes Messsystem, das die Lage des Werkzeugs direkt
 erfasst. Zusätzlich sollten im Anwendungsfall auch die Gelenkwinkel beim Absetzen gespeichert werden, damit
 der Ausführungsfehler gemessen und nicht nur als Rest bestimmt wird.
 
 \paragraph{Kalibrierung des Roboters.}
-Für den unkalibrierten FR3 werden Absolutfehler von bis zu 8,51\,mm berichtet [Fra26]. Die Quelle schlägt
+Für den unkalibrierten FR3 werden Absolutfehler von bis zu 8,51\,mm berichtet \cite{Franzese2026Calibration}. Die Quelle schlägt
 zugleich ein Verfahren zur Kalibrierung vor, dessen Vorrichtungen im Projekt bereits gedruckt, aber nicht
 eingesetzt wurden. Eine kalibrierte Kinematik würde die stellungsabhängigen Fehler verringern und damit
 auch den Restfehler der Hand-Auge-Kalibrierung, der vermutlich zum großen Teil vom Roboter stammt
@@ -168,13 +145,77 @@ die Erweiterung um weitere Kameras (Abschnitt~\ref{sec:Erweiterung_des_Arbeitsbe
 nicht untersucht und sind vor einem Dauerbetrieb zu prüfen. Gegenüber Verdeckungen des Rahmens ist die
 Erkennung empfindlich (Abschnitt~\ref{subsec:Einfluss_Verdeckungen}), mehrere Tags je Modul würden auch hier helfen.
 
-\paragraph{Einbindung in den Produktionsbetrieb.}
-Kollisionsprüfung und Bahnplanung berücksichtigen bisher nur den Tisch des Roboters. Da alle Module mit Lage
-und 3D-Modell im digitalen Zwilling vorliegen, lässt sich die Kollisionsvermeidung auf die gesamte Zelle
-ausweiten. Darauf aufbauend kann der Zwilling nach einem Umbau prüfen, ob ein geplanter Produktionsprozess in
-der aktuellen Konfiguration ausführbar ist, und damit den Weg zur selbstkonfigurierenden Zelle ebnen.
+%Layer~1 als eigenständige Lösung.}
+%Betrachtet man nur die Streuung ohne die systematischen Versätze, ist Layer~1 nur wenig weniger präzise als Layer~2 (Abschnitt~\ref{subsec:Bewertung_Genauigkeit}). Der größte Teil dieser Streuung entsteht in beiden Layern bei der Ausführung durch den Roboter, denn die Messung von Layer~2 selbst rauscht nur im Bereich von Hundertstel Millimetern (Abschnitt~\ref{subsec:Messrauschen_Hand}). Mit einer besseren Kalibrierung der Hardware, die die systematischen Versätze behebt, und einer genaueren Ausführung durch den Roboter könnte daher auch Layer~1 allein für das Konzept ausreichen. Voraussetzung ist ein ruhigerer Gierwinkel der Module, da er über den Hebel zwischen Tag und Greifpunkt wirkt. Ansätze dafür sind zwei Tags je Modul in möglichst großem Abstand, größere Tags und subpixelgenaue Ecken. 
 
-\label{ch:FazitAusblick}
+%Idee sven: Einbinden der Lokalisierung in eine Produktionsanlage. Prüfen ob ein Produktionsprozess mit der aktuelölen Konfiguration möglich ist und Kollisions Planung implementieren
+% Quelle: R95 nur Streuung aus auswertung/Reihe11/auswerten_r95.py -> csv/reihe11_r95.csv (r95_nur_streuung_mm).
+%   Streuung je Pose bei Layer 2 (0,3 bis 2,5 mm) trotz Messrauschen im Mikrometerbereich -> Ausführung/Roboter.
+%   Gierwinkel Layer 1 in Reihe 11 je Pose 0,07 bis 0,59 Grad (s, Hebel 378,7 mm -> 0,5 bis 3,9 mm). Aussage mit Meric 10.12.2026
+%   abgestimmt; Eignung von Layer 1 allein ist nicht gemessen, sondern abgeschätzt.
+
+% SKIZZE Gierwinkel des Tischs bei Layer 1: kommt heute aus einem 80-mm-Tag, über den Hebel zum Bezugspunkt (etwa 640 mm)
+%   werden aus einem Pixel mehrere Millimeter. Verbesserungen: zwei Tags am Tisch, möglichst weit auseinander (Gierwinkel aus
+%   der Verbindungslinie: bei 500 mm Abstand ergeben 1 mm Positionsfehler nur etwa 0,1°), größerer Tag, Subpixel-Ecken.
+% SKIZZE Subpixel-Ecken an der Deckenkamera (Tabelle tab:subpix_vergleich): Im Betrieb pixelgenaue Ecken. Auf denselben
+%   25 Bildern mit subpixelgenauen Ecken nachgerechnet:
+%   - Gierwinkel der Module 5- bis 7-mal ruhiger (0,69 -> 0,15° und 1,3 -> 0,18°). Das ist der größte Rauschbeitrag
+%     von Layer 1 zur Ablage (Hebel ca. 0,33 m): von 4 bis 7 mm auf etwa 1 mm.
+%   - Kamerapose dagegen etwa doppelt so unruhig, damit auch x/y der Module (Faktor 0,5 bis 0,7).
+%     Grund: Bei den WorldTags (200 mm) bleibt die Hälfte bis drei Viertel der Ecken trotz Verfeinerung ganzzahlig,
+%     die Verfeinerung greift von Bild zu Bild mal und mal nicht. Bei den ModulTags greift sie immer. Ursache nicht untersucht.
+%   - Folgerung: Subpixel-Ecken lohnen sich (ca. 3 % Rechenzeit), aber erst wenn die Verfeinerung auch bei den
+%     WorldTags zuverlässig arbeitet (z. B. Fenstergröße prüfen) oder nur für die ModulTags.
+
+\section{Ausblick}
+
+Das System beantwortet nach einem Umbau die Frage, welches Modul sich wo in der Zelle befindet. Damit sich die
+Zelle im Sinne der modularen Produktion (Abschnitt~\ref{sec:ModulareFertigung}) selbstständig auf eine neue Aufgabe
+einstellen kann, muss diese Information im weiteren Ablauf genutzt werden. Dafür sind die folgenden
+Weiterentwicklungen nötig.
+
+\paragraph{Kollisionsvermeidung und Bahnplanung.}
+Die Kollisionsprüfung berücksichtigt bisher nur den Tisch des Roboters. Den Weg zu allen übrigen Modulen prüft
+der Bediener in der Vorschau (Abschnitt~\ref{subsec:dz-fahren}). Da alle Module mit Lage und 3D-Modell im digitalen
+Zwilling vorliegen, lässt sich daraus nach jedem Umbau ein Kollisionsmodell der gesamten Zelle erzeugen. Eine
+Bahnplanung auf dieser Grundlage findet kollisionsfreie Wege selbst, statt wie bisher nur die lineare
+Verbindung der Gelenkwinkel zu prüfen. Erst damit lassen sich Prozesse in einer umgebauten Zelle ausführen,
+ohne dass jede Fahrt von Hand geprüft werden muss.
+
+\paragraph{Fähigkeiten der Module.}
+Der Modulkatalog beschreibt bisher, wie ein Modul aussieht und wo seine Tags sitzen. Für die Produktion muss
+zusätzlich bekannt sein, was ein Modul kann. Die Vision des PLCM sieht dafür Informationen über die Funktion jedes
+Moduls vor (Abschnitt~\ref{sec:PLCM Vision}). Der Katalog sollte daher um die Fähigkeiten der Module erweitert
+werden, etwa um Greif-, Ablage- und Übergabepunkte im Koordinatensystem des Moduls. Da die zugrunde liegende
+Webanwendung bereits fähigkeitsbasiert arbeitet (Abschnitt~\ref{sec:digitaler_zwilling}), lassen sich diese
+Fähigkeiten dort als Prozessschritte anbieten. Module mit eigener Steuerung, etwa Förderbänder oder
+Spannvorrichtungen, sollten ihre Funktionen zusätzlich über OPC~UA bereitstellen. Zusammen mit der Lokalisierung
+entsteht so ein Plug-and-Produce-Ansatz: Ein Modul wird in der Zelle abgestellt, vom System erkannt und mit
+seinen Fähigkeiten in den Prozess eingebunden.
+
+\paragraph{Prozesse an die Konfiguration anpassen.}
+Werden Prozessschritte relativ zum jeweiligen Modul statt in Weltkoordinaten beschrieben, gelten sie nach einem
+Umbau unverändert weiter, da das System die neue Lage des Moduls liefert. Darauf aufbauend kann der digitale
+Zwilling vor dem Start prüfen, ob ein geplanter Prozess in der aktuellen Konfiguration ausführbar ist: ob alle
+benötigten Module vorhanden sind, ob der Roboter alle Punkte erreicht und ob die Wege kollisionsfrei sind.
+Ist der Prozess nicht ausführbar, kann das System anzeigen, welches Modul fehlt oder versetzt werden muss.
+
+\paragraph{Selbstständiger Ablauf und Sicherheit.}
+Die Zellüberwachung erkennt bereits, wenn ein Modul verschoben, hinzugefügt oder entfernt wird
+(Abschnitt~\ref{subsec:bv-zellueberwachung}). Jeder weitere Schritt, von der Übernahme der Änderung bis zur
+Layer-2-Messung, wird jedoch vom Bediener ausgelöst und bestätigt. Für eine selbstkonfigurierende Zelle sollte
+eine gemeldete Änderung die Nachmessung, die Aktualisierung des Kollisionsmodells und die Prüfung des
+geplanten Prozesses selbst anstoßen. Voraussetzung dafür ist ein Sicherheitskonzept, das die Freigabe jeder
+Bewegung durch den Bediener ersetzt (Abschnitt~\ref{sec:Zielsetzung}), etwa durch eine Überwachung des
+Arbeitsbereichs auf Personen.
+
+\paragraph{Mehrere Roboter und größere Anlagen.}
+Bisher arbeitet das System mit einem Roboter in einem Arbeitsbereich von $2 \times 2$\,m. Eine modulare Produktion
+umfasst jedoch häufig mehrere Roboter oder mehrere verkettete Zellen. Weitere Deckenkameras und Roboter lassen sich
+grundsätzlich einbinden (Abschnitt~\ref{sec:Aufrüstbarkeit_Verifikation}). Offen ist, wie mehrere Roboter ihre
+Bahnen in einem gemeinsamen Arbeitsbereich abstimmen und wie Werkstücke oder Module zwischen Zellen übergeben werden.
+Dafür müssten die Zwillinge mehrerer Zellen in einem gemeinsamen Bezugssystem zusammengeführt werden.
+
 % REDUNDANZ (R21): Die Ideen-Notiz unten (wird gedruckt!) überschneidet sich mit dem Paragraph "Layer 1 als eigenständige
 %   Lösung": Layer 2 einsparen <-> "Layer 1 allein ausreichen", besseres Kalibrierkonzept <-> "bessere Kalibrierung der
 %   Hardware", Robotersteuerung/Roboter vermessen <-> "genauere Ausführung durch den Roboter", mehrere WorldTags <-> zwei Tags

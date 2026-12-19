@@ -37,148 +37,7 @@ Die Versuche nutzen dieselbe Tagerkennung und Posenberechnung wie das System im 
 % TODO Kapitel 4 (Hardwareauslegung) nennt für die Handkamera noch 640 x 480, heute 1920 x 1080: dort angleichen.
 
 
-\section{Erweiterbarkeit}
-\label{sec:Aufrüstbarkeit_Verifikation}
 
-Eine Anforderung an das Konzept war dessen Erweiterbarkeit(WF1). Eine Erweiterung sollte von einer einzelnen Person in weniger als vier Stunden durchgeführt werden können. Grundsätzlich lässt sich das System auf zwei Arten erweitern:
-\begin{enumerate}
-    \item durch die Vergrößerung des Arbeitsbereichs und
-    \item durch die Aufnahme weiterer Module in das System.
-\end{enumerate}
-Im Folgenden werden beide Fälle betrachtet und bewertet.
-
-\subsection{Erweiterung des Arbeitsbereichs}
-\label{sec:Erweiterung_des_Arbeitsbereichs}
-
-Der Arbeitsbereich lässt sich zunächst mit der vorhandenen Deckenkamera vergrößern. Reicht das nicht aus, ist eine weitere Deckenkamera nötig.
-
-\paragraph{Mit bestehender Hardware}
-Um den Arbeitsbereich von Level~1 zu vergrößern, muss im einfachsten Fall lediglich der Bildbereich der Deckenkamera erweitert werden. Aktuell ist das Kamerabild auf den tatsächlichen Arbeitsbereich von 2\,m $\times$ 2\,m zugeschnitten. Das spart Rechenleistung und gewährleistet in diesem Bereich eine nahezu vollständige Abdeckung durch die automatische Kamerakalibrierung. Wird stattdessen das volle Kamerabild genutzt, lässt sich bereits ein Bereich von etwa 4\,m $\times$ 4\,m abdecken. Hierfür ist nur eine Einstellung im Code anzupassen. Die automatische Kalibrierung deckt den erweiterten Bereich allerdings nicht ab. Der Roboter erreicht mit dem Kalibrierbrett nur Posen in seinem eigenen Arbeitsbereich, die Bildränder des vollen Kamerabilds bleiben damit unkalibriert. Für die volle Nutzung muss das Kalibrierkonzept deshalb erweitert oder angepasst werden.
-
-\paragraph{Mit zusätzlicher Deckenkamera}
-Soll der Arbeitsbereich darüber hinaus vergrößert werden, ist eine weitere Deckenkamera über dem zusätzlichen Bereich erforderlich. Dafür sind folgende Schritte notwendig:
-\begin{enumerate}
-    \item \textbf{Montage der Kamera:} Am besten wird die Kamera über eine Bohrung in der Decke befestigt. Da hierfür jedoch zahlreiche Vorschriften zu beachten sind, müsste für eine zerstörungsfreie Montage ein neues Konzept entwickelt werden. Dieser Schritt stellt damit die größte Hürde dar.
-    \item \textbf{Platzieren der Welt-Tags:} Im Sichtfeld der neuen Kamera müssen mindestens zwei Welt-Tags angebracht werden. Das ist einfach umsetzbar, da sich die Tags mit herkömmlichen Druckern ausdrucken lassen. Anschließend werden sie mit dem Lasermessgerät relativ zum Ursprungs-Tag (Tag~0) eingemessen.
-    \item \textbf{Kalibrierung:} Die neue Kamera muss kalibriert werden.
-    \item \textbf{Software-Anbindung:} Der Großteil des bestehenden Codes lässt sich auf die neue Kamera übertragen. Der zugehörige Raspberry~Pi muss sich zusätzlich als zweite Level-1-Kamera mit dem Backend verbinden und das Frontend angepasst werden.
-\end{enumerate}
-
-\subsection{Einbindung neuer Module}
-
-Neue Module lassen sich in zwei Fällen einbinden. Im einfachen Fall ist das Modul passiv, im aufwendigeren Fall ist es ein weiterer Roboter.
-
-\paragraph{Passive Module}
-Die Einbindung neuer Module ist deutlich einfacher und umfasst nur wenige Schritte:
-\begin{enumerate}
-    \item Ein neues, noch unbenutztes Tag wird generiert, ausgedruckt und am Modul angebracht.
-    \item Das Modul wird als 3D-Modell zusammen mit der eingemessenen Position des Tags in den Modulkatalog eingetragen.
-\end{enumerate}
-Anschließend kann das System die Position des Moduls auf beiden Layern bestimmen.
-
-\paragraph{Roboter als neues Modul}
-Handelt es sich bei dem neuen Modul um einen Roboter, kommen weitere Schritte hinzu:
-\begin{enumerate}
-    \item Am Roboter muss eine Kamera montiert werden.
-    \item Die Kamera muss eingemessen und kalibriert werden. Hierfür stehen bereits Skripte zur Verfügung.
-    \item Der Roboter muss in das Servernetzwerk eingebunden werden.
-    \item Die Software muss für den Betrieb mit mehreren Level-2-Kameras erweitert werden
-\end{enumerate}
-
-\subsection{Bewertung}
-
-Tabelle~\ref{tab:erweiterbarkeit} fasst die betrachteten Erweiterungsfälle zusammen.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Übersicht der Erweiterungsfälle}
-    \label{tab:erweiterbarkeit}
-    \begin{tabular}{lll}
-        \hline
-        \textbf{Erweiterung} & \textbf{Hardware} & \textbf{Codeänderung} \\
-        \hline
-        Vergrößerung des Bildbereichs & bestehend & Einstellung \\
-        Neues passives Modul & bestehend & keine \\
-        Zusätzliche Deckenkamera & neu & Erweiterung \\
-        Zusätzlicher Roboter & neu & Erweiterung \\
-        \hline
-    \end{tabular}
-\end{table}
-
-Erweiterungen mit bestehender Hardware, also die Vergrößerung des Bildbereichs oder das Hinzufügen neuer Module, sind sehr einfach umsetzbar und wurden innerhalb von zehn Minuten durchgeführt. Die Anforderung, dass eine Person die bestehende Hardware in weniger als vier Stunden erweitern kann, ist damit deutlich erfüllt.
-
-
-Das Hinzufügen neuer Hardware, also einer weiteren Deckenkamera oder eines zusätzlichen Roboters, ist hingegen deutlich aufwendiger und erfordert Anpassungen im Code. Da ein Großteil der Software wiederverwendet werden kann, ist aber auch diese Art der Erweiterung vergleichsweise schnell möglich. Die größte Einschränkung liegt in der Deckenmontage einer zusätzlichen Kamera, für die eine zerstörungsfreie Lösung erst noch entwickelt werden müsste.
-
-\section{Kosteneffizienz}
-\label{sec:Kosten_Verifikation}
-
-Die Kosten der beschafften Materialien belaufen sich auf insgesamt 406,41\,\euro{}
-(siehe Tabelle~\ref{tab:materialliste}). In der Nutzwertanalyse sind die Kosten mit
-unter 250\,\euro{} veranschlagt und mit 4 Punkten bewertet. Diese Annahme ist im
-Nachhinein zu revidieren.
-
-Das Messmaterial (Posten 14 bis 16) schlägt mit 97,68\,\euro{} zu Buche und ist in der
-ursprünglichen Abschätzung zu niedrig angesetzt. Diese Materialien sind jedoch für jedes
-der betrachteten Konzepte erforderlich, um eine absolute Vermessung zu ermöglichen. Sie
-wirken daher als konstanter Offset für alle Konzepte und verschieben deren relative
-Bewertung nicht.
-
-Die Materialien für die AprilTags (Posten 1 und 17) verursachen Kosten von 94,08\,\euro{}. Im Projektverlauf zeigt sich, dass die
-Aluminiumplatten zu stark reflektieren und einen zu geringen Kontrast aufweisen, um eine
-zuverlässige Erkennung der Marker zu gewährleisten und auf Papier gedruckte Tags aus einem Kopiershop bessere Ergebnisse erzielen.  Die Kosten für die Aluminium- sowie die Gravierplatten
-sind somit vollständig vermeidbar.
-
-Den größten Kostenblock bildet die Montage des Kragbalkens (Posten 2 bis 11) mit
-201,67\,\euro{}. Ursache ist die aufwendige, zerstörungsfreie Befestigung des Trägers.
-Eine Montage mittels Bohrung in der Decke würde diese Kosten erheblich senken. Die
-gewählte Lösung erlaubt jedoch einen rückstandsfreien Rückbau der Vorrichtung, wie ihn
-die Anforderungen vorsehen. Die verbleibenden 12,98\,\euro{} entfallen auf die
-Verkabelung des Raspberry Pi~5 (Posten 12 und 13).
-
-Nicht in der Aufstellung enthalten sind die Kameras, die den größten Kostenfaktor dieses
-Konzepts darstellen. Da sie bereits vorhanden sind, fließen sie nicht in die
-Kostenbetrachtung ein. Dieser Umstand begründet das gute Abschneiden des Konzepts im
-Kriterium Kosten. Ohne diesen Vorteil fielen für beide Kameras zusätzlich etwa
-560\,\euro{} an, was das Budget deutlich stärker belasten würde.
-
-Zusammenfassend ist eine Bewertung mit 3 Punkten realistisch, da die Umsetzung des
-Gesamtkonzepts die Grenze von 250\,\euro{} überschreitet. Unter Verzicht auf die
-Aluminiumtargets, mit einer festen Deckenmontage sowie unter Nutzung vorhandener Kameras
-und vorhandenen Messwerkzeugs wären Gesamtkosten unter 150\,\euro{} erreichbar.
-
-
-\begin{table}[htbp]
-  \centering
-  \caption{Materialliste und Kosten des Versuchsaufbaus}
-  \label{tab:materialliste}
-  \renewcommand{\arraystretch}{1.15}
-  \begin{tabularx}{\textwidth}{@{}r X c r r@{}}
-    \toprule
-    \textbf{Nr.} & \textbf{Bezeichnung} & \textbf{Menge} & \textbf{Einzelpreis} & \textbf{Gesamt} \\
-    \midrule
-    1  & 5 Aluplatten eloxiert als Kalibriertarget und AprilTags & 1 & 79,09\,\euro & 79,09\,\euro \\
-    2  & Item 6 30x30 Leicht, 800\,mm lang & 1 & 18,00\,\euro & 18,00\,\euro \\
-    3  & Item 6 30x30 Leicht, 1000\,mm lang + M6-Gewind & 1 & 27,49\,\euro & 27,49\,\euro \\
-    4  & Item 6 30x30 Leicht, 2700\,mm lang & 1 & 53,23\,\euro & 53,23\,\euro \\
-    5  & Item 6 30x30-45 Winkelverbinder & 2 & 7,02\,\euro & 14,04\,\euro \\
-    6  & Item 6 30\,mm M6 Winkel Schwer & 1 & 24,55\,\euro & 24,55\,\euro \\
-    7  & Item 6 M6 Befestigungssatz Winkel & 2 & 7,63\,\euro & 15,26\,\euro \\
-    8  & Item Gelenk & 2 & 4,57\,\euro & 9,14\,\euro \\
-    9  & Gummimatte & 2 & 8,99\,\euro & 17,98\,\euro \\
-    10 & Ratschen & 1 & 11,99\,\euro & 11,99\,\euro \\
-    11 & M6 Nutstein + Schrauben 30er & 1 & 9,99\,\euro & 9,99\,\euro \\
-    12 & Ladekabel 5\,m Raspberry Pi 5 & 1 & 8,99\,\euro & 8,99\,\euro \\
-    13 & USB-C-Coupler & 1 & 3,99\,\euro & 3,99\,\euro \\
-    14 & Stahllineal 1\,m & 1 & 16,07\,\euro & 16,07\,\euro \\
-    15 & Lot & 1 & 5,34\,\euro & 5,34\,\euro \\
-    16 & Lasermessgerät Bosch & 1 & 76,27\,\euro & 76,27\,\euro \\
-    17 & Beschichtete Gravierplatten für AprilTags & 1 & 14,99\,\euro & 14,99\,\euro \\
-    \midrule
-    \multicolumn{4}{@{}l}{\textbf{Summe}} & \textbf{406,41\,\euro} \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
 
 \section{Positionsgenauigkeit und Rotationsgenauigkeit}
 \label{sec:Positionsgenauigkeit und Rotationsgenauigkeit_Verifikation}
@@ -438,7 +297,7 @@ Die Wiederholungen je Tischlage zeigen, wie stark die gemessene Lage des Tischs 
 % Hebel 378,7 mm und Umrechnung 0,07-0,59 Grad -> 0,5-3,9 mm: Anhang app:Modullage (auswertung/Reihe11/, tabellen/modullage.tex).
 
 \paragraph{Absolute Modullage.}
-In der zweiten Messreihe wurde der Tisch in fünf Lagen gestellt und die Position von Tag~3 mit dem Lasermessgerät bestimmt. Tabelle~\ref{tab:absolutgenauigkeit} vergleicht sie mit der Messung des Systems. Von ISO~5725-1 bleibt hier nur der Vergleich mit einem Referenzwert, also die Richtigkeit~\cite{ISO5725-1}. Eine Präzision lässt sich aus einer Messung je Lage nicht angeben, und die Referenz ist mit \qty{\pm 1,5}{\milli\metre} nicht deutlich genauer als die geforderten \qty{3}{\milli\metre}.Layer~1 weicht im Mittel (RMS) um \qty{8,4}{\milli\metre} ab, Layer~2 um \qty{19,1}{\milli\metre}. Wie genau die Referenz selbst ist, zeigt die Diagonale des Tischs. Sie wurde in jeder Lage mit dem Laser mitgemessen und schwankt bei demselben Tisch zwischen \qty{772,4}{} und \qty{781,8}{\milli\metre}. Abweichungen von einigen Millimetern lassen sich mit dieser Referenz also nicht auflösen. Die großen Abweichungen von Layer~2 gehen aber deutlich darüber hinaus. Wir führen sie vor allem auf die Verankerung der Roboterbasis in der Welt zurück. Bei Layer~2 folgt die Lage der Basis aus einem einzelnen WorldTag, dem Anker (Gleichung~\eqref{eq:vs-anker}). Ein Fehler dieser Verankerung verschiebt alle Messungen von Layer~2 in der Welt. Ein Fehler im Gierwinkel dreht sie zusätzlich um die Basis, bei \qty{1}{\metre} Abstand ergibt schon \qty{1}{\degree} etwa \qty{17}{\milli\metre}. Auf die Ablage wirkt das nicht, denn dort kürzt sich die Lage der Basis heraus (Abschnitt~\ref{subsec:Auswertekette}).
+In der zweiten Messreihe wurde der Tisch in fünf Lagen gestellt und die Position von Tag~3 mit dem Lasermessgerät bestimmt. Tabelle~\ref{tab:absolutgenauigkeit} vergleicht sie mit der Messung des Systems. Von ISO~5725-1 bleibt hier nur der Vergleich mit einem Referenzwert, also die Richtigkeit~\cite{ISO5725-1}. Eine Präzision lässt sich aus einer Messung je Lage nicht angeben, und die Referenz ist mit \qty{\pm 1,5}{\milli\metre} nicht deutlich genauer als die geforderten \qty{3}{\milli\metre}. Layer~1 weicht im Mittel (RMS) um \qty{8,4}{\milli\metre} ab, Layer~2 um \qty{19,1}{\milli\metre}. Wie genau die Referenz selbst ist, zeigt die Diagonale des Tischs. Sie wurde in jeder Lage mit dem Laser mitgemessen und schwankt bei demselben Tisch zwischen \qty{772,4}{} und \qty{781,8}{\milli\metre}. Abweichungen von einigen Millimetern lassen sich mit dieser Referenz also nicht auflösen. Die großen Abweichungen von Layer~2 gehen aber deutlich darüber hinaus. Wir führen sie vor allem auf die Verankerung der Roboterbasis in der Welt zurück. Bei Layer~2 folgt die Lage der Basis aus einem einzelnen WorldTag, dem Anker (Gleichung~\eqref{eq:vs-anker}). Ein Fehler dieser Verankerung verschiebt alle Messungen von Layer~2 in der Welt. Ein Fehler im Gierwinkel dreht sie zusätzlich um die Basis, bei \qty{1}{\metre} Abstand ergibt schon \qty{1}{\degree} etwa \qty{17}{\milli\metre}. Auf die Ablage wirkt das nicht, denn dort kürzt sich die Lage der Basis heraus (Abschnitt~\ref{subsec:Auswertekette}).
 % Ursache Verankerung: Einschätzung Meric und Claude 10.12.2026, nicht getrennt gemessen.
 % QUELLE: auswertung/Absolutgenauigkeit/extrahieren_absolutgenauigkeit.py (liest messdaten/Absolutgenauigkeit_Tag3.csv,
 %   erstellt von Sven aus Lasermessung und tag-positionen_*.json vom 07.12.2026) -> csv/absolutgenauigkeit.csv ->
@@ -557,7 +416,24 @@ Zur Bestimmung der minimal erkennbaren Taggröße wird ein DIN-A4-Blatt mit Apri
 
 Für die Deckenkamera tritt der größte Abstand in den Ecken des Arbeitsbereichs auf. Das Testblatt wird daher in alle vier Ecken gelegt. In allen Ecken werden die Tags bis zu einer Kantenlänge von \qty{6}{\centi\metre} einschließlich ihrer ID korrekt erkannt. Senkrecht unter der Kamera, in einem Abstand von \qty{2,5}{\metre}, gilt dies ebenfalls für Tags bis \qty{6}{\centi\metre} Kantenlänge. Bei einem Abstand von \qty{1,7}{\metre}, der dem Abstand zwischen Robotertisch und Deckenkamera entspricht, werden zusätzlich Tags mit \qty{4}{\centi\metre} Kantenlänge erkannt. Tags mit einer Kantenlänge von \qty{2}{\centi\metre} und kleiner werden in keinem der getesteten Abstände erkannt.
 
-Für die Handkamera lässt sich kein eindeutiger maximaler Abstand angeben, da das Robotermodul an beliebiger Stelle in der Zelle platziert werden kann. Als ungünstigster Fall wird angenommen, dass das Robotermodul in einer Ecke des Arbeitsbereichs steht und Tags am Boden der diagonal gegenüberliegenden Ecke erfasst werden sollen. Neben dem großen Abstand verringert hier der flache Blickwinkel die im Bild abgebildete Tagfläche zusätzlich. Unter diesen Bedingungen werden Tags bis zu einer Kantenlänge von [TODO]\,cm korrekt identifiziert.
+Für die Handkamera wird ein maximaler Abstand zwischen Kamera und Marker von
+\(3{,}13\,\mathrm{m}\) angenommen. Dieser ergibt sich aus dem
+\(2\,\mathrm{m} \times 2\,\mathrm{m}\) großen Arbeitsbereich: In der Ebene liegt
+die größte Entfernung entlang der Diagonalen
+(\(2\sqrt{2}\,\mathrm{m} \approx 2{,}83\,\mathrm{m}\)). Die Kamera ist in der
+Ausgangsposition des Roboters \(1{,}35\,\mathrm{m}\) über dem Boden montiert.
+Der größte Abstand entsteht daher, wenn sie schräg von oben einen World-Tag in
+der gegenüberliegenden Ecke des Arbeitsbereichs erfasst:
+\begin{equation}
+  d_{\max} = \sqrt{\left(2\sqrt{2}\,\mathrm{m}\right)^2 + \left(1{,}35\,\mathrm{m}\right)^2}
+  \approx 3{,}13\,\mathrm{m}
+  \label{eq:max_abstand_handkamera}
+\end{equation}
+In einem Versuch wurde gezeigt, dass die Kamera die verwendeten Tags mit einer
+Kantenlänge von \(8\,\mathrm{cm} \times 8\,\mathrm{cm}\) bis zu einer Entfernung
+von \(6\,\mathrm{m}\) korrekt identifiziert. Die nachgewiesene Reichweite liegt
+damit etwa um den Faktor \(1{,}9\) über dem maximal benötigten Abstand.
+
 
 Damit ist die Identifikation der Module für Tags ab einer Kantenlänge von \qty{6}{\centi\metre} im gesamten Arbeitsbereich möglich.
 
@@ -784,15 +660,6 @@ Gegenüber teilweisen Verdeckungen ist das System jedoch empfindlich (Tabelle~\r
 Das umgesetzte System erreicht in der Wunschforderung \emph{Robustheit} (WF4) damit die Bewertungsstufe~2 und bestätigt die Einschätzung der Nutzwertanalyse (Tabelle~\ref{tab:nutzwertanalyse}). Unbemerkte Abweichungen treten vor allem auf der Seite des Roboters auf und werden im Ausblick aufgegriffen.
 
 
-\section{Umsetzungsaufwand}
-\label{sec:Entwicklungszeit_Verifikation}
-
-Der zeitliche Verlauf des Projekts lässt sich anhand der Commit-Historie auf GitHub gut nachvollziehen. Mit der Umsetzung wurde am 9.~September begonnen und abgeschlossen wurde sie mit dem finalen Software-Freeze am 18.~November. Die gesamte Umsetzungsphase umfasste somit etwa zehn Wochen.
-
-Die Montage des Trägerarms verzögerte sich aufgrund der falschen Einschätzung des Reibkoeffizienten zwischen Gummimatte und Aluminium, was ein einer Anpassung des Trägerkonzepts behoben wurde, um eine sichere Montage zu gewährleisten. Zudem kam der Abstimmungsaufwand mit der MachBar für die Bohr- und Sägearbeiten hinzu. In den letzten beiden Wochen vor dem Software-Freeze standen vor allem die Tests im Vordergrund, auf deren Basis die Software weiter angepasst wurde.
-
-Im Vergleich zu unserer ursprünglichen Einschätzung in Tabelle~\ref{tab:punkteskala} muss die angesetzte Entwicklungszeit von unter acht Wochen daher revidiert werden. Zwar konnte ein Großteil des Codes mehrfach wiederverwendet werden, doch führten insbesondere die Probleme bei der Genauigkeit, Störungen am Roboter sowie der Aufwand für die Testdurchführung zu einer längeren Entwicklungszeit. Diese Anforderung wurde somit rückblickend nicht erfüllt.
-
 \section{Kalibrierbarkeit}
 \label{sec:Kalibrierbarkeit_Verifikation}
 
@@ -993,6 +860,160 @@ Die Kalibrierungen der Kameras laufen automatisch, der Roboter fährt das Brett 
     \input{Tabellen/Kapt6/kalibrierung_kennwerte.tex}
 \end{table}
 
+\section{Erweiterbarkeit}
+\label{sec:Aufrüstbarkeit_Verifikation}
+
+Eine Anforderung an das Konzept war dessen Erweiterbarkeit(WF1). Eine Erweiterung sollte von einer einzelnen Person in weniger als vier Stunden durchgeführt werden können. Grundsätzlich lässt sich das System auf zwei Arten erweitern:
+\begin{enumerate}
+    \item durch die Vergrößerung des Arbeitsbereichs und
+    \item durch die Aufnahme weiterer Module in das System.
+\end{enumerate}
+Im Folgenden werden beide Fälle betrachtet und bewertet.
+
+\subsection{Erweiterung des Arbeitsbereichs}
+\label{sec:Erweiterung_des_Arbeitsbereichs}
+
+Der Arbeitsbereich lässt sich zunächst mit der vorhandenen Deckenkamera vergrößern. Reicht das nicht aus, ist eine weitere Deckenkamera nötig.
+
+\paragraph{Mit bestehender Hardware}
+Um den Arbeitsbereich von Level~1 zu vergrößern, muss im einfachsten Fall lediglich der Bildbereich der Deckenkamera erweitert werden. Aktuell ist das Kamerabild auf den tatsächlichen Arbeitsbereich von 2\,m $\times$ 2\,m zugeschnitten. Das spart Rechenleistung und gewährleistet in diesem Bereich eine nahezu vollständige Abdeckung durch die automatische Kamerakalibrierung. Wird stattdessen das volle Kamerabild genutzt, lässt sich bereits ein Bereich von etwa 4\,m $\times$ 4\,m abdecken. Hierfür ist nur eine Einstellung im Code anzupassen. Die automatische Kalibrierung deckt den erweiterten Bereich allerdings nicht ab. Der Roboter erreicht mit dem Kalibrierbrett nur Posen in seinem eigenen Arbeitsbereich, die Bildränder des vollen Kamerabilds bleiben damit unkalibriert. Für die volle Nutzung muss das Kalibrierkonzept deshalb erweitert oder angepasst werden.
+
+\paragraph{Mit zusätzlicher Deckenkamera}
+Soll der Arbeitsbereich darüber hinaus vergrößert werden, ist eine weitere Deckenkamera über dem zusätzlichen Bereich erforderlich. Dafür sind folgende Schritte notwendig:
+\begin{enumerate}
+    \item \textbf{Montage der Kamera:} Am besten wird die Kamera über eine Bohrung in der Decke befestigt. Da hierfür jedoch zahlreiche Vorschriften zu beachten sind, müsste für eine zerstörungsfreie Montage ein neues Konzept entwickelt werden. Dieser Schritt stellt damit die größte Hürde dar.
+    \item \textbf{Platzieren der Welt-Tags:} Im Sichtfeld der neuen Kamera müssen mindestens zwei Welt-Tags angebracht werden. Das ist einfach umsetzbar, da sich die Tags mit herkömmlichen Druckern ausdrucken lassen. Anschließend werden sie mit dem Lasermessgerät relativ zum Ursprungs-Tag (Tag~0) eingemessen.
+    \item \textbf{Kalibrierung:} Die neue Kamera muss kalibriert werden.
+    \item \textbf{Software-Anbindung:} Der Großteil des bestehenden Codes lässt sich auf die neue Kamera übertragen. Der zugehörige Raspberry~Pi muss sich zusätzlich als zweite Level-1-Kamera mit dem Backend verbinden und das Frontend angepasst werden.
+\end{enumerate}
+
+\subsection{Einbindung neuer Module}
+
+Neue Module lassen sich in zwei Fällen einbinden. Im einfachen Fall ist das Modul passiv, im aufwendigeren Fall ist es ein weiterer Roboter.
+
+\paragraph{Passive Module}
+Die Einbindung neuer Module ist deutlich einfacher und umfasst nur wenige Schritte:
+\begin{enumerate}
+    \item Ein neues, noch unbenutztes Tag wird generiert, ausgedruckt und am Modul angebracht.
+    \item Das Modul wird als 3D-Modell zusammen mit der eingemessenen Position des Tags in den Modulkatalog eingetragen.
+\end{enumerate}
+Anschließend kann das System die Position des Moduls auf beiden Layern bestimmen.
+
+\paragraph{Roboter als neues Modul}
+Handelt es sich bei dem neuen Modul um einen Roboter, kommen weitere Schritte hinzu:
+\begin{enumerate}
+    \item Am Roboter muss eine Kamera montiert werden.
+    \item Die Kamera muss eingemessen und kalibriert werden. Hierfür stehen bereits Skripte zur Verfügung.
+    \item Der Roboter muss in das Servernetzwerk eingebunden werden.
+    \item Die Software muss für den Betrieb mit mehreren Level-2-Kameras erweitert werden
+\end{enumerate}
+
+\subsection{Bewertung}
+
+Tabelle~\ref{tab:erweiterbarkeit} fasst die betrachteten Erweiterungsfälle zusammen.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Übersicht der Erweiterungsfälle}
+    \label{tab:erweiterbarkeit}
+    \begin{tabular}{lll}
+        \hline
+        \textbf{Erweiterung} & \textbf{Hardware} & \textbf{Codeänderung} \\
+        \hline
+        Vergrößerung des Bildbereichs & bestehend & Einstellung \\
+        Neues passives Modul & bestehend & keine \\
+        Zusätzliche Deckenkamera & neu & Erweiterung \\
+        Zusätzlicher Roboter & neu & Erweiterung \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Erweiterungen mit bestehender Hardware, also die Vergrößerung des Bildbereichs oder das Hinzufügen neuer Module, sind sehr einfach umsetzbar und wurden innerhalb von zehn Minuten durchgeführt. Die Anforderung, dass eine Person die bestehende Hardware in weniger als vier Stunden erweitern kann, ist damit deutlich erfüllt.
+
+
+Das Hinzufügen neuer Hardware, also einer weiteren Deckenkamera oder eines zusätzlichen Roboters, ist hingegen deutlich aufwendiger und erfordert Anpassungen im Code. Da ein Großteil der Software wiederverwendet werden kann, ist aber auch diese Art der Erweiterung vergleichsweise schnell möglich. Die größte Einschränkung liegt in der Deckenmontage einer zusätzlichen Kamera, für die eine zerstörungsfreie Lösung erst noch entwickelt werden müsste.
+
+\section{Kosteneffizienz}
+\label{sec:Kosten_Verifikation}
+
+Die Kosten der beschafften Materialien belaufen sich auf insgesamt 406,41\,\euro{}
+(siehe Tabelle~\ref{tab:materialliste}). In der Nutzwertanalyse sind die Kosten mit
+unter 250\,\euro{} veranschlagt und mit 4 Punkten bewertet. Diese Annahme ist im
+Nachhinein zu revidieren.
+
+Das Messmaterial (Posten 14 bis 16) schlägt mit 97,68\,\euro{} zu Buche und ist in der
+ursprünglichen Abschätzung zu niedrig angesetzt. Diese Materialien sind jedoch für jedes
+der betrachteten Konzepte erforderlich, um eine absolute Vermessung zu ermöglichen. Sie
+wirken daher als konstanter Offset für alle Konzepte und verschieben deren relative
+Bewertung nicht.
+
+Die Materialien für die AprilTags (Posten 1 und 17) verursachen Kosten von 94,08\,\euro{}. Im Projektverlauf zeigt sich, dass die
+Aluminiumplatten zu stark reflektieren und einen zu geringen Kontrast aufweisen, um eine
+zuverlässige Erkennung der Marker zu gewährleisten und auf Papier gedruckte Tags aus einem Kopiershop bessere Ergebnisse erzielen.  Die Kosten für die Aluminium- sowie die Gravierplatten
+sind somit vollständig vermeidbar.
+
+Den größten Kostenblock bildet die Montage des Kragbalkens (Posten 2 bis 11) mit
+201,67\,\euro{}. Ursache ist die aufwendige, zerstörungsfreie Befestigung des Trägers.
+Eine Montage mittels Bohrung in der Decke würde diese Kosten erheblich senken. Die
+gewählte Lösung erlaubt jedoch einen rückstandsfreien Rückbau der Vorrichtung, wie ihn
+die Anforderungen vorsehen. Die verbleibenden 12,98\,\euro{} entfallen auf die
+Verkabelung des Raspberry Pi~5 (Posten 12 und 13).
+
+Nicht in der Aufstellung enthalten sind die Kameras, die den größten Kostenfaktor dieses
+Konzepts darstellen. Da sie bereits vorhanden sind, fließen sie nicht in die
+Kostenbetrachtung ein. Dieser Umstand begründet das gute Abschneiden des Konzepts im
+Kriterium Kosten. Ohne diesen Vorteil fielen für beide Kameras zusätzlich etwa
+560\,\euro{} an, was das Budget deutlich stärker belasten würde.
+
+Zusammenfassend ist eine Bewertung mit 3 Punkten realistisch, da die Umsetzung des
+Gesamtkonzepts die Grenze von 250\,\euro{} überschreitet. Unter Verzicht auf die
+Aluminiumtargets, mit einer festen Deckenmontage sowie unter Nutzung vorhandener Kameras
+und vorhandenen Messwerkzeugs wären Gesamtkosten unter 150\,\euro{} erreichbar.
+
+
+\begin{table}[htbp]
+  \centering
+  \caption{Materialliste und Kosten des Versuchsaufbaus}
+  \label{tab:materialliste}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}r X c r r@{}}
+    \toprule
+    \textbf{Nr.} & \textbf{Bezeichnung} & \textbf{Menge} & \textbf{Einzelpreis} & \textbf{Gesamt} \\
+    \midrule
+    1  & 5 Aluplatten eloxiert als Kalibriertarget und AprilTags & 1 & 79,09\,\euro & 79,09\,\euro \\
+    2  & Item 6 30x30 Leicht, 800\,mm lang & 1 & 18,00\,\euro & 18,00\,\euro \\
+    3  & Item 6 30x30 Leicht, 1000\,mm lang + M6-Gewind & 1 & 27,49\,\euro & 27,49\,\euro \\
+    4  & Item 6 30x30 Leicht, 2700\,mm lang & 1 & 53,23\,\euro & 53,23\,\euro \\
+    5  & Item 6 30x30-45 Winkelverbinder & 2 & 7,02\,\euro & 14,04\,\euro \\
+    6  & Item 6 30\,mm M6 Winkel Schwer & 1 & 24,55\,\euro & 24,55\,\euro \\
+    7  & Item 6 M6 Befestigungssatz Winkel & 2 & 7,63\,\euro & 15,26\,\euro \\
+    8  & Item Gelenk & 2 & 4,57\,\euro & 9,14\,\euro \\
+    9  & Gummimatte & 2 & 8,99\,\euro & 17,98\,\euro \\
+    10 & Ratschen & 1 & 11,99\,\euro & 11,99\,\euro \\
+    11 & M6 Nutstein + Schrauben 30er & 1 & 9,99\,\euro & 9,99\,\euro \\
+    12 & Ladekabel 5\,m Raspberry Pi 5 & 1 & 8,99\,\euro & 8,99\,\euro \\
+    13 & USB-C-Coupler & 1 & 3,99\,\euro & 3,99\,\euro \\
+    14 & Stahllineal 1\,m & 1 & 16,07\,\euro & 16,07\,\euro \\
+    15 & Lot & 1 & 5,34\,\euro & 5,34\,\euro \\
+    16 & Lasermessgerät Bosch & 1 & 76,27\,\euro & 76,27\,\euro \\
+    17 & Beschichtete Gravierplatten für AprilTags & 1 & 14,99\,\euro & 14,99\,\euro \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textbf{Summe}} & \textbf{406,41\,\euro} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\section{Umsetzungsaufwand}
+\label{sec:Entwicklungszeit_Verifikation}
+
+Der zeitliche Verlauf des Projekts lässt sich anhand der Commit-Historie auf GitHub gut nachvollziehen. Mit der Umsetzung wurde am 9.~September begonnen, abgeschlossen wurde sie mit dem finalen Software-Freeze am 18.~November. Die reine Umsetzungsphase umfasste somit etwa zehn Wochen.
+
+Die Montage des Trägerarms verzögerte sich, da der Reibkoeffizient zwischen Gummimatte und Aluminium falsch eingeschätzt wurde. Dies wurde durch eine Anpassung des Trägerkonzepts behoben, um eine sichere Montage zu gewährleisten. Hinzu kam der Abstimmungsaufwand mit der MachBar für die Bohr- und Sägearbeiten. In den letzten beiden Wochen vor dem Software-Freeze standen vor allem die Tests im Vordergrund, auf deren Basis die Software weiter angepasst wurde.
+
+Hinsichtlich der Bewertungskriterien aus Tabelle~\ref{tab:punkteskala} wurde die Erwartung erfüllt, da die benötigten Kernfunktionen vollständig mit bestehenden Bibliotheken umgesetzt werden konnten, und ein Großteil des Codes sich mehrfach wiederverwenden ließ. Eine Eigenentwicklung ohne verfügbare Bibliotheken war nicht erforderlich.
+
+Der als Festforderung~3.7 festgelegte zeitliche Rahmen eines ADP von etwa sechs Monaten wurde eingehalten, wenn man die schriftliche Ausarbeitung nicht mitrechnet. Mit der Konzeptphase ab Mai sowie der anschließenden Validierung und Dokumentation ergibt sich eine Gesamtdauer von etwa sieben Monaten. Die Überschreitung entstand vor allem durch eine lange Planungsphase, Probleme bei der Genauigkeit, Störungen am Roboter und den Aufwand für die Testdurchführung. Der Umsetzungsaufwand liegt damit gerade noch im Rahmen eines ADP, sodass die Festforderung erfüllt ist.
 
 
 
