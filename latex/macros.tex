@@ -64,3 +64,6 @@
         \node[anchor=south west, inner sep=0pt] at (0,0) {\includegraphics[width=\VBbreite]{#2.pdf}};
         \input{Bilder/Kap4/#2_verweise}%
     \end{tikzpicture}}
+
+% Schaltflächen und Menüpunkte der Webanwendung (Bedienhandbuch, Anhang): serifenlos in schmalem Rahmen
+\DeclareRobustCommand{\btn}[1]{\mbox{\fboxsep=1pt\fbox{\sffamily\small #1}}}
