@@ -449,56 +449,51 @@
 %\end{itemize}
 %\end{sloppypar}
 %
-\textbf
-Dieses Kapitel stellt die technischen Grundlagen und bestehenden Ansätze zur Umsetzung modularer Roboterzellen vor. Zunächst werden die Prinzipien modularer Fertigungssysteme sowie ausgewählte industrielle und wissenschaftliche Roboterzellen betrachtet. Anschließend werden Kommunikationstechnologien für die Vernetzung industrieller Komponenten und Verfahren zur automatischen Lokalisierung von Objekten vorgestellt.
+
+
+
+
+
+Dieses Kapitel stellt den Stand der Technik und der Forschung zur Umsetzung modularer Roboterzellen vor. Zunächst werden die Grundlagen modularer Fertigungssysteme erläutert und der Begriff des Moduls im Kontext dieser Arbeit definiert. Anschließend werden bestehende industrielle und wissenschaftliche Ansätze modularer Roboterzellen betrachtet. Darauf aufbauend werden Kommunikations- und Lokalisierungstechnologien vorgestellt, die als Grundlage für die nachfolgende Anforderungsanalyse und Systemkonzeption dienen.
+
 
 \section{Modulare Fertigung}
 \label{sec:ModulareFertigung}
 %Review Meric: diesen Absatz ganz knapp, weil unsere Einleitung in die Arbeit das schon beschreibt.
 %Insgesamt kann man das glaube die ganze Section halbieren. Eventuell auch Teile hiervon in die Einleitung und hier das weglassen? Wobei man hier gut sieht wo wir ansetzen.
-[SVEN: SEHR ÄHNLICH WIE IN DER EINLEITUNG HIER KÖNNTE MAN KÜRZEN]
-Produzierende Unternehmen stehen zunehmend vor der Herausforderung, ihre Fertigung an wechselnde Marktanforderungen anzupassen. Eine steigende Produktvielfalt, kürzere Produktlebenszyklen und schwankende Produktionsmengen erfordern Produktionssysteme, die sowohl effizient als auch flexibel betrieben werden können. Klassische, starr aufgebaute Fertigungsanlagen stoßen dabei an ihre Grenzen, da Änderungen häufig mit umfangreichen Umbauten und hohen Kosten verbunden sind. Einen Ansatz zur Bewältigung dieser Herausforderungen bietet die modulare Fertigung \cite{Borgmann2026,Trautner2026}.
+% [SVEN: SEHR ÄHNLICH WIE IN DER EINLEITUNG HIER KÖNNTE MAN KÜRZEN]
 
-Grundlage der modularen Fertigung ist die Aufteilung eines Produktionssystems in einzelne, funktional abgegrenzte Module. Jedes Modul übernimmt dabei eine definierte Aufgabe innerhalb des Gesamtsystems und kann weitgehend unabhängig von anderen Modulen betrieben oder verändert werden. Durch die Kombination unterschiedlicher Module lassen sich verschiedene Anlagenkonfigurationen realisieren. Ziel der Modularisierung ist es, die Abhängigkeiten zwischen einzelnen Systemkomponenten zu reduzieren und dadurch die Anpassungsfähigkeit des Produktionssystems zu erhöhen \cite{Borgmann2026}.
+% Change: Philipp:
+% Ersten absatz stark gekürzt
+% Zweiten absatz etwas gekürzt
+Grundlage der modularen Fertigung ist die Aufteilung eines Produktionssystems in einzelne Module, die jeweils eine definierte Aufgabe übernehmen und weitgehend unabhängig voneinander betrieben oder verändert werden können. Indem die Abhängigkeiten zwischen den Komponenten sinken, steigt die Anpassungsfähigkeit des Gesamtsystems \cite{Borgmann2026}.
 
 Ein wesentliches Merkmal modularer Systeme ist die Verwendung standardisierter Schnittstellen. Diese ermöglichen den Austausch von Material, Energie und Informationen zwischen den einzelnen Modulen. Durch einheitliche Schnittstellen können Komponenten hinzugefügt, entfernt oder ausgetauscht werden, ohne dass umfangreiche Änderungen am gesamten System erforderlich sind. Gleichzeitig erleichtert die Standardisierung die Integration neuer Komponenten und die Wiederverwendung bereits vorhandener Module \cite{Borgmann2026}.
 
 Borgmann und Henke unterscheiden mehrere Eigenschaften, die zur Wandlungsfähigkeit modularer Produktionssysteme beitragen. Dazu zählen insbesondere die Universalität, Mobilität, Skalierbarkeit, Modularität und Kompatibilität. Universalität beschreibt die Möglichkeit, ein Modul für unterschiedliche Aufgaben einzusetzen. Mobilität bezeichnet dessen Ortsveränderlichkeit, während Skalierbarkeit die Erweiterung oder Reduzierung von Kapazitäten ermöglicht. Die Modularität betrifft den inneren Aufbau der Komponenten, wohingegen die Kompatibilität deren Vernetzungsfähigkeit hinsichtlich Material, Energie und Informationen beschreibt \cite{Borgmann2026}.
 
-Eng mit der Modularität verbunden ist das Konzept der Rekonfigurierbarkeit. Darunter wird die Fähigkeit eines Fertigungssystems verstanden, seine Struktur und Funktionalität an veränderte Anforderungen anzupassen. Dies kann beispielsweise durch den Austausch, die Ergänzung oder die Neuanordnung einzelner Komponenten erfolgen. Rekonfigurierbare Fertigungssysteme (RFS) ermöglichen dadurch eine gezielte Veränderung der verfügbaren Fertigungsfunktionen und Produktionskapazitäten. Neben der mechanischen Anpassung können hierfür auch Änderungen der Steuerungssoftware erforderlich sein \cite{Trautner2026}.
+Eng mit der Modularität verbunden ist das Konzept der Rekonfigurierbarkeit. Darunter wird die Fähigkeit eines Fertigungssystems verstanden, seine Struktur und Funktionalität durch Austausch, Ergänzung oder Umstellung von Komponenten an veränderte Anforderungen anzupassen und so die verfügbaren Fertigungsfunktionen und Produktionskapazitäten gezielt zu verändern \cite{Trautner2026}. Davon abzugrenzen ist die Flexibilität, also die Fähigkeit eines Systems, innerhalb eines bereits vorgesehenen Funktionsumfangs auf unterschiedliche Anforderungen zu reagieren. Wird eine Roboterzelle etwa durch einen Werkzeugwechsel für eine andere Bearbeitungsaufgabe umgerüstet, nutzt sie ihre Flexibilität. Wird sie hingegen um zusätzliche Module erweitert und dadurch ihre Systemstruktur verändert, handelt es sich um eine Rekonfiguration \cite{Trautner2026}.
 
-Dabei ist zwischen Flexibilität und Rekonfigurierbarkeit zu unterscheiden. Flexibilität beschreibt die Fähigkeit eines Systems, innerhalb eines bereits vorgesehenen Funktionsumfangs auf unterschiedliche Anforderungen zu reagieren. Rekonfigurierbarkeit ermöglicht hingegen die gezielte Veränderung der Systemstruktur, um zusätzliche oder veränderte Anforderungen zu erfüllen. Ein Beispiel hierfür ist eine Roboterzelle, die durch einen Werkzeugwechsel innerhalb ihres bestehenden Funktionsumfangs für unterschiedliche Bearbeitungsaufgaben umgerüstet werden kann. Wird die Zelle hingegen durch zusätzliche Prozessmodule erweitert und dadurch ihre Systemstruktur verändert, handelt es sich um eine Rekonfiguration \cite{Trautner2026}.
-
-Die Rekonfiguration eines Produktionssystems betrifft jedoch nicht ausschließlich dessen mechanischen Aufbau. Werden Module ausgetauscht oder an anderen Positionen angeordnet, müssen auch die zugehörigen Steuerungs- und Kommunikationsstrukturen angepasst werden \cite{Trautner2026}. Insbesondere bei automatisierten Roboterzellen ist zudem die Kenntnis über Position und Orientierung der eingesetzten Komponenten erforderlich, um deren räumliche Beziehungen korrekt berücksichtigen zu können \cite{Bennulf2025}. Die Verbindung modularer Hardware mit geeigneten Kommunikations- und Lokalisierungstechnologien bildet damit eine wichtige Grundlage für die flexible Rekonfiguration von Roboterzellen.
+Wie in Abschnitt~\ref{sec:Motivation} dargelegt, erfordert eine solche Rekonfiguration neben der mechanischen Anpassung auch die Anpassung der Steuerungs- und Kommunikationsstrukturen sowie die Kenntnis über Position und Orientierung der Module \cite{Trautner2026,Bennulf2025}. Die hierfür infrage kommenden Kommunikations- und Lokalisierungstechnologien werden in den Abschnitten~\ref{sec:Kommunikationstechnologien} und~\ref{sec:Lokalisierungstechnologien} betrachtet.
 
 
-\section{PLCM: Vision und aktueller Stand}
-\label{sec:PLCM Vision}
-%Review Meric: Wir haben nie den Begriff Modul definiert.
-Am Fachgebiet Product Life Cycle Management (PLCM) der Technischen Universität Darmstadt wird die Entwicklung einer modularen und flexibel rekonfigurierbaren Roboterzelle verfolgt. Die Vision besteht darin, Änderungen der physischen Roboterumgebung automatisch zu erfassen und in einem digitalen Zwilling abzubilden. Dadurch soll eine flexible Anpassung an unterschiedliche Fertigungsaufgaben mit möglichst geringem manuellem Aufwand ermöglicht werden.
+\section{Definition eines Moduls}
+\label{sec:Moduldefinition}
+%% Neu ergänz, Definition eines Moduls.
+%% Sehr gerne Kommentare dazu ergänzen
 
-Hierzu sollen einzelne Prozessmodule flexibel innerhalb des Arbeitsbereichs eines Roboters positioniert und bei Bedarf ausgetauscht werden können. Nach dem Hinzufügen oder Verschieben eines Moduls soll das System dessen Identität, Position und Orientierung automatisch bestimmen. Zusätzlich sollen Informationen über die jeweilige Funktion des Moduls verfügbar sein. Anhand dieser Daten soll der digitale Zwilling die aktuelle Konfiguration der Roboterzelle darstellen.
 
-Am PLCM existiert bereits Software, welche die vorhandenen Roboter erfasst und deren Steuerung ermöglicht. Diese bildet eine bestehende Grundlage für die digitale Darstellung und Steuerung der Roboterzelle. Die Positionen zusätzlicher Prozessmodule werden bislang jedoch nicht automatisch erfasst. Veränderungen an der physischen Umgebung müssen daher manuell in die Software übertragen werden. Wird beispielsweise ein Modul innerhalb des Arbeitsbereichs verschoben, ist eine erneute Anpassung der hinterlegten Position erforderlich. Die automatische Identifikation und Lokalisierung der Module stellt somit eine wesentliche noch zu lösende Herausforderung dar.
+Als Modul wird im Rahmen dieser Arbeit eine funktional abgegrenzte Einheit innerhalb einer modularen Roboterzelle bezeichnet, die eine definierte Aufgabe übernimmt und über festgelegte Schnittstellen in das Gesamtsystem eingebunden werden kann. Module können beispielsweise Roboterarme, Werkstückaufnahmen, Bearbeitungsstationen oder zusätzliche Handhabungseinrichtungen sein. Durch den modularen Aufbau der Roboterzelle können diese Komponenten bei veränderten Anforderungen ausgetauscht, ergänzt oder neu angeordnet werden.
 
-%Review Meric: Alis Arbeit war ne Industriearbeit und wird nicht benutzt außerdem ist die nicht veröffentlich und kann nicht referenziert werden. Würde das glaube weglassen, da wir auch wenig damit gemacht außer dass er auch AprilTags genutzt aht. DEr letzte Satz beschreibt es gut, wir haben nicht miteinadner zu tun.
-Eine thematisch verwandte Vorarbeit entstand im Rahmen der am PLCM betreuten Masterarbeit von Ali (2026). Darin wurde eine adaptive Robotersteuerung für variable Montageprozesse auf Grundlage kamerabasierter Objekterkennung entwickelt und experimentell untersucht. Das System kombiniert eine stationäre Kamera zur Erkennung kleiner Werkstücke mit einer am Roboter montierten Kamera zur visuellen Bewegungsführung. Zur Objekterkennung wurde ein YOLOv11-Modell eingesetzt, dessen Trainingsdaten mithilfe synthetischer Bildgenerierung erstellt wurden. Während sich diese Arbeit auf die Erkennung und Handhabung von Werkstücken konzentriert, liegt der Schwerpunkt des vorliegenden Projekts auf der Identifikation und Lokalisierung der Module einer Roboterzelle \cite{Ali2026}.
-
-% REDUNDANZ (R2): Dieser und der nächste Absatz wiederholen die Aufgabenstellung aus Kap. 1, sec:Konkretisierung der
-%   Aufgabenstellung (Z. 19/23: "Roboter, Sensoren, Aktoren ... erweiterbares Gesamtsystem", Schwerpunkt Identifikation und
-%   Lokalisierung) sowie den Pick-and-Place-Anwendungsfall (Kap. 1 Z. 36/50). Projektziele gehören in Kap. 1, hier streichbar.
-Dieses ADP knüpft an die bestehenden Entwicklungsarbeiten des PLCM an. Ziel ist die Konzeption und der Aufbau einer modularen Roboterzelle, in der Roboter, Sensoren, Aktoren und weitere Komponenten zu einem erweiterbaren Gesamtsystem integriert werden können. Ein wesentlicher Schwerpunkt liegt auf der automatischen Identifikation und Lokalisierung der Prozessmodule. Die ermittelten Positionsdaten sollen an die vorhandene Softwareplattform übertragen werden, sodass die Module innerhalb der Benutzeroberfläche entsprechend ihrer tatsächlichen räumlichen Anordnung dargestellt werden können.
-
-Durch die Integration der Positionsinformationen wird eine Grundlage geschaffen, um weitere Module in die bestehende Systemarchitektur einzubinden und perspektivisch deren Funktionen über geeignete Kommunikationsschnittstellen verfügbar zu machen. Die entwickelte Roboterzelle soll anhand eines ausgewählten Pick-and-Place-Anwendungsfalls verifiziert und [SVEN: NUr verifikation. Validierung können wir noch nicht machen]validiert werden. Das Projekt leistet damit einen Beitrag zur schrittweisen Umsetzung der PLCM-Vision einer flexibel rekonfigurierbaren Roboterzelle mit digitalem Zwilling.
 
 \section{Modulare Roboterzellen}
 \label{sec:Modulare Roboterzellen}
 
-Die Modularisierung industrieller Roboterzellen ermöglicht eine Anpassung an unterschiedliche Fertigungsanforderungen durch den Austausch und die Erweiterung einzelner Komponenten. Hierfür existieren sowohl kommerzielle Lösungen als auch wissenschaftliche Forschungsansätze, die sich hinsichtlich ihres modularen Aufbaus und ihrer Rekonfigurierbarkeit unterscheiden. Im Folgenden werden mit dem Mössner FlexCube und dem Forschungsprojekt PoPCoRN zwei unterschiedliche Ansätze vorgestellt um einen Einblick in bereits existierende Systeme zu geben.
+Modulare Roboterzellen ermöglichen die Anpassung an unterschiedliche Fertigungsaufgaben durch den Austausch oder die Erweiterung einzelner Komponenten. Die Umsetzung kann dabei hinsichtlich des modularen Aufbaus, der Rekonfigurierbarkeit und der Integration von Modulen unterschiedlich erfolgen. Im Folgenden werden mit dem Mössner FlexCube und dem Forschungsprojekt PoPCoRN zwei bestehende Ansätze vorgestellt.
 
-\subsubsection{Mössner FlexCube}
+\subsection{Mössner FlexCube}
 
-Der Mössner FlexCube (MFC) ist eine modular aufgebaute Roboterbearbeitungszelle der Firma August Mössner GmbH \& Co. KG (siehe Abbildung~\ref{fig:MoessnerFlexCube}). Die Roboterzelle ist für verschiedenste Prozesse, wie beispielsweise Fräsen, Bohren und Schleifen geeignet. Die Zelle besteht aus weitgehend unabhängigen, konfigurierbaren Modulen, die bei veränderten Anforderungen getauscht werden können \cite{MoessnerFlexCube}.
+Der Mössner FlexCube ist eine modular aufgebaute Roboterbearbeitungszelle der Firma August Mössner GmbH \& Co. KG (siehe Abbildung~\ref{fig:MoessnerFlexCube}). Die Roboterzelle ist für verschiedenste Prozesse wie beispielsweise Fräsen, Bohren und Schleifen geeignet. Die Zelle besteht aus weitgehend unabhängigen, konfigurierbaren Modulen, die bei veränderten Anforderungen getauscht werden können \cite{MoessnerFlexCube}.
 
 \begin{figure}[H]
     \centering
@@ -507,13 +502,14 @@ Der Mössner FlexCube (MFC) ist eine modular aufgebaute Roboterbearbeitungszelle
     \label{fig:MoessnerFlexCube}
 \end{figure}
 
-Die Modularität des FlexCube umfasst vor allem, den eingesetzten Roboter, die Werkstückaufnahme, das Werkzeugsystem und die Späneentsorgung. Dabei können Roboter verschiedenster Hersteller wie ABB, FANUC, und KUKA eingesetzt werden. Die Bodenplatte der Roboterzelle ist modular gestaltet und ermöglicht den Austausch der Roboter und Werkstückaufnahmen. Je nach Anwendungsfall stehen unterschiedliche Bearbeitungsspindeln, Werkzeugwechsler sowie Werk- und Drehtische zur Verfügung \cite{MoessnerFlexCube}.
+
+Der modulare Aufbau des FlexCube umfasst insbesondere den eingesetzten Roboter, die Werkstückaufnahme, das Werkzeugsystem und die Späneentsorgung. Dabei können Roboter verschiedenster Hersteller wie ABB, FANUC und KUKA eingesetzt werden. Die Bodenplatte der Roboterzelle ist modular gestaltet und ermöglicht den Austausch der Roboter und Werkstückaufnahmen. Je nach Anwendungsfall stehen unterschiedliche Bearbeitungsspindeln, Werkzeugwechsler sowie Werk- und Drehtische zur Verfügung \cite{MoessnerFlexCube}.
 
 Zusätzlich bietet der Hersteller die Integration kamerabasierter Erkennungssysteme sowie einen digitalen Zwilling zur Simulation und Bewertung von Bearbeitungsprozessen an \cite{MoessnerFlexCube}.
 
-\subsubsection{PoPCoRN}
+\subsection{PoPCoRN}
 
-Im Rahmen des Forschungsprojekts PoPCoRN wird eine rekonfigurierbare Roboterzelle untersucht, bei der Prozessmodule innerhalb weniger Minuten hinzugefügt werden können (siehe Abbildung ~\ref{fig:PoPCoRN}) oder entfernt werden können. Durch standardisierte Anschlüsse und Steuerfunktionen wird eine flexible Anpassung der Zelle an unterschiedliche Fertigungsaufgaben ermöglicht \cite{Bennulf2025}.
+Im Rahmen des Forschungsprojekts PoPCoRN wird eine rekonfigurierbare Roboterzelle untersucht, bei der Module innerhalb weniger Minuten hinzugefügt oder entfernt werden können (siehe Abbildung~\ref{fig:PoPCoRN}). Durch standardisierte Anschlüsse und Steuerfunktionen wird eine flexible Anpassung der Zelle an unterschiedliche Fertigungsaufgaben ermöglicht \cite{Bennulf2025}.
 
 \begin{figure}[H]
     \centering
@@ -522,11 +518,11 @@ Im Rahmen des Forschungsprojekts PoPCoRN wird eine rekonfigurierbare Roboterzell
     \label{fig:PoPCoRN}
 \end{figure}
 
-Bennulf et al. stellen ein Konzept vor, das die automatische Kalibrierung der Modulposition mit der Aktualisierung eines digitalen Zwillings verbindet. Hierzu wird eine am Roboter montierte Kamera verwendet, die ein asymmetrisches Kreismuster auf dem jeweiligen Prozessmodul erfasst. Aus den Bilddaten werden Position und Orientierung des Moduls bestimmt. Die ermittelten Kalibrierungsdaten können anschließend zur Aktualisierung des digitalen Modells und zur automatisierten Bahnplanung verwendet werden \cite{Bennulf2025}.
+Bennulf et al. stellen ein Konzept vor, das die automatische Kalibrierung der Modulposition mit der Aktualisierung eines digitalen Zwillings verbindet. Hierzu wird eine am Roboter montierte Kamera verwendet, die ein asymmetrisches Kreismuster auf dem jeweiligen Modul erfasst. Aus den Bilddaten werden Position und Orientierung des Moduls bestimmt. Die ermittelten Kalibrierungsdaten können anschließend zur Aktualisierung des digitalen Modells und zur automatisierten Bahnplanung verwendet werden \cite{Bennulf2025}.
 
-Die kamerabasierte Kalibrierung wurde an einem physischen Demonstrator experimentell untersucht. Dabei erzielten die Autoren einen maximalen Translationsfehler von etwa 0,43 mm auf einer einzelnen Achse und einen mittleren Fehler von weniger als 0,051 mm \cite{Bennulf2025}.
+Die kamerabasierte Kalibrierung wurde an einem physischen Demonstrator experimentell untersucht. Dabei erzielten die Autoren einen maximalen Translationsfehler von etwa \SI{0,43}{\milli\metre} auf einer einzelnen Achse und einen mittleren Fehler von weniger als \SI{0,051}{\milli\metre} \cite{Bennulf2025}.
 
-Die vorgestellten Roboterzellen zeigen unterschiedliche Ansätze zur Modularisierung industrieller Fertigungssysteme. Während beim Mössner FlexCube vor allem der modulare Aufbau und die Austauschbarkeit einzelner Anlagenkomponenten im Vordergrund stehen, konzentriert sich PoPCoRN auf die automatische Kalibrierung von Prozessmodulen und deren Einbindung in einen digitalen Zwilling \cite{MoessnerFlexCube,Bennulf2025}. Beide Ansätze verdeutlichen die Bedeutung modularer Systemarchitekturen für die Rekonfigurierbarkeit von Roboterzellen. Für das vorliegende Projekt ist insbesondere die automatische Erfassung der Position und Orientierung von Prozessmodulen relevant, um Änderungen der physischen Roboterumgebung in der bestehenden Softwareplattform abbilden zu können.
+Die vorgestellten Roboterzellen zeigen unterschiedliche Ansätze zur Modularisierung industrieller Fertigungssysteme. Während beim Mössner FlexCube vor allem der modulare Aufbau und die Austauschbarkeit einzelner Anlagenkomponenten im Vordergrund stehen, konzentriert sich PoPCoRN auf die automatische Kalibrierung von Modulen und deren Einbindung in einen digitalen Zwilling \cite{MoessnerFlexCube,Bennulf2025}. Beide Ansätze verdeutlichen die Bedeutung modularer Systemarchitekturen für die Rekonfigurierbarkeit von Roboterzellen. Für das vorliegende Projekt ist insbesondere die automatische Erfassung der Position und Orientierung von Modulen relevant, um Änderungen der physischen Roboterumgebung in der bestehenden Softwareplattform abbilden zu können.
 
 \section{Kommunikationstechnologien}
 \label{sec:Kommunikationstechnologien}
@@ -534,11 +530,11 @@ Die vorgestellten Roboterzellen zeigen unterschiedliche Ansätze zur Modularisie
 % Wir müssen uns glaube noch bisschen auf einen Stil einigen. Hier sehr professionell, hab es mehr prägnant und einfach geschrieben
 Mit der zunehmenden Vernetzung industrieller Produktionssysteme steigt auch der Bedarf an zuverlässigem Informationsaustausch zwischen unterschiedlichen Hardware- und Softwarekomponenten. Besonders in verteilten Systemen, in denen Komponenten verschiedener Hersteller zusammenspielen, stellt die Interoperabilität eine zentrale Herausforderung dar. Standardisierte Kommunikationsprotokolle sind hierbei die Grundlage für die Integration solcher Komponenten und unterstützen damit die Flexibilität, Modularität und Erweiterbarkeit industrieller Anlagen \cite{Gonzalez2019,Profanter2019}.
 
-\subsubsection{Industrial Ethernet}
+\subsection{Industrial Ethernet}
 
-Unter Industrial Ethernet werden verschiedene Ethernet-basierte Kommunikationsprotokolle zusammengefasst, die in der industriellen Automatisierung eingesetzt werden. Beispiele sind hierbei PROFINET, EtherCAT und EtherNet/IP. Sie dienen der Vernetzung industrieller Komponenten und können, je nach Protokollvariante, auch zeitkritische Kommunikationsanforderungen erfüllen. Ein wesentlicher Vorteil liegt in der breiten Unterstützung der Ethernet-Technologie durch unterschiedliche Hardwareplattformen und Betriebssysteme \cite{Halenar2023,Profanter2019}.
+Unter Industrial Ethernet werden verschiedene Ethernet-basierte Kommunikationsprotokolle zusammengefasst, die in der industriellen Automatisierung eingesetzt werden. Beispiele sind hierbei PROFINET, EtherCAT und EtherNet/IP. Sie dienen der Vernetzung industrieller Komponenten und können je nach Protokollvariante auch zeitkritische Kommunikationsanforderungen erfüllen. Ein wesentlicher Vorteil liegt in der breiten Unterstützung der Ethernet-Technologie durch unterschiedliche Hardwareplattformen und Betriebssysteme \cite{Halenar2023,Profanter2019}.
 
-\subsubsection{OPC UA}
+\subsection{OPC UA}
 
 Open Platform Communications Unified Architecture (OPC UA) ist ein plattformunabhängiger Kommunikationsstandard, der vor allem in der industriellen Automatisierung Anwendung findet und in der Normenreihe IEC 62541 spezifiziert ist. OPC UA basiert auf einer serviceorientierten Architektur und ermöglicht den herstellerübergreifenden Informationsaustausch zwischen unterschiedlichsten Systemkomponenten \cite{Gonzalez2019}.
 
@@ -547,12 +543,12 @@ Die Kommunikation kann über eine Client-Server-Architektur erfolgen. Dabei stel
 
 Eine Besonderheit von OPC UA ist die semantische Beschreibung der bereitgestellten Daten mittels Informationsmodellen. Durch anwendungsspezifische Erweiterungen, die sogenannten Companion Specifications, lassen sich diese Modelle für verschiedene Einsatzbereiche wie die Robotik oder die industrielle Bildverarbeitung standardisieren. Darüber hinaus verfügt OPC UA über integrierte Sicherheitsmechanismen zur Authentifizierung und Verschlüsselung \cite{Gonzalez2019,Profanter2019}.
 
-\subsubsection{MQTT}
+\subsection{MQTT}
 
 Message Queuing Telemetry Transport (MQTT) ist ein nachrichtenbasiertes Protokoll, das insbesondere im Internet of Things (IoT) verbreitet ist. Die Kommunikation folgt dem Publish-Subscribe-Prinzip und wird über eine zentrale Vermittlungsinstanz, den Broker, abgewickelt. Ein Publisher veröffentlicht Nachrichten unter bestimmten Topics, die der Broker an die jeweiligen Subscriber weiterleitet. MQTT zeichnet sich durch einen geringen Ressourcenbedarf und einen sparsamen Bandbreitenverbrauch aus. Verschiedene Quality-of-Service-Stufen (QoS) ermöglichen
 zudem eine gezielte Beeinflussung der Zuverlässigkeit der Nachrichtenübertragung \cite{Profanter2019,Hlayel2026}.
 
-\subsubsection{WebSocket}
+\subsection{WebSocket}
 
 WebSocket erlaubt einen kontinuierlichen, bidirektionalen Datenaustausch über eine bestehende TCP-Verbindung. Im Gegensatz zur klassischen HTTP-basierten Anfrage-Antwort-Kommunikation können sowohl Client als auch Server selbstständig Nachrichten über die geöffnete Verbindung senden. Diese Kommunikationsform wird als Full-Duplex bezeichnet \cite{Hlayel2026}.
 
@@ -565,23 +561,19 @@ Technologien innerhalb eines industriellen Gesamtsystems ergänzend eingesetzt w
 \section{Lokalisierungstechnologien}
 \label{sec:Lokalisierungstechnologien}
 
-Für die Lokalisierung von Objekten gibt es verschiedene technische Ansätze, die sich vor allem im Messprinzip unterscheiden. Im Folgenden werden visuelle, ultrabreitbandbasierte und feldbasierte Verfahren vorgestellt. Im Mittelpunkt stehen dabei die erreichbare Genauigkeit, die Größe des abdeckbaren Bereichs und der nötige Installationsaufwand. Abschließend werden die Verfahren gegenübergestellt.
-
-
-Zur Bestimmung der Position und Orientierung von Objekten stehen unterschiedliche Lokalisierungsverfahren zur Verfügung, die sich insbesondere in ihrem Messprinzip unterscheiden. Im Folgenden werden visuelle, ultrabreitbandbasierte und feldbasierte Verfahren vorgestellt. Im Mittelpunkt der Betrachtung stehen die erreichbare Positionsgenauigkeit, der abdeckbare Bereich und die erforderliche Infrastruktur. Abschließend werden die vorgestellten Technologien anhand dieser Eigenschaften gegenübergestellt.
-
+Zur Bestimmung der Position und Orientierung von Objekten stehen unterschiedliche Lokalisierungsverfahren zur Verfügung, die sich insbesondere in ihrem Messprinzip unterscheiden. Im Folgenden werden visuelle, ultrabreitbandbasierte und feldbasierte Verfahren vorgestellt. Im Mittelpunkt der Betrachtung stehen die erreichbare Positionsgenauigkeit, der abdeckbare Bereich und die erforderliche Infrastruktur. Abschließend werden die vorgestellten Technologien gegenübergestellt.
 
 \subsection{Visuelle Lokalisierung}
 \label{subsec:VisuelleLokalisierung}
 
-Visuelle Lokalisierungsverfahren ermöglichen die Bestimmung der Position und Orientierung von Objekten anhand von Bildinformationen. Hierzu werden Kameras eingesetzt, deren Bilddaten mithilfe geeigneter Bildverarbeitungsalgorithmen ausgewertet werden. Eine Möglichkeit zur Lokalisierung besteht in der Verwendung sogenannter Fiducial Marker. Dabei handelt es sich um künstlich erzeugte, visuell eindeutig identifizierbare Markierungen, die an den zu lokalisierenden Objekten angebracht werden. Durch die Erkennung dieser Marker innerhalb eines Kamerabildes können sowohl eine eindeutige Identifikation des jeweiligen Objekts als auch die Bestimmung seiner räumlichen Lage erfolgen \cite{Kalaitzakis2021}.
+Visuelle Lokalisierungsverfahren ermöglichen die Bestimmung der Position und Orientierung von Objekten anhand von Bildinformationen. Hierzu werden Kameras eingesetzt, deren Bilddaten mithilfe geeigneter Bildverarbeitungsalgorithmen ausgewertet werden. Eine Möglichkeit zur Lokalisierung besteht in der Verwendung sogenannter Fiducial-Marker. Dabei handelt es sich um künstlich erzeugte, visuell eindeutig identifizierbare Markierungen, die an den zu lokalisierenden Objekten angebracht werden. Durch die Erkennung dieser Marker innerhalb eines Kamerabildes können sowohl eine eindeutige Identifikation des jeweiligen Objekts als auch die Bestimmung seiner räumlichen Lage erfolgen \cite{Kalaitzakis2021}.
 
-Fiducial Marker lassen sich hinsichtlich ihrer geometrischen Gestaltung und ihres Erkennungsverfahrens unterscheiden. Zu den grundlegenden Kategorien zählen kreisförmige, quadratische und topologische Marker sowie auf Deep Learning basierende Ansätze. Kreisförmige Marker besitzen aufgrund ihrer Geometrie Eigenschaften, die bei perspektivischen Verzerrungen vorteilhaft sein können. Quadratische Marker sind insbesondere in der Robotik und im Bereich der Augmented Reality weit verbreitet. Topologische Marker ermöglichen die Darstellung einer großen Anzahl unterschiedlicher Identifikationsmuster, während lernbasierte Verfahren trainierte Modelle zur Erkennung und Identifikation der Markierungen einsetzen \cite{Kuzmenko2025}. Abbildung~\ref{fig:markerarten} zeigt eine Übersicht der verschiedenen Fiducial-Marker-Typen.
+Fiducial-Marker lassen sich hinsichtlich ihrer geometrischen Gestaltung und ihres Erkennungsverfahrens unterscheiden. Zu den grundlegenden Kategorien zählen kreisförmige, quadratische und topologische Marker sowie auf Deep Learning basierende Ansätze. Kreisförmige Marker besitzen aufgrund ihrer Geometrie Eigenschaften, die bei perspektivischen Verzerrungen vorteilhaft sein können. Quadratische Marker sind insbesondere in der Robotik und im Bereich der Augmented Reality weit verbreitet. Topologische Marker ermöglichen die Darstellung einer großen Anzahl unterschiedlicher Identifikationsmuster, während lernbasierte Verfahren trainierte Modelle zur Erkennung und Identifikation der Markierungen einsetzen \cite{Kuzmenko2025}. Abbildung~\ref{fig:markerarten} zeigt eine Übersicht der verschiedenen Fiducial-Marker-Typen.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{Bilder/Kapt2/marker-overview.png}
-    \caption{Übersicht verschiedener Fiducial-Marker-Systeme (nach \cite{Kuzmenko2025}, angepasst).}
+    \caption{Übersicht verschiedener Fiducial-Marker-Systeme (nach \cite{Kuzmenko2025}, angepasst)}
     \label{fig:markerarten}
 \end{figure}
 
@@ -602,6 +594,7 @@ Zu den etablierten quadratischen Fiducial-Marker-Verfahren zählen AprilTag, ArU
 % - Zweite Abbildung entfernt, da der Vergleich nun anhand
 %   mehrerer wissenschaftlicher Untersuchungen erfolgt.
 % - Projektspezifische Anforderungen werden hier nicht behandelt.
+% - Wiederholungen entfernt
 
 Die Leistungsfähigkeit verschiedener Fiducial-Marker-Verfahren wurde von Kalaitzakis et al. anhand experimenteller Untersuchungen verglichen. Dabei wurden AprilTag, ArUco, ARTag und STag hinsichtlich ihrer Erkennungsrate, Positions- und Orientierungsgenauigkeit sowie ihres Rechenaufwands untersucht. AprilTag erzielte in den Distanzversuchen die höchste Erkennungsrate und zeigte insbesondere bei der Orientierungsschätzung gute Ergebnisse. Hinsichtlich der Positionsbestimmung erreichte dagegen STag häufig die höchste Genauigkeit. Die Ergebnisse zeigen, dass die Leistungsfähigkeit der einzelnen Verfahren vom jeweiligen Bewertungskriterium und den Aufnahmebedingungen abhängt \cite{Kalaitzakis2020}.
 
@@ -612,18 +605,18 @@ Dass AprilTag-basierte Lokalisierungsverfahren unter geeigneten Bedingungen auch
 Die erzielbare Genauigkeit wird wesentlich durch den Kamera-Marker-Abstand, die Markergröße, die Kameraauflösung und den Betrachtungswinkel beeinflusst. Jurado-Rodriguez et al. vergleichen hierzu 13 unterschiedliche Markererkennungsverfahren. Die Untersuchungen wurden mit quadratischen Markern einer Kantenlänge von \SI{10}{\centi\metre} bei Kamera-Marker-Abständen zwischen \SI{1,2}{\metre} und \SI{6,2}{\metre} sowie unterschiedlichen Betrachtungswinkeln durchgeführt. Bei der Schätzung der Kameraposition relativ zum Marker erreichte ArUco3 mit einem mittleren Fehler von \SI{11,5}{\milli\metre} das beste Ergebnis, während AprilTag3 einen mittleren Fehler von \SI{14,9}{\milli\metre} erzielte. Bei der Untersuchung der zeitlichen Stabilität der erkannten Markerecken schnitten hingegen AprilTag3 und AprilTag2 besonders gut ab. Die angegebenen mittleren Fehler beziehen sich somit auf die untersuchten Aufnahmebedingungen und stellen keine allgemeingültigen Genauigkeitswerte der jeweiligen Verfahren dar \cite{JuradoRodriguez2023}.
 
 %   fast vollständig; ähnliche Resümees auch am Ende von UWB, Feldbasiert und nach tab:lokalisierung_vergleich
-%   ("Werte nur eingeschränkt vergleichbar" steht so 3x). Vorschlag: auf einen Satz kürzen.
-Zusammenfassend zeigen die Untersuchungen, dass AprilTag ein etabliertes Verfahren zur visuellen Identifikation und Lokalisierung von Objekten darstellt. Insbesondere die hohe Erkennungsrate, die gute Orientierungsschätzung und die zeitliche Stabilität der erkannten Markerecken sprechen für dessen Einsatz. Darüber hinaus zeigen die Ergebnisse von Guan et al., dass unter geeigneten Versuchsbedingungen auch Positionsfehler im Millimeterbereich erreicht werden. Die Leistungsfähigkeit der einzelnen Markerverfahren hängt jedoch wesentlich von der jeweiligen Systemkonfiguration und den Aufnahmebedingungen ab \cite{Kalaitzakis2020,Liu2024MultiTag,Guan2025,JuradoRodriguez2023}.
 
-%%%%%% ÜBERARBEITUNG MARKER ENDE
+Die betrachteten Untersuchungen zeigen, dass AprilTag eine geeignete Möglichkeit zur visuellen Identifikation und Lokalisierung von Objekten darstellt. Die erreichbare Genauigkeit und Zuverlässigkeit hängen dabei wesentlich von der jeweiligen Systemkonfiguration und den Aufnahmebedingungen ab \cite{Kalaitzakis2020,Liu2024MultiTag,Guan2025,JuradoRodriguez2023}.
 
 
 
 \subsection{Ultrabreitbandbasierte Lokalisierung}
 \label{sub:UWB}
-[SVEN: Das Kapitel könnte etwas kürzer werden]
+% [SVEN: Das Kapitel könnte etwas kürzer werden]
+% Changes Philipp:
+% - Bisschen gekürzt
 
-Ultra-Wideband (UWB) ist eine funkbasierte Technologie, die zur drahtlosen Kommunikation und zur Positionsbestimmung von Objekten eingesetzt werden kann. Im Gegensatz zu schmalbandigen Funktechnologie nutzt UWB Signale mit einer besonders großen Bandbreite von mindestens \SI{500}{\mega\hertz} beziehungsweise einer relativen Bandbreite von mindestens \SI{20}{\percent}. Insbesondere bei impulsbasierten UWB-Verfahren ermöglichen kurze Funkimpulse eine hohe zeitliche Auflösung der Signallaufzeitmessung und damit eine präzise Abstandsmessung \cite{Elsanhoury2022}.
+Ultra-Wideband (UWB) ist eine funkbasierte Technologie, die zur drahtlosen Kommunikation und zur Positionsbestimmung von Objekten eingesetzt werden kann. Im Gegensatz zu schmalbandigen Funktechnologien nutzt UWB Signale mit einer besonders großen Bandbreite von mehr als \SI{500}{\mega\hertz} beziehungsweise einer relativen Bandbreite von mehr als \SI{20}{\percent}. Insbesondere bei impulsbasierten UWB-Verfahren ermöglichen kurze Funkimpulse eine hohe zeitliche Auflösung der Signallaufzeitmessung und damit eine präzise Abstandsmessung \cite{Elsanhoury2022}.
 
 Die Positionsbestimmung erfolgt typischerweise mithilfe mehrerer Referenzstationen, sogenannter Anchors, deren räumliche Positionen bekannt sind. Das zu lokalisierende Objekt wird mit einem UWB-Sender beziehungsweise Tag ausgestattet, der Funksignale mit den Referenzstationen austauscht. Aus den empfangenen Signalen können mithilfe unterschiedlicher Verfahren Informationen über die Entfernung zu den einzelnen Referenzstationen gewonnen werden. Zu den verbreiteten Methoden zählen Time of Arrival (ToA), Time Difference of Arrival (TDoA) und Two-Way Ranging (TWR). Während ToA auf der Messung der absoluten Signallaufzeit basiert, werden bei TDoA die Laufzeitunterschiede zwischen mehreren Empfangsstationen ausgewertet. TWR ermöglicht dagegen die Entfernungsschätzung anhand eines Signalaustauschs zwischen zwei Geräten \cite{Elsanhoury2022}.
 
@@ -636,7 +629,7 @@ Bei der laufzeitbasierten Entfernungsmessung ergibt sich der Abstand zwischen Se
 
 Dabei bezeichnet \(d\) die Entfernung zwischen Sender und Empfänger, \(c\) die Lichtgeschwindigkeit und \(\Delta t\) die einfache Signallaufzeit. Bei Two-Way Ranging (TWR) wird diese aus der gemessenen Hin- und Rücklaufzeit unter Berücksichtigung der Antwortverzögerung bestimmt. Mithilfe der Trilateration kann anschließend aus den Entfernungen zu mehreren Referenzstationen die Position des Objekts berechnet werden. Für die dreidimensionale Positionsbestimmung werden typischerweise mindestens vier geeignet angeordnete Referenzstationen verwendet, wobei die Genauigkeit von deren Anordnung und den einzelnen Entfernungsmessungen abhängt \cite{Elsanhoury2022}.
 
-UWB ermöglicht eine vergleichsweise genaue funkbasierte Positionsbestimmung. Elsanhoury et al. beschreiben für Anwendungen in der Indoor-Logistik Positionsgenauigkeiten im Bereich von etwa \SIrange{5}{30}{\centi\metre}. Die tatsächlich erreichbare Genauigkeit hängt jedoch von der eingesetzten Hardware, dem Lokalisierungsverfahren und den Umgebungsbedingungen ab. Insbesondere Signalreflexionen und Abschattungen können die Positionsbestimmung beeinträchtigen. Neben den laufzeitbasierten Verfahren existieren mit Angle of Arrival (AoA) und Received Signal Strength (RSS) weitere Ansätze zur Positionsbestimmung, die in Abbildung~\ref{fig:uwb_localization} gemeinsam mit den laufzeitbasierten Verfahren dargestellt sind \cite{Elsanhoury2022}.
+Elsanhoury et al. beschreiben für Anwendungen in der Indoor-Logistik Positionsgenauigkeiten im Bereich von etwa \SIrange{5}{30}{\centi\metre}. Die tatsächlich erreichbare Genauigkeit hängt jedoch von der eingesetzten Hardware, dem Lokalisierungsverfahren und den Umgebungsbedingungen ab. Insbesondere Signalreflexionen und Abschattungen können die Positionsbestimmung beeinträchtigen. Neben den laufzeitbasierten Verfahren existieren mit Angle of Arrival (AoA) und Received Signal Strength (RSS) weitere Ansätze zur Positionsbestimmung, die in Abbildung~\ref{fig:uwb_localization} gemeinsam mit den laufzeitbasierten Verfahren dargestellt sind \cite{Elsanhoury2022}.
 
 \begin{figure}[H]
     \centering
@@ -646,21 +639,19 @@ UWB ermöglicht eine vergleichsweise genaue funkbasierte Positionsbestimmung. El
     (b) Time of Arrival (ToA), Two-Way Ranging (TWR)
     und Received Signal Strength (RSS) sowie
     (c) Time Difference of Arrival (TDoA)
-    \cite{Elsanhoury2022}}.
+    \cite{Elsanhoury2022}}
     \label{fig:uwb_localization}
 \end{figure}
 
 Eine besondere Herausforderung stellen sogenannte Non-Line-of-Sight-Bedingungen (NLOS) dar, bei denen keine direkte Sichtverbindung zwischen Sender und Empfänger besteht. In solchen Situationen können Funksignale über reflektierte Ausbreitungswege empfangen werden, wodurch sich die gemessene Signallaufzeit gegenüber dem direkten Übertragungsweg erhöht. Dies kann zu systematischen Fehlern bei der Entfernungsschätzung und damit zu einer ungenauen Positionsbestimmung führen. Trotz der vergleichsweise guten Eigenschaften von UWB bei Mehrwegausbreitung können solche Fehler nicht vollständig vermieden werden \cite{Elsanhoury2022}.
 
-UWB-basierte Lokalisierungssysteme werden insbesondere zur Positionsbestimmung von Fahrzeugen, mobilen Robotern, Materialien und anderen Ressourcen in industriellen Innenräumen eingesetzt. Die Umsetzung erfordert die Installation geeigneter Referenzstationen sowie die Ausstattung der zu lokalisierenden Objekte mit entsprechender Hardware \cite{Elsanhoury2022}.
-
 Bei konventionellen laufzeitbasierten UWB-Systemen wird zunächst die räumliche Position eines einzelnen Tags bestimmt. Aus dieser Position allein lässt sich die vollständige Orientierung eines Moduls jedoch nicht ableiten. Hierfür sind zusätzliche Informationen erforderlich. Chen et al. zeigen, dass durch den Einsatz mehrerer räumlich getrennter UWB-Tags mit bekannter geometrischer Anordnung sowohl die Position als auch die Orientierung eines Objekts bestimmt werden können \cite{Chen2025UWB}.
 
 Zusammenfassend stellt UWB eine Möglichkeit zur flexiblen Positionsbestimmung von Objekten innerhalb industrieller Umgebungen dar. Während die Technologie insbesondere bei der Lokalisierung beweglicher Ressourcen und größerer Arbeitsbereiche Vorteile bietet, müssen bei Anwendungen mit hohen Anforderungen an die Positions- und Orientierungsgenauigkeit die erreichbare Messgenauigkeit, die erforderliche Infrastruktur sowie mögliche Störeinflüsse berücksichtigt werden.
 
-\subsection{Feldbasierte Lokalisierung}[SVEN: Das Kapitel könnte etwas kürzer werden]
+\subsection{Feldbasierte Lokalisierung}
 
-Feldbasierte Verfahren bestimmen die Lage eines Objekts über ein elektromagnetisches oder magnetisches Feld. Gemessen wird dabei nur in einem begrenzten Nahbereich um das Lesegerät oder den Sensor. Im Folgenden werden mit dem RFID-Grid und dem Hall-Sensor-Array zwei Vertreter dieses Prinzips vorgestellt.
+Feldbasierte Lokalisierungsverfahren nutzen elektromagnetische oder magnetische Felder zur Erfassung von Objekten. Die Positionsbestimmung erfolgt dabei anhand der Wechselwirkung zwischen einem zu lokalisierenden Objekt und entsprechend angeordneten Lesegeräten oder Sensoren. Im Folgenden werden mit dem RFID-Grid und dem Hall-Sensor-Array zwei unterschiedliche Ansätze vorgestellt.
 
 \subsubsection{RFID-Grid}
 
@@ -675,6 +666,7 @@ Feldbasierte Verfahren bestimmen die Lage eines Objekts über ein elektromagneti
 % - Triviale Aussage zur Beleuchtungsunabhängigkeit gestrichen.
 % - Fazit zur Übertragbarkeit auf unsere Roboterzelle beibehalten.
 % - Quelle weiterhin verwendet, da sie das grid an sich gut erläutert ==> WEniger auf den roboter eingegangen.
+% - bisschen eingespart
 
 Radio Frequency Identification (RFID) ist eine funkbasierte Technologie, mit der sich Objekte kontaktlos über elektromagnetische Felder identifizieren lassen. Ein typisches System besteht aus einem Lesegerät (Reader) mit Antenne und einem Transponder, dem RFID-Tag. Jeder Tag besitzt eine Kennung, die das Lesegerät erfassen und einem bestimmten Objekt oder einer bekannten Position zuordnen kann. Passive Tags beziehen ihre Energie aus dem elektromagnetischen Feld des Readers und benötigen daher keine eigene Stromversorgung \cite{MiTakahashi2016}.
 
@@ -686,23 +678,25 @@ Für die Positionsbestimmung können die Tags in einem regelmäßigen räumliche
     \caption{Prinzip der RFID-Grid-basierten
     Lokalisierung eines mobilen Roboters
     anhand rasterförmig angeordneter
-    RFID-Tags (nach \cite{MiTakahashi2016}, angepasst).}
+    RFID-Tags (nach \cite{MiTakahashi2016}, angepasst)}
     \label{fig:rfid_grid}
 \end{figure}
 
-Die Lokalisierung erfolgt über die Zuordnung der erkannten Tag-IDs zu den bekannten Koordinaten im Raster. Da die Erkennung eines Tags zunächst nur dessen Anwesenheit im Erfassungsbereich eines Readers anzeigt, ist die genaue Position nicht unmittelbar aus einer einzelnen Messung bestimmbar. Zur Verbesserung der Positionsschätzung können daher mehrere Messungen und geeignete Auswerteverfahren kombiniert werden \cite{MiTakahashi2016}.
+Da die Erkennung eines RFID-Tags zunächst nur dessen Anwesenheit im Erfassungsbereich eines Lesegeräts anzeigt, ist die genaue Position nicht unmittelbar aus einer einzelnen Messung bestimmbar. Zur Verbesserung der Positionsschätzung können mehrere Messungen und geeignete Auswerteverfahren kombiniert werden \cite{MiTakahashi2016}.
 
-Die erreichbare Genauigkeit hängt unter anderem von der Dichte und Anordnung der Tags, den Erfassungsbereichen der Reader sowie dem eingesetzten Lokalisierungsverfahren ab. Mi und Takahashi untersuchten ein System mit acht Lesegeräten und Tag-Dichten von 16 beziehungsweise 100 Tags pro Quadratmeter. Bei einer Dichte von 100 Tags/m² wurden mittlere Positionsabweichungen von \SI{4,7}{\milli\metre} in x-Richtung und \SI{22,8}{\milli\metre} in y-Richtung ermittelt. Bei 16 Tags/m² lagen diese bei \SI{13,0}{\milli\metre} beziehungsweise \SI{8,7}{\milli\metre}. Die Ergebnisse sind jedoch vom jeweiligen Versuchsaufbau abhängig und lassen sich nicht unmittelbar auf andere Anwendungen übertragen \cite{MiTakahashi2016}.
+Die erreichbare Genauigkeit hängt unter anderem von der Dichte und Anordnung der Tags, den Erfassungsbereichen der Reader sowie dem eingesetzten Lokalisierungsverfahren ab. Mi und Takahashi untersuchten ein System mit acht Lesegeräten und Tag-Dichten von 16 beziehungsweise 100 Tags pro Quadratmeter. Bei einer Dichte von 100~Tags/\si{\square\metre} wurden mittlere Positionsabweichungen von \SI{4,7}{\milli\metre} in x-Richtung und \SI{22,8}{\milli\metre} in y-Richtung ermittelt. Bei 16~Tags/\si{\square\metre} lagen diese bei \SI{13,0}{\milli\metre} beziehungsweise \SI{8,7}{\milli\metre}. Die Ergebnisse sind jedoch vom jeweiligen Versuchsaufbau abhängig und lassen sich nicht unmittelbar auf andere Anwendungen übertragen \cite{MiTakahashi2016}.
 
 Passive RFID-Tags ermöglichen die Installation zahlreicher Referenzpunkte ohne eigene Energieversorgung. Allerdings erfordert das Verfahren die Installation eines Rasters mit bekannten Tag-Positionen. Zudem beeinflussen die Erfassungsbereiche der Reader und mögliche Störungen bei der Tag-Erkennung die Genauigkeit und Zuverlässigkeit der Positionsbestimmung \cite{MiTakahashi2016}.
 
-RFID-Grid-Systeme eignen sich damit grundsätzlich zur Lokalisierung in strukturierten Umgebungen. Der untersuchte Ansatz ist jedoch für mobile Roboter ausgelegt, die sich über einem bekannten Tag-Raster bewegen. Für die Lokalisierung modularer Komponenten innerhalb einer Roboterzelle wäre eine entsprechende Anpassung der Tag- und Reader-Anordnung erforderlich. Die berichteten Genauigkeiten lassen sich daher nicht unmittelbar auf die vorliegende Anwendung übertragen.
+RFID-Grid-Systeme eignen sich grundsätzlich zur Lokalisierung in strukturierten Umgebungen. Da der untersuchte Ansatz für mobile Roboter ausgelegt ist, wäre für die Lokalisierung modularer Komponenten innerhalb einer Roboterzelle eine Anpassung der Tag- und Lesegeräteanordnung erforderlich.
 
 \subsubsection{Hall-Sensor-Array}
+% Changes:
+% - bisschen gekürzt
 
 Hall-Sensoren ermöglichen die kontaktlose Erfassung magnetischer Felder und können zur Positionsbestimmung von Objekten eingesetzt werden. Sie basieren auf dem Hall-Effekt und liefern ein elektrisches Ausgangssignal in Abhängigkeit von der magnetischen Flussdichte. Werden mehrere Hall-Sensoren in einer definierten räumlichen Anordnung kombiniert, entsteht ein sogenanntes Hall-Sensor-Array. Durch die Auswertung der Messsignale mehrerer Sensoren können Informationen über die Position einer magnetischen Quelle gewonnen werden. Hall-Sensoren zeichnen sich unter anderem durch ihre kompakte Bauform und vergleichsweise geringen Kosten aus \cite{KawatoKim2005}.
 
-Ein mögliches Lokalisierungsprinzip besteht darin, das zu lokalisierende Objekt mit einem Permanentmagneten auszustatten und dessen Magnetfeld mithilfe eines stationären Sensorarrays zu erfassen. Die einzelnen Sensoren messen die magnetische Flussdichte an unterschiedlichen räumlichen Positionen. Da sich die gemessenen Feldstärken mit der Position und Orientierung des Magneten verändern, kann aus der Kombination der Messwerte auf dessen räumliche Lage geschlossen werden. Song et al. untersuchen ein solches System, bei dem ein Permanentmagnet an der Spitze eines flexiblen Roboters angebracht ist. Ein darunter angeordnetes magnetisches Sensorarray erfasst das Magnetfeld und ermöglicht so die Positionsbestimmung der Roboterspitze \cite{Song2026Magnetic}. Abbildung~\ref{fig:hall_localization} zeigt den prinzipiellen Aufbau einer magnetfeldbasierten Lokalisierung mit einem Permanentmagneten und einem stationären Sensorarray.
+Zur Lokalisierung kann ein Objekt mit einem Permanentmagneten ausgestattet werden, dessen Magnetfeld von einem stationären Sensorarray erfasst wird. Aus den Messwerten der räumlich verteilten Sensoren lässt sich auf die Position des Magneten schließen. Song et al. untersuchen ein solches System, bei dem ein Permanentmagnet an der Spitze eines flexiblen Roboters angebracht ist. Ein darunter angeordnetes Magnetfeldsensorarray ermöglicht die Positionsbestimmung der Roboterspitze \cite{Song2026Magnetic}. Abbildung~\ref{fig:hall_localization} zeigt den prinzipiellen Aufbau.
 
 \begin{figure}[H]
     \centering
@@ -710,20 +704,19 @@ Ein mögliches Lokalisierungsprinzip besteht darin, das zu lokalisierende Objekt
     \caption{Magnetfeldbasierte Lokalisierung
     eines flexiblen Roboters mit Permanentmagnet
     und stationärem Sensorarray
-    (nach \cite{Song2026Magnetic}, angepasst).}
+    (nach \cite{Song2026Magnetic}, angepasst)}
     \label{fig:hall_localization}
 \end{figure}
 
-Für die eigentliche Positionsberechnung können unterschiedliche Auswerteverfahren eingesetzt werden. Song et al. verwenden ein mathematisches Magnetfeldmodell und einen erweiterten Kalman-Filter (Extended Kalman Filter, EKF), um aus den Sensormessungen die dreidimensionale Position des Permanentmagneten zu schätzen \cite{Song2026Magnetic}. Einen anderen Ansatz verfolgen Németh et al., die ein Hall-Sensor-Array mit einem neuronalen Netz kombinieren. Dabei werden die Messwerte mehrerer Hall-Sensoren als Eingangsgrößen eines zuvor trainierten Regressionsmodells verwendet, das daraus die Position des Magneten vorhersagt. Das Modell wird auf einem Mikrocontroller ausgeführt und ermöglicht somit die Positionsschätzung ohne einen externen Hochleistungsrechner \cite{Nemeth2025Hall}.
+Für die eigentliche Positionsberechnung können unterschiedliche Auswerteverfahren eingesetzt werden. Song et al. verwenden ein mathematisches Magnetfeldmodell und einen erweiterten Kalman-Filter, um aus den Sensormessungen die dreidimensionale Position des Permanentmagneten zu schätzen \cite{Song2026Magnetic}. Einen anderen Ansatz verfolgen Németh et al., die ein Hall-Sensor-Array mit einem neuronalen Netz kombinieren. Dabei werden die Messwerte mehrerer Hall-Sensoren als Eingangsgrößen eines zuvor trainierten Regressionsmodells verwendet, das daraus die Position des Magneten vorhersagt. Das Modell wird auf einem Mikrocontroller ausgeführt und ermöglicht somit die Positionsschätzung ohne einen externen Hochleistungsrechner \cite{Nemeth2025Hall}.
 
-Neben der Position kann unter geeigneten Bedingungen auch die Orientierung eines Körpers aus magnetischen Messungen bestimmt werden. Kawato und Kim untersuchen hierzu einen magnetisch gelagerten Positioniertisch, der sich über einer Halbach-Magnetmatrix bewegt. Zwei zweiachsige Hall-Sensoren erfassen dabei unterschiedliche Komponenten des räumlich veränderlichen Magnetfeldes. Mithilfe eines modellbasierten Auswerteverfahrens, der Gaussian Least Squares Differential Correction (GLSDC), bestimmen die Autoren sowohl die Position in der Ebene als auch den Rotationswinkel um die vertikale Achse. Die Untersuchung zeigt damit die Möglichkeit einer magnetfeldbasierten Positions- und Orientierungsbestimmung in drei Freiheitsgraden \cite{KawatoKim2005}.
+Neben der Position kann unter geeigneten Bedingungen auch die Orientierung eines Körpers aus magnetischen Messungen bestimmt werden. Kawato und Kim untersuchen hierzu einen magnetisch gelagerten Positioniertisch, der sich über einer Halbach-Magnetmatrix bewegt. Zwei zweiachsige Hall-Sensoren erfassen dabei unterschiedliche Komponenten des räumlich veränderlichen Magnetfeldes. Mithilfe eines modellbasierten Auswerteverfahrens, der Gaussian Least Squares Differential Correction, bestimmen die Autoren sowohl die Position in der Ebene als auch den Rotationswinkel um die vertikale Achse. Die Untersuchung zeigt damit die Möglichkeit einer magnetfeldbasierten Positions- und Orientierungsbestimmung mit drei Freiheitsgraden \cite{KawatoKim2005}.
 
-Die erreichbare Genauigkeit hängt von der jeweiligen Systemkonfiguration und dem eingesetzten Auswerteverfahren ab. Kawato und Kim berichten für ihren magnetisch gelagerten Positioniertisch nach entsprechender Kalibrierung eine Positionsauflösung unter \SI{10}{\micro\metre} sowie einen maximalen Positionsfehler von etwa \SI{1,4}{\milli\metre} \cite{KawatoKim2005}. Song et al. erreichen bei der Lokalisierung der Spitze eines flexiblen Roboters einen Positionsfehler von ungefähr \SI{3}{\milli\metre} \cite{Song2026Magnetic}. Németh et al. berichten für die Positionsvorhersage ihres neuronalen Netzes mittlere absolute Fehler zwischen \num{0,0263} und \SI{0,0381}{\milli\metre} innerhalb ihrer untersuchten Versuchskonfiguration \cite{Nemeth2025Hall}.
+Die erreichbare Genauigkeit hängt von der jeweiligen Systemkonfiguration und dem eingesetzten Auswerteverfahren ab. Kawato und Kim berichten für ihren magnetisch gelagerten Positioniertisch nach entsprechender Kalibrierung eine Positionsauflösung unter \SI{10}{\micro\metre} sowie einen maximalen Positionsfehler von etwa \SI{1,4}{\milli\metre} \cite{KawatoKim2005}. Song et al. erreichen bei der Lokalisierung der Spitze eines flexiblen Roboters einen Positionsfehler von ungefähr \SI{3}{\milli\metre} \cite{Song2026Magnetic}. Németh et al. berichten für die Positionsvorhersage ihres neuronalen Netzes mittlere absolute Fehler zwischen zwischen \SI{0,0263}{\milli\metre} und \SI{0,0381}{\milli\metre} innerhalb ihrer untersuchten Versuchskonfiguration \cite{Nemeth2025Hall}.
 
-Bei Verwendung eines Permanentmagneten benötigt das zu lokalisierende Objekt keine eigene Energieversorgung. Die erreichbare Genauigkeit hängt jedoch unter anderem vom Abstand zwischen Magnet und Sensorarray sowie von der räumlichen Anordnung der Sensoren ab. Darüber hinaus können externe magnetische Störfelder, beispielsweise durch ferromagnetische Objekte oder elektronische Geräte, die Positionsschätzung beeinträchtigen \cite{Song2026Magnetic}. Auch Temperatureinflüsse und Messrauschen können die Genauigkeit begrenzen \cite{KawatoKim2005}.
+Bei Verwendung eines Permanentmagneten benötigt das zu lokalisierende Objekt keine eigene Energieversorgung. Die Genauigkeit hängt unter anderem vom Magnetabstand und der Sensoranordnung ab. Externe magnetische Störfelder, Temperatureinflüsse und Messrauschen können die Positionsschätzung zusätzlich beeinträchtigen \cite{Song2026Magnetic,KawatoKim2005}.
 
-Hall-Sensor-Arrays stellen somit eine Möglichkeit zur kontaktlosen Lokalisierung magnetisch markierter Objekte dar. Die untersuchten Verfahren zeigen, dass sowohl die Positionsbestimmung als auch unter geeigneten Bedingungen die Erfassung der Orientierung möglich ist. Bei einer Übertragung auf die Lokalisierung modularer Komponenten innerhalb einer Roboterzelle wären insbesondere die Anordnung der Sensoren, die Positionierung der Magnete sowie mögliche magnetische Störeinflüsse zu berücksichtigen. Die in den Untersuchungen erzielten Genauigkeiten sind dabei an die jeweiligen experimentellen Bedingungen gebunden und können nicht ohne Weiteres auf eine andere Systemkonfiguration übertragen werden.
-
+Hall-Sensor-Arrays ermöglichen die kontaktlose Lokalisierung magnetisch markierter Objekte und können unter geeigneten Bedingungen sowohl zur Positions- als auch zur Orientierungsbestimmung eingesetzt werden. Bei der Integration in modulare Roboterzellen sind insbesondere die räumliche Anordnung der Sensoren und Magnete sowie mögliche magnetische Störeinflüsse zu berücksichtigen. Da die erreichbare Genauigkeit stark von der jeweiligen Systemkonfiguration abhängt, müssen die in den Untersuchungen berichteten Ergebnisse im Zusammenhang mit den jeweiligen Versuchsbedingungen betrachtet werden.
 
 \subsection{Gegenüberstellung der Lokalisierungstechnologien}
 
@@ -731,7 +724,7 @@ Die vorgestellten Lokalisierungstechnologien unterscheiden sich insbesondere hin
 
 \begin{table}[H]
     \centering
-    \caption{Vergleich der Lokalisierungstechnologien hinsichtlich Positionsgenauigkeit und abdeckbarem Bereich.}
+    \caption{Vergleich der Lokalisierungstechnologien hinsichtlich Positionsgenauigkeit und abdeckbarem Bereich}
     \label{tab:lokalisierung_vergleich}
     \small
     \begin{tabular}{p{0.21\textwidth} p{0.33\textwidth} p{0.35\textwidth}}
@@ -741,10 +734,10 @@ Die vorgestellten Lokalisierungstechnologien unterscheiden sich insbesondere hin
         \textbf{Abdeckbarer Bereich} \\
         \hline
 
-        Visuell (AprilTag) &
+        Visuelle Lokalisierung &
         \SI{1,5}{\milli\metre} (x);
         \SI{1,7}{\milli\metre} (y),
-        mittlere Fehler
+        mittlere Fehler bei Nutzung von AprilTags
         \cite{Guan2025} &
         Kameraabhängig; untersucht bei
         \SIrange{1}{2}{\metre}
@@ -764,7 +757,7 @@ Die vorgestellten Lokalisierungstechnologien unterscheiden sich insbesondere hin
         RFID-Grid &
         \SI{4,7}{\milli\metre} (x);
         \SI{22,8}{\milli\metre} (y)
-        bei 100 Tags/m$^2$
+        bei 100~Tags/\si{\square\metre}
         \cite{MiTakahashi2016} &
         Durch die Ausdehnung des
         installierten Tag-Rasters
@@ -787,6 +780,4 @@ Die vorgestellten Lokalisierungstechnologien unterscheiden sich insbesondere hin
 \end{table}
 
 Die dargestellten Genauigkeitswerte wurden unter unterschiedlichen experimentellen Bedingungen und anhand verschiedener Fehlermaße ermittelt. Sie sind daher nur eingeschränkt miteinander vergleichbar. Während UWB insbesondere zur Lokalisierung innerhalb größerer räumlicher Bereiche eingesetzt wird, ermöglichen visuelle und magnetfeldbasierte Verfahren unter geeigneten Bedingungen Positionsbestimmungen im Millimeterbereich. Die räumliche Abdeckung von RFID-Grid-Systemen wird durch die Ausdehnung des installierten Tag-Rasters bestimmt. Bei visuellen Verfahren ist der erfassbare Bereich insbesondere vom Sichtfeld der Kamera und dem Abstand zu den Markern abhängig, während magnetfeldbasierte Sensorarrays vor allem für die Lokalisierung im Nahbereich geeignet sind.
-
-
 
