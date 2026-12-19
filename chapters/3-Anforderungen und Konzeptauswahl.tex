@@ -57,6 +57,8 @@ Als Roboter ist ein Franka Research~3 (FR3) vorgegeben. Laut Datenblatt \cite{Fr
 
 %REVIEW Meric: Recheneinheit statt Reichenleistung würde ich sagen. Glaube hier ist dann eher eine kleine Tabelle gefragt, was alles da ist, würde das glaube einfach weglassen und in Kapitel 4.2 Hardware auslegung erwähnen, dass die vorhanden war und genutzt werden konnte, aber dann halt begründet warum es auch sinn macht die zu nutzen
 %Ist nun algemeiner ohne Aufzählung
+
+%Meric: Vielleicht einfach weglassen weil es soweit ich weiß nicht in der Aufgabenstellung steht. Das hat glaube auch keine folgen für die restliche Ausarbeitung
 \paragraph{Vorhandene Komponenten}
 Die Aufgabenstellung fordert, soweit möglich, die Verwendung bereits vorhandener Komponenten und Geräte. Die Konzeptauswahl berücksichtigt diese Vorgabe.
 
@@ -135,7 +137,7 @@ Die Obergrenze der Gesamtkosten von \qty{1000}{\euro} ist als Festforderung FF1 
 Die Gesamtabweichung am Greifer darf \qty{\pm 10}{\milli\metre} nicht überschreiten (FF9, siehe Abschnitt~\ref{par:Positioniergenauigkeit}). Neben dem Fehler der Lokalisierung umfasst sie auch die Absolutgenauigkeit des Roboters. Diese ist für den FR3 nicht spezifiziert. Im unkalibrierten Zustand werden Abweichungen von bis zu \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}, sodass ein Konzept den Roboterfehler berücksichtigen muss.
 
 % Herleitung 14.12.2026: Fehlerbudget, Rest fuer die Lokalisierung sqrt(10^2 - 8,51^2) = 5,25 mm; linear 10 - 8,51 = 1,49 mm.
-Für die Lokalisierung bleibt damit nur ein Teil der \qty{\pm 10}{\milli\metre}. Sind Roboter- und Lokalisierungsfehler voneinander unabhängig, addieren sich ihre Quadrate~\cite{JCGM100}. Mit dem Roboterfehler von \qty{8,51}{\milli\metre} bleiben für die Lokalisierung $\sqrt{10^2 - 8{,}51^2}\,\unit{\milli\metre} \approx \qty{5,3}{\milli\metre}$. Als Optimum für WF3 wird daher \qty{\pm 5}{\milli\metre} festgelegt. Addieren sich beide Fehler im ungünstigsten Fall linear, blieben nur \qty{1,5}{\milli\metre}. Diese Grenze wäre mit einem unkalibrierten Roboter nicht erreichbar.
+Für die Lokalisierung bleibt damit nur ein Teil der \qty{\pm 10}{\milli\metre}. Sind Roboter- und Lokalisierungsfehler voneinander unabhängig, addieren sich ihre Quadrate~\cite{JCGM100}. Mit dem Roboterfehler von \qty{8,51}{\milli\metre} bleiben für die Lokalisierung $\sqrt{10^2 - 8{,}51^2}\,\unit{\milli\metre} \approx \qty{5,3}{\milli\metre}$. Als Optimum für WF3 wird daher \qty{\pm 5}{\milli\metre} festgelegt. 
 
 Eine höhere Genauigkeit vergrößert die Reserve für weitere Fehlerquellen wie Toleranzen der Module oder Ungenauigkeiten beim Ablegen.
 
