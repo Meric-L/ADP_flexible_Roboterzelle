@@ -134,7 +134,7 @@ Da nachfolgende Gruppen das Konzept übernehmen und weiterentwickeln, soll es oh
 Die Obergrenze der Gesamtkosten von \qty{1000}{\euro} ist als Festforderung FF1 ~\ref{tab:festforderungen} festgelegt. Zusätzlich ist eine Lösung, die weniger Kosten verursacht zu bevorzugen. Die Verwendung bereits vorhandenen Materials senkt die Kosten und ist daher zu bevorzugen.
 
 \subsection{WF3 -- Positioniergenauigkeit}
-Die Gesamtabweichung am Greifer darf \qty{\pm 10}{\milli\metre} nicht überschreiten (FF9, siehe Abschnitt~\ref{par:Positioniergenauigkeit}). Neben dem Fehler der Lokalisierung umfasst sie auch die Absolutgenauigkeit des Roboters. Diese ist für den FR3 nicht spezifiziert. Im unkalibrierten Zustand werden Abweichungen von bis zu \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}, sodass ein Konzept den Roboterfehler berücksichtigen muss.
+Die Gesamtabweichung am Greifer darf \qty{\pm 10}{\milli\metre} nicht überschreiten (FF9, siehe Abschnitt~\ref{par:Positioniergenauigkeit}). Neben dem Fehler der Lokalisierung umfasst sie auch die Absolutgenauigkeit des Roboters. Diese ist für den FR3 nicht spezifiziert. Im unkalibrierten Zustand wird ein mittlerer Absolutfehler von \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}, sodass ein Konzept den Roboterfehler berücksichtigen muss.
 
 % Herleitung 14.12.2026: Fehlerbudget, Rest fuer die Lokalisierung sqrt(10^2 - 8,51^2) = 5,25 mm; linear 10 - 8,51 = 1,49 mm.
 Für die Lokalisierung bleibt damit nur ein Teil der \qty{\pm 10}{\milli\metre}. Sind Roboter- und Lokalisierungsfehler voneinander unabhängig, addieren sich ihre Quadrate~\cite{JCGM100}. Mit dem Roboterfehler von \qty{8,51}{\milli\metre} bleiben für die Lokalisierung $\sqrt{10^2 - 8{,}51^2}\,\unit{\milli\metre} \approx \qty{5,3}{\milli\metre}$. Als Optimum für WF3 wird daher \qty{\pm 5}{\milli\metre} festgelegt. 
@@ -282,7 +282,7 @@ Aufgrund der in Abschnitt~\ref{sub:UWB} dargestellten Positionsgenauigkeiten im 
 Layer 1 und Layer 2 bauen auf derselben Codebasis und denselben Markern auf. Das verkürzt die Entwicklung, da nur ein Verfahren implementiert und getestet werden muss, und vereinfacht die Erweiterung um neue Module, Kameras oder Roboter. Da die Kameras bereits vorhanden sind und die Marker als passive Elemente weder Stromversorgung noch Datenverbindung benötigen, ist das Konzept zudem kostengünstig. Es liefert sowohl die Position als auch die Rotation der Module.
 
 %John:Referenz zu dem Beleg machen wo wir das spaeter haben
-Ein weiterer Vorteil ergibt sich aus der Messung über den Roboterarm. Der FR3 weist unkalibriert Abweichungen von bis zu \qty{8,51}{\milli\metre} auf~\cite{Franzese2026Calibration}. Da die Kamera auf Layer 2 am Roboterarm montiert ist, wird die Markerposition über dieselbe kinematische Kette bestimmt, die auch den Greifvorgang ausführt. Systematische Fehler der Kinematik wirken auf Messung und Griff gleichermaßen und heben sich weitgehend auf. Bei einer externen Messung gingen sie dagegen vollständig in den Greifvorgang ein.
+Ein weiterer Vorteil ergibt sich aus der Messung über den Roboterarm. Der FR3 weist unkalibriert einen mittleren Absolutfehler von \qty{8,51}{\milli\metre} auf. Da die Kamera auf Layer 2 am Roboterarm montiert ist, wird die Markerposition über dieselbe kinematische Kette bestimmt, die auch den Greifvorgang ausführt. Systematische Fehler der Kinematik wirken auf Messung und Griff gleichermaßen und heben sich weitgehend auf. Bei einer externen Messung gingen sie dagegen vollständig in den Greifvorgang ein.
 
 
 \paragraph{Nachteile}
