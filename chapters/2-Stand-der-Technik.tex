@@ -528,7 +528,7 @@ Die vorgestellten Roboterzellen zeigen unterschiedliche Ansätze zur Modularisie
 \label{sec:Kommunikationstechnologien}
 
 % Wir müssen uns glaube noch bisschen auf einen Stil einigen. Hier sehr professionell, hab es mehr prägnant und einfach geschrieben
-Mit der zunehmenden Vernetzung industrieller Produktionssysteme steigt auch der Bedarf an zuverlässigem Informationsaustausch zwischen unterschiedlichen Hardware- und Softwarekomponenten. Besonders in verteilten Systemen, in denen Komponenten verschiedener Hersteller zusammenspielen, stellt die Interoperabilität eine zentrale Herausforderung dar. Standardisierte Kommunikationsprotokolle sind hierbei die Grundlage für die Integration solcher Komponenten und unterstützen damit die Flexibilität, Modularität und Erweiterbarkeit industrieller Anlagen \cite{Gonzalez2019,Profanter2019}.
+Mit der zunehmenden Vernetzung industrieller Produktionssysteme steigt auch der Bedarf an zuverlässigem Informationsaustausch zwischen unterschiedlichen Hardware- und Softwarekomponenten. Besonders in verteilten Systemen, in denen Komponenten verschiedener Hersteller zusammenspielen, stellt die Interoperabilität eine zentrale Herausforderung dar. Standardisierte Kommunikationsprotokolle sind hierbei die Grundlage für die Integration solcher Komponenten und unterstützen damit die Flexibilität, Modularität und Erweiterbarkeit industrieller Anlagen \cite{Gonzalez2019}.
 
 \subsection{Industrial Ethernet}
 
@@ -541,7 +541,7 @@ Open Platform Communications Unified Architecture (OPC UA) ist ein plattformunab
 Die Kommunikation kann über eine Client-Server-Architektur erfolgen. Dabei stellt ein Server Informationen bereit und Clients greifen auf diese zu. Neben der direkten Datenabfrage können Clients auch Änderungen von Variablen abonnieren. Zusätzlich unterstützt OPC UA das Publish-Subscribe-Modell \cite{Profanter2019,Hlayel2026}.
 
 
-Eine Besonderheit von OPC UA ist die semantische Beschreibung der bereitgestellten Daten mittels Informationsmodellen. Durch anwendungsspezifische Erweiterungen, die sogenannten Companion Specifications, lassen sich diese Modelle für verschiedene Einsatzbereiche wie die Robotik oder die industrielle Bildverarbeitung standardisieren. Darüber hinaus verfügt OPC UA über integrierte Sicherheitsmechanismen zur Authentifizierung und Verschlüsselung \cite{Gonzalez2019,Profanter2019}.
+Eine Besonderheit von OPC UA ist die semantische Beschreibung der bereitgestellten Daten mittels Informationsmodellen. Durch anwendungsspezifische Erweiterungen, die sogenannten Companion Specifications, lassen sich diese Modelle für verschiedene Einsatzbereiche wie die Robotik oder die industrielle Bildverarbeitung standardisieren. Darüber hinaus verfügt OPC UA über integrierte Sicherheitsmechanismen zur Authentifizierung und Verschlüsselung \cite{Gonzalez2019}.
 
 \subsection{MQTT}
 
@@ -596,7 +596,7 @@ Zu den etablierten quadratischen Fiducial-Marker-Verfahren zählen AprilTag, ArU
 % - Projektspezifische Anforderungen werden hier nicht behandelt.
 % - Wiederholungen entfernt
 
-Die Leistungsfähigkeit verschiedener Fiducial-Marker-Verfahren wurde von Kalaitzakis et al. anhand experimenteller Untersuchungen verglichen. Dabei wurden AprilTag, ArUco, ARTag und STag hinsichtlich ihrer Erkennungsrate, Positions- und Orientierungsgenauigkeit sowie ihres Rechenaufwands untersucht. AprilTag erzielte in den Distanzversuchen die höchste Erkennungsrate und zeigte insbesondere bei der Orientierungsschätzung gute Ergebnisse. Hinsichtlich der Positionsbestimmung erreichte dagegen STag häufig die höchste Genauigkeit. Die Ergebnisse zeigen, dass die Leistungsfähigkeit der einzelnen Verfahren vom jeweiligen Bewertungskriterium und den Aufnahmebedingungen abhängt \cite{Kalaitzakis2020}.
+Die Leistungsfähigkeit verschiedener Fiducial-Marker-Verfahren wurde von Kalaitzakis et al. anhand experimenteller Untersuchungen verglichen. Dabei wurden AprilTag, ArUco, ARTag und STag hinsichtlich ihrer Erkennungsrate, Positions- und Orientierungsgenauigkeit sowie ihres Rechenaufwands untersucht. AprilTag erzielte in den Distanzversuchen die höchste Erkennungsrate und zeigte insbesondere bei der Orientierungsschätzung gute Ergebnisse. Hinsichtlich der Positionsbestimmung erreichte dagegen STag häufig die höchste Genauigkeit. Die Ergebnisse zeigen, dass die Leistungsfähigkeit der einzelnen Verfahren vom jeweiligen Bewertungskriterium und den Aufnahmebedingungen abhängt \cite{Kalaitzakis2021}.
 
 Auch Liu et al. untersuchen die Eignung unterschiedlicher Markersysteme zur visuellen Lokalisierung. Für ihren Ansatz zur Positionsbestimmung mithilfe mehrerer Marker wählen die Autoren AprilTag3 aufgrund seiner hohen Erkennungsrate und guten Orientierungsschätzung. Das entwickelte Verfahren kombiniert die Messinformationen mehrerer AprilTags und erreicht in den untersuchten dynamischen Szenarien Positionsfehler von weniger als \SI{3}{\centi\metre} sowie Orientierungsfehler unter \SI{3}{\degree} \cite{Liu2024MultiTag}.
 
@@ -606,7 +606,7 @@ Die erzielbare Genauigkeit wird wesentlich durch den Kamera-Marker-Abstand, die 
 
 %   fast vollständig; ähnliche Resümees auch am Ende von UWB, Feldbasiert und nach tab:lokalisierung_vergleich
 
-Die betrachteten Untersuchungen zeigen, dass AprilTag eine geeignete Möglichkeit zur visuellen Identifikation und Lokalisierung von Objekten darstellt. Die erreichbare Genauigkeit und Zuverlässigkeit hängen dabei wesentlich von der jeweiligen Systemkonfiguration und den Aufnahmebedingungen ab \cite{Kalaitzakis2020,Liu2024MultiTag,Guan2025,JuradoRodriguez2023}.
+Die betrachteten Untersuchungen zeigen, dass AprilTag eine geeignete Möglichkeit zur visuellen Identifikation und Lokalisierung von Objekten darstellt. Die erreichbare Genauigkeit und Zuverlässigkeit hängen dabei wesentlich von der jeweiligen Systemkonfiguration und den Aufnahmebedingungen ab \cite{Kalaitzakis2021,Liu2024MultiTag,Guan2025,JuradoRodriguez2023}.
 
 
 
