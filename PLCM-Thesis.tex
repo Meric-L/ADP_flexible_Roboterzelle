@@ -264,7 +264,7 @@
 \begin{otherlanguage}{ngerman}
     \NameA, B.\,Sc.  Matrikelnr.: (2345789) | Master Mechatronik
     
-    \NameB  Matrikelnr.: 0000000 % TODO Abschluss und Matrikelnr.
+    \NameB  Matrikelnr.: (2696616) | Bachelor Mechatronik
     
     \NameC, B.\,Sc.  Matrikelnr.: (2257466) | Master Mechatronik
     
@@ -349,14 +349,24 @@
 \cleardoublepage % Leere Seite einfügen für doppelseitigen Druck
 
 \section*{Kurzfassung}
-Eine halbe Seite Kurzfassung auf Deutsch
+Modulare Roboterzellen lassen sich durch Ergänzen, Austauschen oder Umstellen von Modulen an neue Aufgaben anpassen. Nach jedem Umbau muss jedoch bekannt sein, welches Modul sich wo befindet. Bisher wurden die Module dafür von Hand eingemessen. In dieser Arbeit wurde ein System prototypisch umgesetzt, das die Module automatisch identifiziert, lokalisiert und in den bestehenden digitalen Zwilling überführt.
 
-Schlüsselbegriffe: Digitaler Zwilling, Internet der Dinge, Virtuelle Produktentwicklung
+Auf Basis einer Technologierecherche wurde aus drei Konzepten mit einer Nutzwertanalyse eine zweistufige Lokalisierung mit AprilTags ausgewählt. Eine Deckenkamera (Layer~1) bestimmt die Lage aller Module im Arbeitsbereich von $2 \times 2$\,m grob, eine Kamera am Roboterarm (Layer~2) misst jedes Modul anschließend aus der Nähe nach. Beide Kameras sind über OPC~UA angebunden und werden automatisch kalibriert. Die Ergebnisse erscheinen im webbasierten digitalen Zwilling und lassen sich dort prüfen, übernehmen und anfahren.
+
+Das System wurde an einem Pick-and-Place-Anwendungsfall in sieben Tischlagen verifiziert. Alle Module wurden eindeutig identifiziert, die Materialkosten lagen mit 406,41\,€ unter dem Budget. Mit Layer~2 lagen 95\,\% der Ablagen innerhalb von 9,7\,mm um den Sollpunkt. Die geforderten $\pm10$\,mm wurden damit eingehalten, das Ziel von $\pm5$\,mm dagegen nicht. Die Streuung allein ergab einen 95\,\%-Radius von 3,0\,mm. Die systematischen Versätze je Tischlage entstehen im Zusammenspiel von Hand-Auge-Kalibrierung und Roboter, nicht in der Bildverarbeitung. Als nächste Schritte werden eine Kalibrierung des Roboters und ähnlichere Mess- und Ablagestellungen vorgeschlagen.
+
+Schlüsselbegriffe: Rekonfigurierbare Roboterzelle, Modullokalisierung, AprilTag, Digitaler Zwilling, OPC~UA, Hand-Auge-Kalibrierung
 
 \section*{Abstract}
-Eine halbe Seite Kurzfassung auf Englisch
+\begin{otherlanguage}{english}
+Modular robot cells can be adapted to new tasks by adding, exchanging or rearranging modules. After every reconfiguration, however, it must be known which module is located where. Until now, the modules had to be measured by hand. This work presents a prototype system that automatically identifies and localises the modules and transfers them into the existing digital twin.
 
-Keywords: Digital Twin, Internet of Things, Virtual product development
+Based on a technology review, a utility analysis of three concepts led to a two-layer localisation with AprilTags. A ceiling camera (layer~1) determines the coarse pose of all modules in the $2 \times 2$\,m workspace, and a camera on the robot arm (layer~2) then measures each module at close range. Both cameras are connected via OPC~UA and are calibrated automatically. The results appear in the web-based digital twin, where they can be checked, accepted and approached by the robot.
+
+The system was verified in a pick-and-place use case with seven table poses. All modules were identified correctly, and the material cost of €406.41 stayed within the budget. With layer~2, 95\,\% of the placements lay within 9.7\,mm of the target. This meets the required $\pm10$\,mm but not the target of $\pm5$\,mm. The scatter alone corresponds to a 95\,\% radius of 3.0\,mm. The systematic offsets per table pose arise from hand-eye calibration and robot, not from image processing. Calibrating the robot and choosing measuring poses closer to the placing poses are proposed as next steps.
+
+Keywords: reconfigurable robot cell, module localisation, AprilTag, digital twin, OPC~UA, hand-eye calibration
+\end{otherlanguage}
 
 \cleardoublepage % Leere Seite einfügen für doppelseitigen Druck
 
