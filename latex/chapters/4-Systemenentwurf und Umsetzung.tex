@@ -20,7 +20,8 @@ Die Gesamtarchitektur baut auf zwei Grundlagen auf. Die erste ist das in Kapitel
     \item \textbf{Gemeinsame Referenz.} Einige fest montierte und eingemessene Tags, die WorldTags, legen das Weltkoordinatensystem fest. Jede Kamera bestimmt ihre eigene Lage an diesen Tags. So lassen sich weitere Kameras, Roboter und damit ein größerer Arbeitsbereich ergänzen, ohne das Bezugssystem neu festzulegen.
 \end{itemize}
 
-Aus diesen Prinzipien leiten sich die in Abbildung~\ref{fig:komponentendiagramm} gezeigten Komponenten ab. Die AprilTags teilen sich in WorldTags und ModulTags. WorldTags sind ortsfest und eingemessen, während ModulTags an den Modulen sitzen und sich mit ihnen bewegen. Ein Modul kann mehrere ModulTags tragen. Ist ein Tag verdeckt oder für die Handkamera nicht erreichbar, wird das Modul über einen anderen Tag bestimmt. Da die relative Lage jedes Tags am Modul bekannt ist, führt jeder von ihnen zur selben Modulpose. Die Tags werden von der Deckenkamera und von der Handkamera am Roboterflansch erfasst. Beide Kameras sind jeweils mit einem eigenen Raspberry Pi verbunden und laufen mit demselben Programm. Das Programm detektiert die Tags, berechnet deren Pose und stellt die Ergebnisse über einen OPC-UA-Server zur Verfügung. Welche Rolle ein Pi übernimmt, legt allein seine Konfiguration fest. Die Wahl der Hardware wird in Abschnitt~\ref{sec:hardwareauslegung} begründet.
+Aus diesen Prinzipien leiten sich die in Abbildung~\ref{fig:komponentendiagramm} gezeigten Komponenten ab. Die AprilTags teilen sich in WorldTags und ModulTags. WorldTags sind ortsfest und eingemessen, während ModulTags an den Modulen sitzen und sich mit ihnen bewegen. Ein Modul kann mehrere ModulTags tragen. Ist ein Tag verdeckt oder für die Handkamera nicht erreichbar, wird das Modul über einen anderen Tag bestimmt. Da die relative Lage jedes Tags am Modul bekannt ist, führt jeder von ihnen zur selben Modulpose. Die Tags werden von der Deckenkamera und von der Handkamera am Roboterflansch erfasst. Beide Kameras sind jeweils mit einem eigenen Raspberry Pi verbunden und laufen mit demselben Programm. Das Programm detektiert die Tags, berechnet deren Pose und stellt die Ergebnisse über einen OPC-UA-Server zur Verfügung. 
+%Welche Rolle ein Pi übernimmt, legt allein seine Konfiguration fest. Die Wahl der Hardware wird in Abschnitt~\ref{sec:hardwareauslegung} begründet.
 
 Das bestehende Backend vermittelt als Gateway zwischen den Pis, dem Roboter und dem digitalen Zwilling im Browser (Abschnitt~\ref{sec:communikation_intergration}). Im Zwilling liegen die 3D-Szene, der Modulkatalog und die Posenplanung. Der Modulkatalog beschreibt jedes Modul, das das System kennt. Dort werden die Abmessungen, das 3D-Modell und die Position der Tags am Modul hinterlegt. Ein Tag trägt also nur eine ID, seine Bedeutung ergibt sich erst aus dem Katalog (siehe Abschnitt~\ref{sec:digitaler_zwilling}). Kurz gesagt messen die Pis, plant der digitale Zwilling und das Backend vermittelt.
 
@@ -104,8 +105,8 @@ Der Arbeitsbereich von \qtyproduct{2 x 2}{\metre} liegt auf der Höhe des Robote
         \toprule
         \textbf{Kamera} & \textbf{Preis} & \textbf{Sensor (Pixel)} & \textbf{$p$} & \textbf{$f$} & \textbf{$d_{\min}$} \\
         \midrule
-        RPi Camera Module~3 & \SI{29,90}{\euro} & \numproduct{4608 x 2592} & \SI{1,40}{\micro\metre} & \SI{4,75}{\milli\metre} & \SI{2,62}{\metre} \\
-        RPi HQ Camera, M12  & \SI{82,85}{\euro} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{6}{\milli\metre}    & \SI{2,55}{\metre} \\
+        RPi Camera Module~3 & \SI{29,90}{\euro} & \numproduct{4608 x 2592} & %\SI{1,40}{\micro\metre} & \SI{4,75}{\milli\metre} & \SI{2,62}{\metre} \\
+        % RPi HQ Camera, M12  & \SI{82,85}{\euro} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{6}{\milli\metre}    & \SI{2,55}{\metre} \\
         RPi HQ Camera, M12  & \SI{82,85}{\euro} & \numproduct{4056 x 3040} & \SI{1,55}{\micro\metre} & \SI{2,7}{\milli\metre}  & \SI{1,15}{\metre} \\
         Basler ace~2 a2A3536-31umBAS & \SI{510}{\euro} & \numproduct{3536 x 3536} & \SI{2,00}{\micro\metre} & \SI{6}{\milli\metre} & \SI{1,70}{\metre} \\
         \bottomrule
@@ -229,7 +230,7 @@ Ein Tag muss eben sein und eine genaue Kantenlänge haben, sonst stimmen Abstand
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{Bilder/Kap4/TagAlu_Papier.jpeg}
-    \caption{In Aluminium gelaserter AprilTag mit Lichtreflexion (links) und eingesetzter gedruckter, matt laminierter AprilTag (rechts)}
+    \caption{In Aluminium gelaserter AprilTag mit Lichtreflexion (links) und eingesetzter gedruckter, matt laminierter AprilTag (rechts). Im linken Tag ist eine Reflexion durch das Deckenpanel zu erkennen.}
     \label{fig:hw-tag-gelasert}
 \end{figure}
 
@@ -256,7 +257,9 @@ Das Weitwinkelobjektiv der Deckenkamera verzeichnet stark. Es wird nach Kannala 
 %     \theta_d = \theta \left(1 + k_1 \theta^2 + k_2 \theta^4 + k_3 \theta^6 + k_4 \theta^8\right).
 %     \label{eq:bv-kannala}
 % \end{equation}
-Für die Handkamera mit kleinerem Bildwinkel wird das Modell nach Brown und Conrady mit drei radialen und zwei tangentialen Koeffizienten \cite{Brown1966} genutzt. 
+Für die Handkamera mit kleinerem Bildwinkel wird das Modell nach Brown und Conrady genutzt \cite{Brown1966}.
+%mit drei radialen und zwei tangentialen Koeffizienten 
+ 
 % Für normierte Bildkoordinaten $(x, y)$ mit $r^2 = x^2 + y^2$ gilt
 % \begin{equation}
 %     \begin{aligned}
@@ -283,11 +286,12 @@ Die Lage der Handkamera am Flansch, $\mathbf{X} = \mathbf{T}_{\mathrm{Flansch,Ka
     \mathbf{B} = \mathbf{T}_{\mathrm{Kamera,Brett},j}\, \mathbf{T}_{\mathrm{Kamera,Brett},i}^{-1} .
     \label{eq:bv-axxb}
 \end{equation}
-Eine geschlossene Lösung nach Park und Martin \cite{ParkMartin1994} dient als Startwert. Eine Verfeinerung passt danach $\mathbf{X}$ und die Brettlage gemeinsam so an, dass der Reprojektionsfehler aller Brettecken minimal wird. Große Fehler werden dabei nach Huber schwächer gewichtet~\cite{Huber1964}. Bis \SI{1}{Pixel} gehen sie quadratisch in die Summe ein, darüber nur linear. So ziehen einzelne schlecht erkannte Ecken die Lösung weniger stark weg. Auffällige Aufnahmen werden zusätzlich verworfen.
+Eine geschlossene Lösung nach Park und Martin \cite{ParkMartin1994} dient als Startwert. Eine Verfeinerung passt danach $\mathbf{X}$ und die Brettlage gemeinsam so an, dass der Reprojektionsfehler aller Brettecken minimal wird. Große Fehler werden dabei nach Huber schwächer gewichtet~\cite{Huber1964}. 
+%Bis \SI{1}{Pixel} gehen sie quadratisch in die Summe ein, darüber nur linear. So ziehen einzelne schlecht erkannte Ecken die Lösung weniger stark weg. Auffällige Aufnahmen werden zusätzlich verworfen.
 % ADP-Repo src/tagloc/handeye.py: Park & Martin, Huber (delta 1 px), Ausreißer per Leave-one-out mit MAD.
 
 Genau wird die Lösung nur, wenn sich die Aufnahmen in großen Drehungen um verschiedene Achsen unterscheiden \cite{Tsai1989}.
-Der digitale Zwilling plant die Aufnahmeposen deshalb selbst. Er erzeugt Kandidaten in sechs Gruppen: senkrecht auf das Brett, geneigt aus mehreren Richtungen, aus zwei Abständen und mit dem Brett am Bildrand für die Intrinsik. Eine Quote wählt daraus bis zu 76 erreichbare Posen. Nach jeder Aufnahme liest der Zwilling die Gelenkwinkel erneut. Hat sich der Arm währenddessen bewegt, wird die Aufnahme wiederholt.
+Der digitale Zwilling plant die Aufnahmeposen deshalb selbst. Er erzeugt Kandidaten in sechs Gruppen: senkrecht auf das Brett, geneigt aus mehreren Richtungen, aus zwei Abständen und mit dem Brett am Bildrand für die Intrinsik. Eine Quote wählt daraus bis zu 76 erreichbare Posen. Nach jeder Aufnahme liest der Zwilling die Gelenkwinkel erneut. Hat sich der Arm währenddessen bewegt, wird die Aufnahme wiederholt. Die WorldTags werden einmal von Hand eingemessen. 
 
 % Lange Fassung mit Posenauswahl (log det H) und Algorithmus, auskommentiert (Entscheidung Meric 11.12.2026):
 % Der digitale Zwilling plant die Aufnahmeposen deshalb selbst. Er erzeugt 116 Kandidaten in sechs Gruppen: senkrecht auf das Brett, seitlich, radial und diagonal geneigt, um die Sichtlinie gedreht sowie mit dem Brett am Bildrand für die Intrinsik. Die Ansichten liegen dabei in zwei Abständen. Kandidaten, die der Roboter nicht kollisionsfrei innerhalb seiner Gelenkgrenzen erreicht, werden verworfen. Aus den übrigen wählt Algorithmus~\ref{alg:posenauswahl} schrittweise jeweils die Pose, welche die Drehinformation der bisherigen Auswahl am stärksten erhöht. Gemessen wird diese über $\log\det H$ mit $H = \sum_{i<j} (\mathbf{R}_{ij} - \mathbf{I})^\top (\mathbf{R}_{ij} - \mathbf{I})$, wobei $\mathbf{R}_{ij}$ die relative Drehung des Flanschs zwischen zwei Posen ist. Da $(\mathbf{R}_{ij} - \mathbf{I})$ entlang der Drehachse verschwindet, wird $H$ singulär, wenn alle Drehungen um dieselbe Achse erfolgen. Ein großes $\det H$ bedeutet also Drehungen um verschiedene Achsen. Eine Quote begrenzt die Zahl der Posen je Gruppe. Ohne sie würden fast nur stark geneigte Posen gewählt, und die senkrechten Ansichten und die Ansichten am Bildrand für die Intrinsik fehlten. Insgesamt werden bis zu 76 Posen gewählt
@@ -309,7 +313,8 @@ Der digitale Zwilling plant die Aufnahmeposen deshalb selbst. Er erzeugt Kandida
 %     \end{algorithmic}
 % \end{algorithm}
 
-Die WorldTags werden einmal von Hand eingemessen. Passt eine gespeicherte Kalibrierung nicht zur eingestellten Auflösung, lehnt der Pi Messungen ab, bis neu kalibriert ist. Wie genau die Kalibrierungen sind und wie lange sie dauern, zeigt Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation}.
+
+%Passt eine gespeicherte Kalibrierung nicht zur eingestellten Auflösung, lehnt der Pi Messungen ab, bis neu kalibriert ist. Wie genau die Kalibrierungen sind und wie lange sie dauern, zeigt Abschnitt~\ref{sec:Kalibrierbarkeit_Verifikation}.
 % ADP-Repo src/tagloc/calibration.py check_resolution (je Bild geprüft). Ausnahme Decke: allow_resolution_mismatch, Skalierung.
 
 \subsection{Erkennung und Posenschätzung}
@@ -318,7 +323,7 @@ Die WorldTags werden einmal von Hand eingemessen. Passt eine gespeicherte Kalibr
 Die Tags werden mit dem ArUco-Modul von OpenCV erkannt, das die Familie tag36h11 als Wörterbuch enthält. Das Bild wird adaptiv binarisiert, darin werden Vierecke gesucht, projektiv entzerrt und ihre Zellen mit den Codes der Familie verglichen \cite{GarridoJurado2014}. Zwei Codes der Familie unterscheiden sich in mindestens elf Bit, einzelne Lesefehler führen also nicht zu einer falschen ID \cite{Olson2011,Wang2016}.
 % ADP-Repo src/vision/detector.py: cv2.aruco.ArucoDetector, DICT_APRILTAG_36h11.
 
-Aus den vier Ecken und der bekannten Kantenlänge $s$ wird die Pose des Tags relativ zur Kamera geschätzt. Im Tag-Koordinatensystem liegen die Ecken bei $(\pm s/2, \pm s/2, 0)$. Gesucht sind $\mathbf{R}$ und $\mathbf{t}$, die diese Punkte nach Gleichung~\eqref{eq:bv-lochkamera} auf die gemessenen Bildpunkte abbilden. Für ein ebenes Quadrat löst dieses Perspective-n-Point-Problem das Verfahren IPPE geschlossen \cite{Collins2014}. Das Ergebnis ist $\mathbf{T}_{\mathrm{Kamera,Tag}}$ mit drei Freiheitsgraden der Lage und drei der Orientierung. Rauschen in den Ecken wirkt am stärksten auf den Abstand entlang der Sichtlinie und auf die Neigung. Wie gut eine Pose passt, zeigt der Reprojektionsfehler zwischen gemessenen Ecken $\mathbf{u}_i$ und projizierten Ecken $\hat{\mathbf{u}}_i$:
+Aus den vier Ecken und der bekannten Kantenlänge $s$ wird die Pose des Tags relativ zur Kamera geschätzt. Im Tag-Koordinatensystem liegen die Ecken bei $(\pm s/2, \pm s/2, 0)$. Gesucht sind $\mathbf{R}$ und $\mathbf{t}$, die diese Punkte nach Gleichung~\eqref{eq:bv-lochkamera} auf die gemessenen Bildpunkte abbilden. Für ein ebenes Quadrat löst dieses Perspective-n-Point-Problem das Verfahren IPPE geschlossen \cite{Collins2014}. Das Ergebnis ist $\mathbf{T}_{\mathrm{Kamera,Tag}}$ mit drei Freiheitsgraden der Lage und drei der Orientierung. Wie gut eine Pose passt, zeigt der Reprojektionsfehler zwischen gemessenen Ecken $\mathbf{u}_i$ und projizierten Ecken $\hat{\mathbf{u}}_i$:
 \begin{equation}
     e_{\mathrm{rep}} = \sqrt{\frac{1}{4} \sum_{i=1}^{4} \left\lVert \mathbf{u}_i - \hat{\mathbf{u}}_i \right\rVert^2 } .
     \label{eq:bv-reprojektion}
@@ -358,7 +363,8 @@ Bei der Inbetriebnahme fand der Detektor nicht alle Tags. Ursache war ein falsch
 Geändert ist nur das Auslesen der Bits. Dafür entzerrt der Detektor jedes gefundene Viereck in ein kleines Raster und wertet darin jede Zelle aus. Standardmäßig ist jede Zelle in diesem Raster vier Pixel breit. Ein ModulTag wird aber mit zehn bis zwölf Pixeln je Zelle abgebildet (Abschnitt~\ref{subsec:hw-deckenkamera}), das grobe Raster lässt also einen Teil der vorhandenen Bildinformation ungenutzt. Mit acht Pixeln je Zelle wird sie nahezu vollständig genutzt. Die Einstellung hält so Reserve für ein schlechteres Bild bereit, etwa wenn sich der Fokus verstellt.
 
 Getestet wurden außerdem eine höhere Fehlerkorrektur, die mehr fehlerhafte Bits je Tag korrigiert, und eine lokale Kontrastverstärkung des Bildes. Beide fanden auf schlechten Bildern zusätzliche Tags, lieferten aber auch falsche IDs. 
- Beide Einstellungen werden deshalb nicht verwendet. Die subpixelgenaue Eckenverfeinerung ist abgeschaltet, da sie die Ecken hier nur um \numrange{0,1}{0,3}~Pixel verschiebt.
+ Beide Einstellungen werden deshalb nicht verwendet. 
+ % Die subpixelgenaue Eckenverfeinerung ist abgeschaltet, da sie die Ecken hier nur um \numrange{0,1}{0,3}~Pixel verschiebt.
 % server.py: perspectiveRemovePixelPerCell 8, subpixel_corner_refinement False (Decke, seit 28.11.2026), errorCorrectionRate OpenCV-Standard.
 
 Der Abstand eines Tags aus seiner Bildgröße streut bei mehreren Metern Entfernung um Zentimeter (Abschnitt~\ref{subsec:Messrauschen_Decke}). Bei schrägem Blick wird dieser Tiefenfehler zu einem Fehler in der Ebene. Weil die Module auf dem Boden stehen, ist die Höhe jedes Tags aus dem Katalog bekannt. Der Decken-Pi liefert deshalb neben den Tagposen die Lage der Kamera in der Welt. Die Lage eines Tags entsteht im digitalen Zwilling als Schnitt des Sehstrahls zur Tag-Mitte mit dieser Höhe, aus der Orientierung wird nur die Drehung um die Hochachse übernommen. Die Neigung eines kleinen Tags aus Metern Entfernung ist Rauschen und würde über den Hebel zum Modulursprung große Fehler erzeugen. Gemittelt wird über drei Bilder. Bilder mit einem Reprojektionsfehler über \SI{3}{Pixel} werden verworfen.
