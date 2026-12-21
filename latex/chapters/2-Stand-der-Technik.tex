@@ -451,11 +451,7 @@
 %
 
 
-
-
-
-Dieses Kapitel stellt den Stand der Technik und der Forschung zur Umsetzung modularer Roboterzellen vor. Zunächst werden die Grundlagen modularer Fertigungssysteme erläutert und der Begriff des Moduls im Kontext dieser Arbeit definiert. Anschließend werden bestehende industrielle und wissenschaftliche Ansätze modularer Roboterzellen betrachtet. Darauf aufbauend werden Kommunikations- und Lokalisierungstechnologien vorgestellt, die als Grundlage für die nachfolgende Anforderungsanalyse und Systemkonzeption dienen.
-
+Dieses Kapitel stellt den Stand der Technik und Forschung zur Umsetzung modularer Roboterzellen vor. Zunächst werden die Grundlagen der modularen Fertigung erläutert und der Begriff des Moduls im Kontext dieser Arbeit definiert. Anschließend werden bestehende industrielle und wissenschaftliche Ansätze modularer Roboterzellen vorgestellt. Darauf aufbauend werden relevante Kommunikationstechnologien sowie verschiedene Verfahren zur Lokalisierung von Modulen betrachtet. Abschließend werden die Lokalisierungstechnologien hinsichtlich ihrer Positionsgenauigkeit und ihres abdeckbaren Bereichs gegenübergestellt. Die Betrachtungen bilden die Grundlage für die nachfolgende Anforderungsanalyse und Systemkonzeption.
 
 \section{Modulare Fertigung}
 \label{sec:ModulareFertigung}
@@ -472,9 +468,9 @@ Ein wesentliches Merkmal modularer Systeme ist die Verwendung standardisierter S
 
 Borgmann und Henke unterscheiden mehrere Eigenschaften, die zur Wandlungsfähigkeit modularer Produktionssysteme beitragen. Dazu zählen insbesondere die Universalität, Mobilität, Skalierbarkeit, Modularität und Kompatibilität. Universalität beschreibt die Möglichkeit, ein Modul für unterschiedliche Aufgaben einzusetzen. Mobilität bezeichnet dessen Ortsveränderlichkeit, während Skalierbarkeit die Erweiterung oder Reduzierung von Kapazitäten ermöglicht. Die Modularität betrifft den inneren Aufbau der Komponenten, wohingegen die Kompatibilität deren Vernetzungsfähigkeit hinsichtlich Material, Energie und Informationen beschreibt \cite{Borgmann2026}.
 
-Eng mit der Modularität verbunden ist das Konzept der Rekonfigurierbarkeit. Darunter wird die Fähigkeit eines Fertigungssystems verstanden, seine Struktur und Funktionalität durch Austausch, Ergänzung oder Umstellung von Komponenten an veränderte Anforderungen anzupassen und so die verfügbaren Fertigungsfunktionen und Produktionskapazitäten gezielt zu verändern \cite{Trautner2026}. Davon abzugrenzen ist die Flexibilität, also die Fähigkeit eines Systems, innerhalb eines bereits vorgesehenen Funktionsumfangs auf unterschiedliche Anforderungen zu reagieren. Wird eine Roboterzelle etwa durch einen Werkzeugwechsel für eine andere Bearbeitungsaufgabe umgerüstet, nutzt sie ihre Flexibilität. Wird sie hingegen um zusätzliche Module erweitert und dadurch ihre Systemstruktur verändert, handelt es sich um eine Rekonfiguration \cite{Trautner2026}.
+Eng mit der Modularität verbunden ist das Konzept der Rekonfigurierbarkeit. Darunter wird die Fähigkeit eines Fertigungssystems verstanden, seine Struktur und Funktionalität durch Austausch, Ergänzung oder Umstellung von Komponenten an veränderte Anforderungen anzupassen und so die verfügbaren Fertigungsfunktionen und Produktionskapazitäten gezielt zu verändern \cite{Trautner2026}. Davon abzugrenzen ist die Flexibilität, also die Fähigkeit eines Systems, innerhalb eines bereits vorgesehenen Rahmens auf unterschiedliche Anforderungen zu reagieren. Hierzu zählen beispielsweise Werkzeugwechsel oder vorgesehene Erweiterungen des Systems durch zusätzliche Module. Die Rekonfigurierbarkeit ermöglicht hingegen gezielte strukturelle Anpassungen an neue Anforderungen, die über den bisherigen Flexibilitätsrahmen hinausgehen \cite{Trautner2026}.
 
-Wie in Abschnitt~\ref{sec:Motivation} dargelegt, erfordert eine solche Rekonfiguration neben der mechanischen Anpassung auch die Anpassung der Steuerungs- und Kommunikationsstrukturen sowie die Kenntnis über Position und Orientierung der Module \cite{Trautner2026,Bennulf2025}. Die hierfür infrage kommenden Kommunikations- und Lokalisierungstechnologien werden in den Abschnitten~\ref{sec:Kommunikationstechnologien} und~\ref{sec:Lokalisierungstechnologien} betrachtet.
+Wie in Abschnitt~\ref{sec:Motivation} dargelegt, kann eine solche Rekonfiguration neben der mechanischen Anpassung auch Anpassungen der Steuerungs- und Kommunikationsstrukturen erforderlich machen \cite{Trautner2026}. Darüber hinaus ist die Kenntnis über Position und Orientierung der Module erforderlich \cite{Bennulf2025}. Die hierfür infrage kommenden Kommunikations- und Lokalisierungstechnologien werden in den Abschnitten~\ref{sec:Kommunikationstechnologien} und~\ref{sec:Lokalisierungstechnologien} betrachtet.
 
 
 \section{Definition eines Moduls}
@@ -497,8 +493,8 @@ Der Mössner FlexCube ist eine modular aufgebaute Roboterbearbeitungszelle der F
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{Bilder/Kapt2/moessner-flex-cube.jpg}
-    \caption{Modulare Roboterzelle Mössner FlexCube \cite{MoessnerGIFA2023}}
+    \includegraphics[width=0.75\textwidth]{Bilder/Kapt2/Flexcube.jpg}
+    \caption{Modulare Roboterzelle Mössner FlexCube \cite{MoessnerFlexCube2025}}
     \label{fig:MoessnerFlexCube}
 \end{figure}
 
@@ -532,7 +528,7 @@ Mit der zunehmenden Vernetzung industrieller Produktionssysteme steigt auch der 
 
 \subsection{Industrial Ethernet}
 
-Unter Industrial Ethernet werden verschiedene Ethernet-basierte Kommunikationsprotokolle zusammengefasst, die in der industriellen Automatisierung eingesetzt werden. Beispiele sind hierbei PROFINET, EtherCAT und EtherNet/IP. Sie dienen der Vernetzung industrieller Komponenten und können je nach Protokollvariante auch zeitkritische Kommunikationsanforderungen erfüllen. Ein wesentlicher Vorteil liegt in der breiten Unterstützung der Ethernet-Technologie durch unterschiedliche Hardwareplattformen und Betriebssysteme \cite{Halenar2023,Profanter2019}.
+Unter Industrial Ethernet werden verschiedene Ethernet-basierte Kommunikationsprotokolle zusammengefasst, die in der industriellen Automatisierung eingesetzt werden. Beispiele sind hierbei PROFINET, EtherCAT und EtherNet/IP. Sie dienen dem Datenaustausch zwischen industriellen Komponenten wie Sensoren, Aktoren und Steuerungen. Durch die Erweiterung der klassischen Ethernet-Kommunikation können je nach Protokoll auch zeitkritische Kommunikationsanforderungen erfüllt werden. Die verschiedenen Protokolle ermöglichen somit eine Anpassung der Kommunikation an die jeweiligen Anforderungen industrieller Anwendungen \cite{Halenar2023}.
 
 \subsection{OPC UA}
 
@@ -540,8 +536,7 @@ Open Platform Communications Unified Architecture (OPC UA) ist ein plattformunab
 
 Die Kommunikation kann über eine Client-Server-Architektur erfolgen. Dabei stellt ein Server Informationen bereit und Clients greifen auf diese zu. Neben der direkten Datenabfrage können Clients auch Änderungen von Variablen abonnieren. Zusätzlich unterstützt OPC UA das Publish-Subscribe-Modell \cite{Profanter2019,Hlayel2026}.
 
-
-Eine Besonderheit von OPC UA ist die semantische Beschreibung der bereitgestellten Daten mittels Informationsmodellen. Durch anwendungsspezifische Erweiterungen, die sogenannten Companion Specifications, lassen sich diese Modelle für verschiedene Einsatzbereiche wie die Robotik oder die industrielle Bildverarbeitung standardisieren. Darüber hinaus verfügt OPC UA über integrierte Sicherheitsmechanismen zur Authentifizierung und Verschlüsselung \cite{Gonzalez2019}.
+Eine Besonderheit von OPC UA ist die semantische Beschreibung der bereitgestellten Daten mittels Informationsmodellen \cite{Gonzalez2019}. Durch anwendungsspezifische Erweiterungen, die sogenannten Companion Specifications, lassen sich diese Modelle für verschiedene Einsatzbereiche wie die Robotik oder die industrielle Bildverarbeitung standardisieren \cite{OPC40010-1,OPC40100-1}. Darüber hinaus verfügt OPC UA über integrierte Sicherheitsmechanismen zur Authentifizierung und Verschlüsselung \cite{Gonzalez2019}.
 
 \subsection{MQTT}
 
@@ -568,7 +563,7 @@ Zur Bestimmung der Position und Orientierung von Objekten stehen unterschiedlich
 
 Visuelle Lokalisierungsverfahren ermöglichen die Bestimmung der Position und Orientierung von Objekten anhand von Bildinformationen. Hierzu werden Kameras eingesetzt, deren Bilddaten mithilfe geeigneter Bildverarbeitungsalgorithmen ausgewertet werden. Eine Möglichkeit zur Lokalisierung besteht in der Verwendung sogenannter Fiducial-Marker. Dabei handelt es sich um künstlich erzeugte, visuell eindeutig identifizierbare Markierungen, die an den zu lokalisierenden Objekten angebracht werden. Durch die Erkennung dieser Marker innerhalb eines Kamerabildes können sowohl eine eindeutige Identifikation des jeweiligen Objekts als auch die Bestimmung seiner räumlichen Lage erfolgen \cite{Kalaitzakis2021}.
 
-Fiducial-Marker lassen sich hinsichtlich ihrer geometrischen Gestaltung und ihres Erkennungsverfahrens unterscheiden. Zu den grundlegenden Kategorien zählen kreisförmige, quadratische und topologische Marker sowie auf Deep Learning basierende Ansätze. Kreisförmige Marker besitzen aufgrund ihrer Geometrie Eigenschaften, die bei perspektivischen Verzerrungen vorteilhaft sein können. Quadratische Marker sind insbesondere in der Robotik und im Bereich der Augmented Reality weit verbreitet. Topologische Marker ermöglichen die Darstellung einer großen Anzahl unterschiedlicher Identifikationsmuster, während lernbasierte Verfahren trainierte Modelle zur Erkennung und Identifikation der Markierungen einsetzen \cite{Kuzmenko2025}. Abbildung~\ref{fig:markerarten} zeigt eine Übersicht der verschiedenen Fiducial-Marker-Typen.
+Fiducial-Marker lassen sich hinsichtlich ihrer geometrischen Gestaltung in drei grundlegende Kategorien unterteilen: quadratische, kreisförmige und topologische Marker. Quadratische Marker besitzen typischerweise einen quadratischen Rahmen, innerhalb dessen ein Muster zur eindeutigen Identifikation des Markers angeordnet ist. Zu den weit verbreiteten Vertretern dieser Kategorie zählen ARTag, ArUco und AprilTag. Kreisförmige Marker nutzen geometrische Merkmale wie konzentrische Kreise oder Anordnungen einzelner Kreise zur Erkennung und Identifikation. Topologische Marker hingegen nutzen die strukturellen Beziehungen zwischen den einzelnen Elementen des Markers und weisen häufig eine höhere Robustheit gegenüber Bildverzerrungen auf \cite{Loipfuehrer2022}. Abbildung~\ref{fig:markerarten} zeigt eine Übersicht verschiedener Fiducial-Marker-Systeme.
 
 \begin{figure}[H]
     \centering
@@ -596,15 +591,14 @@ Zu den etablierten quadratischen Fiducial-Marker-Verfahren zählen AprilTag, ArU
 % - Projektspezifische Anforderungen werden hier nicht behandelt.
 % - Wiederholungen entfernt
 
-Die Leistungsfähigkeit verschiedener Fiducial-Marker-Verfahren wurde von Kalaitzakis et al. anhand experimenteller Untersuchungen verglichen. Dabei wurden AprilTag, ArUco, ARTag und STag hinsichtlich ihrer Erkennungsrate, Positions- und Orientierungsgenauigkeit sowie ihres Rechenaufwands untersucht. AprilTag erzielte in den Distanzversuchen die höchste Erkennungsrate und zeigte insbesondere bei der Orientierungsschätzung gute Ergebnisse. Hinsichtlich der Positionsbestimmung erreichte dagegen STag häufig die höchste Genauigkeit. Die Ergebnisse zeigen, dass die Leistungsfähigkeit der einzelnen Verfahren vom jeweiligen Bewertungskriterium und den Aufnahmebedingungen abhängt \cite{Kalaitzakis2021}.
+Die Leistungsfähigkeit verschiedener Fiducial-Marker-Verfahren wurde von Kalaitzakis et al. anhand experimenteller Untersuchungen verglichen. Dabei wurden AprilTag, ArUco, ARTag und STag hinsichtlich ihrer Erkennungsrate, Positions- und Orientierungsgenauigkeit sowie ihres Rechenaufwands untersucht. AprilTag erzielte in den meisten Distanzversuchen mit einzelnen Markern die höchste Erkennungsrate und zeigte insbesondere bei der Orientierungsschätzung gute Ergebnisse. Hinsichtlich der Positionsbestimmung erreichte dagegen STag häufig die höchste Genauigkeit. Die Ergebnisse zeigen, dass die Leistungsfähigkeit der einzelnen Verfahren vom jeweiligen Bewertungskriterium und den Aufnahmebedingungen abhängt \cite{Kalaitzakis2021}.
 
-Auch Liu et al. untersuchen die Eignung unterschiedlicher Markersysteme zur visuellen Lokalisierung. Für ihren Ansatz zur Positionsbestimmung mithilfe mehrerer Marker wählen die Autoren AprilTag3 aufgrund seiner hohen Erkennungsrate und guten Orientierungsschätzung. Das entwickelte Verfahren kombiniert die Messinformationen mehrerer AprilTags und erreicht in den untersuchten dynamischen Szenarien Positionsfehler von weniger als \SI{3}{\centi\metre} sowie Orientierungsfehler unter \SI{3}{\degree} \cite{Liu2024MultiTag}.
+Auch Liu et al. untersuchen die Eignung unterschiedlicher Markersysteme zur visuellen Lokalisierung. Für ihren Ansatz zur Positionsbestimmung mithilfe mehrerer Marker wählen die Autoren AprilTag3 aufgrund seiner hohen Erkennungsrate und guten Orientierungsschätzung. Das entwickelte Verfahren kombiniert die Messinformationen mehrerer AprilTags und erreicht in simulierten dynamischen Szenarien Positionsfehler von bis zu \SI{3}{\centi\metre} sowie Orientierungsfehler von bis zu \SI{3}{\degree} \cite{Liu2024MultiTag}.
 
 Dass AprilTag-basierte Lokalisierungsverfahren unter geeigneten Bedingungen auch eine Genauigkeit im Millimeterbereich erreichen können, zeigen die Untersuchungen von Guan et al. Die Autoren untersuchten den Einfluss unterschiedlicher Aufnahmebedingungen, darunter den Kamera-Marker-Abstand, seitliche Verschiebungen und Veränderungen des Betrachtungswinkels. Bei einer auf \SI{1,5}{\metre} eingestellten Fokusdistanz wurden Arbeitsabstände zwischen \SI{1}{\metre} und \SI{2}{\metre} untersucht. Dabei ergaben sich mittlere Positionsfehler von \SI{1,5}{\milli\metre} in x-Richtung und \SI{1,7}{\milli\metre} in y-Richtung. Die Ergebnisse beziehen sich auf die untersuchte Versuchskonfiguration und lassen sich nicht unmittelbar auf andere Kamerasysteme übertragen \cite{Guan2025}.
 
-Die erzielbare Genauigkeit wird wesentlich durch den Kamera-Marker-Abstand, die Markergröße, die Kameraauflösung und den Betrachtungswinkel beeinflusst. Jurado-Rodriguez et al. vergleichen hierzu 13 unterschiedliche Markererkennungsverfahren. Die Untersuchungen wurden mit quadratischen Markern einer Kantenlänge von \SI{10}{\centi\metre} bei Kamera-Marker-Abständen zwischen \SI{1,2}{\metre} und \SI{6,2}{\metre} sowie unterschiedlichen Betrachtungswinkeln durchgeführt. Bei der Schätzung der Kameraposition relativ zum Marker erreichte ArUco3 mit einem mittleren Fehler von \SI{11,5}{\milli\metre} das beste Ergebnis, während AprilTag3 einen mittleren Fehler von \SI{14,9}{\milli\metre} erzielte. Bei der Untersuchung der zeitlichen Stabilität der erkannten Markerecken schnitten hingegen AprilTag3 und AprilTag2 besonders gut ab. Die angegebenen mittleren Fehler beziehen sich somit auf die untersuchten Aufnahmebedingungen und stellen keine allgemeingültigen Genauigkeitswerte der jeweiligen Verfahren dar \cite{JuradoRodriguez2023}.
+Die erzielbare Genauigkeit wird wesentlich durch den Kamera-Marker-Abstand, die Markergröße, die Kameraauflösung und den Betrachtungswinkel beeinflusst. Jurado-Rodriguez et al. vergleichen hierzu 13 unterschiedliche Markererkennungsverfahren. Die Untersuchungen wurden mit quadratischen Markern einer Kantenlänge von \SI{10}{\centi\metre} bei Kamera-Marker-Abständen zwischen \SI{1,2}{\metre} und \SI{6,2}{\metre} sowie unterschiedlichen Betrachtungswinkeln durchgeführt. Bei der Schätzung der Kameraposition relativ zum Marker erreichte ArUco3 mit einem mittleren Fehler von \SI{11,5}{\milli\metre} das beste Ergebnis, während AprilTag3 einen mittleren Fehler von \SI{14,9}{\milli\metre} erzielte \cite[Abb.~20]{JuradoRodriguez2023}. Bei der Untersuchung der zeitlichen Stabilität der erkannten Markerecken schnitten hingegen AprilTag3 und AprilTag2 besonders gut ab. Die angegebenen mittleren Fehler beziehen sich somit auf die untersuchten Aufnahmebedingungen und stellen keine allgemeingültigen Genauigkeitswerte der jeweiligen Verfahren dar \cite{JuradoRodriguez2023}.
 
-%   fast vollständig; ähnliche Resümees auch am Ende von UWB, Feldbasiert und nach tab:lokalisierung_vergleich
 
 Die betrachteten Untersuchungen zeigen, dass AprilTag eine geeignete Möglichkeit zur visuellen Identifikation und Lokalisierung von Objekten darstellt. Die erreichbare Genauigkeit und Zuverlässigkeit hängen dabei wesentlich von der jeweiligen Systemkonfiguration und den Aufnahmebedingungen ab \cite{Kalaitzakis2021,Liu2024MultiTag,Guan2025,JuradoRodriguez2023}.
 
@@ -616,9 +610,9 @@ Die betrachteten Untersuchungen zeigen, dass AprilTag eine geeignete Möglichkei
 % Changes Philipp:
 % - Bisschen gekürzt
 
-Ultra-Wideband (UWB) ist eine funkbasierte Technologie, die zur drahtlosen Kommunikation und zur Positionsbestimmung von Objekten eingesetzt werden kann. Im Gegensatz zu schmalbandigen Funktechnologien nutzt UWB Signale mit einer besonders großen Bandbreite von mehr als \SI{500}{\mega\hertz} beziehungsweise einer relativen Bandbreite von mehr als \SI{20}{\percent}. Insbesondere bei impulsbasierten UWB-Verfahren ermöglichen kurze Funkimpulse eine hohe zeitliche Auflösung der Signallaufzeitmessung und damit eine präzise Abstandsmessung \cite{Elsanhoury2022}.
+Ultra-Wideband (UWB) ist eine funkbasierte Technologie, die zur drahtlosen Kommunikation und zur Positionsbestimmung von Objekten eingesetzt werden kann. Im Gegensatz zu schmalbandigen Funktechnologien nutzt UWB Signale mit einer besonders großen Bandbreite von mindestens \SI{500}{\mega\hertz} beziehungsweise einer relativen Bandbreite von mindestens \SI{20}{\percent}. Insbesondere bei impulsbasierten UWB-Verfahren ermöglichen kurze Funkimpulse eine hohe zeitliche Auflösung der Signallaufzeitmessung und damit eine präzise Abstandsmessung \cite{Elsanhoury2022}.
 
-Die Positionsbestimmung erfolgt typischerweise mithilfe mehrerer Referenzstationen, sogenannter Anchors, deren räumliche Positionen bekannt sind. Das zu lokalisierende Objekt wird mit einem UWB-Sender beziehungsweise Tag ausgestattet, der Funksignale mit den Referenzstationen austauscht. Aus den empfangenen Signalen können mithilfe unterschiedlicher Verfahren Informationen über die Entfernung zu den einzelnen Referenzstationen gewonnen werden. Zu den verbreiteten Methoden zählen Time of Arrival (ToA), Time Difference of Arrival (TDoA) und Two-Way Ranging (TWR). Während ToA auf der Messung der absoluten Signallaufzeit basiert, werden bei TDoA die Laufzeitunterschiede zwischen mehreren Empfangsstationen ausgewertet. TWR ermöglicht dagegen die Entfernungsschätzung anhand eines Signalaustauschs zwischen zwei Geräten \cite{Elsanhoury2022}.
+Die Positionsbestimmung erfolgt typischerweise mithilfe mehrerer Referenzstationen, sogenannter Anchors, deren räumliche Positionen bekannt sind. Das zu lokalisierende Objekt wird mit einem UWB-Sender beziehungsweise Tag ausgestattet, der Funksignale mit den Referenzstationen austauscht. Aus den empfangenen Signalen können mithilfe unterschiedlicher Verfahren Informationen über Entfernungen zu den Referenzstationen oder über deren Differenzen gewonnen werden. Zu den verbreiteten Methoden zählen Time of Arrival (ToA), Time Difference of Arrival (TDoA) und Two-Way Ranging (TWR). Während ToA auf der Messung der absoluten Signallaufzeit basiert, werden bei TDoA die Laufzeitunterschiede zwischen mehreren Empfangsstationen ausgewertet. TWR ermöglicht dagegen die Entfernungsschätzung anhand eines Signalaustauschs zwischen zwei Geräten \cite{Elsanhoury2022}.
 
 Bei der laufzeitbasierten Entfernungsmessung ergibt sich der Abstand zwischen Sender und Empfänger grundsätzlich aus der Ausbreitungsgeschwindigkeit des Funksignals und dessen Laufzeit:
 
@@ -684,7 +678,7 @@ Für die Positionsbestimmung können die Tags in einem regelmäßigen räumliche
 
 Da die Erkennung eines RFID-Tags zunächst nur dessen Anwesenheit im Erfassungsbereich eines Lesegeräts anzeigt, ist die genaue Position nicht unmittelbar aus einer einzelnen Messung bestimmbar. Zur Verbesserung der Positionsschätzung können mehrere Messungen und geeignete Auswerteverfahren kombiniert werden \cite{MiTakahashi2016}.
 
-Die erreichbare Genauigkeit hängt unter anderem von der Dichte und Anordnung der Tags, den Erfassungsbereichen der Reader sowie dem eingesetzten Lokalisierungsverfahren ab. Mi und Takahashi untersuchten ein System mit acht Lesegeräten und Tag-Dichten von 16 beziehungsweise 100 Tags pro Quadratmeter. Bei einer Dichte von 100~Tags/\si{\square\metre} wurden mittlere Positionsabweichungen von \SI{4,7}{\milli\metre} in x-Richtung und \SI{22,8}{\milli\metre} in y-Richtung ermittelt. Bei 16~Tags/\si{\square\metre} lagen diese bei \SI{13,0}{\milli\metre} beziehungsweise \SI{8,7}{\milli\metre}. Die Ergebnisse sind jedoch vom jeweiligen Versuchsaufbau abhängig und lassen sich nicht unmittelbar auf andere Anwendungen übertragen \cite{MiTakahashi2016}.
+Die erreichbare Genauigkeit hängt unter anderem von der Dichte und Anordnung der Tags, den Erfassungsbereichen der Reader sowie dem eingesetzten Lokalisierungsverfahren ab. Mi und Takahashi untersuchten ein System mit acht Lesegeräten und Tag-Dichten von 16 beziehungsweise 100 Tags pro Quadratmeter. Unter Verwendung eines kombinierten Wahrscheinlichkeitsmodells wurden bei einer Dichte von 100~Tags/\si{\square\metre} mittlere Positionsabweichungen von \SI{4,7}{\milli\metre} in x-Richtung und \SI{22,8}{\milli\metre} in y-Richtung ermittelt. Bei 16~Tags/\si{\square\metre} lagen diese bei \SI{13,0}{\milli\metre} beziehungsweise \SI{8,7}{\milli\metre}. Die Ergebnisse sind jedoch vom jeweiligen Versuchsaufbau abhängig und lassen sich nicht unmittelbar auf andere Anwendungen übertragen \cite{MiTakahashi2016}.
 
 Passive RFID-Tags ermöglichen die Installation zahlreicher Referenzpunkte ohne eigene Energieversorgung. Allerdings erfordert das Verfahren die Installation eines Rasters mit bekannten Tag-Positionen. Zudem beeinflussen die Erfassungsbereiche der Reader und mögliche Störungen bei der Tag-Erkennung die Genauigkeit und Zuverlässigkeit der Positionsbestimmung \cite{MiTakahashi2016}.
 
@@ -712,7 +706,7 @@ Für die eigentliche Positionsberechnung können unterschiedliche Auswerteverfah
 
 Neben der Position kann unter geeigneten Bedingungen auch die Orientierung eines Körpers aus magnetischen Messungen bestimmt werden. Kawato und Kim untersuchen hierzu einen magnetisch gelagerten Positioniertisch, der sich über einer Halbach-Magnetmatrix bewegt. Zwei zweiachsige Hall-Sensoren erfassen dabei unterschiedliche Komponenten des räumlich veränderlichen Magnetfeldes. Mithilfe eines modellbasierten Auswerteverfahrens, der Gaussian Least Squares Differential Correction, bestimmen die Autoren sowohl die Position in der Ebene als auch den Rotationswinkel um die vertikale Achse. Die Untersuchung zeigt damit die Möglichkeit einer magnetfeldbasierten Positions- und Orientierungsbestimmung mit drei Freiheitsgraden \cite{KawatoKim2005}.
 
-Die erreichbare Genauigkeit hängt von der jeweiligen Systemkonfiguration und dem eingesetzten Auswerteverfahren ab. Kawato und Kim berichten für ihren magnetisch gelagerten Positioniertisch nach entsprechender Kalibrierung eine Positionsauflösung unter \SI{10}{\micro\metre} sowie einen maximalen Positionsfehler von etwa \SI{1,4}{\milli\metre} \cite{KawatoKim2005}. Song et al. erreichen bei der Lokalisierung der Spitze eines flexiblen Roboters einen Positionsfehler von ungefähr \SI{3}{\milli\metre} \cite{Song2026Magnetic}. Németh et al. berichten für die Positionsvorhersage ihres neuronalen Netzes mittlere absolute Fehler zwischen zwischen \SI{0,0263}{\milli\metre} und \SI{0,0381}{\milli\metre} innerhalb ihrer untersuchten Versuchskonfiguration \cite{Nemeth2025Hall}.
+Die erreichbare Genauigkeit hängt von der jeweiligen Systemkonfiguration und dem eingesetzten Auswerteverfahren ab. Kawato und Kim berichten für ihren magnetisch gelagerten Positioniertisch eine Positionsauflösung unter \SI{10}{\micro\metre}. Der maximale Positionsfehler vor der kalibrierungsbasierten Fehlerkompensation beträgt etwa \SI{1,4}{\milli\metre} \cite{KawatoKim2005}. Song et al. erreichen bei der Lokalisierung der Spitze eines flexiblen Roboters einen Positionsfehler von ungefähr \SI{3}{\milli\metre} \cite{Song2026Magnetic}. Németh et al. berichten für die Positionsvorhersage ihres neuronalen Netzes mittlere absolute Fehler zwischen \SI{0,0263}{\milli\metre} und \SI{0,0381}{\milli\metre} innerhalb ihrer untersuchten Versuchskonfiguration \cite{Nemeth2025Hall}.
 
 Bei Verwendung eines Permanentmagneten benötigt das zu lokalisierende Objekt keine eigene Energieversorgung. Die Genauigkeit hängt unter anderem vom Magnetabstand und der Sensoranordnung ab. Externe magnetische Störfelder, Temperatureinflüsse und Messrauschen können die Positionsschätzung zusätzlich beeinträchtigen \cite{Song2026Magnetic,KawatoKim2005}.
 
@@ -773,11 +767,59 @@ Die vorgestellten Lokalisierungstechnologien unterscheiden sich insbesondere hin
         \cite{KawatoKim2005,Nemeth2025Hall} &
         Lokaler Nahbereich;
         abhängig von Sensoranordnung
-        und Magnetabstand
-        \cite{KawatoKim2005,Nemeth2025Hall} \\
+        und Magnetfeldstärke
+        \cite{Nemeth2025Hall,Song2026Magnetic} \\
         \hline
     \end{tabular}
 \end{table}
 
 Die dargestellten Genauigkeitswerte wurden unter unterschiedlichen experimentellen Bedingungen und anhand verschiedener Fehlermaße ermittelt. Sie sind daher nur eingeschränkt miteinander vergleichbar. Während UWB insbesondere zur Lokalisierung innerhalb größerer räumlicher Bereiche eingesetzt wird, ermöglichen visuelle und magnetfeldbasierte Verfahren unter geeigneten Bedingungen Positionsbestimmungen im Millimeterbereich. Die räumliche Abdeckung von RFID-Grid-Systemen wird durch die Ausdehnung des installierten Tag-Rasters bestimmt. Bei visuellen Verfahren ist der erfassbare Bereich insbesondere vom Sichtfeld der Kamera und dem Abstand zu den Markern abhängig, während magnetfeldbasierte Sensorarrays vor allem für die Lokalisierung im Nahbereich geeignet sind.
 
+
+
+% TODO: Quellen prüfung von Merics Kommentaren zu kapitel 2
+%
+% [DONE] Abschnitt 2.4.1 - Mössner FlexCube:
+%     Eindeutige Bildquelle finden, die den FlexCube ausdrücklich benennt.
+%      
+% [ DONE] Abschnitt 2.4.2 - OPC UA:
+%     Quellen für Companion Specifications zu Robotik und
+%     Bildverarbeitung prüfen (OPC 40010 und OPC 40100).
+%
+% [DONE] Abschnitt 2.4.1 - Industrial Ethernet:
+%     Quellen für PROFINET, EtherCAT und EtherNet/IP prüfen.
+%
+% [DONE] Abschnitt 2.4.1 - Industrial Ethernet:
+%     Aussage zur breiten Unterstützung durch Hardwareplattformen
+%     und Betriebssysteme überprüfen.
+%
+% [DONE] Abschnitt 2.5.4 - Gegenüberstellung der Lokalisierungstechnologien:
+%     Quellen zur Abhängigkeit vom Magnetabstand und
+%     der Sensoranordnung bei Hall-Sensor-Arrays überprüfen.
+%
+% [DONE] Abschnitt 2.5.4 - Gegenüberstellung der Lokalisierungstechnologien:
+%     Fehlerbereich der Hall-Sensor-Arrays vom Mikrometer- bis
+%     Millimeterbereich in Tabelle 2.1 überprüfen.
+%       ==> Nemeth hat genauigkeit im mikrometer Bereich
+%       ==> Kwato hat genauigkeit im mm Bereich
+%
+% [DONE] Abschnitt 2.5.1 - Visuelle Lokalisierung:
+%     Jurado-Rodriguez 2023:
+%     Fehlerwerte von 11,5 mm und 14,9 mm als aus dem
+%     Diagramm abgelesene Näherungswerte kennzeichnen.
+%
+% [DONE] Abschnitt 2.1 - Modulare Fertigung:
+%     Trautner 2026:
+%     Quellenzuordnung hinsichtlich Position und Orientierung
+%     der Module überprüfen (ggf. Bennulf 2025).
+%
+% [DONE] Abschnitt 2.5.1 - Visuelle Lokalisierung:
+%     Kuzmenko 2025:
+%     Wissenschaftliche Alternative zum Firmenblog
+%     für die Klassifikation der Fiducial-Marker suchen.
+%
+% [DONE] Literaturverzeichnis entsprechend aktualisieren.
+%
+
+
+% [ ] Abschließend gesamtes Chapter prüfen durchführen.
