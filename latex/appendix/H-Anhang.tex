@@ -186,8 +186,10 @@ Zum Hinzufügen eines neuen Moduls klickt der Nutzer auf \btn{New Module}. Für 
   \item Tag-Position
   \item Link zum 3D-Modell
   \item Tag-Kantenlänge
-  \item OPC-UA-Adresse (nur bei Robotern)
+  \item OPC-UA-Adresse, falls das Modul über OPC~UA angebunden ist
 \end{enumerate}
+
+Auch die WorldTags sind im Modulkatalog hinterlegt, als Einträge vom Typ \btn{World tag} mit ihrer eingemessenen Lage in der Welt.
 
 \begin{figure}[htbp]
     \centering
@@ -201,6 +203,28 @@ Zum Hinzufügen eines neuen Moduls klickt der Nutzer auf \btn{New Module}. Für 
     \includegraphics[width=0.5\textwidth]{Bilder/Anhang/Modulkatalog2.png}
     \caption{Eintrag im Modulkatalog}
     \label{fig:modulkatalog_eintrag}
+\end{figure}
+
+\subsubsection{Tags am Modul platzieren}
+\label{subsubsec:lok_tag_platzieren}
+
+Die Lage eines Tags am Modul wird direkt am 3D-Modell festgelegt (Abbildung~\ref{fig:tag_platzieren}). Dazu werden im Eintrag des Moduls unter \btn{AprilTags on module} die Tag-ID und die Kantenlänge des schwarzen Quadrats eingetragen und mit \btn{Place on model} die Platzierung gestartet:
+
+\begin{enumerate}
+  \item \textbf{Fläche auswählen:} Im Modell sind die größten ebenen Flächen farbig markiert. Ein Klick wählt die Fläche, auf der der Tag klebt.
+  \item \textbf{Bezug wählen:} Gemessen wird entweder von einer Ecke (\btn{a corner}) oder von zwei Kanten (\btn{two edges}) der Fläche aus. Die Ecke bzw.\ die beiden Kanten werden im Modell angeklickt.
+  \item \textbf{Abstände eintragen:} Am realen Modul werden die Abstände zur Mitte des Tags gemessen und eingetragen, bei zwei Kanten der Abstand zu jeder Kante.
+  \item \textbf{Ausrichtung prüfen:} Mit den Pfeiltasten lässt sich der Tag in der Fläche drehen. Sitzt er auf einem Halter oder Abstandsstück, wird zusätzlich sein Abstand zur Fläche angegeben.
+  \item Mit \btn{Done} wird die Lage übernommen und der Eintrag mit \btn{Save} gespeichert.
+\end{enumerate}
+
+Genauer lässt sich die Lage mit der Handkamera bestimmen. Wie das Einmessen der Tags dabei abläuft, beschreibt Anhang~\ref{app:Tag_einmessen}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Bilder/Anhang/TagPlatzieren.png}
+    \caption{Platzieren eines Tags auf der Oberseite des Roboterwagens, gemessen von zwei Kanten (rot markiert)}
+    \label{fig:tag_platzieren}
 \end{figure}
 
 
