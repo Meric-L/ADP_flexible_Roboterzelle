@@ -17,8 +17,8 @@ in sieben Tischlagen nachgewiesen.
 Die Festforderungen sind erfüllt. Die Materialkosten liegen mit 406,41\,€ deutlich unter dem Budget (FF1).
 Der Arbeitsbereich von $2 \times 2$\,m wird vollständig abgedeckt und lässt sich mit dem vollen Kamerabild auf
 etwa $4 \times 4$\,m erweitern (FF2). Die Module werden in allen Versuchen eindeutig identifiziert, eine falsche
-ID trat nicht auf (FF10). Die geforderte Genauigkeit von $\pm10$\,mm (FF9) erreicht nur Layer~2: 95\,\% der
-Ablagen liegen innerhalb von 9,7\,mm um den Sollpunkt. Layer~1 allein verfehlt sie mit 23,2\,mm.
+ID trat nicht auf (FF10). Die geforderte Genauigkeit von $\pm10$\,mm (FF9) erreicht nur Layer~2: In allen gewerteten Tischlagen liegt
+der Streukreis samt Versatz (AP${}+{}$RP nach ISO~9283) innerhalb von 7,6\,mm um den Sollpunkt. Layer~1 allein verfehlt sie mit bis zu 23,5\,mm.
 Die absolute Lage der Module in der Welt bestimmt Layer~2 mit 19,1\,mm (RMS) dagegen ungenauer als Layer~1
 mit 8,4\,mm. Für die Ablage spielt das keine Rolle, da sich die Lage der Roboterbasis dort heraus kürzt
 (Abschnitt~\ref{subsec:Auswertekette}).
@@ -40,23 +40,24 @@ verworfenen Aluminium-Tags. Den größten Abstand zur Erwartung zeigt die Positi
     \midrule
     WF1 Erweiterbarkeit        & 17\,\% & 4 & 4 & \ref{sec:Aufrüstbarkeit_Verifikation} \\
     WF2 Kosteneffizienz        & 17\,\% & 4 & 3 & \ref{sec:Kosten_Verifikation} \\
-    WF3 Positioniergenauigkeit & 33\,\% & 4 & 1 & \ref{sec:Positionsgenauigkeit und Rotationsgenauigkeit_Verifikation} \\
+    WF3 Positioniergenauigkeit & 33\,\% & 4 & 2 & \ref{sec:Positionsgenauigkeit und Rotationsgenauigkeit_Verifikation} \\
     WF4 Robustheit             & 10\,\% & 2 & 2 & \ref{sec:Robustheit_Verifikation} \\
     WF5 Umsetzungsaufwand      & 13\,\% & 4 & 4 & \ref{sec:Entwicklungszeit_Verifikation} \\
     WF6 Kalibrierbarkeit       & 10\,\% & 3 & 4 & \ref{sec:Kalibrierbarkeit_Verifikation} \\
     \midrule
-    Nutzwert                   &        & 370 & 264 & \\
-    Technische Wertigkeit      &        & 92,5\,\% & 66,0\,\% & \\
+    Nutzwert                   &        & 370 & 297 & \\
+    Technische Wertigkeit      &        & 92,5\,\% & 74,3\,\% & \\
     \bottomrule
   \end{tabular}
 \end{table}
-% Hinweis: Mit WF5 = 4 ergibt sich ein Nutzwert von 264 (66,0 %), mit WF5 = 3 von 251 (62,8 %).
+% Hinweis: WF3 = 2 P nach ISO 9283 (groesstes AP+RP Layer 2 = 7,6 mm, Pose 4 nicht gewertet; vorher 1 P mit R95 9,7 mm).
+%   Nutzwert 17*4+17*3+33*2+10*2+13*4+10*4 = 297 (74,3 %); mit WF5 = 3 waeren es 284 (71,0 %).
 
 \paragraph{Positionsenauigkeit.}
-Das Ziel von $\pm5$\,mm (WF3) wird nicht erreicht. Mit Layer~2 liegen 21 von 35 Ablagen im 5\,mm-Kreis.
+Das Ziel von $\pm5$\,mm (WF3) erreicht Layer~2 nur in drei von sieben Tischlagen, 21 von 30 Ablagen liegen im 5\,mm-Kreis.
 Die Ursache liegt jedoch nicht in der Präzision, sondern in der Richtigkeit. Die Handkamera selbst rauscht nur
-im Bereich von Hundertstel Millimetern, und ohne die systematischen Versätze je Tischlage ergibt die Streuung
-allein einen 95\,\%-Radius von 3,0\,mm, also deutlich unter 5\,mm (Abschnitt~\ref{subsec:Bewertung_Genauigkeit}). Die Versätze von bis zu 11\,mm entstehen in der
+im Bereich von Hundertstel Millimetern, und die Wiederholgenauigkeit je Tischlage liegt
+mit RP 2,5\,mm deutlich unter 5\,mm (Abschnitt~\ref{subsec:Bewertung_Genauigkeit}). Die Versätze von bis zu 7,4\,mm entstehen in der
 Kette aus Hand-Auge-Kalibrierung und Roboter. Drei Ursachen ließen sich eingrenzen: die unterschiedliche
 Stellung des Roboters beim Messen und beim Ablegen, Fahrten an die Gelenkgrenzen und ein Roboter, der vor
 dem Ziel stehen bleibt und die Fahrt dennoch als beendet meldet (Abschnitt~\ref{subsec:Fehlerfortpflanzung}).
@@ -115,8 +116,8 @@ der Basis aus Layer~1 übernommen, sollte dieser Fehler deutlich sinken. Für di
 für eine konsistente Darstellung aller Module im digitalen Zwilling jedoch erforderlich.
 
 \paragraph{Layer 1 als eigenständige Lösung.}
-Layer~1 bestimmt die absolute Lage der Module genauer als Layer~2, und seine Streuung liegt mit einem
-95\,\%-Radius von 4,0\,mm nur wenig über der von Layer~2 (Abschnitt~\ref{subsec:Bewertung_Genauigkeit}). Anders als bei Layer~2 entsteht
+Layer~1 bestimmt die absolute Lage der Module genauer als Layer~2, und seine Wiederholgenauigkeit liegt mit
+RP 4,5\,mm zwar über der von Layer~2, aber noch unter 5\,mm (Abschnitt~\ref{subsec:Bewertung_Genauigkeit}). Anders als bei Layer~2 entsteht
 diese Streuung aber zu einem großen Teil in der Messung selbst, vor allem im Gierwinkel, der über den Hebel
 zwischen Tag und Greifpunkt wirkt (Abschnitt~\ref{subsec:Anwendungsfall}). Ansätze dafür sind zwei oder vier Tags je Modul in
 möglichst großem Abstand, größere Tags, subpixelgenaue Ecken und die Höhe aus dem Modulkatalog. Gelingt es,
