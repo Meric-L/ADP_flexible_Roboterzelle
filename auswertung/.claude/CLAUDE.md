@@ -54,8 +54,9 @@ Rohdaten liegen außerhalb des Repos, Pfad über `ADP_MESSDATEN` (Standard `~/AD
   - Richtigkeit = Mittelwert (systematischer Fehler), mit 95-%-Konfidenzintervall.
   - Präzision = Standardabweichung.
   - Genauigkeit = RMS zum Soll.
-- Ausnahme Thesis-Tabelle Ablagefehler (`Reihe11/tabellen/ablage.tex`, Entscheidung Meric 12.12.2026): Layer nebeneinander,
-  Versatz $\mu_x$/$\mu_y$, eine gemeinsame Streuung $s = \sqrt{(s_x^2+s_y^2)/2}$, Treffer im 3-mm-Kreis, $R_{95}$; kein KI/RMS.
+- Ausnahme Thesis-Tabelle Ablagefehler (`Reihe11/tabellen/ablage.tex`, Entscheidung Meric 21.12.2026): Layer nebeneinander,
+  Versatz $\mu_x$/$\mu_y$, AP und RP nach ISO 9283 (Kreis um den Sollpunkt), Treffer im 5-mm-Kreis; kein KI/RMS.
+  WF3 erfüllt bei AP + RP ≤ 5 mm, FF9 bei ≤ 10 mm; Pose 4 (Halt vor der Gelenkgrenze) wird nicht gewertet.
   Die Abbildung `ablage.pdf` zeigt weiter x und y getrennt mit KI.
 
 ## Git

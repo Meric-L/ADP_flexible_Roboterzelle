@@ -43,7 +43,7 @@ alten Zaehlung entsprechen: R10-1 = 1, R10-1 180 Grad = 2, Pose 1 = 3, Pose 2 = 
 - Abbildung: (a) radiale Streuung sqrt(sigma_x^2 + sigma_y^2) der Tischposition im Basis-KS, (b) sigma des Tisch-Yaw im Basis-KS; Posen 1, 2, 3a, 3b, 4-7; lineare Achse.
 
 ## Teil 2: Ablagefehler im Blatt-KS (`ablage.pdf`, `drehung.pdf`, `tabellen/ablage.tex`) und Raumskizze (`raumskizze.pdf`)
-Kette: `extrahieren_reihe11.py` -> `csv/reihe11_ablage.csv` (dx/dy/dtheta/r aus `messung.*`), `csv/reihe11_raum.csv`, `csv/reihe11_quellen.csv`; `auswerten_r95.py` liest `csv/reihe11_ablage.csv` -> `csv/reihe11_r95.csv`; `plot_ablage.py` liest beide CSVs.
+Kette: `extrahieren_reihe11.py` -> `csv/reihe11_ablage.csv` (dx/dy/dtheta/r aus `messung.*`), `csv/reihe11_raum.csv`, `csv/reihe11_quellen.csv`; `auswerten_iso9283.py` liest `csv/reihe11_ablage.csv` -> `csv/reihe11_iso9283.csv`; `plot_ablage.py` liest beide CSVs.
 - Ablagefehler dx/dy liegen im Blatt-KS (Zielblatt auf dem Tisch), nicht gedreht; x und y immer getrennt. Es gehen alle verwendeten Versuche ein (nicht nur
   "neue Messungen" wie bei der Modullage, denn jede Ablage ist eine eigene Realisierung). Gleiche Ausschluesse wie Modullage (Versuch 41, Versuch 75 ueber die Regel).
   Pose 3 = 3a/3b wie bei der Modullage; Layer-1-Versuche von Pose 3 gehoeren zu 3a, 3b hat nur Layer 2.
@@ -51,12 +51,17 @@ Kette: `extrahieren_reihe11.py` -> `csv/reihe11_ablage.csv` (dx/dy/dtheta/r aus 
 - Kennzahlen (ISO 5725, je Achse): Richtigkeit = Mittel mit 95-%-KI (t-Verteilung, Halbbreite t*s/sqrt(n)); Praezision = Stichproben-Std (ddof=1);
   Genauigkeit = RMS zum Soll 0. Zeile "gesamt": Mittel/RMS ueber alle Einzelversuche des Layers (KI mit n-1 Freiheitsgraden, Posen-Cluster nicht beruecksichtigt);
   Praezision = gepoolte Std innerhalb der Posen. Bei n = 2 bis 3 ist das KI sehr breit/unsicher.
-- **WF3 = 95-%-Radius (Nutzerentscheidung; seit 14.12.2026 5 mm statt 3 mm, Herleitung Kap. 3 aus dem Fehlerbudget):** 95 % der Ablagen muessen in einem Kreis von 5 mm Radius um das Soll liegen, radialer Fehler r = sqrt(dx^2 + dy^2) im Blatt-KS.
-  Ersetzt das fruehere Kriterium "RMS <= 3 mm in x und y". Tabelle: je Pose und Layer Spalte "r <= 3 mm" (k von n Ablagen im Kreis) und mittlerer Radius; **kein 95-%-Radius je Pose**
-  (bei n = 4-5 nicht belastbar). Je Layer ueber alle Posen (gepoolte Einzelversuche, gleiche Ausschluesse) in `auswerten_r95.py`: (a) empirisch = 95. Perzentil von r (numpy `percentile`,
-  lineare Interpolation, Typ 7); (b) Modell = Monte Carlo, N = 10^6, Mischung ueber Posen (Gewicht = Versuchszahl), je Pose bivariate Normalverteilung mit Posenmittel (dx, dy) und
-  Stichprobenkovarianz (ddof=1; bei n < 3, d. h. Pose 3b Layer 2, gepoolte Kovarianz innerhalb der Posen), fester Seed (20261128 + Layer). Dazu Anteil der Ablagen mit r <= 3 mm.
-  Ergebnis in `csv/reihe11_r95.csv`: Layer 1 R95 23,2 mm (empirisch) / 23,2 mm (Modell), 4 von 33 im Kreis (5 mm); Layer 2 R95 9,7 / 11,6 mm, 21 von 35 im Kreis (5 mm); A3 in beiden Layern nicht erfuellt.
+- **WF3 und FF9 als Kreis nach ISO 9283 (Entscheidung Meric 21.12.2026, ersetzt den 95-%-Radius):** je Pose und Layer
+  AP = Abstand des Mittelpunkts der Ablagen vom Soll, RP = l̄ + 3 S_l mit l = Abstand jeder Ablage vom Mittelpunkt ihrer Pose
+  (ddof=1). WF3 erfuellt, wenn AP + RP <= 5 mm, FF9 bei <= 10 mm. RP zusaetzlich gepoolt ueber alle gewerteten Posen.
+  Abweichung von der Norm: 4-5 statt 30 Zyklen je Pose (3b Layer 2 nur 2).
+- **Pose 4 nicht gewertet (Ausreisser, Entscheidung Meric 21.12.2026):** Gelenk 3 lag laut Planung genau auf seiner Grenze, der
+  Roboter blieb etwa 2 Grad davor stehen und meldete die Fahrt als beendet (Thesis Kap. 5, Ursachen, "Gelenkgrenzen"). Pose 4
+  bleibt in CSV und Tabelle (markiert), geht aber nicht in "gesamt" und die Bewertung ein.
+  Ergebnis `csv/reihe11_iso9283.csv` (ohne Pose 4): Layer 1 RP gepoolt 4,5 mm, AP 3,6-17,8 mm, AP+RP max 23,5 mm, WF3 0/6,
+  FF9 1/6, 4/28 im Kreis; Layer 2 RP gepoolt 2,5 mm, AP 1,1-7,4 mm, AP+RP max 7,6 mm, WF3 3/7 (Posen 2, 6, 7), FF9 7/7, 21/30 im Kreis.
+  Pose 6 Layer 2 liegt mit AP+RP = 4,99 mm knapp unter 5 mm (RP von einer einzelnen Ablage bestimmt).
+- Fruehere Auswertung (bis 21.12.2026): 95-%-Radius, empirisch und Monte Carlo (`auswerten_r95.py`, im Git-Verlauf).
 - Referenz +-5 mm in `ablage.pdf` (gestrichelt, grau) gilt je Achse und dient nur der Orientierung; das Kriterium ist radial (siehe oben). Das KI ist je Pose und Layer eigene Stichprobe, keine Aussage ueber Pose-zu-Pose-Variation.
 - Raumskizze: Welt-Tags aus `Rauschen/systemcode_3165885/config/tagmap.json` (Soll-Lagen, 200 mm), Deckenkamera = Mittel der Loesung "joint" ueber alle
   Laeufe/Ecken in `Rauschen/csv/kamerapose_layer1.csv` (x, y), Roboter = Mittel `baseInWorld` aller Layer-2-Versuche (x, y). Tischumriss: Tischplatte 700 x 350 mm aus
@@ -83,7 +88,7 @@ Kette: `csv/reihe11_ablage.csv` (jetzt mit Spalte `rel_yaw_deg`) -> `plot_ablage
 ## Ausfuehren
 ```
 python3 Reihe11/extrahieren_reihe11.py
-python3 Reihe11/auswerten_r95.py
+python3 Reihe11/auswerten_iso9283.py
 python3 Reihe11/plot_reihe11.py
 python3 Reihe11/plot_ablage.py
 python3 Reihe11/plot_ablage_posen.py

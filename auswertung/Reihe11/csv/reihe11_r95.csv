@@ -1,3 +1,0 @@
-layer,n,n_im_kreis,anteil_im_kreis,r95_empirisch_mm,r95_modell_mm,a3_empirisch,a3_modell,r95_nur_streuung_mm,n_mc,seed
-1,33,4,0.1212,23.241,23.197,0,0,4.035,1000000,20261129
-2,35,21,0.6,9.71,11.589,0,0,2.976,1000000,20261130

@@ -6,8 +6,8 @@ Kennzahlen nach ISO 5725, x und y getrennt: Richtigkeit = Mittel mit 95-%-KI (t-
 Praezision = Stichproben-Std (ddof=1), Genauigkeit = RMS zum Soll (Soll = 0).
 Zeile "gesamt" je Layer: Mittel und RMS ueber alle Einzelversuche, KI mit n-1 Freiheitsgraden,
 Praezision = gepoolte Std innerhalb der Posen (Freiheitsgrad-gewichtet).
-WF3 (5 mm, seit 14.12.2026; vorher 3 mm) ist ein 95-%-Radius: Tabelle zeigt je Zeile "im 5-mm-Kreis" (k/n mit r <= 5 mm) und je Layer R95 (empirisch/Modell) aus
-csv/reihe11_r95.csv (erzeugt von auswerten_r95.py). Die +-5-mm-Linien in ablage.pdf gelten je Achse, das Kriterium ist radial.
+WF3 (5 mm) und FF9 (10 mm) als Kreis nach ISO 9283 (AP + RP, seit 21.12.2026; vorher 95-%-Radius): Tabelle aus
+csv/reihe11_iso9283.csv (erzeugt von auswerten_iso9283.py), Pose 4 nicht gewertet. Die +-5-mm-Linien in ablage.pdf gelten je Achse.
 """
 import csv
 import sys
@@ -110,61 +110,41 @@ def komma(x, n=1):
 
 
 def tabelle(rows):
-    """Thesis-Tabelle (Wunsch Meric 12.12.2026): je Pose Layer 1 und 2 nebeneinander, Versatz mu_x/mu_y (Richtigkeit),
-    eine Streuung s = sqrt((s_x^2 + s_y^2)/2) (Praezision, ddof=1) und Ablagen im 5-mm-Kreis (k/n);
-    Zeile gesamt mit gepoolter Streuung, darunter R95 empirisch und R95 nur Streuung aus csv/reihe11_r95.csv.
-    KI, RMS, mittleres r, Verdrehung und R95-Modell nur noch auf der Konsole bzw. in der CSV."""
-    def s_gem(sx, sy):
-        return np.sqrt((sx ** 2 + sy ** 2) / 2)
+    """Thesis-Tabelle (Entscheidung Meric 21.12.2026, ersetzt Fassung vom 12.12.): je Pose Layer 1 und 2 nebeneinander,
+    Versatz mu_x/mu_y, AP und RP nach ISO 9283 (Kreis um den Sollpunkt) und Ablagen im 5-mm-Kreis (k/n).
+    Liest csv/reihe11_iso9283.csv (auswerten_iso9283.py). Pose 4 mit Kreuz markiert und nicht gewertet (Halt vor der
+    Gelenkgrenze). Zeile gesamt: AP gemittelt, RP gepoolt, k/n, alles ohne Pose 4; letzte Zeile: Posen mit AP + RP <= 5 mm."""
+    iso = {(int(r["layer"]), r["pose"]): r for r in lesen(CSV / "reihe11_iso9283.csv")}
 
-    def zellen(x, y, r, sx=None, sy=None):
-        if not len(x):
-            return "-- & -- & -- & --"
-        sx = x.std(ddof=1) if sx is None else sx
-        sy = y.std(ddof=1) if sy is None else sy
-        return (f"{komma(x.mean())} & {komma(y.mean())} & {komma(s_gem(sx, sy))} & "
-                f"{int((r <= ZIEL_MM).sum())}/{len(r)}")
+    def zellen(r):
+        if r is None:
+            return "-- & -- & -- & -- & --"
+        return (f"{komma(float(r['mu_x_mm']))} & {komma(float(r['mu_y_mm']))} & {komma(float(r['ap_mm']))} & "
+                f"{komma(float(r['rp_mm']))} & {r['n_im_kreis']}/{r['n']}")
 
-    zeilen = [r"\begin{tabular}{l rrrr rrrr}", r"\toprule",
-              r" & \multicolumn{4}{c}{Layer 1} & \multicolumn{4}{c}{Layer 2} \\",
-              r"\cmidrule(lr){2-5} \cmidrule(l){6-9}",
-              r"Pose & $\mu_x$ & $\mu_y$ & $s$ & im Kreis & $\mu_x$ & $\mu_y$ & $s$ & im Kreis \\",
+    zeilen = [r"\begin{tabular}{l rrrrr rrrrr}", r"\toprule",
+              r" & \multicolumn{5}{c}{Layer 1} & \multicolumn{5}{c}{Layer 2} \\",
+              r"\cmidrule(lr){2-6} \cmidrule(l){7-11}",
+              r"Pose & $\mu_x$ & $\mu_y$ & AP & RP & im Kreis & $\mu_x$ & $\mu_y$ & AP & RP & im Kreis \\",
               r"\midrule"]
     for p in POSEN:
-        z = [p]  # ohne Stern (Thesis-Fassung)
-        for l in (1, 2):
-            z.append(zellen(werte(rows, p, l, "dx_mm"), werte(rows, p, l, "dy_mm"), werte(rows, p, l, "r_mm")))
-        zeilen.append(" & ".join(z) + r" \\")
+        name = p if all(iso.get((l, p), {}).get("gewertet", "1") == "1" for l in (1, 2)) else p + r"$^{\dagger}$"
+        zeilen.append(" & ".join([name] + [zellen(iso.get((l, p))) for l in (1, 2)]) + r" \\")
     zeilen.append(r"\midrule")
-    z = ["gesamt"]
-    for l in (1, 2):
-        ps = [p for p in POSEN if len(werte(rows, p, l, "dx_mm"))]
-        a = {sp: np.concatenate([werte(rows, p, l, sp) for p in ps]) for sp in ("dx_mm", "dy_mm", "r_mm")}
-        z.append(zellen(a["dx_mm"], a["dy_mm"], a["r_mm"], pooled_sd([werte(rows, p, l, "dx_mm") for p in ps]),
-                        pooled_sd([werte(rows, p, l, "dy_mm") for p in ps])))
-    zeilen.append(" & ".join(z) + r" \\")
-    r95 = {int(r["layer"]): r for r in lesen(CSV / "reihe11_r95.csv")}
-    for titel, sp in ((r"$R_{95}$", "r95_empirisch_mm"), (r"$R_{95}$ nur Streuung", "r95_nur_streuung_mm")):
-        zeilen.append(f"{titel} & \\multicolumn{{4}}{{c}}{{{komma(float(r95[1][sp]))}}} & "
-                      f"\\multicolumn{{4}}{{c}}{{{komma(float(r95[2][sp]))}}} \\\\")
+    g = {l: iso[(l, "gesamt")] for l in (1, 2)}
+    zeilen.append("gesamt & " + " & ".join(
+        f"& & {komma(float(g[l]['ap_mm']))} & {komma(float(g[l]['rp_mm']))} & {g[l]['n_im_kreis']}/{g[l]['n']}"
+        for l in (1, 2)) + r" \\")
+    zeilen.append(r"AP${}+{}$RP $\leq \qty{5}{\milli\metre}$ & " + " & ".join(
+        f"\\multicolumn{{5}}{{c}}{{{g[l]['wf3']} von {g[l]['n_posen']} Posen}}" for l in (1, 2)) + r" \\")
     zeilen.append(r"\bottomrule")
     zeilen.append(r"\end{tabular}")
     (HIER / "tabellen").mkdir(exist_ok=True)
     (HIER / "tabellen/ablage.tex").write_text("\n".join(zeilen) + "\n", encoding="utf-8")
-    # Konsolenkennzahlen
     for l in (1, 2):
-        ps = [p for p in POSEN if len(werte(rows, p, l, "dx_mm"))]
-        for sp in ("dx_mm", "dy_mm"):
-            d = np.concatenate([werte(rows, p, l, sp) for p in ps])
-            k = kz(d, pooled_sd([werte(rows, p, l, sp) for p in ps]))
-            print(f"L{l} {sp}: n={k['n']} mu={k['mu']:.2f}+-{k['ki']:.2f} sigma={k['sigma']:.2f} rms={k['rms']:.2f}")
-        for p in ps:
-            kx, ky = kz(werte(rows, p, l, "dx_mm")), kz(werte(rows, p, l, "dy_mm"))
-            r = werte(rows, p, l, "r_mm")
-            print(f"  L{l} pose {p}: im 5-mm-Kreis {int((r <= ZIEL_MM).sum())}/{len(r)}  mittl. r {r.mean():.1f}")
-    for r95 in lesen(CSV / "reihe11_r95.csv"):
-        print(f"L{r95['layer']} WF3 (95-%-Radius): R95 emp {r95['r95_empirisch_mm']} mm, Modell {r95['r95_modell_mm']} mm, "
-              f"im Kreis {r95['n_im_kreis']}/{r95['n']}")
+        print(f"L{l}: RP gepoolt {g[l]['rp_mm']} mm, AP Mittel {g[l]['ap_mm']} / max {g[l]['ap_max_mm']} mm, "
+              f"groesstes AP+RP {g[l]['ap_plus_rp_mm']} mm, WF3 {g[l]['wf3']}/{g[l]['n_posen']}, FF9 {g[l]['ff9']}/{g[l]['n_posen']}, "
+              f"im Kreis {g[l]['n_im_kreis']}/{g[l]['n']}")
 
 
 def abb_raum(raum, richtungen=True, name="raumskizze"):

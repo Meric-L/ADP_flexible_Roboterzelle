@@ -32,7 +32,7 @@ wie sie ausgewertet werden sollen; Ergebnisse abgewogen und geprüft (siehe KI-H
 | 5.5 | `tab:systematik_decke` | Systematische Befunde der Deckenkamera | `systematik_layer1.tex` | `Rauschen/tabelle_positionsrauschen.py` | `Rauschen/csv/kamerapose_layer1.csv`, `modulposition_layer1.csv` |
 | 5.6 | `tab:roboter_kennwerte` | Kennwerte des Roboters (RP) | `roboter_kennwerte.tex` | `Roboter/tabelle_roboter.py` | `Roboter/csv/roboter_bilder.csv`, `roboter_rueckkehr.csv` |
 | 5.8 | `tab:absolutgenauigkeit` | Absolute Lage von Tag 3 gegen Lasermessung | `absolutgenauigkeit.tex` | `Absolutgenauigkeit/extrahieren_absolutgenauigkeit.py` → `tabelle_absolutgenauigkeit.py` | `Absolutgenauigkeit/csv/absolutgenauigkeit.csv` |
-| 5.9 | `tab:ablage` | Ablagefehler je Pose (μ, s, Treffer, R95) | `ablage.tex` | `Reihe11/plot_ablage.py` (R95: `Reihe11/auswerten_r95.py`) | `Reihe11/csv/reihe11_ablage.csv`, `reihe11_r95.csv` |
+| 5.9 | `tab:ablage` | Ablagefehler je Pose (μ, AP, RP nach ISO 9283, Treffer) | `ablage.tex` | `Reihe11/plot_ablage.py` (AP/RP: `Reihe11/auswerten_iso9283.py`) | `Reihe11/csv/reihe11_ablage.csv`, `reihe11_iso9283.csv` |
 | 5.13 | `tab:kalibrierung_kennwerte` | Kennwerte der Kalibrierungen | `kalibrierung_kennwerte.tex` | `Kalibrierung/tabelle_kalibrierung.py` | `Kalibrierung/csv/kalibrierung_ergebnis.csv`, `distanzstuecke.csv`, `drehtest_versuche.csv` |
 | 6.1 | `tab:subpix_vergleich` | Pixel- gegen Subpixel-Ecken, Deckenkamera | `subpix_vergleich_layer1.tex` | `Rauschen/tabelle_positionsrauschen.py` | `Rauschen/csv/kamerapose_layer1.csv`, `modulposition_layer1.csv` |
 
