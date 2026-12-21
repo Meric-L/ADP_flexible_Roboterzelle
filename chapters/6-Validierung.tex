@@ -812,6 +812,7 @@ Wird ein Tag nicht erkannt, werden weder eine Position noch eine ID ausgegeben. 
 \label{subsec:Redundanz_WorldTags}
 % =====================================================================
 
+%REVIEW Meric: Wir haben hier keine Werte die das belegen dass es deutlich sinkt. 
 Die Deckenkamera bestimmt ihre Lage gemeinsam aus allen vier WorldTags. Die Kamerapose streut dabei um \qty{2,5}{}/\qty{1,9}{}/\qty{0,7}{\milli\metre}, aus einem einzelnen WorldTag dagegen um \qtyrange{12}{56}{\milli\metre} (Abschnitt~\ref{subsec:Messrauschen_Decke}). Die gemeinsame Lösung macht die Lokalisierung damit robust gegenüber Störungen einzelner WorldTags. Werden jedoch mehrere WorldTags verdeckt, sinkt die Genauigkeit deutlich. Nachdem die Kamera einmalig lokalisiert ist, kommt das System mit einem einzelnen WorldTag aus. Ist kein WorldTag sichtbar, meldet das System dies und sperrt das Starten der Lokalisierung. Die gespeicherte Kamerapose würde zwar auch ohne WorldTag genügen, es ließe sich dann aber nicht mehr prüfen, ob sich die Kamera bewegt hat.
 
 % =====================================================================
