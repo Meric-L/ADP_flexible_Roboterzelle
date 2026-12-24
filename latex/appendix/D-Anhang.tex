@@ -38,7 +38,8 @@ Der Mast liegt in zwei Kontaktebenen $S_1$ (oben) und $S_3$ (unten) an der Säul
         \bottomrule
     \end{tabular}
 \end{table}
-\Add{[OFFEN: $a = \SI{120}{\milli\metre}$ prüfen, im Foto sitzt der Strebenanschluss weiter außen. $a$ geht nur über das Gewicht der Strebe ein, das Ergebnis ändert sich kaum.]}
+Die Maße sind die Auslegungswerte aus der Konstruktion. Da die Gesamtausladung $a + b = L$ fest ist, geht $a$ nur über den Anteil der Strebe $a\,F_{g2}/2$ in das Kippmoment ein. Selbst ein doppelt so großes $a$ erhöht $M_{\mathrm{kipp}}$ nur um \SI{0,1}{\newton\metre}, also um etwa \SI{0,5}{\percent}.
+% Werte aus den Folien des Regeltermins vom 30.08.2026 (12-Besprechung-30-08-2026.pdf, Folie 7).
 
 Die Gewichtskräfte betragen $F_g = \SI{2,453}{\newton}$ für die Nutzlast sowie $F_{g1} = \SI{18,247}{\newton}$, $F_{g2} = \SI{1,815}{\newton}$ und $F_{g3} = \SI{5,288}{\newton}$ für Ausleger, Strebe und Mast. Damit ist
 \begin{equation}
@@ -131,9 +132,8 @@ Wird die Entlastung der oberen Ebene durch $M_K$ mitgerechnet, ergeben sich der 
     \end{tabular}
 \end{table}
 
-Als zusätzliche Sicherung dient ein Schlauchschellenband mit \SI{12}{\milli\metre} Bandbreite. Der Hersteller gibt für den größten Durchmesser von \SIrange{140}{160}{\milli\metre} ein Anzugsdrehmoment von \SI{5}{\newton\metre} an \tocite{Datenblatt Torro 12 W4/W5}.
-% Quelle: https://www.xps-store.de/media/4e/33/fc/1678440885/163341_6_torro_datenblatt.pdf
- Die Säule ist deutlich größer. Weil sich das Drehmoment auf die Schneckenschraube bezieht, wurde der Wert trotzdem verwendet.
+Als zusätzliche Sicherung dient ein Schlauchschellenband mit \SI{12}{\milli\metre} Bandbreite. Der Hersteller gibt für den größten Durchmesserbereich von \SIrange{140}{160}{\milli\metre} ein Anzugsdrehmoment von \SI{5}{\newton\metre} an~\cite{Torro2026Schlauchschelle}. Die Säule ist deutlich dicker. Weil sich das Anzugsdrehmoment auf die Kraft an der Schneckenschraube bezieht und nicht vom Durchmesser abhängt, wurde der Wert trotzdem verwendet.
+% Quelle: Folie 9 des Regeltermins vom 30.08.2026 (Tabelle TORRO 12 W4/W5, TT = 5 + 0,5 Nm); Link am 24.12.2026 nicht mehr als PDF erreichbar.
 
 % \section{Kriechverhalten von Druckwerkstoffen}
 % \label{app:mech-kriechen}
