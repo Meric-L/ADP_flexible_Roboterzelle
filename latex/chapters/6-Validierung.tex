@@ -730,7 +730,6 @@ Die geringere Lichtmenge gleichen die Kameras durch eine höhere Verstärkung (\
 
 % ACHTUNG altes Setup: Der Lichttest der Handkamera lief noch mit 640 x 480 Pixeln und der Kalibrierung vom 23.09.2026,
 %   nicht mit dem heutigen Aufbau (1920 x 1080, Kalibrierung 10.11.2026). Im Text kennzeichnen oder nachmessen.
-% TODO Auf das Messrauschen in Abschnitt subsec:Messrauschen_Decke beziehen: Stufe 100 % entspricht der Bezugsmessung.
 
 Die Beleuchtung beeinflusst damit nicht die Identifikation, sondern nur geringfügig die Präzision der Positionsbestimmung.
 
@@ -791,7 +790,7 @@ Wird ein Tag nicht erkannt, werden weder eine Position noch eine ID ausgegeben. 
             & schwarz & 11,1\,\% (4 Zellen) & 11,1\,\% (4 Zellen) \\
         \midrule
         E5 -- Invertierte Bits (Datenfeld, \texttt{errorCorrectionRate} 0,6)
-            & --      & 8,3\,\% (3 Bits)    & 11,1\,\% (4 Bits) \\
+            & --      & 11,1\,\% (4 Bits)    & 11,1\,\% (4 Bits) \\
         \bottomrule
     \end{tabular}
 
@@ -901,7 +900,7 @@ Jedes Modul wird auf dieselbe Weise eingebunden:
     \item Ein neues, noch unbenutztes Tag wird generiert, ausgedruckt und am Modul angebracht.
     \item Das Modul wird als 3D-Modell zusammen mit der eingemessenen Position des Tags in den Modulkatalog eingetragen.
 \end{enumerate}
-Anschließend bestimmt das System seine Lage mit Layer~1 und, sofern es in Reichweite des FR3 liegt, auch mit Layer~2. Das gilt auch für einen weiteren Roboter.
+Anschließend bestimmt das System seine Lage mit Layer~1 und, sofern es in Reichweite des FR3 liegt, auch mit Layer~2. 
 
 \paragraph{Module für Layer~2}
 Soll ein weiterer Roboter selbst Module nachmessen, kommen weitere Schritte hinzu:
