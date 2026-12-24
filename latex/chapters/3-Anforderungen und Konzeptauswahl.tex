@@ -11,7 +11,7 @@
 
 %SVEN: Ich habe die Refs in den Satz integriert keine () mehr
 
-Die Literaturrecherche hat eine Vielzahl möglicher Technologien und Kombinationsmöglichkeiten beleuchtet. Im nächsten Schritt gilt es, diese einzugrenzen und passend für den gegebenen Anwendungsfall auszuwählen. Hierzu müssen die Rahmenbedingungen berücksichtigt werden, die das Projekt eingrenzen und durch das PLCM sowie vorherige Arbeiten vorgegeben sind. Diese externen Faktoren werden im Folgenden zunächst  in Abschnitt ~\ref{sec:Erfassen externer Randbedingungen} erfasst. Anschließend werden daraus in Abschnitt  ~\ref{sec:Anforderungen an das Konzept ableiten} die Anforderungen an das System abgeleitet und gewichtet um darauf aufbauend Systemkonzepte zu entwickeln und in Abschnitt ~\ref{sec:Nutzwertanalyse} zu bewerten.
+Die Literaturrecherche hat zahlreiche mögliche Technologien und ihre Kombinationen untersucht. Im nächsten Schritt wird die Auswahl auf die Möglichkeiten eingegrenzt, die zum Anwendungsfall passen. Hierzu müssen die Rahmenbedingungen berücksichtigt werden, die das Projekt eingrenzen und durch das PLCM sowie vorherige Arbeiten vorgegeben sind. Diese externen Faktoren werden im Folgenden zunächst  in Abschnitt ~\ref{sec:Erfassen externer Randbedingungen} erfasst. Anschließend werden daraus in Abschnitt  ~\ref{sec:Anforderungen an das Konzept ableiten} die Anforderungen an das System abgeleitet und gewichtet um darauf aufbauend Systemkonzepte zu entwickeln und in Abschnitt ~\ref{sec:Nutzwertanalyse} zu bewerten.
 
 
 %REVIEW Meric: Die Kapitelnamen knapper fände ich glaube gut, aber weiß auch net wie man das geschickt macht, dass die alle relativ einheitlich sind
@@ -19,7 +19,7 @@ Die Literaturrecherche hat eine Vielzahl möglicher Technologien und Kombination
 \label{sec:Erfassen externer Randbedingungen}
 
 
-Externe Randbedingungen sind Gegebenheiten, die im Rahmen des Projekts nicht beeinflussbar sind, sondern als gesetzt gelten. Sie gliedern sich in vier Bereiche: den organisatorischen Projektrahmen, die Umgebung der Roboterzelle, die bereits vorhandene Hard- und Software sowie Einbettung in das Gesamtprojekt.
+Externe Randbedingungen sind für das Projekt vorgegeben und lassen sich in seinem Rahmen nicht beeinflussen. Sie gliedern sich in vier Bereiche: den organisatorischen Projektrahmen, die Umgebung der Roboterzelle, die bereits vorhandene Hard- und Software sowie Einbettung in das Gesamtprojekt.
 
 
 \section{Organisatorischer Projektrahmen}
@@ -31,14 +31,14 @@ Alle Kosten des Projekts werden vom PLCM übernommen und müssen der Budgetplanu
 %REVIEW Meric: Gibt keinen Fixtag, würde das so nicht schreiben. 
 %Fixtag ist raus
 \paragraph{Entwicklungszeit}
-Das Projekt wird im Rahmen eines ADP durchgeführt. Hierfür stehen üblicherweise sechs Monate zur Verfügung, die sich auf drei Monate für Vorbereitung, Bestellungen und die Abstimmung des Konzepts sowie drei weitere Monate für Umsetzung, Validierung und Dokumentation verteilen. Im Anschluss an dieses Projekt ist die Ausschreibung darauf aufbauender ADPs vorgesehen. Die Umsetzung erfolgt daher möglichst in diesem Zeitrahmen, da eine Verzögerung auch die Folgeprojekte verzögert.
+Das Projekt wird im Rahmen eines ADP durchgeführt. Hierfür stehen üblicherweise sechs Monate zur Verfügung, die sich auf drei Monate für Vorbereitung, Bestellungen und die Abstimmung des Konzepts sowie drei weitere Monate für Umsetzung, Validierung und Dokumentation verteilen. Nach Abschluss des Projekts sollen darauf aufbauende ADPs ausgeschrieben werden. Die Umsetzung erfolgt daher möglichst in diesem Zeitrahmen, da eine Verzögerung auch die Folgeprojekte verzögert.
 
 \section{Umgebungsbedingungen der Roboterzelle}
 
 \paragraph{Arbeitsbereich}
 %REVIEW Meric: Die 4x4m nochmal prüfen ist glaube weniger
 %Ist überprüft 3x3
-Die Roboterzelle befindet sich im Hauptlabor des PLCM in einem ausgewiesenen Bereich von \qtyproduct{2 x 2}{\metre}, der zugleich den vorgesehenen Arbeitsbereich der Lokalisierung bildet. Die erarbeitete Lösung deckt diesen Arbeitsbereich ab.
+Im Hauptlabor des PLCM steht die Roboterzelle in einem ausgewiesenen Bereich von \qtyproduct{2 x 2}{\metre}, der zugleich den vorgesehenen Arbeitsbereich der Lokalisierung bildet. Diesen Arbeitsbereich deckt die erarbeitete Lösung ab.
 
 \paragraph{Störfaktoren}
 \label{par:Störfaktoren}
@@ -63,7 +63,7 @@ Als Roboter ist ein Franka Research~3 (FR3) vorgegeben. Laut Datenblatt \cite{Fr
 % Die Aufgabenstellung fordert, soweit möglich, die Verwendung bereits vorhandener Komponenten und Geräte. Die Konzeptauswahl berücksichtigt diese Vorgabe.
 
 \paragraph{Web-Schnittstelle}
-Für die Visualisierung des digitalen Zwillings liegt aus vorherigen Arbeiten bereits eine Webanwendung vor. Diese ermöglicht es, Befehle an den Roboter zu senden, und dient im Rahmen dieses Projekts zur Visualisierung der Lokalisierung sowie zur Steuerung des Roboters.
+Aus früheren Arbeiten steht bereits eine Webanwendung zur Visualisierung des digitalen Zwillings zur Verfügung. Diese ermöglicht es, Befehle an den Roboter zu senden, und dient im Rahmen dieses Projekts zur Visualisierung der Lokalisierung sowie zur Steuerung des Roboters.
 
 %REVIEW Meric: Beist sich bisschen dem was ich geschrieben habe, hier müssen wir nochmal schauen wie wir uns das aufteilen. 
 %\paragraph{Kommunikation über OPC UA}
@@ -89,7 +89,7 @@ Als Referenzobjekt dient ein Würfel mit einer Kantenlänge von \qty{20}{\milli\
 \label{sec:Anforderungen an das Konzept ableiten}
 % =====================================================================
 
-Aus den zuvor erfassten Randbedingungen werden im Folgenden die Anforderungen an das Lokalisierungssystem abgeleitet. Sie gliedern sich in Fest- und Wunschforderungen.
+Die zuvor erfassten Randbedingungen bilden die Grundlage für die Anforderungen an das Lokalisierungssystem. Sie gliedern sich in Fest- und Wunschforderungen.
 
 \section{Festforderungen}
 \label{sec:Festforderungen}
@@ -131,7 +131,7 @@ Da nachfolgende Gruppen das Konzept übernehmen und weiterentwickeln, soll es oh
 
 %REVIEW Meric: Würde die Klammer einfach streichen-
 \subsection{WF2 -- Kosteneffizienz}
-Die Obergrenze der Gesamtkosten von \qty{1000}{\euro} ist als Festforderung FF1 ~\ref{tab:festforderungen} festgelegt. Zusätzlich ist eine Lösung, die weniger Kosten verursacht zu bevorzugen. Die Verwendung bereits vorhandenen Materials senkt die Kosten und ist daher zu bevorzugen.
+Die Obergrenze der Gesamtkosten von \qty{1000}{\euro} ist als Festforderung FF1 ~\ref{tab:festforderungen} festgelegt. Innerhalb dieser Grenze sind kostengünstigere Lösungen vorzuziehen. Die Verwendung bereits vorhandenen Materials senkt die Kosten und ist daher zu bevorzugen.
 
 \subsection{WF3 -- Positioniergenauigkeit}
 Die Gesamtabweichung am Greifer darf \qty{\pm 10}{\milli\metre} nicht überschreiten (FF9, siehe Abschnitt~\ref{par:Positioniergenauigkeit}). Neben dem Fehler der Lokalisierung umfasst sie auch die Absolutgenauigkeit des Roboters. Diese ist für den FR3 nicht spezifiziert. Im unkalibrierten Zustand wird ein mittlerer Absolutfehler von \qty{8,51}{\milli\metre} berichtet~\cite{Franzese2026Calibration}, sodass ein Konzept den Roboterfehler berücksichtigen muss.
@@ -148,7 +148,7 @@ Der Arbeitsbereich ist den in Abschnitt~\ref{par:Störfaktoren} beschriebenen St
 
 %REVIEW Meric: Hier ist bisschen ein Widerspruch zu oben, entweder 6 Monate, 3 Monate 10 Wochen. Es gibt keinen Fixtag.
 \subsection{WF5 -- Umsetzungsaufwand}
-Dass das Konzept im zeitlichen Rahmen des ADP umsetzbar ist, ist als Festforderung  ~\ref{sec:Festforderungen} festgelegt. Zusätzlich ist ein geringerer Umsetzungsaufwand zu  bevorzugen, da dieser Reserve für Validierung und Dokumentation schafft und  das Risiko, dass Verzögerungen auf Folgeprojekte übergreifen senkt. Bewertet werden dabei insbesondere die technische Komplexität und der Einarbeitungsaufwand in neue Technologien.
+Dass das Konzept im zeitlichen Rahmen des ADP umsetzbar ist, ist als Festforderung  ~\ref{sec:Festforderungen} festgelegt. Zusätzlich ist ein geringerer Umsetzungsaufwand zu  bevorzugen, da dieser Reserve für Validierung und Dokumentation schafft und  das Risiko, dass Verzögerungen auf Folgeprojekte übergreifen senkt. In die Bewertung fließen insbesondere die technische Komplexität und der Aufwand für die Einarbeitung in neue Technologien ein.
 
 \subsection{WF6 -- Kalibrierbarkeit}
 Für eine genaue Lokalisierung müssen die Sensoren zueinander und zum Roboter kalibriert sein. Da die Roboterzelle regelmäßig verschoben wird, ist eine Nachkalibrierung absehbar. Je geringer der Aufwand für die erste Kalibrierung und für jede Nachkalibrierung und je seltener diese nötig ist, desto besser. Eine einfache Kalibrierung kann zudem den Fehler des Roboters verringern, der in die Positioniergenauigkeit (WF3) eingeht.
@@ -181,7 +181,7 @@ Für eine genaue Lokalisierung müssen die Sensoren zueinander und zum Roboter k
 
 % REVIEW Meric "Paarvergleich ~\ref{tab:paarvergleich}" -> "Paarvergleich (Tabelle~\ref{tab:paarvergleich})".
 
-Nicht alle Wunschforderungen beeinflussen das Konzept gleich stark. Für die Konzeptfindung werden sie daher gewichtet. Als systematisches Verfahren dient ein Paarvergleich (Tabelle~\ref{tab:paarvergleich}), bei dem die Kriterien in einer Matrix paarweise miteinander verglichen werden. Dabei erhält jede Paarung
+Nicht alle Wunschforderungen beeinflussen das Konzept gleich stark. Deshalb fließen sie mit unterschiedlichen Gewichten in die Konzeptfindung ein. Als systematisches Verfahren dient ein Paarvergleich (Tabelle~\ref{tab:paarvergleich}), bei dem die Kriterien in einer Matrix paarweise miteinander verglichen werden. Dabei erhält jede Paarung
 \begin{itemize}
     \item ein „$+$“, wenn die Anforderung in der Zeile wichtiger ist als die in der Spalte,
     \item ein „$-$“, wenn sie weniger wichtig ist, und
@@ -237,14 +237,14 @@ Tabelle~\ref{tab:paarvergleich} zeigt das Ergebnis. Am stärksten gewichtet ist 
 %   tab:lokalisierung_vergleich). Vorschlag: nur den Zielkonflikt Genauigkeit vs. Reichweite nennen und auf die Tabelle verweisen.
 %Die Recherche der Lokalisierungstechnologien in Abschnitt~\ref{sec:Lokalisierungstechnologien} zeigt einen Zielkonflikt zwischen der erreichbaren Genauigkeit und dem abdeckbaren Arbeitsbereich. Magnetfeldbasierte Verfahren mit Hall-Sensor-Arrays erreichen hohe Genauigkeiten, etwa einen maximalen Positionsfehler von \SI{1,4}{\milli\metre}~\cite{KawatoKim2005} oder mittlere absolute Fehler von unter \SI{0,04}{\milli\metre}~\cite{Nemeth2025Hall}. Sie sind jedoch auf einen begrenzten Bereich in unmittelbarer Nähe des Sensorarrays beschränkt. UWB-basierte Systeme decken dagegen große industrielle Innenräume ab, erreichen dabei aber lediglich Positionsgenauigkeiten im Bereich von etwa \SIrange{5}{30}{\centi\metre}~\cite{Elsanhoury2022}. Bei RFID-Grid-Systemen hängt die Genauigkeit maßgeblich von der Tag-Dichte ab: Mit 100 Tags pro Quadratmeter ergeben sich mittlere Abweichungen von \SI{4,7}{\milli\metre} in $x$- und \SI{22,8}{\milli\metre} in $y$-Richtung~\cite{MiTakahashi2016}, wobei der Installationsaufwand mit der abzudeckenden Fläche steigt.
 
-Die Gegenüberstellung der Lokalisierungstechnologien in Tabelle~\ref{tab:lokalisierung_vergleich} zeigt einen Zielkonflikt zwischen erreichbarer Genauigkeit und abdeckbarem Arbeitsbereich. Hall-Sensor-Arrays erreichen Genauigkeiten im Mikrometer- bis Millimeterbereich, allerdings nur in unmittelbarer Nähe des Sensorarrays. UWB deckt große Innenräume ab, jedoch nur auf einige Zentimeter genau. Bei RFID-Grids steigt die Genauigkeit mit der Tag-Dichte und damit auch der Installationsaufwand.
+Die Gegenüberstellung der Lokalisierungstechnologien in Tabelle~\ref{tab:lokalisierung_vergleich} zeigt einen Zielkonflikt zwischen erreichbarer Genauigkeit und abdeckbarem Arbeitsbereich. Hall-Sensor-Arrays erreichen Genauigkeiten im Mikrometer- bis Millimeterbereich, allerdings nur in unmittelbarer Nähe des Sensorarrays. UWB deckt große Innenräume ab, jedoch nur auf einige Zentimeter genau. Eine höhere Tag-Dichte verbessert bei RFID-Grids die Genauigkeit und erhöht zugleich den Installationsaufwand.
 
 
 
 Auch innerhalb einer Technologie zeigt sich dieser Zielkonflikt. Bei markerbasierten Kamerasystemen steigt der Positionsfehler mit zunehmendem Abstand zwischen Kamera und Marker. Über Abstände von \SIrange{1}{6}{\metre} gemittelt liegen die Positionsfehler etablierter Verfahren zwischen \num{11,5} und \SI{15,9}{\milli\metre}, während für ArUco3 bei einem Abstand von \SI{1}{\metre} ein Fehler von etwa \SI{1,7}{\milli\metre} erreicht wird~\cite[Abb.~20]{JuradoRodriguez2023}. Da die Werte unter unterschiedlichen Versuchsbedingungen ermittelt wurden, sind sie nicht direkt vergleichbar, verdeutlichen jedoch die grundlegende Tendenz: Eine hohe Genauigkeit lässt sich nur in einem kleinen Bereich erreichen, ein großer Bereich nur mit verminderter Genauigkeit abdecken.
 
 %Review Meric: Starker Absatz, allerdings würde ich die Layer 1 Genauigkeit nicht allgemein formulieren sondern, dass diese immer davon abhängt genau die Layer 2 Technologie das Ergebnis braucht
-Aus diesem Grund wird die Lokalisierung in zwei Layer unterteilt, die jeweils nur eine Aufgabe übernehmen (Abbildung ~\ref{fig:zwei_ebenen}). Das erste Layer deckt den gesamten Arbeitsbereich ab und bestimmt die Position der Module mit grober Genauigkeit. Das zweite Layer stellt in einem kleinen Bereich die geforderte Genauigkeit von \SI{\pm 5}{\milli\metre} sicher.
+Aus diesem Grund wird die Lokalisierung in zwei Layer unterteilt, die jeweils nur eine Aufgabe übernehmen (Abbildung ~\ref{fig:zwei_ebenen}). Das erste Layer bestimmt die Modulpositionen im gesamten Arbeitsbereich mit grober Genauigkeit. Das zweite Layer stellt in einem kleinen Bereich die geforderte Genauigkeit von \SI{\pm 5}{\milli\metre} sicher.
 
 \begin{figure}[htbp]
     \centering
@@ -279,7 +279,7 @@ Aufgrund der in Abschnitt~\ref{sub:UWB} dargestellten Positionsgenauigkeiten im 
 \end{figure}
 
 \paragraph{Vorteile}
-Layer 1 und Layer 2 bauen auf derselben Codebasis und denselben Markern auf. Das verkürzt die Entwicklung, da nur ein Verfahren implementiert und getestet werden muss, und vereinfacht die Erweiterung um neue Module, Kameras oder Roboter. Da die Kameras bereits vorhanden sind und die Marker als passive Elemente weder Stromversorgung noch Datenverbindung benötigen, ist das Konzept zudem kostengünstig. Es liefert sowohl die Position als auch die Rotation der Module.
+Layer 1 und Layer 2 bauen auf derselben Codebasis und denselben Markern auf. Das verkürzt die Entwicklung, da nur ein Verfahren implementiert und getestet werden muss, und vereinfacht die Erweiterung um neue Module, Kameras oder Roboter. Da die Kameras bereits vorhanden sind und die Marker als passive Elemente weder Stromversorgung noch Datenverbindung benötigen, ist das Konzept zudem kostengünstig. Das Verfahren ermittelt die Position und die Rotation der Module.
 
 %John:Referenz zu dem Beleg machen wo wir das spaeter haben
 Ein weiterer Vorteil ergibt sich aus der Messung über den Roboterarm. Der FR3 weist unkalibriert einen mittleren Absolutfehler von \qty{8,51}{\milli\metre} auf. Da die Kamera auf Layer 2 am Roboterarm montiert ist, wird die Markerposition über dieselbe kinematische Kette bestimmt, die auch den Greifvorgang ausführt. Systematische Fehler der Kinematik wirken auf Messung und Griff gleichermaßen und heben sich weitgehend auf. Bei einer externen Messung gingen sie dagegen vollständig in den Greifvorgang ein.
@@ -288,12 +288,12 @@ Ein weiterer Vorteil ergibt sich aus der Messung über den Roboterarm. Der FR3 w
 \paragraph{Nachteile}
 Die größte Schwäche ist die Anfälligkeit für Verdeckungen durch Personen, Gegenstände oder den Roboterarm selbst. Ein teilweise verdeckter Marker wird unter Umständen nicht erkannt. Eine fehlerhafte Erkennung ist dagegen unwahrscheinlich, da die Marker eine Fehlerkorrektur enthalten und die Erkennung in der Regel entweder vollständig gelingt oder ausbleibt. Da beide Layer dieselbe Technologie nutzen, unterliegen sie zudem denselben Störeinflüssen, etwa schlechten Lichtverhältnissen. Dieser Nachteil wiegt jedoch gering, da die Lokalisierung ohnehin beide Layer benötigt.
 
-Die Lokalisierung auf Layer~2 dauert vergleichsweise lange, da der Roboterarm jedes Modul einzeln anfahren muss. Zudem erfordert jede Kamera eine intrinsische Kalibrierung sowie eine Kalibrierung zum Roboter: extrinsisch für die Deckenkamera und als Hand-Auge-Kalibrierung für die Kamera am Roboterarm. Fehler darin wirken sich unmittelbar auf die Genauigkeit aus. Schließlich ist bei der markerbasierten Positionsbestimmung die Entfernung entlang der optischen Achse am fehleranfälligsten. Auf Layer~1 entspricht diese Richtung der Höhe der Module. Da die Höhe bekannt ist, reduziert sich die Lokalisierung dort auf ein zweidimensionales Problem, und der Fehler wirkt sich kaum auf die horizontale Position aus.
+Die Lokalisierung auf Layer~2 dauert vergleichsweise lange, da der Roboterarm jedes Modul einzeln anfahren muss. Zudem erfordert jede Kamera eine intrinsische Kalibrierung sowie eine Kalibrierung zum Roboter: extrinsisch für die Deckenkamera und als Hand-Auge-Kalibrierung für die Kamera am Roboterarm. Kalibrierfehler wirken sich unmittelbar auf die Genauigkeit aus. Schließlich ist bei der markerbasierten Positionsbestimmung die Entfernung entlang der optischen Achse am fehleranfälligsten. Auf Layer~1 entspricht diese Richtung der Höhe der Module. Da die Höhe bekannt ist, reduziert sich die Lokalisierung dort auf ein zweidimensionales Problem, und der Fehler wirkt sich kaum auf die horizontale Position aus.
 
 \subsection{Konzept B: Optische Marker und Hall-Sensor-Array}
 \label{subsec:konzeptB}
 
-\textbf{Aufbau.} Wie Konzept~A verwendet Konzept~B für die Groblokalisierung eine fest installierte Kamera, die den Arbeitsbereich überwacht. Für die Feinlokalisierung wird hingegen ein Hall-Sensor-Array eingesetzt, das am Endeffektor des Roboterarms befestigt ist. Die Module sind dazu neben einem optischen Marker zusätzlich mit einem Permanentmagneten ausgestattet.
+\textbf{Aufbau.} Wie Konzept~A verwendet Konzept~B für die Groblokalisierung eine fest installierte Kamera, die den Arbeitsbereich überwacht. Die Feinlokalisierung übernimmt ein Hall-Sensor-Array am Endeffektor des Roboterarms. Die Module sind dazu neben einem optischen Marker zusätzlich mit einem Permanentmagneten ausgestattet.
 
 \begin{figure}[H]
     \centering
@@ -302,13 +302,13 @@ Die Lokalisierung auf Layer~2 dauert vergleichsweise lange, da der Roboterarm je
     \label{fig:KonzeptB}
 \end{figure}
 
-\textbf{Vorteile.} Der Vorteil dieser Kombination liegt in der hohen Genauigkeit magnetfeldbasierter Verfahren (vgl. Abschnitt~\ref{sec:Lokalisierungstechnologien}). Zudem funktioniert die Feinlokalisierung auch bei schlechten Lichtverhältnissen und ist unempfindlich gegenüber optischen Verdeckungen. Da das Sensorarray am Roboterarm befestigt ist, wird die Position des Magneten wie bei Konzept~A über dieselbe kinematische Kette bestimmt, die auch für den Greifvorgang genutzt wird. Systematische Fehler der Roboterkinematik heben sich dadurch ebenfalls weitgehend auf (vgl. Abschnitt~\ref{subsec:konzeptA}).
+\textbf{Vorteile.} Der Vorteil dieser Kombination liegt in der hohen Genauigkeit magnetfeldbasierter Verfahren (vgl. Abschnitt~\ref{sec:Lokalisierungstechnologien}). Die Feinlokalisierung funktioniert auch bei schlechten Lichtverhältnissen und bleibt von optischen Verdeckungen unbeeinflusst. Da das Sensorarray am Roboterarm befestigt ist, wird die Position des Magneten wie bei Konzept~A über dieselbe kinematische Kette bestimmt, die auch für den Greifvorgang genutzt wird. Systematische Fehler der Roboterkinematik heben sich dadurch ebenfalls weitgehend auf (vgl. Abschnitt~\ref{subsec:konzeptA}).
 
 %Review Meric: Warum sind die komplex? Warum brauch ich die Datensätze, glaube da braucht man noch 1 bis 2 Sätze
 \paragraph{Nachteile}
 Die Auswertung der Sensorsignale ist aufwendig. Das Magnetfeld nimmt mit dem Abstand stark und nichtlinear ab und hängt von Form, Größe und Ausrichtung des Magneten ab. Im Nahbereich, in dem das Sensorarray misst, lässt es sich zudem nur ungenau durch einfache analytische Modelle beschreiben. Für die Rückrechnung von den Messwerten auf die Position ist daher ein trainiertes Modell erforderlich. Dieses benötigt einen Trainingsdatensatz aus Sensorwerten an bekannten Positionen, der für jede Magnetanordnung eigens aufgenommen werden muss. Jede neue Modulgeometrie erfordert damit eine neue Datenaufnahme und ein erneutes Training, was das Hinzufügen neuer Module deutlich erschwert.
 
-Zudem besitzen die Hall-Sensoren nur eine geringe Reichweite. Das Sensorarray muss nahe an den Magneten herangeführt werden, sodass jeder Magnet auch für den Roboterarm erreichbar sein muss. Das verkleinert den überwachbaren Bereich. Die Groblokalisierung durch die Deckenkamera mit einer geschätzten Genauigkeit von etwa \qty{10}{\milli\metre} reicht aus, um das Array in die Nähe des Magneten zu führen. Für eine präzise Auswertung ist anschließend eine gezielte Annäherung nötig, bis das Signal ausreichend stark ist.
+Hinzu kommt die geringe Reichweite der Hall-Sensoren. Das Sensorarray muss nahe an den Magneten herangeführt werden, sodass jeder Magnet auch für den Roboterarm erreichbar sein muss. Das verkleinert den überwachbaren Bereich. Die Groblokalisierung durch die Deckenkamera mit einer geschätzten Genauigkeit von etwa \qty{10}{\milli\metre} reicht aus, um das Array in die Nähe des Magneten zu führen. Für eine präzise Auswertung ist anschließend eine gezielte Annäherung nötig, bis das Signal ausreichend stark ist.
 
 Schließlich sind Hall-Sensoren anfällig für magnetische Störungen durch ferromagnetische Bauteile oder stromdurchflossene Leiter in der Umgebung~\cite{Song2026Magnetic}. Solche Störquellen sind schwer zu identifizieren, da die Fehlersuche spezielle Messausrüstung erfordert.
 
@@ -324,7 +324,7 @@ Schließlich sind Hall-Sensoren anfällig für magnetische Störungen durch ferr
     \label{fig:KonzeptC}
 \end{figure}
 
-\textbf{Vorteile.} Über die Dichte des Grids lässt sich die Auflösung der Groblokalisierung an die Anforderungen anpassen. Die Identifikation der Module ist sehr einfach, da jeder Reader eindeutig einem Modul zugeordnet ist. Zudem entfällt auf Layer~1 die Problematik der Verdeckung, da RFID nicht optisch arbeitet.
+\textbf{Vorteile.} Die Auflösung der Groblokalisierung lässt sich über die Dichte des Grids an die Anforderungen anpassen. Die Identifikation der Module ist sehr einfach, da jeder Reader eindeutig einem Modul zugeordnet ist. Zudem entfällt auf Layer~1 die Problematik der Verdeckung, da RFID nicht optisch arbeitet.
 
 %Review Meric: top
 \textbf{Nachteile.} Problematisch ist jedoch die Bestimmung der absoluten Position der Tags. Da jedes Tag von Hand platziert werden muss, können sich Platzierungsfehler aufsummieren, und das Einmessen jedes einzelnen Tags ist sehr aufwendig. Zudem liefert ein einzelner Reader lediglich die Information, welches Tag sich unter dem Modul befindet, nicht jedoch dessen Orientierung. Zur Bestimmung der Rotation wären daher mindestens zwei Reader pro Modul erforderlich. Da bereits jedes neue Modul mindestens einen eigenen Reader benötigt, skaliert das Konzept im größeren Maßstab schlecht. Hinzu kommt, dass jeder Reader eine Stromversorgung und eine Datenverbindung benötigt. Dies erfordert zusätzliche Kabel oder Akkus an den verschiebbaren Modulen. Darüber hinaus muss der gesamte Arbeitsbereich mit Tags ausgelegt sein. Diese müssen den Belastungen durch darüber bewegte Module, Gegenstände und Personen dauerhaft standhalten und dürfen nicht verrutschen.
@@ -398,18 +398,18 @@ Schließlich sind Hall-Sensoren anfällig für magnetische Störungen durch ferr
 \label{sec:Nutzwertanalyse}
 
 
-Um die Konzeptvarianten miteinander vergleichen zu können, wird eine Nutzwertanalyse durchgeführt. Dazu wird für jedes Bewertungskriterium eine Punkteskala von 1 bis 4 definiert, die festlegt, welche Bedingungen ein Konzept erfüllen muss, um eine bestimmte Punktzahl zu erhalten. Die Bedingungen sind dabei abgestuft: Je vollständiger ein Konzept die Anforderung erfüllt, desto mehr Punkte erhält es. Anschließend wird jedes Konzept anhand dieser Skalen bewertet. Die vergebenen Punkte werden mit den im Paarvergleich ~\ref{tab:paarvergleich} ermittelten Gewichten multipliziert und aufsummiert. Daraus ergibt sich für jedes Konzept ein Nutzwert:
+Die Nutzwertanalyse dient dem Vergleich der Konzeptvarianten. Dazu wird für jedes Bewertungskriterium eine Punkteskala von 1 bis 4 definiert, die festlegt, welche Bedingungen ein Konzept erfüllen muss, um eine bestimmte Punktzahl zu erhalten. Die Bedingungen sind so abgestuft, dass ein Konzept mit zunehmendem Erfüllungsgrad mehr Punkte erhält. Anschließend wird jedes Konzept anhand dieser Skalen bewertet. Die vergebenen Punkte werden mit den im Paarvergleich ~\ref{tab:paarvergleich} ermittelten Gewichten multipliziert und aufsummiert. Daraus ergibt sich für jedes Konzept ein Nutzwert:
 \begin{equation}
     N_k = \sum_{i=1}^{n} g_i \cdot p_{ik}
     \label{eq:nutzwert}
 \end{equation}
-Dabei bezeichnet $N_k$ den Nutzwert des Konzepts $k$, $g_i$ das normierte Gewicht der Anforderung $i$, $p_{ik}$ die Punktzahl des Konzepts $k$ im Kriterium $i$ und $n$ die Anzahl der Kriterien. Das Konzept mit dem höchsten Nutzwert erfüllt die Anforderungen insgesamt am besten. Eine weitere Kennzahl, die dieses Verfahren liefert, ist die technische Wertigkeit. Sie setzt den Nutzwert ins Verhältnis zum bestmöglichen Ergebnis:
+Dabei bezeichnet $N_k$ den Nutzwert des Konzepts $k$, $g_i$ das normierte Gewicht der Anforderung $i$, $p_{ik}$ die Punktzahl des Konzepts $k$ im Kriterium $i$ und $n$ die Anzahl der Kriterien. Das Konzept mit dem höchsten Nutzwert erfüllt die Anforderungen insgesamt am besten. Das Verfahren liefert als weitere Kennzahl die technische Wertigkeit. Sie setzt den Nutzwert ins Verhältnis zum bestmöglichen Ergebnis:
 \begin{equation}
     W_k = \frac{N_k}{p_{\max} \cdot \sum_{i=1}^{n} g_i}
     \label{eq:wertigkeit}
 \end{equation}
 %Review Meric: Würde die Betreuer und das Team glaube nicht so erwähnen klingt nicht so wissenschaftlich, aber gerne andere Meinung dazu. Auf jeden fall das zwischenkolloq net.
-Kritisch anzumerken ist, dass die Punktevergabe auf Schätzungen beruht, da für die einzelnen Konzepte zum Zeitpunkt der Bewertung keine konkreten Messdaten vorliegen. Die tatsächlichen Eigenschaften können daher im Verlauf der Umsetzung von diesen Annahmen abweichen. Um diese Unsicherheit zu verringern, stützen sich die Bewertungen soweit möglich auf Literaturwerte (vgl. Abschnitt~\ref{sec:Lokalisierungstechnologien}) sowie Diskussionen im Team und mit den Betreuern. Zudem wurde die Bewertung im Rahmen des Zwischenkolloquiums vorgestellt.
+Zum Zeitpunkt der Bewertung liegen für die einzelnen Konzepte keine konkreten Messdaten vor, sodass die Punkte auf Schätzungen beruhen. Im Verlauf der Umsetzung können sich daher Abweichungen zwischen den tatsächlichen Eigenschaften und diesen Annahmen zeigen. Um diese Unsicherheit zu verringern, stützen sich die Bewertungen soweit möglich auf Literaturwerte (vgl. Abschnitt~\ref{sec:Lokalisierungstechnologien}) sowie Diskussionen im Team und mit den Betreuern. Die Bewertung wurde außerdem im Zwischenkolloquium vorgestellt.
 
 %Review Meric: Konzept C Kalibrierbarkeit, im Test klingt es eher danach dass es anstregend ist durch das Einmessen würde 2 geben
 %Review Meric: KOnzept B Robustheit 1 = unbemerkte falsche Posen, da muss glaube noch ein Satz im Konzept B dazu fallen, warum das passiert
@@ -515,7 +515,7 @@ Kritisch anzumerken ist, dass die Punktevergabe auf Schätzungen beruht, da für
 %Review Meric: Ein Satz Konzept A wird daher umgesetzt. Somit ist das Ergebnis der Nutzwertanalyse dass Konzept A für dieses Projekt das beste Ergebnis liefert. Irgendwie so
 Konzept A erreicht mit einer technischen Wertigkeit von \qty{92,5}{\percent} das beste Ergebnis. Konzept B und Konzept C liegen mit \qty{65,0}{\percent} und \qty{64,0}{\percent} nahezu gleichauf. Der Unterschied von vier Nutzwertpunkten ist zu gering, um zwischen beiden eine Rangfolge abzuleiten.
 
-Bei der Positioniergenauigkeit erreichen alle drei Konzepte die volle Punktzahl. Der Vorsprung von Konzept A entsteht daher nicht aus der Kernfunktion, sondern aus der praktischen Umsetzbarkeit. Gegenüber Konzept B tragen vor allem der geringere Umsetzungsaufwand und die bessere Erweiterbarkeit dazu bei, gegenüber Konzept C die Erweiterbarkeit, die Kosteneffizienz und der Umsetzungsaufwand. Die gemeinsame Codebasis beider Layer, die Nutzung vorhandener Hardware und passiver Marker führen zu geringeren Kosten, einem geringeren Umsetzungsaufwand und einer einfacheren Erweiterbarkeit.
+Alle drei Konzepte erreichen bei der Positioniergenauigkeit die volle Punktzahl. Der Vorsprung von Konzept A entsteht daher nicht aus der Kernfunktion, sondern aus der praktischen Umsetzbarkeit. Gegenüber Konzept B tragen vor allem der geringere Umsetzungsaufwand und die bessere Erweiterbarkeit dazu bei, gegenüber Konzept C die Erweiterbarkeit, die Kosteneffizienz und der Umsetzungsaufwand. Die gemeinsame Codebasis beider Layer, die Nutzung vorhandener Hardware und passiver Marker führen zu geringeren Kosten, einem geringeren Umsetzungsaufwand und einer einfacheren Erweiterbarkeit.
 
 Da diese Kriterien auf Schätzungen beruhen, ist der Abstand mit Vorsicht zu interpretieren. Die Bewertung der vorgeschlagenen Konzepte anhand der aufgestellten Kriterien zeigt, dass Konzept A als beste Lösung hervorgeht. Der folgende Abschnitt beleuchtet die konkrete Umsetzung des ausgewählten Konzepts.
 

@@ -4,31 +4,31 @@
 
 Ziel dieser Arbeit war ein System, das die Module einer rekonfigurierbaren Roboterzelle automatisch
 identifiziert, lokalisiert und in den bestehenden digitalen Zwilling überführt.
-Umgesetzt wurde dafür eine zweistufige Lokalisierung mit AprilTags. Eine Deckenkamera
+Dazu wurde eine zweistufige Lokalisierung mit AprilTags umgesetzt. Eine Deckenkamera
 (Layer~1) erfasst den Arbeitsbereich von $2 \times 2$\,m und bestimmt die Lage aller Module grob.
 Eine Kamera am Roboterarm (Layer~2) misst anschließend jedes Modul nach. Beide Kameras sind über OPC~UA nach der Machine-Vision-Spezifikation an die Zelle
 angebunden, die Ergebnisse erscheinen im digitalen Zwilling und lassen sich dort prüfen, übernehmen und
-anfahren. Jede Roboterbewegung erfolgt erst nach Bestätigung durch den Bediener. Die Funktion des Gesamtsystems wurde an einem Pick-and-Place-Anwendungsfall
-in sieben Tischlagen nachgewiesen.
+anfahren. Der Roboter bewegt sich jeweils erst, nachdem der Bediener die Bewegung bestätigt hat. Als Funktionsnachweis für das Gesamtsystem diente ein Pick-and-Place-Anwendungsfall
+in sieben Tischlagen.
 
 \section{Fazit}
 
 \paragraph{Festforderungen.}
-Die Festforderungen sind erfüllt. Die Materialkosten liegen mit 406,41\,€ deutlich unter dem Budget (FF1).
+Das System erfüllt die Festforderungen. Die Materialkosten liegen mit 406,41\,€ deutlich unter dem Budget (FF1).
 Der Arbeitsbereich von $2 \times 2$\,m wird vollständig abgedeckt und lässt sich mit dem vollen Kamerabild auf
 etwa $4 \times 4$\,m erweitern (FF2). Die Module werden in allen Versuchen eindeutig identifiziert, eine falsche
 ID trat nicht auf (FF10). Die geforderte Genauigkeit von $\pm10$\,mm (FF9) erreicht nur Layer~2: In allen gewerteten Tischlagen liegt
 der Streukreis samt Versatz (AP${}+{}$RP nach ISO~9283) innerhalb von 7,6\,mm um den Sollpunkt. Layer~1 allein verfehlt sie mit bis zu 23,5\,mm.
 Die absolute Lage der Module in der Welt bestimmt Layer~2 mit 19,1\,mm (RMS) dagegen ungenauer als Layer~1
-mit 8,4\,mm. Für die Ablage spielt das keine Rolle, da sich die Lage der Roboterbasis dort heraus kürzt
+mit 8,4\,mm. Für die Ablage spielt das keine Rolle, da sich die Lage der Roboterbasis dort herauskürzt
 (Abschnitt~\ref{subsec:Auswertekette}).
 
 \paragraph{Wunschforderungen.}
 Tabelle~\ref{tab:fazit_nwa} stellt die Bewertung aus der Nutzwertanalyse den Ergebnissen der Verifikation
-gegenüber. Erweiterbarkeit und Kalibrierbarkeit erfüllen die Erwartung oder übertreffen sie. Ein neues Modul
+gegenüber. Erweiterbarkeit und Kalibrierbarkeit entsprechen den Erwartungen oder liegen darüber. Ein neues Modul
 ist in wenigen Minuten eingebunden, beide Kameras kalibrieren sich mit dem Roboter in je etwa 7\,min selbst.
-Die Kosten liegen über der Annahme, vor allem wegen der zerstörungsfreien Kamerahalterung und der später
-verworfenen Aluminium-Tags. Den größten Abstand zur Erwartung zeigt die Positioniergenauigkeit.
+Die Kosten sind höher als angenommen, vor allem wegen der zerstörungsfreien Kamerahalterung und der später
+verworfenen Aluminium-Tags. Am stärksten weicht die Positioniergenauigkeit von der Erwartung ab.
 
 \begin{table}[htbp]
   \centering
@@ -62,7 +62,7 @@ Kette aus Hand-Auge-Kalibrierung und Roboter. Drei Ursachen ließen sich eingren
 Stellung des Roboters beim Messen und beim Ablegen, Fahrten an die Gelenkgrenzen und ein Roboter, der vor
 dem Ziel stehen bleibt und die Fahrt dennoch als beendet meldet (Abschnitt~\ref{subsec:Fehlerfortpflanzung}).
 
-Damit hat sich eine zentrale Annahme der Konzeptphase nur eingeschränkt bestätigt. Erwartet wurde, dass sich
+Die Ergebnisse bestätigen eine zentrale Annahme der Konzeptphase nur eingeschränkt. Erwartet wurde, dass sich
 Fehler der Kinematik aufheben, weil Messung und Griff über dieselbe kinematische Kette laufen
 (Abschnitt~\ref{subsec:konzeptA}). Das gilt jedoch nur, wenn Mess- und Ablagestellung einander ähneln. Beim FR3 mit seiner
 geringen Absolutgenauigkeit und einer Messung aus etwa 0,35\,m über dem Tag ist das nicht der Fall. Die
@@ -70,16 +70,16 @@ Grenze des Systems liegt damit weniger in der Bildverarbeitung als im Zusammensp
 Roboter.
 
 \paragraph{Gesamtbewertung.}
-Das System erfüllt seine Grundfunktion: Es erkennt nach einem Umbau selbstständig, welches Modul wo steht,
+Das System erfüllt seine Grundfunktion: Nach einem Umbau erkennt es selbstständig, welches Modul wo steht,
 überträgt diese Information in den digitalen Zwilling und ermöglicht dem Roboter, die Module anzufahren.
 Damit entfällt das manuelle Einmessen nach jeder Rekonfiguration, das bisher den Vorteil der Modularität
 aufgehoben hat (Abschnitt~\ref{sec:Konkretisierung der Aufgabenstellung}). Die hohe Genauigkeit für präzise Montageaufgaben erreicht es noch nicht.
 Die Verifikation zeigt aber, wo die Fehler entstehen und dass die Messung selbst präzise genug wäre. Die
-Nutzwertanalyse beruhte auf Schätzungen und hat vor allem die Genauigkeit zu optimistisch bewertet. Da
+Nutzwertanalyse beruhte auf Schätzungen und fiel vor allem für die Genauigkeit zu optimistisch aus. Da
 auch die Konzepte~B und~C über den Roboter messen, ist anzunehmen, dass sie davon in ähnlicher Weise
 betroffen gewesen wären.
 
-Aus der Verifikation ergeben sich die folgenden Ansätze, das bestehende System zu verbessern. Sie sind
+Die Verifikation liefert die folgenden Ansätze zur Verbesserung des bestehenden Systems. Sie sind
 nach ihrem erwarteten Einfluss auf die Genauigkeit geordnet.
 
 \paragraph{Ursachen der Versätze trennen.}
@@ -91,28 +91,28 @@ der Ausführungsfehler gemessen und nicht nur als Rest bestimmt wird.
 
 \paragraph{Kalibrierung des Roboters.}
 Für den unkalibrierten FR3 wird ein mittlerer Absolutfehler von 8,51\,mm berichtet \cite{Franzese2026Calibration}. Die Quelle schlägt
-zugleich ein Verfahren zur Kalibrierung vor, dessen Vorrichtungen im Projekt bereits gedruckt, aber nicht
+auch ein Kalibrierverfahren vor, dessen Vorrichtungen im Projekt bereits gedruckt, aber nicht
 eingesetzt wurden. Eine kalibrierte Kinematik würde die stellungsabhängigen Fehler verringern und damit
 auch den Restfehler der Hand-Auge-Kalibrierung, der vermutlich zum großen Teil vom Roboter stammt
 (Abschnitt~\ref{subsec:Extrinsik_Hand}).
 
 \paragraph{Mess- und Ablagestellung angleichen.}
 Unabhängig von einer Kalibrierung lässt sich der Fehler verringern, indem die Messstellung der Ablagestellung
-ähnlicher gewählt wird. Dazu gehören eine gleiche Drehung des Flanschs beim Messen und beim Absetzen, ein
-geringerer Messabstand und eine einheitliche Anfahrrichtung. Letztere ist besonders wirksam, da die Rückkehr
+ähnlicher gewählt wird. Dazu gehören dieselbe Flanschdrehung beim Messen und beim Absetzen, ein
+geringerer Messabstand und eine einheitliche Anfahrrichtung. Die einheitliche Anfahrrichtung ist besonders wirksam, da die Rückkehr
 aus verschiedenen Richtungen die Wiederholgenauigkeit von 0,25\,mm auf 3,3\,mm verschlechtert
 (Abschnitt~\ref{subsec:Roboter_Genauigkeit}).
 
 \paragraph{Ausführung durch den Roboter prüfen.}
-Fahrten, die der Roboter vor dem Ziel beendet, erkennt das System bisher nicht (Abschnitt~\ref{subsec:Störung_am_Roboter}). Ein Vergleich
-der erreichten mit den geplanten Gelenkwinkeln nach jeder Fahrt würde solche Fälle aufdecken. Die Bahnplanung
-sollte außerdem einen Sicherheitsabstand zu den Gelenkgrenzen einhalten, an denen in Pose~4 der größte
+Bisher erkennt das System nicht, wenn der Roboter eine Fahrt vor dem Ziel beendet (Abschnitt~\ref{subsec:Störung_am_Roboter}). Ein Vergleich
+der erreichten mit den geplanten Gelenkwinkeln nach jeder Fahrt würde solche Fälle aufdecken. Bei der Bahnplanung
+sollte außerdem ein Sicherheitsabstand zu den Gelenkgrenzen eingehalten werden, an denen in Pose~4 der größte
 Einzelfehler von 15,7\,mm entstand.
 
 \paragraph{Verankerung der Roboterbasis.}
 Der große absolute Fehler von Layer~2 geht vermutlich auf die Verankerung der Roboterbasis über einen
-einzelnen WorldTag zurück (Abschnitt~\ref{subsec:Anwendungsfall}). Werden mehrere WorldTags gemeinsam genutzt oder wird die Lage
-der Basis aus Layer~1 übernommen, sollte dieser Fehler deutlich sinken. Für die Ablage ist das ohne Bedeutung,
+einzelnen WorldTag zurück (Abschnitt~\ref{subsec:Anwendungsfall}). Wenn mehrere WorldTags gemeinsam verwendet werden oder die Lage
+der Basis aus Layer~1 übernommen wird, sollte dieser Fehler deutlich sinken. Für die Ablage ist das ohne Bedeutung,
 für eine konsistente Darstellung aller Module im digitalen Zwilling jedoch erforderlich.
 
 \paragraph{Layer 1 als eigenständige Lösung.}
@@ -122,7 +122,7 @@ diese Streuung aber zu einem großen Teil in der Messung selbst, vor allem im Gi
 zwischen Tag und Greifpunkt wirkt (Abschnitt~\ref{subsec:Anwendungsfall}). Ansätze dafür sind zwei oder vier Tags je Modul in
 möglichst großem Abstand, größere Tags, subpixelgenaue Ecken und die Höhe aus dem Modulkatalog. Gelingt es,
 den Gierwinkel zu beruhigen und die Versätze der Ausführung zu beheben, könnte Layer~1 allein ausreichen.
-Die Messfahrt und damit die längste Phase der Lokalisierung würden entfallen. Dafür müsste die Kalibrierung
+Dadurch würde die Messfahrt entfallen, die den längsten Teil der Lokalisierung ausmacht. Dafür müsste die Kalibrierung
 der Deckenkamera auch die Bildränder abdecken, die der Roboter mit dem Kalibrierbrett nicht erreicht
 (Abschnitt~\ref{sec:Erweiterung_des_Arbeitsbereichs}).
 
@@ -136,7 +136,7 @@ relativ zum Ziel nachregelt und damit Fehler von Kinematik und Ausführung direk
 zusätzliche Tags am Ablageort angebracht werden.
 
 \paragraph{Einmessen der Tags.}
-Die Lage der Tags am Modul wird bisher von Hand auf etwa 1\,mm genau gemessen. Die testweise umgesetzte
+Bisher wird die Lage der Tags am Modul von Hand auf etwa 1\,mm genau bestimmt. Die testweise umgesetzte
 Funktion zum Einmessen mit der Handkamera (Anhang~\ref{app:Tag_einmessen}) sollte auf ihre Genauigkeit untersucht und anschließend
 als Standardverfahren übernommen werden.
 
@@ -170,7 +170,7 @@ Erkennung empfindlich (Abschnitt~\ref{subsec:Einfluss_Verdeckungen}), mehrere Ta
 
 \section{Ausblick}
 
-Das System beantwortet nach einem Umbau die Frage, welches Modul sich wo in der Zelle befindet. Damit sich die
+Nach einem Umbau ermittelt das System, welches Modul sich wo in der Zelle befindet. Damit sich die
 Zelle im Sinne der modularen Produktion (Abschnitt~\ref{sec:ModulareFertigung}) selbstständig auf eine neue Aufgabe
 einstellen kann, muss diese Information im weiteren Ablauf genutzt werden. Dafür sind die folgenden
 Weiterentwicklungen nötig.
@@ -184,10 +184,10 @@ Verbindung der Gelenkwinkel zu prüfen. Erst damit lassen sich Prozesse in einer
 ohne dass jede Fahrt von Hand geprüft werden muss.
 
 \paragraph{Fähigkeiten der Module.}
-Der Modulkatalog beschreibt bisher, wie ein Modul aussieht und wo seine Tags sitzen. Für die Produktion muss
-zusätzlich bekannt sein, was ein Modul kann. Die Vision des PLCM sieht dafür Informationen über die Funktion jedes
-Moduls vor (Abschnitt~\ref{sec:PLCM Vision}). Der Katalog sollte daher um die Fähigkeiten der Module erweitert
-werden, etwa um Greif-, Ablage- und Übergabepunkte im Koordinatensystem des Moduls. Da die zugrunde liegende
+Der Modulkatalog beschreibt bisher, wie ein Modul aussieht und wo seine Tags sitzen. Für den Einsatz in der Produktion muss
+auch bekannt sein, was ein Modul kann. Die Vision des PLCM sieht dafür Informationen über die Funktion jedes
+Moduls vor (Abschnitt~\ref{sec:PLCM Vision}). Die Fähigkeiten der Module sollten deshalb im Katalog ergänzt
+werden, etwa durch Greif-, Ablage- und Übergabepunkte im Koordinatensystem des Moduls. Da die zugrunde liegende
 Webanwendung bereits fähigkeitsbasiert arbeitet (Abschnitt~\ref{sec:digitaler_zwilling}), lassen sich diese
 Fähigkeiten dort als Prozessschritte anbieten. Module mit eigener Steuerung, etwa Förderbänder oder
 Spannvorrichtungen, sollten ihre Funktionen zusätzlich über OPC~UA bereitstellen. Zusammen mit der Lokalisierung
@@ -204,7 +204,7 @@ Ist der Prozess nicht ausführbar, kann das System anzeigen, welches Modul fehlt
 \paragraph{Selbstständiger Ablauf und Sicherheit.}
 Die Zellüberwachung erkennt bereits, wenn ein Modul verschoben, hinzugefügt oder entfernt wird
 (Abschnitt~\ref{subsec:bv-zellueberwachung}). Jeder weitere Schritt, von der Übernahme der Änderung bis zur
-Layer-2-Messung, wird jedoch vom Bediener ausgelöst und bestätigt. Für eine selbstkonfigurierende Zelle sollte
+Layer-2-Messung, wird jedoch vom Bediener ausgelöst und bestätigt. Bei einer selbstkonfigurierenden Zelle sollte
 eine gemeldete Änderung die Nachmessung, die Aktualisierung des Kollisionsmodells und die Prüfung des
 geplanten Prozesses selbst anstoßen. Voraussetzung dafür ist ein Sicherheitskonzept, das die Freigabe jeder
 Bewegung durch den Bediener ersetzt (Abschnitt~\ref{sec:Zielsetzung}), etwa durch eine Überwachung des
@@ -215,7 +215,7 @@ Bisher arbeitet das System mit einem Roboter in einem Arbeitsbereich von $2 \tim
 umfasst jedoch häufig mehrere Roboter oder mehrere verkettete Zellen. Weitere Deckenkameras und Roboter lassen sich
 grundsätzlich einbinden (Abschnitt~\ref{sec:Aufrüstbarkeit_Verifikation}). Offen ist, wie mehrere Roboter ihre
 Bahnen in einem gemeinsamen Arbeitsbereich abstimmen und wie Werkstücke oder Module zwischen Zellen übergeben werden.
-Dafür müssten die Zwillinge mehrerer Zellen in einem gemeinsamen Bezugssystem zusammengeführt werden.
+Dazu müssten die Zwillinge mehrerer Zellen in einem gemeinsamen Bezugssystem zusammengeführt werden.
 
 % REDUNDANZ (R21): Die Ideen-Notiz unten (wird gedruckt!) überschneidet sich mit dem Paragraph "Layer 1 als eigenständige
 %   Lösung": Layer 2 einsparen <-> "Layer 1 allein ausreichen", besseres Kalibrierkonzept <-> "bessere Kalibrierung der
